@@ -29,8 +29,12 @@
 
 (defun ScreenListenerHandler.jnew_0 ()
   (let ((this (make-instance 'ScreenListenerHandler)))
-    (setf (slot-value this 'f_screenListenerInterface) (ScreenEmptyListener.jnew_0))
+    (ScreenListenerHandler.jinit_0 this)
     this))
+
+(defun ScreenListenerHandler.jinit_0 (this)
+    (setf (slot-value this 'f_screenListenerInterface) (ScreenEmptyListener.jnew_0))
+  this)
 
     
 (defun ScreenListenerHandler.jm_getInstance_0 ()
@@ -63,4 +67,5 @@
         (jm_onFullScreenDisplay_0 (slot-value this 'f_screenListenerInterface)))))
 
 
+(JR.classPackage "ScreenListenerHandler" "org.allbinary.graphics")
 

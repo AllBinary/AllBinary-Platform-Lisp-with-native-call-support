@@ -29,8 +29,12 @@
 
 (defun CompleteMotionGestureInputToGameMotionGestureInput.jnew_0 ()
   (let ((this (make-instance 'CompleteMotionGestureInputToGameMotionGestureInput)))
-    (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
+    (CompleteMotionGestureInputToGameMotionGestureInput.jinit_0 this)
     this))
+
+(defun CompleteMotionGestureInputToGameMotionGestureInput.jinit_0 (this)
+    (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
+  this)
 
     
 (defun CompleteMotionGestureInputToGameMotionGestureInput.jm_getInstance_0 ()
@@ -47,4 +51,5 @@
         (PreLogUtil.jm_put_3 "No Touch Button = No Compound Motion Gestures" this (slot-value (slot-value this 'f_commonStrings) 'f_INIT)))))
 
 
+(JR.classPackage "CompleteMotionGestureInputToGameMotionGestureInput" "org.allbinary.input.motion")
 

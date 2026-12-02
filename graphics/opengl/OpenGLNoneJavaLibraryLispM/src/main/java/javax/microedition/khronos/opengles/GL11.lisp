@@ -743,7 +743,11 @@
 
 (defun GL11.jnew_0 ()
   (let ((this (make-instance 'GL11)))
+    (GL11.jinit_0 this)
     this))
+
+(defun GL11.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_glBindBuffer_2) (defgeneric jm_glBindBuffer_2 (this p1 p2)))
@@ -1008,6 +1012,8 @@
 (defmethod jm_glVertexPointer_4 ((this GL11) _size _type _stride _offset)
   (declare (ignorable this _size _type _stride _offset))
   (error (JR.newException "AbstractMethodError" "glVertexPointer")))
+(JR.inheritStatics "GL11" "GL10")
 
 
+(JR.classPackage "GL11" "javax.microedition.khronos.opengles")
 

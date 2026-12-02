@@ -23,8 +23,12 @@
 
 (defun NumberOnOwnGroupSequenceAIFactory.jnew_0 ()
   (let ((this (make-instance 'NumberOnOwnGroupSequenceAIFactory)))
-    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (NumberOnOwnGroupSequenceAIFactory.jinit_0 this)
     this))
+
+(defun NumberOnOwnGroupSequenceAIFactory.jinit_0 (this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_4) (defgeneric jm_getInstance_4 (this p1 p2 p3 p4)))
@@ -55,10 +59,10 @@
         (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 _stringBuffer) this (slot-value _commonStrings 'f_GET_INSTANCE))
         (if (> (JR.i32 (- (length _artificialIntelligenceInterface) 1)) (jm_size_0 _list))
             (progn
-            (error (JR.newException "Exception" "Not enough AI properties."))))
+            (JR.throw (JR.newException "Exception" "Not enough AI properties."))))
         (if (< (JR.i32 (- (length _artificialIntelligenceInterface) 1)) (jm_size_0 _list))
             (progn
-            (error (JR.newException "Exception" "Too Many AI properties."))))
+            (JR.throw (JR.newException "Exception" "Too Many AI properties."))))
         (setf _numberOnSameTeam (JR.newArray nil (jm_size_0 _list)))
         (progn
             (setf _index 0)
@@ -69,4 +73,5 @@
         (return-from jreturn (NumberOnOwnGroupSequenceAI.jnew_4 _numberOnSameTeam _artificialIntelligenceInterface _ownerLayerInterface _gameInput)))))
 
 
+(JR.classPackage "NumberOnOwnGroupSequenceAIFactory" "org.allbinary.game.ag.ai")
 

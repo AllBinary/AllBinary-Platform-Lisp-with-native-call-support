@@ -28,15 +28,20 @@
 (defun PopupMenuInputProcessor.jnew_4 (_gameKeyEventList _playerInputId _gameCanvas _rectangle)
   (declare (ignorable _gameKeyEventList _playerInputId _gameCanvas _rectangle))
   (let ((this (make-instance 'PopupMenuInputProcessor)))
+    (PopupMenuInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCanvas _rectangle)
+    this))
+
+(defun PopupMenuInputProcessor.jinit_4 (this _gameKeyEventList _playerInputId _gameCanvas _rectangle)
+  (declare (ignorable this _gameKeyEventList _playerInputId _gameCanvas _rectangle))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "BasicMenuInputProcessor" 3 this _gameKeyEventList _playerInputId _gameCanvas)
     (setf (slot-value this 'f_rectangleCollisionUtil) (RectangleCollisionUtil.jm_getInstance_0))
     (setf (slot-value this 'f_CLICK_DELAY) 120)
     (setf (slot-value this 'f_clickTimeHelper) (TimeDelayHelper.jnew_1 (slot-value this 'f_CLICK_DELAY)))
-    
-  (let ()
-    (block jreturn
-        nil
+     nil)
         (setf (slot-value this 'f_rectangle) _rectangle)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_1) (defgeneric jm_init_1 (this p1)))
@@ -91,9 +96,9 @@
                 (return-from jreturn 1))
                 (progn
                 (return-from jreturn (JR.i32 (- 1))))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (GameInputStrings.jm_getInstance_0) 'f_PROCESS_INPUT) _e)
-            (return-from jreturn (JR.i32 (- 1))))))))
+            (return-from jreturn (JR.i32 (- 1)))))))))
 
     
 (unless (fboundp 'jm_processMotionInputs_0) (defgeneric jm_processMotionInputs_0 (this)))
@@ -133,6 +138,8 @@
                     (progn
                     (setf _gameCanvas (jm_getCanvas_0 this))
                     (jm_toggleMenu_0 _gameCanvas))))))))))
+(JR.inheritStatics "PopupMenuInputProcessor" "BasicMenuInputProcessor")
 
 
+(JR.classPackage "PopupMenuInputProcessor" "org.allbinary.game.displayable.canvas")
 

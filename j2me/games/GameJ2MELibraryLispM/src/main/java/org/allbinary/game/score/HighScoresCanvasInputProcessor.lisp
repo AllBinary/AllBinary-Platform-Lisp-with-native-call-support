@@ -25,12 +25,17 @@
 (defun HighScoresCanvasInputProcessor.jnew_1 (_highScoresCanvas)
   (declare (ignorable _highScoresCanvas))
   (let ((this (make-instance 'HighScoresCanvasInputProcessor)))
-    
+    (HighScoresCanvasInputProcessor.jinit_1 this _highScoresCanvas)
+    this))
+
+(defun HighScoresCanvasInputProcessor.jinit_1 (this _highScoresCanvas)
+  (declare (ignorable this _highScoresCanvas))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "PlayerGameInput" 3 this (BasicArrayListD.jnew_0) (BasicArrayListD.jnew_0) (JR.i32 (- 1)))
+     nil)
         (setf (slot-value this 'f_highScoresCanvas) _highScoresCanvas)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_open_0) (defgeneric jm_open_0 (this)))
@@ -87,6 +92,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_highScoresCanvas)))))
+(JR.inheritStatics "HighScoresCanvasInputProcessor" "PlayerGameInput")
 
 
+(JR.classPackage "HighScoresCanvasInputProcessor" "org.allbinary.game.score")
 

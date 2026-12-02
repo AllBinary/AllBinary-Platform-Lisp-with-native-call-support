@@ -23,7 +23,14 @@
 
 (defun CenterViewPositionFactory.jnew_0 ()
   (let ((this (make-instance 'CenterViewPositionFactory)))
+    (CenterViewPositionFactory.jinit_0 this)
     this))
 
+(defun CenterViewPositionFactory.jinit_0 (this)
+  (JR.superInit "CenterStaticViewPositionFactory" 0 this)
+  this)
+(JR.inheritStatics "CenterViewPositionFactory" "CenterStaticViewPositionFactory")
 
+
+(JR.classPackage "CenterViewPositionFactory" "org.allbinary.view")
 

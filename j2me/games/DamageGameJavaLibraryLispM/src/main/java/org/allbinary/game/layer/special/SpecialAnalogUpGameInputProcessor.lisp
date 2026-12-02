@@ -25,10 +25,15 @@
 (defun SpecialAnalogUpGameInputProcessor.jnew_1 (_collidableDestroyableDamageableLayer)
   (declare (ignorable _collidableDestroyableDamageableLayer))
   (let ((this (make-instance 'SpecialAnalogUpGameInputProcessor)))
+    (SpecialAnalogUpGameInputProcessor.jinit_1 this _collidableDestroyableDamageableLayer)
+    this))
+
+(defun SpecialAnalogUpGameInputProcessor.jinit_1 (this _collidableDestroyableDamageableLayer)
+  (declare (ignorable this _collidableDestroyableDamageableLayer))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "SpecialGameInputProcessor" 1 this _collidableDestroyableDamageableLayer) nil)))
+  this)
 
     
 (unless (fboundp 'jm_processAnalog_3) (defgeneric jm_processAnalog_3 (this p1 p2 p3)))
@@ -37,6 +42,8 @@
   (let ()
     (block jreturn
         (jm_upAnalog_1 (slot-value this 'f_collidableDestroyableDamageableLayer) _yAnalogValue))))
+(JR.inheritStatics "SpecialAnalogUpGameInputProcessor" "SpecialGameInputProcessor")
 
 
+(JR.classPackage "SpecialAnalogUpGameInputProcessor" "org.allbinary.game.layer.special")
 

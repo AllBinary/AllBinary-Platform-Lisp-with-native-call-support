@@ -27,6 +27,11 @@
 (defun AdConfiguration.jnew_1 (_advertIdArray)
   (declare (ignorable _advertIdArray))
   (let ((this (make-instance 'AdConfiguration)))
+    (AdConfiguration.jinit_1 this _advertIdArray)
+    this))
+
+(defun AdConfiguration.jinit_1 (this _advertIdArray)
+  (declare (ignorable this _advertIdArray))
     
     
     
@@ -35,7 +40,7 @@
         (setf (slot-value this 'f_INNERACTIVE) (aref _advertIdArray 0))
         (setf (slot-value this 'f_ADMOB) (aref _advertIdArray 1))
         (setf (slot-value this 'f_LEADBOLT) (aref _advertIdArray 2))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getValidAdSpots_0) (defgeneric jm_getValidAdSpots_0 (this)))
@@ -82,4 +87,5 @@
         (return-from jreturn t))))
 
 
+(JR.classPackage "AdConfiguration" "org.allbinary.business.advertisement")
 

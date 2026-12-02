@@ -36,9 +36,15 @@
     
 (defun LastDisplayChangeEventHandler.jnew_0 ()
   (let ((this (make-instance 'LastDisplayChangeEventHandler)))
+    (LastDisplayChangeEventHandler.jinit_0 this)
+    this))
+
+(defun LastDisplayChangeEventHandler.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicEventHandler" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_2) (defgeneric jm_process_2 (this p1 p2)))
@@ -49,6 +55,8 @@
     (block jreturn
         (setf _displayChangeEventListener _eventListenerInterface)
         (jm_onDisplayChangeEvent_1 _displayChangeEventListener _eventObject))))
+(JR.inheritStatics "LastDisplayChangeEventHandler" "BasicEventHandler")
 
 
+(JR.classPackage "LastDisplayChangeEventHandler" "org.allbinary.graphics.displayable.event")
 

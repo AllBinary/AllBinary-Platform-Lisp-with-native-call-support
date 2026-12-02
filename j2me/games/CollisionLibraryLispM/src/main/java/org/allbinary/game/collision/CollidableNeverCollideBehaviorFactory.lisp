@@ -29,8 +29,13 @@
 
 (defun CollidableNeverCollideBehaviorFactory.jnew_0 ()
   (let ((this (make-instance 'CollidableNeverCollideBehaviorFactory)))
-    (setf (slot-value this 'f_instance) (CollidableNeverCollideBehavior.jnew_1 nil))
+    (CollidableNeverCollideBehaviorFactory.jinit_0 this)
     this))
+
+(defun CollidableNeverCollideBehaviorFactory.jinit_0 (this)
+  (JR.superInit "CollidableBaseBehaviorFactory" 0 this)
+    (setf (slot-value this 'f_instance) (CollidableNeverCollideBehavior.jnew_1 nil))
+  this)
 
     
 (defun CollidableNeverCollideBehaviorFactory.jm_getInstance_0 ()
@@ -45,6 +50,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_instance)))))
+(JR.inheritStatics "CollidableNeverCollideBehaviorFactory" "CollidableBaseBehaviorFactory")
 
 
+(JR.classPackage "CollidableNeverCollideBehaviorFactory" "org.allbinary.game.collision")
 

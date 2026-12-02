@@ -26,11 +26,16 @@
 (defun AbeClientInformation.jnew_4 (_name _version _specialName _shortName)
   (declare (ignorable _name _version _specialName _shortName))
   (let ((this (make-instance 'AbeClientInformation)))
-    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (AbeClientInformation.jinit_4 this _name _version _specialName _shortName)
+    this))
+
+(defun AbeClientInformation.jinit_4 (this _name _version _specialName _shortName)
+  (declare (ignorable this _name _version _specialName _shortName))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "ClientInformation" 4 this _name _version _specialName _shortName)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -51,10 +56,12 @@
                 (jm_setLicenseId_1 this _NONE)))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
             (PreLogUtil.jm_put_3 (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "Special Name: ") (jm_getSpecialName_0 this))) this (slot-value _commonStrings 'f_CONSTRUCTOR)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _logUtil (LogUtil.jm_getInstance_0))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 _logUtil (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_CONSTRUCTOR) _e))))))
+            (jm_put_4 _logUtil (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_CONSTRUCTOR) _e)))))))
+(JR.inheritStatics "AbeClientInformation" "ClientInformation")
 
 
+(JR.classPackage "AbeClientInformation" "org.allbinary.logic.system.security.licensing")
 

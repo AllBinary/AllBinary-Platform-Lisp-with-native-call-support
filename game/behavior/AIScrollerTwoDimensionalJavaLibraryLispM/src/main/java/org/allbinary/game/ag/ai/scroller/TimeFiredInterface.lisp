@@ -23,7 +23,11 @@
 
 (defun TimeFiredInterface.jnew_0 ()
   (let ((this (make-instance 'TimeFiredInterface)))
+    (TimeFiredInterface.jinit_0 this)
     this))
+
+(defun TimeFiredInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getLastFireTime_0) (defgeneric jm_getLastFireTime_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getLastFireTime")))
 
 
+(JR.classPackage "TimeFiredInterface" "org.allbinary.game.ag.ai.scroller")
 

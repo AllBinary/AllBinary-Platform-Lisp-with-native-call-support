@@ -11,7 +11,11 @@
 
 (defun ABCustomItemInterface.jnew_0 ()
   (let ((this (make-instance 'ABCustomItemInterface)))
+    (ABCustomItemInterface.jinit_0 this)
     this))
+
+(defun ABCustomItemInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getMinimumWidth_0) (defgeneric jm_getMinimumWidth_0 (this)))
@@ -44,4 +48,5 @@
   (error (JR.newException "AbstractMethodError" "paintUnselected")))
 
 
+(JR.classPackage "ABCustomItemInterface" "org.allbinary.graphics.form.item")
 

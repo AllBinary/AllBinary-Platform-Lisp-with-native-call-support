@@ -23,7 +23,12 @@
 
 (defun HardwareFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'HardwareFactoryInterface)))
+    (HardwareFactoryInterface.jinit_0 this)
     this))
 
+(defun HardwareFactoryInterface.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "HardwareFactoryInterface" "org.allbinary.logic.system.hardware")
 

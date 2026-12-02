@@ -28,18 +28,23 @@
 (defun GameNotificationEvent.jnew_5 (_anyType _string _seconds _basicColor _permanent)
   (declare (ignorable _anyType _string _seconds _basicColor _permanent))
   (let ((this (make-instance 'GameNotificationEvent)))
+    (GameNotificationEvent.jinit_5 this _anyType _string _seconds _basicColor _permanent)
+    this))
+
+(defun GameNotificationEvent.jinit_5 (this _anyType _string _seconds _basicColor _permanent)
+  (declare (ignorable this _anyType _string _seconds _basicColor _permanent))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "AllBinaryEventObject" 1 this _anyType)
     (setf (slot-value this 'f_string) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
     
     (setf (slot-value this 'f_basicColor) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_BLACK))
-    
-  (let ()
-    (block jreturn
-        nil
+     nil)
         (jm_setString_1 this _string)
         (setf (slot-value this 'f_seconds) _seconds)
         (jm_setBasicColorP_1 this _basicColor)
         (setf (slot-value this 'f_removeable) _permanent)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getString_0) (defgeneric jm_getString_0 (this)))
@@ -88,6 +93,8 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_basicColor) _basicColor))))
+(JR.inheritStatics "GameNotificationEvent" "AllBinaryEventObject")
 
 
+(JR.classPackage "GameNotificationEvent" "org.allbinary.game.layer.hud.event")
 

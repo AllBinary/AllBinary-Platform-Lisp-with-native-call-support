@@ -26,14 +26,19 @@
 (defun CommandCurrentSelectionForm.jnew_6 (_title _items _border _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
   (declare (ignorable _title _items _border _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'CommandCurrentSelectionForm)))
-    (setf (slot-value this 'f_selectedAnimationArray) (JR.newArray nil 16))
-    (setf (slot-value this 'f_unSelectedAnimationArray) (JR.newArray nil 16))
+    (CommandCurrentSelectionForm.jinit_6 this _title _items _border _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
+    this))
+
+(defun CommandCurrentSelectionForm.jinit_6 (this _title _items _border _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
+  (declare (ignorable this _title _items _border _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "ScrollCurrentSelectionForm" 8 this _title _items (ItemPaintableFactory.jm_getInstance_0) _border (JR.i32 (- 3)) _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
+    (setf (slot-value this 'f_selectedAnimationArray) (JR.newArray nil 16))
+    (setf (slot-value this 'f_unSelectedAnimationArray) (JR.newArray nil 16)) nil)
         (jm_initAnimations_0 this)
         (jm_addAll_1 this _items)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -247,6 +252,9 @@
     (block jreturn
         (jm_paintXY_3 (aref (slot-value this 'f_unSelectedAnimationArray) _index) _graphics _x _y)
         (return-from jreturn (call-next-method this _graphics _index _item _x _y)))))
+(JR.inheritStatics "CommandCurrentSelectionForm" "ScrollCurrentSelectionForm")
+(JR.inheritStatics "CommandCurrentSelectionForm" "UpdateMyFontInterface")
 
 
+(JR.classPackage "CommandCurrentSelectionForm" "org.allbinary.graphics.form")
 

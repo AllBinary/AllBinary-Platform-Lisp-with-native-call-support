@@ -1,300 +1,324 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.input
 
--- local Canvas = require("javax.microedition.lcdui.Canvas")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local RTSFormInput = require("org.allbinary.game.input.form.RTSFormInput")
-local RTSLayer = require("org.allbinary.game.layer.RTSLayer")
-local RTSLayerInfoPaintable = require("org.allbinary.game.layer.RTSLayerInfoPaintable")
-local RTSPlayerLayerInterface = require("org.allbinary.game.layer.RTSPlayerLayerInterface")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local Features = require("org.allbinary.game.configuration.feature.Features")
-local InputFeatureFactory = require("org.allbinary.game.configuration.feature.InputFeatureFactory")
-local AllBinaryGameCanvas = require("org.allbinary.game.displayable.canvas.AllBinaryGameCanvas")
-local GameKeyEvent = require("org.allbinary.game.input.event.GameKeyEvent")
-local NullRTSFormInputFactory = require("org.allbinary.game.input.form.NullRTSFormInputFactory")
-local AllBinaryGameLayerManager = require("org.allbinary.game.layer.AllBinaryGameLayerManager")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local NullRTSLayer = require("org.allbinary.game.layer.NullRTSLayer")
-local CollidableDestroyableDamageableLayer = require("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local DisplayChangeEvent = require("org.allbinary.graphics.displayable.event.DisplayChangeEvent")
-local MotionGestureEvent = require("org.allbinary.input.motion.gesture.observer.MotionGestureEvent")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local SecondaryPlayerQueueFactory = require("org.allbinary.media.audio.SecondaryPlayerQueueFactory")
-local SelectSound = require("org.allbinary.media.audio.SelectSound")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCompositeInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface")
-local SimpleGeographicMapCellPositionFactory = require("org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local PlayerGameInput = require("org.allbinary.game.input.PlayerGameInput")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(defclass RTSPlayerGameInput (PlayerGameInput)
+  ((f_inputProcessorArray :initform nil)
+   (f_removeInputProcessorArray :initform nil)
+   (f_inputList :initform nil)
+   (f_isSingleKeyProcessing :initform nil)
+   (f_gameCanvas :initform nil)
+   (f_motionGestureInputList :initform nil)
+   (f_scrollPlayerGameInput :initform nil)
+   (f_selectedRTSLayerPlayerGameInput :initform nil)
+   (f_towerInfoPaintable :initform nil)
+   (f_rtsPlayerLayerInterface :initform nil)
+   (f_layerPositionFinderInterface :initform nil)
+   (f_selectedRtsFormInput :initform nil)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+    
+(defun RTSPlayerGameInput.jnew_7 (_gameCanvas _inputList _playerInputId _towerInfoPaintable _rtsPlayerLayerInterface _layerPositionFinderInterface _selectRTSLayerVisitorFactoryInterface)
+  (declare (ignorable _gameCanvas _inputList _playerInputId _towerInfoPaintable _rtsPlayerLayerInterface _layerPositionFinderInterface _selectRTSLayerVisitorFactoryInterface))
+  (let ((this (make-instance 'RTSPlayerGameInput)))
+    (RTSPlayerGameInput.jinit_7 this _gameCanvas _inputList _playerInputId _towerInfoPaintable _rtsPlayerLayerInterface _layerPositionFinderInterface _selectRTSLayerVisitorFactoryInterface)
+    this))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun RTSPlayerGameInput.jinit_7 (this _gameCanvas _inputList _playerInputId _towerInfoPaintable _rtsPlayerLayerInterface _layerPositionFinderInterface _selectRTSLayerVisitorFactoryInterface)
+  (declare (ignorable this _gameCanvas _inputList _playerInputId _towerInfoPaintable _rtsPlayerLayerInterface _layerPositionFinderInterface _selectRTSLayerVisitorFactoryInterface))
+  (let (_geographicMapCompositeInterface _geographicMapInterface)
+  (declare (ignorable _geographicMapCompositeInterface _geographicMapInterface))
+    (block jreturn
+        (progn (JR.superInit "PlayerGameInput" 3 this _inputList (BasicArrayListD.jnew_0) _playerInputId)
+    (setf (slot-value this 'f_inputProcessorArray) (JR.newArray nil (slot-value (InputFactory.jm_getInstance_0) 'f_MAX)))
+    (setf (slot-value this 'f_removeInputProcessorArray) (JR.newArray nil (slot-value (InputFactory.jm_getInstance_0) 'f_MAX)))
+    
+    (setf (slot-value this 'f_isSingleKeyProcessing) (or (jm_isFeature_1 (Features.jm_getInstance_0) (slot-value (InputFeatureFactory.jm_getInstance_0) 'f_SINGLE_KEY_REPEAT_PRESS)) (jm_isFeature_1 (Features.jm_getInstance_0) (slot-value (InputFeatureFactory.jm_getInstance_0) 'f_SINGLE_KEY_PRESS))))
+    
+    (setf (slot-value this 'f_motionGestureInputList) (BasicArrayListD.jnew_0))
+    
+    
+    
+    
+    
+    (setf (slot-value this 'f_selectedRtsFormInput) (NullRTSFormInputFactory.jm_getInstance_0)) nil)
+        (jm_initInputProcessors_0 this)
+        (setf (slot-value this 'f_gameCanvas) _gameCanvas)
+        (setf (slot-value this 'f_inputList) _inputList)
+        (setf (slot-value this 'f_towerInfoPaintable) _towerInfoPaintable)
+        (setf (slot-value this 'f_rtsPlayerLayerInterface) _rtsPlayerLayerInterface)
+        (setf (slot-value this 'f_selectedRTSLayerPlayerGameInput) (SelectedRTSLayersPlayerGameInput.jnew_5 (jm_getRTSLayerInfoPaintable_0 this) (jm_getRtsPlayerLayerInterface_0 this) (slot-value this 'f_inputList) _playerInputId _selectRTSLayerVisitorFactoryInterface))
+        (if (not (eq (slot-value this 'f_rtsPlayerLayerInterface) (NullRTSLayer.jstatic_NULL_RTS_LAYER)))
+            (progn
+            (jm_setSelectedRtsFormInput_1 this (jm_getRTSFormInput_0 (slot-value this 'f_rtsPlayerLayerInterface)))))
+        (setf _geographicMapCompositeInterface (jm_getLayerManager_0 (slot-value this 'f_gameCanvas)))
+        (setf _geographicMapInterface (aref (jm_getGeographicMapInterface_0 _geographicMapCompositeInterface) 0))
+        (setf (slot-value this 'f_scrollPlayerGameInput) (ScrollMapPlayerGameInput.jnew_3 _geographicMapInterface (slot-value this 'f_inputList) _playerInputId))
+        (setf (slot-value this 'f_layerPositionFinderInterface) _layerPositionFinderInterface)))
+  this)
 
-local RTSPlayerGameInput = {}
-RTSPlayerGameInput.__index = RTSPlayerGameInput
-RTSPlayerGameInput.className = "RTSPlayerGameInput"
-setmetatable(RTSPlayerGameInput, {__index = PlayerGameInput})
+    
+(unless (fboundp 'jm_setAllBinaryGameLayerManager_1) (defgeneric jm_setAllBinaryGameLayerManager_1 (this p1)))
+(defmethod jm_setAllBinaryGameLayerManager_1 ((this RTSPlayerGameInput) _allBinaryGameLayerManager)
+  (declare (ignorable this _allBinaryGameLayerManager))
+  (let ()
+    (block jreturn
+        (jm_setAllBinaryGameLayerManager_1 (slot-value this 'f_selectedRTSLayerPlayerGameInput) _allBinaryGameLayerManager)
+        (if (not (eq (slot-value this 'f_selectedRtsFormInput) (NullRTSFormInputFactory.jm_getInstance_0)))
+            (progn
+            (jm_setAllBinaryGameLayerManager_1 (slot-value this 'f_selectedRtsFormInput) _allBinaryGameLayerManager))))))
 
-function RTSPlayerGameInput:_init_fields()
-    self.inputProcessorArray = java_new_array(nil, InputFactory.getInstance().MAX)
-    self.removeInputProcessorArray = java_new_array(nil, InputFactory.getInstance().MAX)
-    self.inputList = nil
-    self.isSingleKeyProcessing = Features.getInstance():isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) or Features.getInstance():isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS)
-    self.gameCanvas = nil
-    self.motionGestureInputList = BasicArrayListD.new()
-    self.scrollPlayerGameInput = nil
-    self.selectedRTSLayerPlayerGameInput = nil
-    self.towerInfoPaintable = nil
-    self.rtsPlayerLayerInterface = nil
-    self.layerPositionFinderInterface = nil
-    self.selectedRtsFormInput = NullRTSFormInputFactory.getInstance()
-end
+    
+(unless (fboundp 'jm_onDisplayChangeEvent_1) (defgeneric jm_onDisplayChangeEvent_1 (this p1)))
+(defmethod jm_onDisplayChangeEvent_1 ((this RTSPlayerGameInput) _displayChangeEvent)
+  (declare (ignorable this _displayChangeEvent))
+  (let ()
+    (block jreturn
+        (handler-case (progn
+            (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this "onDisplayChangeEvent")
+            (jm_update_0 (jm_getRTSLayerInfoPaintable_0 this)))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "onDisplayChangeEvent" _e)))))))
+
+    
+(unless (fboundp 'jm_left_0) (defgeneric jm_left_0 (this)))
+(defmethod jm_left_0 ((this RTSPlayerGameInput))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (jm_processInputKey_1 (jm_getCurrentScrollSelectionForm_0 (slot-value this 'f_rtsPlayerLayerInterface)) (Canvas.jstatic_LEFT)))))
+
+    
+(unless (fboundp 'jm_right_0) (defgeneric jm_right_0 (this)))
+(defmethod jm_right_0 ((this RTSPlayerGameInput))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (jm_processInputKey_1 (jm_getCurrentScrollSelectionForm_0 (slot-value this 'f_rtsPlayerLayerInterface)) (Canvas.jstatic_RIGHT)))))
+
+    
+(unless (fboundp 'jm_initInputProcessors_0) (defgeneric jm_initInputProcessors_0 (this)))
+(defmethod jm_initInputProcessors_0 ((this RTSPlayerGameInput))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (setf (aref (slot-value this 'f_inputProcessorArray) (Canvas.jstatic_LEFT)) (RTSPlayerLeftGameInputProcessor.jnew_1 this))
+        (setf (aref (slot-value this 'f_inputProcessorArray) (Canvas.jstatic_KEY_NUM0)) (aref (slot-value this 'f_inputProcessorArray) (Canvas.jstatic_LEFT)))
+        (setf (aref (slot-value this 'f_inputProcessorArray) (Canvas.jstatic_RIGHT)) (RTSPlayerRightGameInputProcessor.jnew_1 this))
+        (setf (aref (slot-value this 'f_inputProcessorArray) (Canvas.jstatic_KEY_POUND)) (aref (slot-value this 'f_inputProcessorArray) (Canvas.jstatic_RIGHT)))
+        (setf (aref (slot-value this 'f_removeInputProcessorArray) (Canvas.jstatic_KEY_NUM1)) (RTSPlayerFireGameInputProcessor.jnew_1 this))
+        (setf (aref (slot-value this 'f_removeInputProcessorArray) (Canvas.jstatic_KEY_NUM3)) (aref (slot-value this 'f_removeInputProcessorArray) (Canvas.jstatic_KEY_NUM1)))
+        (setf (aref (slot-value this 'f_removeInputProcessorArray) (Canvas.jstatic_KEY_NUM3)) (aref (slot-value this 'f_removeInputProcessorArray) (Canvas.jstatic_KEY_NUM1)))
+        (setf (aref (slot-value this 'f_removeInputProcessorArray) (Canvas.jstatic_LEFT)) (aref (slot-value this 'f_removeInputProcessorArray) (Canvas.jstatic_KEY_NUM1)))
+        (setf (aref (slot-value this 'f_removeInputProcessorArray) (Canvas.jstatic_RIGHT)) (aref (slot-value this 'f_removeInputProcessorArray) (Canvas.jstatic_KEY_NUM1)))
+        (setf (aref (slot-value this 'f_removeInputProcessorArray) (Canvas.jstatic_KEY_NUM0)) (aref (slot-value this 'f_removeInputProcessorArray) (Canvas.jstatic_KEY_NUM1)))
+        (setf (aref (slot-value this 'f_removeInputProcessorArray) (Canvas.jstatic_KEY_POUND)) (aref (slot-value this 'f_removeInputProcessorArray) (Canvas.jstatic_KEY_NUM1)))
+        (GameInputProcessorUtil.jm_init_1 (slot-value this 'f_inputProcessorArray))
+        (GameInputProcessorUtil.jm_init_1 (slot-value this 'f_removeInputProcessorArray)))))
+
+    
+(unless (fboundp 'jm_processInput_1) (defgeneric jm_processInput_1 (this p1)))
+(defmethod jm_processInput_1 ((this RTSPlayerGameInput) _layerManager)
+  (declare (ignorable this _layerManager))
+  (let (_size _key _gameKeyEvent _index)
+  (declare (ignorable _size _key _gameKeyEvent _index))
+    (block jreturn
+        (handler-case (progn
+            (jm_processMotionInput_1 this _layerManager)
+            (setf _size (jm_size_0 (slot-value this 'f_inputList)))
+            (setf _key 0)
+            (progn
+                (setf _index 0)
+                (block jbreak (loop while (< _index _size) do
+                    (block jcontinue
+                (setf _gameKeyEvent (jm_get_1 (slot-value this 'f_inputList) _index))
+                (setf _key (jm_getKey_0 _gameKeyEvent))
+                (jm_processInputKey_1 (jm_getScrollPlayerGameInput_0 this) _key)
+                (jm_processInputKey_1 (jm_getSelectedBuildingPlayerGameInput_0 this) _key)
+                (jm_processEvent_2 (aref (slot-value this 'f_inputProcessorArray) _key) _layerManager _gameKeyEvent)
+                (jm_processEvent_2 (aref (slot-value this 'f_removeInputProcessorArray) _key) _layerManager _gameKeyEvent))
+                    (setf _index (JR.i32 (+ _index 1))))))
+            (if (jm_isIsSingleKeyProcessing_0 this)
+                (progn
+                (jm_clear_0 this))
+                (progn
+                (jm_update_0 this))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_gameInputStrings) 'f_PROCESS_INPUT) _e)))))))
+
+    
+(unless (fboundp 'jm_processMotionInput_1) (defgeneric jm_processMotionInput_1 (this p1)))
+(defmethod jm_processMotionInput_1 ((this RTSPlayerGameInput) _layerManager)
+  (declare (ignorable this _layerManager))
+  (let ()
+    (block jreturn nil)))
+
+    
+(unless (fboundp 'jm_select_1) (defgeneric jm_select_1 (this p1)))
+(defmethod jm_select_1 ((this RTSPlayerGameInput) _motionGestureEvent)
+  (declare (ignorable this _motionGestureEvent))
+  (let (_point _geographicMapCompositeInterface _geographicMapInterface _allBinaryTiledLayer _x _y _geographicMapCellPosition _commonLabels _layer _foundRTSLayer)
+  (declare (ignorable _point _geographicMapCompositeInterface _geographicMapInterface _allBinaryTiledLayer _x _y _geographicMapCellPosition _commonLabels _layer _foundRTSLayer))
+    (block jreturn
+        (setf _point (jm_getCurrentPoint_0 _motionGestureEvent))
+        (setf _geographicMapCompositeInterface (jm_getLayerManager_0 (slot-value this 'f_gameCanvas)))
+        (setf _geographicMapInterface (aref (jm_getGeographicMapInterface_0 _geographicMapCompositeInterface) 0))
+        (setf _allBinaryTiledLayer (jm_getAllBinaryTiledLayer_0 _geographicMapInterface))
+        (setf _x (JR.i32 (+ (jm_getX_0 _point) (jm_getXP_0 _allBinaryTiledLayer))))
+        (setf _y (JR.i32 (+ (jm_getY_0 _point) (jm_getYP_0 _allBinaryTiledLayer))))
+        (setf _geographicMapCellPosition (jm_getCellPositionAtXYNoThrow_2 _geographicMapInterface _x _y))
+        (if (not (eq _geographicMapCellPosition (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
+            (progn
+            (jm_add_1 (SecondaryPlayerQueueFactory.jm_getInstance_0) (SelectSound.jm_getInstance_0))
+            (setf _layer (jm_getLayerInterface_1 (slot-value this 'f_layerPositionFinderInterface) _geographicMapCellPosition))
+            (if (eq _layer (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
+                (progn
+                (setf _layer (CollidableDestroyableDamageableLayer.jm_getNullInstance_0)))
+                (progn
+                (setf _geographicMapCellPosition (jm_getCellPositionAtXY_2 _geographicMapInterface (jm_getXP_0 _layer) (jm_getYP_0 _layer)))))
+            (setf _foundRTSLayer _layer)
+            (jm_setSelectedRTSLayer_2 this _foundRTSLayer _geographicMapCellPosition))
+            (progn
+            (setf _commonLabels (CommonLabels.jm_getInstance_0))
+            (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "Off Of Map -") (slot-value _commonLabels 'f_WIDTH_LABEL)) (jm_getWidth_0 _allBinaryTiledLayer)) (slot-value _commonLabels 'f_HEIGHT_LABEL)) (jm_getHeight_0 _allBinaryTiledLayer))) this "select"))))))
+
+    
+(unless (fboundp 'jm_setSelectedRTSLayer_2) (defgeneric jm_setSelectedRTSLayer_2 (this p1 p2)))
+(defmethod jm_setSelectedRTSLayer_2 ((this RTSPlayerGameInput) _rtsLayer _geographicMapCellPosition)
+  (declare (ignorable this _rtsLayer _geographicMapCellPosition))
+  (let ()
+    (block jreturn
+        (jm_setSelectedRTSLayer_1 (jm_getSelectedBuildingPlayerGameInput_0 this) _rtsLayer))))
+
+    
+(unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
+(defmethod jm_paint_1 ((this RTSPlayerGameInput) _graphics)
+  (declare (ignorable this _graphics))
+  (let (_geographicMapCellPosition _geographicMapCompositeInterface _geographicMapInterface _allBinaryTiledLayer _list _width _height _point _rtsLayer _index)
+  (declare (ignorable _geographicMapCellPosition _geographicMapCompositeInterface _geographicMapInterface _allBinaryTiledLayer _list _width _height _point _rtsLayer _index))
+    (block jreturn
+        (setf _geographicMapCellPosition (jm_getSelectedGeographicCellPosition_0 (jm_getSelectedRtsFormInput_0 this)))
+        (setf _geographicMapCompositeInterface (jm_getLayerManager_0 (slot-value this 'f_gameCanvas)))
+        (setf _geographicMapInterface (aref (jm_getGeographicMapInterface_0 _geographicMapCompositeInterface) 0))
+        (setf _allBinaryTiledLayer (jm_getAllBinaryTiledLayer_0 _geographicMapInterface))
+        (jm_setColor_1 _graphics (jm_intValue_0 (slot-value (BasicColorFactory.jm_getInstance_0) 'f_GREEN)))
+        (setf _list (jm_getPaintSelectedRTSLayersList_0 (jm_getSelectedBuildingPlayerGameInput_0 this)))
+        (setf _width 0)
+        (setf _height 0)
+        (if (> (jm_size_0 _list) 0)
+            (progn
+            (progn
+                (setf _index (JR.i32 (- (jm_size_0 _list) 1)))
+                (block jbreak (loop while (>= _index 0) do
+                    (block jcontinue
+                (setf _rtsLayer (jm_get_1 _list _index))
+                (setf _width (jm_getWidth_0 _rtsLayer))
+                (setf _height (jm_getHeight_0 _rtsLayer))
+                (jm_drawRect_4 _graphics (JR.i32 (- (jm_getXP_0 _rtsLayer) (jm_getXP_0 _allBinaryTiledLayer))) (JR.i32 (- (jm_getYP_0 _rtsLayer) (jm_getYP_0 _allBinaryTiledLayer))) _width _height))
+                    (setf _index (JR.i32 (- _index 1)))))))
+            (if (not (eq _geographicMapCellPosition (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
+            (progn
+            (setf _point (jm_getPoint_0 _geographicMapCellPosition))
+            (setf _width (jm_getCellWidth_0 _allBinaryTiledLayer))
+            (setf _height (jm_getCellHeight_0 _allBinaryTiledLayer))
+            (jm_drawRect_4 _graphics (JR.i32 (- (jm_getX_0 _point) (jm_getXP_0 _allBinaryTiledLayer))) (JR.i32 (- (jm_getY_0 _point) (jm_getYP_0 _allBinaryTiledLayer))) _width _height)))))))
+
+    
+(unless (fboundp 'jm_updatePaintable_0) (defgeneric jm_updatePaintable_0 (this)))
+(defmethod jm_updatePaintable_0 ((this RTSPlayerGameInput))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn nil)))
+
+    
+(unless (fboundp 'jm_getSelectedBuildingPlayerGameInput_0) (defgeneric jm_getSelectedBuildingPlayerGameInput_0 (this)))
+(defmethod jm_getSelectedBuildingPlayerGameInput_0 ((this RTSPlayerGameInput))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_selectedRTSLayerPlayerGameInput)))))
+
+    
+(unless (fboundp 'jm_getSelectedRtsFormInput_0) (defgeneric jm_getSelectedRtsFormInput_0 (this)))
+(defmethod jm_getSelectedRtsFormInput_0 ((this RTSPlayerGameInput))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_selectedRtsFormInput)))))
+
+    
+(unless (fboundp 'jm_setSelectedRtsFormInput_1) (defgeneric jm_setSelectedRtsFormInput_1 (this p1)))
+(defmethod jm_setSelectedRtsFormInput_1 ((this RTSPlayerGameInput) _selectedRtsFormInput)
+  (declare (ignorable this _selectedRtsFormInput))
+  (let ()
+    (block jreturn
+        (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "RTSFormInput: ") (jm_toString_1 (StringUtil.jm_getInstance_0) _selectedRtsFormInput))) this "setSelectedRtsFormInput")
+        (setf (slot-value this 'f_selectedRtsFormInput) _selectedRtsFormInput))))
+
+    
+(unless (fboundp 'jm_getRtsPlayerLayerInterface_0) (defgeneric jm_getRtsPlayerLayerInterface_0 (this)))
+(defmethod jm_getRtsPlayerLayerInterface_0 ((this RTSPlayerGameInput))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_rtsPlayerLayerInterface)))))
+
+    
+(unless (fboundp 'jm_getRTSLayerInfoPaintable_0) (defgeneric jm_getRTSLayerInfoPaintable_0 (this)))
+(defmethod jm_getRTSLayerInfoPaintable_0 ((this RTSPlayerGameInput))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_towerInfoPaintable)))))
+
+    
+(unless (fboundp 'jm_getMotionGestureInputList_0) (defgeneric jm_getMotionGestureInputList_0 (this)))
+(defmethod jm_getMotionGestureInputList_0 ((this RTSPlayerGameInput))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_motionGestureInputList)))))
+
+    
+(unless (fboundp 'jm_getGameCanvas_0) (defgeneric jm_getGameCanvas_0 (this)))
+(defmethod jm_getGameCanvas_0 ((this RTSPlayerGameInput))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_gameCanvas)))))
+
+    
+(unless (fboundp 'jm_isIsSingleKeyProcessing_0) (defgeneric jm_isIsSingleKeyProcessing_0 (this)))
+(defmethod jm_isIsSingleKeyProcessing_0 ((this RTSPlayerGameInput))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_isSingleKeyProcessing)))))
+
+    
+(unless (fboundp 'jm_getScrollPlayerGameInput_0) (defgeneric jm_getScrollPlayerGameInput_0 (this)))
+(defmethod jm_getScrollPlayerGameInput_0 ((this RTSPlayerGameInput))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_scrollPlayerGameInput)))))
+(JR.inheritStatics "RTSPlayerGameInput" "PlayerGameInput")
 
 
-function RTSPlayerGameInput.new(gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface)
-    local self = setmetatable(PlayerGameInput.new(inputList, BasicArrayListD.new(), playerInputId), RTSPlayerGameInput)
-    self:_init_fields()
-        -- super(...) made self above
-        self:initInputProcessors()
-        self.gameCanvas = gameCanvas
-        self.inputList = inputList
-        self.towerInfoPaintable = towerInfoPaintable
-        self.rtsPlayerLayerInterface = rtsPlayerLayerInterface
-        self.selectedRTSLayerPlayerGameInput = SelectedRTSLayersPlayerGameInput.new(self:getRTSLayerInfoPaintable(), self:getRtsPlayerLayerInterface(), self.inputList, playerInputId, selectRTSLayerVisitorFactoryInterface)
-        if self.rtsPlayerLayerInterface ~= NullRTSLayer.NULL_RTS_LAYER then
-            self:setSelectedRtsFormInput(self.rtsPlayerLayerInterface:getRTSFormInput())
-        end
-        local geographicMapCompositeInterface = self.gameCanvas:getLayerManager()
-        local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-        self.scrollPlayerGameInput = ScrollMapPlayerGameInput.new(geographicMapInterface, self.inputList, playerInputId)
-        self.layerPositionFinderInterface = layerPositionFinderInterface
-    return self
-end
-
-
--- throws Exception
-function RTSPlayerGameInput:setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        self.selectedRTSLayerPlayerGameInput:setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        if self.selectedRtsFormInput ~= NullRTSFormInputFactory.getInstance() then
-            self.selectedRtsFormInput:setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        end
-end
-
-
-function RTSPlayerGameInput:onDisplayChangeEvent(displayChangeEvent)
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF(self.commonStrings.START, self, "onDisplayChangeEvent")
-            self:getRTSLayerInfoPaintable():update()
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "onDisplayChangeEvent", e)
-        end
-end
-
-
--- throws Exception
-function RTSPlayerGameInput:left()
-        self.rtsPlayerLayerInterface:getCurrentScrollSelectionForm():processInputKey(Canvas.LEFT)
-end
-
-
--- throws Exception
-function RTSPlayerGameInput:right()
-        self.rtsPlayerLayerInterface:getCurrentScrollSelectionForm():processInputKey(Canvas.RIGHT)
-end
-
-
-function RTSPlayerGameInput:initInputProcessors()
-        self.inputProcessorArray[Canvas.LEFT + 1] = RTSPlayerLeftGameInputProcessor.new(self)
-        self.inputProcessorArray[Canvas.KEY_NUM0 + 1] = self.inputProcessorArray[Canvas.LEFT + 1]
-        self.inputProcessorArray[Canvas.RIGHT + 1] = RTSPlayerRightGameInputProcessor.new(self)
-        self.inputProcessorArray[Canvas.KEY_POUND + 1] = self.inputProcessorArray[Canvas.RIGHT + 1]
-        self.removeInputProcessorArray[Canvas.KEY_NUM1 + 1] = RTSPlayerFireGameInputProcessor.new(self)
-        self.removeInputProcessorArray[Canvas.KEY_NUM3 + 1] = self.removeInputProcessorArray[Canvas.KEY_NUM1 + 1]
-        self.removeInputProcessorArray[Canvas.KEY_NUM3 + 1] = self.removeInputProcessorArray[Canvas.KEY_NUM1 + 1]
-        self.removeInputProcessorArray[Canvas.LEFT + 1] = self.removeInputProcessorArray[Canvas.KEY_NUM1 + 1]
-        self.removeInputProcessorArray[Canvas.RIGHT + 1] = self.removeInputProcessorArray[Canvas.KEY_NUM1 + 1]
-        self.removeInputProcessorArray[Canvas.KEY_NUM0 + 1] = self.removeInputProcessorArray[Canvas.KEY_NUM1 + 1]
-        self.removeInputProcessorArray[Canvas.KEY_POUND + 1] = self.removeInputProcessorArray[Canvas.KEY_NUM1 + 1]
-        GameInputProcessorUtil.init(self.inputProcessorArray)
-        GameInputProcessorUtil.init(self.removeInputProcessorArray)
-end
-
-
--- throws Exception
-function RTSPlayerGameInput:processInput(layerManager)
-        local try_ok, try_error = pcall(function()
-            self:processMotionInput(layerManager)
-            local size = self.inputList:size()
-            local key = 0
-            for index = 0, size - 1 do
-                local gameKeyEvent = self.inputList:get(index)
-                key = gameKeyEvent:getKey()
-                self:getScrollPlayerGameInput():processInputKey(key)
-                self:getSelectedBuildingPlayerGameInput():processInputKey(key)
-                self.inputProcessorArray[key + 1]:processEvent(layerManager, gameKeyEvent)
-                self.removeInputProcessorArray[key + 1]:processEvent(layerManager, gameKeyEvent)
-            end
-            if self:isIsSingleKeyProcessing() then
-                self:clear()
-            else
-                self:update()
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.PROCESS_INPUT, e)
-        end
-end
-
-
--- throws Exception
-function RTSPlayerGameInput:processMotionInput(layerManager)
-end
-
-
--- throws Exception
-function RTSPlayerGameInput:select(motionGestureEvent)
-        local point = motionGestureEvent:getCurrentPoint()
-        local geographicMapCompositeInterface = self.gameCanvas:getLayerManager()
-        local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-        local allBinaryTiledLayer = geographicMapInterface:getAllBinaryTiledLayer()
-        local x = point:getX() + allBinaryTiledLayer:getXP()
-        local y = point:getY() + allBinaryTiledLayer:getYP()
-        local geographicMapCellPosition = geographicMapInterface:getCellPositionAtXYNoThrow(x, y)
-        if geographicMapCellPosition ~= SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION then
-            SecondaryPlayerQueueFactory.getInstance():add(SelectSound.getInstance())
-            local layer = self.layerPositionFinderInterface:getLayerInterface(geographicMapCellPosition)
-            if layer == AllBinaryLayer.NULL_ALLBINARY_LAYER then
-                layer = CollidableDestroyableDamageableLayer.getNullInstance()
-            else
-                geographicMapCellPosition = geographicMapInterface:getCellPositionAtXY(layer:getXP(), layer:getYP())
-            end
-            local foundRTSLayer = layer
-            self:setSelectedRTSLayer(foundRTSLayer, geographicMapCellPosition)
-        else
-            local commonLabels = CommonLabels.getInstance()
-            self.logUtil:putF(tostring(StringMaker.new():append("Off Of Map -"):append(commonLabels.WIDTH_LABEL):appendint(java_int(allBinaryTiledLayer:getWidth())):append(commonLabels.HEIGHT_LABEL):appendint(java_int(allBinaryTiledLayer:getHeight()))), self, "select")
-        end
-end
-
-
--- throws Exception
-function RTSPlayerGameInput:setSelectedRTSLayer(rtsLayer, geographicMapCellPosition)
-        self:getSelectedBuildingPlayerGameInput():setSelectedRTSLayer(rtsLayer)
-end
-
-
-function RTSPlayerGameInput:paint(graphics)
-        local geographicMapCellPosition = self:getSelectedRtsFormInput():getSelectedGeographicCellPosition()
-        local geographicMapCompositeInterface = self.gameCanvas:getLayerManager()
-        local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-        local allBinaryTiledLayer = geographicMapInterface:getAllBinaryTiledLayer()
-        graphics:setColor(math.tointeger(BasicColorFactory.getInstance().GREEN // 1))
-        local list = self:getSelectedBuildingPlayerGameInput():getPaintSelectedRTSLayersList()
-        local width = 0
-        local height = 0
-        if list:size() > 0 then
-            for index = list:size() - 1, 0, -1 do
-                local rtsLayer = list:get(index)
-                width = rtsLayer:getWidth()
-                height = rtsLayer:getHeight()
-                graphics:drawRect(rtsLayer:getXP() - allBinaryTiledLayer:getXP(), rtsLayer:getYP() - allBinaryTiledLayer:getYP(), width, height)
-            end
-        elseif geographicMapCellPosition ~= SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION then
-            local point = geographicMapCellPosition:getPoint()
-            width = allBinaryTiledLayer:getCellWidth()
-            height = allBinaryTiledLayer:getCellHeight()
-            graphics:drawRect(point:getX() - allBinaryTiledLayer:getXP(), point:getY() - allBinaryTiledLayer:getYP(), width, height)
-        end
-end
-
-
-function RTSPlayerGameInput:updatePaintable()
-end
-
-
-function RTSPlayerGameInput:getSelectedBuildingPlayerGameInput()
-        return self.selectedRTSLayerPlayerGameInput
-end
-
-
-function RTSPlayerGameInput:getSelectedRtsFormInput()
-        return self.selectedRtsFormInput
-end
-
-
-function RTSPlayerGameInput:setSelectedRtsFormInput(selectedRtsFormInput)
-        self.logUtil:putF(tostring(StringMaker.new():append("RTSFormInput: "):append(StringUtil.getInstance():toString(selectedRtsFormInput))), self, "setSelectedRtsFormInput")
-        self.selectedRtsFormInput = selectedRtsFormInput
-end
-
-
-function RTSPlayerGameInput:getRtsPlayerLayerInterface()
-        return self.rtsPlayerLayerInterface
-end
-
-
-function RTSPlayerGameInput:getRTSLayerInfoPaintable()
-        return self.towerInfoPaintable
-end
-
-
-function RTSPlayerGameInput:getMotionGestureInputList()
-        return self.motionGestureInputList
-end
-
-
-function RTSPlayerGameInput:getGameCanvas()
-        return self.gameCanvas
-end
-
-
-function RTSPlayerGameInput:isIsSingleKeyProcessing()
-        return self.isSingleKeyProcessing
-end
-
-
-function RTSPlayerGameInput:getScrollPlayerGameInput()
-        return self.scrollPlayerGameInput
-end
-
-return RTSPlayerGameInput
+(JR.classPackage "RTSPlayerGameInput" "org.allbinary.game.input")
 

@@ -29,7 +29,11 @@
 
 (defun LockedUtil.jnew_0 ()
   (let ((this (make-instance 'LockedUtil)))
+    (LockedUtil.jinit_0 this)
     this))
+
+(defun LockedUtil.jinit_0 (this)
+  this)
 
     
 (defun LockedUtil.jm_getInstance_0 ()
@@ -52,6 +56,8 @@
   (let ()
     (block jreturn
         (return-from jreturn t))))
+(JR.inheritStatics "LockedUtil" "LockedUtilInterface")
 
 
+(JR.classPackage "LockedUtil" "org.allbinary.logic.system.security.licensing")
 

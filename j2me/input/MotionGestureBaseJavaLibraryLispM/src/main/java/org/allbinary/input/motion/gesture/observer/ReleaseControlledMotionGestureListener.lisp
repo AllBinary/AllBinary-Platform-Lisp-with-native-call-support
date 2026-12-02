@@ -30,6 +30,11 @@
 (defun ReleaseControlledMotionGestureListener.jnew_1 (_signed)
   (declare (ignorable _signed))
   (let ((this (make-instance 'ReleaseControlledMotionGestureListener)))
+    (ReleaseControlledMotionGestureListener.jinit_1 this _signed)
+    this))
+
+(defun ReleaseControlledMotionGestureListener.jinit_1 (this _signed)
+  (declare (ignorable this _signed))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_currentMotionGesture) (slot-value (TouchMotionGestureFactory.jm_getInstance_0) 'f_NO_MOTION))
@@ -40,7 +45,7 @@
     (block jreturn
         (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))
         (setf (slot-value this 'f_signed) _signed)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_onEvent_1) (defgeneric jm_onEvent_1 (this p1)))
@@ -144,8 +149,8 @@
             (setf (slot-value this 'f_isMouseGestureOccurring) nil)
             (jm_onMotionGestureCompleted_1 (slot-value this 'f_signed) (slot-value this 'f_motionGestureCollection))
             (jm_clear_0 (slot-value this 'f_motionGestureCollection)))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION_LABEL)) (jm_toString_1 (StringUtil.jm_getInstance_0) (jm_getMotionGesture_0 _ev)))) this "release" _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION_LABEL)) (jm_toString_1 (StringUtil.jm_getInstance_0) (jm_getMotionGesture_0 _ev)))) this "release" _e)))))))
 
     
 (unless (fboundp 'jm_onMotionGestureEvent_1) (defgeneric jm_onMotionGestureEvent_1 (this p1)))
@@ -169,6 +174,8 @@
                 (progn
                 (setf (slot-value this 'f_currentMotionGesture) _motionGestureInput)
                 (jm_add_1 (slot-value this 'f_motionGestureCollection) (jm_getMotionGesture_0 _ev))))))))))
+(JR.inheritStatics "ReleaseControlledMotionGestureListener" "MotionGestureEventListener")
 
 
+(JR.classPackage "ReleaseControlledMotionGestureListener" "org.allbinary.input.motion.gesture.observer")
 

@@ -25,10 +25,15 @@
 (defun BasicArrayListResetablePool.jnew_1 (_cacheableInterfaceFactoryInterface)
   (declare (ignorable _cacheableInterfaceFactoryInterface))
   (let ((this (make-instance 'BasicArrayListResetablePool)))
+    (BasicArrayListResetablePool.jinit_1 this _cacheableInterfaceFactoryInterface)
+    this))
+
+(defun BasicArrayListResetablePool.jinit_1 (this _cacheableInterfaceFactoryInterface)
+  (declare (ignorable this _cacheableInterfaceFactoryInterface))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "AbstractArrayListPool" 1 this _cacheableInterfaceFactoryInterface) nil)))
+  this)
 
     
 (unless (fboundp 'jm_clear_0) (defgeneric jm_clear_0 (this)))
@@ -50,6 +55,8 @@
             (return-from jreturn (jm_removeAt_1 (slot-value this 'f_buffers) (JR.i32 (- _size 1)))))
             (progn
             (return-from jreturn (jm_getInstance_1 (slot-value this 'f_cacheableInterfaceFactoryInterface) _key)))))))
+(JR.inheritStatics "BasicArrayListResetablePool" "AbstractArrayListPool")
 
 
+(JR.classPackage "BasicArrayListResetablePool" "org.allbinary.logic.util.cache")
 

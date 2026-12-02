@@ -23,7 +23,11 @@
 
 (defun MotionGestureReceiveInterfaceFactory.jnew_0 ()
   (let ((this (make-instance 'MotionGestureReceiveInterfaceFactory)))
+    (MotionGestureReceiveInterfaceFactory.jinit_0 this)
     this))
+
+(defun MotionGestureReceiveInterfaceFactory.jinit_0 (this)
+  this)
 
     
 (defun MotionGestureReceiveInterfaceFactory.jm_getInstance_0 ()
@@ -38,4 +42,5 @@
             (return-from jreturn (ResolveCompleteMotionGestureListener.jnew_0)))))))
 
 
+(JR.classPackage "MotionGestureReceiveInterfaceFactory" "org.allbinary.input.motion.gesture.observer")
 

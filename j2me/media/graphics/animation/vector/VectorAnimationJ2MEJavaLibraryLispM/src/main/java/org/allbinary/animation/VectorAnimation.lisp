@@ -43,14 +43,19 @@
 (defun VectorAnimation.jnew_3 (_currentPoints _basicColor _animationBehavior)
   (declare (ignorable _currentPoints _basicColor _animationBehavior))
   (let ((this (make-instance 'VectorAnimation)))
-    (setf (slot-value this 'f_currentPoints) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_INT_ARRAY_ARRAY_ARRAY))
-    (setf (slot-value this 'f_circularIndexUtil) (CircularIndexUtil.jm_createInstance_1 0))
+    (VectorAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
+    this))
+
+(defun VectorAnimation.jinit_3 (this _currentPoints _basicColor _animationBehavior)
+  (declare (ignorable this _currentPoints _basicColor _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "IndexedAnimation" 1 this _animationBehavior)
+    (setf (slot-value this 'f_currentPoints) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_INT_ARRAY_ARRAY_ARRAY))
+    (setf (slot-value this 'f_circularIndexUtil) (CircularIndexUtil.jm_createInstance_1 0)) nil)
         (jm_setPoints_1 this _currentPoints)
         (jm_setBasicColorP_1 this _basicColor)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setBasicColorP_1) (defgeneric jm_setBasicColorP_1 (this p1)))
@@ -60,7 +65,7 @@
   (declare (ignorable _changed))
     (block jreturn
         (setf _changed nil)
-        (if (or (null (jm_getBasicColorP_0 this)) (not (eq (jm_intValue_0 (jm_getBasicColorP_0 this)) (jm_intValue_0 _basicColor))))
+        (if (or (null (jm_getBasicColorP_0 this)) (/= (jm_intValue_0 (jm_getBasicColorP_0 this)) (jm_intValue_0 _basicColor)))
             (progn
             (setf _changed t)))
         (call-next-method this _basicColor)
@@ -76,7 +81,7 @@
   (declare (ignorable _changed))
     (block jreturn
         (setf _changed nil)
-        (if (or (null (jm_getChangeBasicColor_0 this)) (not (eq (jm_intValue_0 (jm_getChangeBasicColor_0 this)) (jm_intValue_0 _basicColor))))
+        (if (or (null (jm_getChangeBasicColor_0 this)) (/= (jm_intValue_0 (jm_getChangeBasicColor_0 this)) (jm_intValue_0 _basicColor)))
             (progn
             (setf _changed t)))
         (call-next-method this _basicColor)
@@ -194,8 +199,8 @@
                     (jm_drawLine_4 _graphics (JR.i32 (+ (aref _point 0) _x)) (JR.i32 (+ (aref _point 1) _y)) (JR.i32 (+ _nextPointX _x)) (JR.i32 (+ _nextPointY _y))))
                     (progn
                     (setf _index (JR.i32 (- _index 1)))))))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "paintVectors" _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "paintVectors" _e)))))))
 
     
 (unless (fboundp 'jm_paintXY_3) (defgeneric jm_paintXY_3 (this p1 p2 p3)))
@@ -246,6 +251,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (call-next-method this)))))
+(JR.inheritStatics "VectorAnimation" "IndexedAnimation")
+(JR.inheritStatics "VectorAnimation" "VectorAnimationInterface")
 
 
+(JR.classPackage "VectorAnimation" "org.allbinary.animation")
 

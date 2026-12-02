@@ -29,8 +29,12 @@
 
 (defun CompleteMotionGestureInputToGameMotionGestureInput.jnew_0 ()
   (let ((this (make-instance 'CompleteMotionGestureInputToGameMotionGestureInput)))
-    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (CompleteMotionGestureInputToGameMotionGestureInput.jinit_0 this)
     this))
+
+(defun CompleteMotionGestureInputToGameMotionGestureInput.jinit_0 (this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+  this)
 
     
 (defun CompleteMotionGestureInputToGameMotionGestureInput.jm_getInstance_0 ()
@@ -77,8 +81,9 @@
             (setf _list (BasicArrayListD.jnew_0))
             (jm_add_1 _list (slot-value _touchMotionGestureFactory 'f_RELEASED))
             (jm_addMotionGestureAction_2 _motionGestureConfiguration _list (ReleaseTouchInputToGameKeyEventAction.jm_getInstance_0)))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_INIT) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_INIT) _e)))))))
 
 
+(JR.classPackage "CompleteMotionGestureInputToGameMotionGestureInput" "org.allbinary.input.motion")
 

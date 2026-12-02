@@ -29,8 +29,12 @@
 
 (defun CustomItemUtil.jnew_0 ()
   (let ((this (make-instance 'CustomItemUtil)))
-    (setf (slot-value this 'f_CUSTOM_ITEM_ARRAY) (JR.newArray nil 0))
+    (CustomItemUtil.jinit_0 this)
     this))
+
+(defun CustomItemUtil.jinit_0 (this)
+    (setf (slot-value this 'f_CUSTOM_ITEM_ARRAY) (JR.newArray nil 0))
+  this)
 
     
 (defun CustomItemUtil.jm_getInstance_0 ()
@@ -39,4 +43,5 @@
         (return-from jreturn (CustomItemUtil.jstatic_instance)))))
 
 
+(JR.classPackage "CustomItemUtil" "org.allbinary.graphics.form.item")
 

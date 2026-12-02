@@ -23,7 +23,11 @@
 
 (defun MotionInputMappingEventListener.jnew_0 ()
   (let ((this (make-instance 'MotionInputMappingEventListener)))
+    (MotionInputMappingEventListener.jinit_0 this)
     this))
+
+(defun MotionInputMappingEventListener.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onEvent_1) (defgeneric jm_onEvent_1 (this p1)))
@@ -39,6 +43,8 @@
   (declare (ignorable this _inputMappingEvent))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "MotionInputMappingEventListener" "InputMappingEventListenerInterface")
 
 
+(JR.classPackage "MotionInputMappingEventListener" "org.allbinary.game.input.mapping")
 

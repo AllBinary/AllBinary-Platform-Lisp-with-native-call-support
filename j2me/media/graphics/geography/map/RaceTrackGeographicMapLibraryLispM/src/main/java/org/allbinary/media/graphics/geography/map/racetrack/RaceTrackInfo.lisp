@@ -1,140 +1,190 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.map.racetrack
 
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass RaceTrackInfo (JObject)
+  ((f_id :initform nil)
+   (f_name :initform nil)
+   (f_raceTrackFrictionProperties :initform nil)
+   (f_foregroundBasicColor :initform nil)
+   (f_backgroundBasicColor :initform nil)
+   (f_qualifyTime :initform 0)
+   (f_worstContinuePosition :initform 0)
+   (f_totalLaps :initform 0)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun RaceTrackInfo.jnew_8 (_id _name _raceTrackFrictionProperties _foregroundBasicColor _backgroundBasicColor _qualifyTime _worstContinuePosition _totalLaps)
+  (declare (ignorable _id _name _raceTrackFrictionProperties _foregroundBasicColor _backgroundBasicColor _qualifyTime _worstContinuePosition _totalLaps))
+  (let ((this (make-instance 'RaceTrackInfo)))
+    (RaceTrackInfo.jinit_8 this _id _name _raceTrackFrictionProperties _foregroundBasicColor _backgroundBasicColor _qualifyTime _worstContinuePosition _totalLaps)
+    this))
 
-local RaceTrackInfo = {}
-RaceTrackInfo.__index = RaceTrackInfo
-RaceTrackInfo.className = "RaceTrackInfo"
+(defun RaceTrackInfo.jinit_8 (this _id _name _raceTrackFrictionProperties _foregroundBasicColor _backgroundBasicColor _qualifyTime _worstContinuePosition _totalLaps)
+  (declare (ignorable this _id _name _raceTrackFrictionProperties _foregroundBasicColor _backgroundBasicColor _qualifyTime _worstContinuePosition _totalLaps))
+    
+    
+    
+    
+    
+    
+    
+    
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_id) _id)
+        (setf (slot-value this 'f_name) _name)
+        (setf (slot-value this 'f_raceTrackFrictionProperties) _raceTrackFrictionProperties)
+        (setf (slot-value this 'f_backgroundBasicColor) _backgroundBasicColor)
+        (setf (slot-value this 'f_foregroundBasicColor) _foregroundBasicColor)
+        (setf (slot-value this 'f_qualifyTime) _qualifyTime)
+        (setf (slot-value this 'f_worstContinuePosition) _worstContinuePosition)
+        (setf (slot-value this 'f_totalLaps) _totalLaps)))
+  this)
 
-function RaceTrackInfo:_init_fields()
-    self.id = nil
-    self.name = nil
-    self.raceTrackFrictionProperties = nil
-    self.foregroundBasicColor = nil
-    self.backgroundBasicColor = nil
-    self.qualifyTime = nil
-    self.worstContinuePosition = nil
-    self.totalLaps = nil
-end
+    
+(unless (fboundp 'jm_getId_0) (defgeneric jm_getId_0 (this)))
+(defmethod jm_getId_0 ((this RaceTrackInfo))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_id)))))
+
+    
+(unless (fboundp 'jm_setId_1) (defgeneric jm_setId_1 (this p1)))
+(defmethod jm_setId_1 ((this RaceTrackInfo) _id)
+  (declare (ignorable this _id))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_id) _id))))
+
+    
+(unless (fboundp 'jm_getName_0) (defgeneric jm_getName_0 (this)))
+(defmethod jm_getName_0 ((this RaceTrackInfo))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_name)))))
+
+    
+(unless (fboundp 'jm_setName_1) (defgeneric jm_setName_1 (this p1)))
+(defmethod jm_setName_1 ((this RaceTrackInfo) _name)
+  (declare (ignorable this _name))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_name) _name))))
+
+    
+(unless (fboundp 'jm_getQualifyTime_0) (defgeneric jm_getQualifyTime_0 (this)))
+(defmethod jm_getQualifyTime_0 ((this RaceTrackInfo))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_qualifyTime)))))
+
+    
+(unless (fboundp 'jm_setQualifyTime_1) (defgeneric jm_setQualifyTime_1 (this p1)))
+(defmethod jm_setQualifyTime_1 ((this RaceTrackInfo) _qualifyTime)
+  (declare (ignorable this _qualifyTime))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_qualifyTime) _qualifyTime))))
+
+    
+(unless (fboundp 'jm_getWorstContinuePosition_0) (defgeneric jm_getWorstContinuePosition_0 (this)))
+(defmethod jm_getWorstContinuePosition_0 ((this RaceTrackInfo))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_worstContinuePosition)))))
+
+    
+(unless (fboundp 'jm_setWorstContinuePosition_1) (defgeneric jm_setWorstContinuePosition_1 (this p1)))
+(defmethod jm_setWorstContinuePosition_1 ((this RaceTrackInfo) _worstContinuePosition)
+  (declare (ignorable this _worstContinuePosition))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_worstContinuePosition) _worstContinuePosition))))
+
+    
+(unless (fboundp 'jm_getTotalLaps_0) (defgeneric jm_getTotalLaps_0 (this)))
+(defmethod jm_getTotalLaps_0 ((this RaceTrackInfo))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_totalLaps)))))
+
+    
+(unless (fboundp 'jm_setTotalLaps_1) (defgeneric jm_setTotalLaps_1 (this p1)))
+(defmethod jm_setTotalLaps_1 ((this RaceTrackInfo) _totalLaps)
+  (declare (ignorable this _totalLaps))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_totalLaps) _totalLaps))))
+
+    
+(unless (fboundp 'jm_getForegroundBasicColor_0) (defgeneric jm_getForegroundBasicColor_0 (this)))
+(defmethod jm_getForegroundBasicColor_0 ((this RaceTrackInfo))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_foregroundBasicColor)))))
+
+    
+(unless (fboundp 'jm_setForegroundBasicColor_1) (defgeneric jm_setForegroundBasicColor_1 (this p1)))
+(defmethod jm_setForegroundBasicColor_1 ((this RaceTrackInfo) _foregroundBasicColor)
+  (declare (ignorable this _foregroundBasicColor))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_foregroundBasicColor) _foregroundBasicColor))))
+
+    
+(unless (fboundp 'jm_getBackgroundBasicColor_0) (defgeneric jm_getBackgroundBasicColor_0 (this)))
+(defmethod jm_getBackgroundBasicColor_0 ((this RaceTrackInfo))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_backgroundBasicColor)))))
+
+    
+(unless (fboundp 'jm_setBackgroundBasicColor_1) (defgeneric jm_setBackgroundBasicColor_1 (this p1)))
+(defmethod jm_setBackgroundBasicColor_1 ((this RaceTrackInfo) _backgroundBasicColor)
+  (declare (ignorable this _backgroundBasicColor))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_backgroundBasicColor) _backgroundBasicColor))))
+
+    
+(unless (fboundp 'jm_getRaceTrackFrictionProperties_0) (defgeneric jm_getRaceTrackFrictionProperties_0 (this)))
+(defmethod jm_getRaceTrackFrictionProperties_0 ((this RaceTrackInfo))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_raceTrackFrictionProperties)))))
+
+    
+(unless (fboundp 'jm_setRaceTrackFrictionProperties_1) (defgeneric jm_setRaceTrackFrictionProperties_1 (this p1)))
+(defmethod jm_setRaceTrackFrictionProperties_1 ((this RaceTrackInfo) _raceTrackFrictionProperties)
+  (declare (ignorable this _raceTrackFrictionProperties))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_raceTrackFrictionProperties) _raceTrackFrictionProperties))))
 
 
-function RaceTrackInfo.new(id, name, raceTrackFrictionProperties, foregroundBasicColor, backgroundBasicColor, qualifyTime, worstContinuePosition, totalLaps)
-    local self = setmetatable({}, RaceTrackInfo)
-    self:_init_fields()
-        self.id = id
-        self.name = name
-        self.raceTrackFrictionProperties = raceTrackFrictionProperties
-        self.backgroundBasicColor = backgroundBasicColor
-        self.foregroundBasicColor = foregroundBasicColor
-        self.qualifyTime = qualifyTime
-        self.worstContinuePosition = worstContinuePosition
-        self.totalLaps = totalLaps
-    return self
-end
-
-
-function RaceTrackInfo:getId()
-        return self.id
-end
-
-
-function RaceTrackInfo:setId(id)
-        self.id = id
-end
-
-
-function RaceTrackInfo:getName()
-        return self.name
-end
-
-
-function RaceTrackInfo:setName(name)
-        self.name = name
-end
-
-
-function RaceTrackInfo:getQualifyTime()
-        return self.qualifyTime
-end
-
-
-function RaceTrackInfo:setQualifyTime(qualifyTime)
-        self.qualifyTime = qualifyTime
-end
-
-
-function RaceTrackInfo:getWorstContinuePosition()
-        return self.worstContinuePosition
-end
-
-
-function RaceTrackInfo:setWorstContinuePosition(worstContinuePosition)
-        self.worstContinuePosition = worstContinuePosition
-end
-
-
-function RaceTrackInfo:getTotalLaps()
-        return self.totalLaps
-end
-
-
-function RaceTrackInfo:setTotalLaps(totalLaps)
-        self.totalLaps = totalLaps
-end
-
-
-function RaceTrackInfo:getForegroundBasicColor()
-        return self.foregroundBasicColor
-end
-
-
-function RaceTrackInfo:setForegroundBasicColor(foregroundBasicColor)
-        self.foregroundBasicColor = foregroundBasicColor
-end
-
-
-function RaceTrackInfo:getBackgroundBasicColor()
-        return self.backgroundBasicColor
-end
-
-
-function RaceTrackInfo:setBackgroundBasicColor(backgroundBasicColor)
-        self.backgroundBasicColor = backgroundBasicColor
-end
-
-
-function RaceTrackInfo:getRaceTrackFrictionProperties()
-        return self.raceTrackFrictionProperties
-end
-
-
-function RaceTrackInfo:setRaceTrackFrictionProperties(raceTrackFrictionProperties)
-        self.raceTrackFrictionProperties = raceTrackFrictionProperties
-end
-
-return RaceTrackInfo
+(JR.classPackage "RaceTrackInfo" "org.allbinary.media.graphics.geography.map.racetrack")
 

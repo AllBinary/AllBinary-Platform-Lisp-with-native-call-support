@@ -23,7 +23,11 @@
 
 (defun BasicLayerProcessorInterface.jnew_0 ()
   (let ((this (make-instance 'BasicLayerProcessorInterface)))
+    (BasicLayerProcessorInterface.jinit_0 this)
     this))
+
+(defun BasicLayerProcessorInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_process_1) (defgeneric jm_process_1 (this p1)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "process")))
 
 
+(JR.classPackage "BasicLayerProcessorInterface" "org.allbinary.layer")
 

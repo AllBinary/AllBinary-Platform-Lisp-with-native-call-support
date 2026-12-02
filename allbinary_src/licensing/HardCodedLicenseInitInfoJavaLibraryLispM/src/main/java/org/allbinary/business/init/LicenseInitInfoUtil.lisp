@@ -46,13 +46,18 @@
     
 (defun LicenseInitInfoUtil.jnew_0 ()
   (let ((this (make-instance 'LicenseInitInfoUtil)))
+    (LicenseInitInfoUtil.jinit_0 this)
+    this))
+
+(defun LicenseInitInfoUtil.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_INITFILENAME) "licenseinitdata.dat")
     (setf (slot-value this 'f_ABOUT) "about")
     (setf (slot-value this 'f_PRIVACY_POLICY) "privacy_policy")
     (setf (slot-value this 'f_OFFICIAL_ALLBINARY_SERVICES_SERVER) "https://services.allbinary.com/LicServ/serverssl.php")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_write_1) (defgeneric jm_write_1 (this p1)))
@@ -82,4 +87,5 @@
         (return-from jreturn _licenseInitInfo))))
 
 
+(JR.classPackage "LicenseInitInfoUtil" "org.allbinary.business.init")
 

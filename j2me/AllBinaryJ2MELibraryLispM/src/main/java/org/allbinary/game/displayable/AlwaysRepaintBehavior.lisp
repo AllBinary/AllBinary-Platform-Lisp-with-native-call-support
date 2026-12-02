@@ -29,8 +29,13 @@
 
 (defun AlwaysRepaintBehavior.jnew_0 ()
   (let ((this (make-instance 'AlwaysRepaintBehavior)))
-    (setf (slot-value this 'f_NAME) "AlwaysRepaintBehavior")
+    (AlwaysRepaintBehavior.jinit_0 this)
     this))
+
+(defun AlwaysRepaintBehavior.jinit_0 (this)
+  (JR.superInit "RepaintBehavior" 0 this)
+    (setf (slot-value this 'f_NAME) "AlwaysRepaintBehavior")
+  this)
 
     
 (defun AlwaysRepaintBehavior.jm_getInstance_0 ()
@@ -60,6 +65,8 @@
   (declare (ignorable this _canvas))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "AlwaysRepaintBehavior" "RepaintBehavior")
 
 
+(JR.classPackage "AlwaysRepaintBehavior" "org.allbinary.game.displayable")
 

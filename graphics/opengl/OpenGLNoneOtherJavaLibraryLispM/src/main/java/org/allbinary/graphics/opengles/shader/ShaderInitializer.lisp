@@ -29,8 +29,12 @@
 
 (defun ShaderInitializer.jnew_0 ()
   (let ((this (make-instance 'ShaderInitializer)))
-    (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
+    (ShaderInitializer.jinit_0 this)
     this))
+
+(defun ShaderInitializer.jinit_0 (this)
+    (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
+  this)
 
     
 (defun ShaderInitializer.jm_getInstance_0 ()
@@ -47,4 +51,5 @@
         (return-from jreturn (JR.i32 (- 1))))))
 
 
+(JR.classPackage "ShaderInitializer" "org.allbinary.graphics.opengles.shader")
 

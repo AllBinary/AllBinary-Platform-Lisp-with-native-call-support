@@ -23,7 +23,11 @@
 
 (defun AvianUtil.jnew_0 ()
   (let ((this (make-instance 'AvianUtil)))
+    (AvianUtil.jinit_0 this)
     this))
+
+(defun AvianUtil.jinit_0 (this)
+  this)
 
     
 (defun AvianUtil.jm_isAvian_0 ()
@@ -32,4 +36,5 @@
         (return-from jreturn nil))))
 
 
+(JR.classPackage "AvianUtil" "org.allbinary")
 

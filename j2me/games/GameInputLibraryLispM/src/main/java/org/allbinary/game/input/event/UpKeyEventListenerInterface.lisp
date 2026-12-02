@@ -23,13 +23,19 @@
 
 (defun UpKeyEventListenerInterface.jnew_0 ()
   (let ((this (make-instance 'UpKeyEventListenerInterface)))
+    (UpKeyEventListenerInterface.jinit_0 this)
     this))
+
+(defun UpKeyEventListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onUpKeyEvent_1) (defgeneric jm_onUpKeyEvent_1 (this p1)))
 (defmethod jm_onUpKeyEvent_1 ((this UpKeyEventListenerInterface) _keyAsInteger)
   (declare (ignorable this _keyAsInteger))
   (error (JR.newException "AbstractMethodError" "onUpKeyEvent")))
+(JR.inheritStatics "UpKeyEventListenerInterface" "EventListenerInterface")
 
 
+(JR.classPackage "UpKeyEventListenerInterface" "org.allbinary.game.input.event")
 

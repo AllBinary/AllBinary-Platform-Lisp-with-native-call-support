@@ -1,41 +1,41 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
 
-local CostLayerInterfaceFactoryInterface = require("org.allbinary.game.layer.CostLayerInterfaceFactoryInterface")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass DemoLockedWithCostLayerInterfaceFactoryInterface (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun DemoLockedWithCostLayerInterfaceFactoryInterface.jnew_0 ()
+  (let ((this (make-instance 'DemoLockedWithCostLayerInterfaceFactoryInterface)))
+    (DemoLockedWithCostLayerInterfaceFactoryInterface.jinit_0 this)
+    this))
 
--- Java interface
-local DemoLockedWithCostLayerInterfaceFactoryInterface = {}
-DemoLockedWithCostLayerInterfaceFactoryInterface.__index = DemoLockedWithCostLayerInterfaceFactoryInterface
-DemoLockedWithCostLayerInterfaceFactoryInterface.className = "DemoLockedWithCostLayerInterfaceFactoryInterface"
-setmetatable(DemoLockedWithCostLayerInterfaceFactoryInterface, {__index = CostLayerInterfaceFactoryInterface})
+(defun DemoLockedWithCostLayerInterfaceFactoryInterface.jinit_0 (this)
+  this)
+
+    
+(unless (fboundp 'jm_isDemoLocked_0) (defgeneric jm_isDemoLocked_0 (this)))
+(defmethod jm_isDemoLocked_0 ((this DemoLockedWithCostLayerInterfaceFactoryInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "isDemoLocked")))
+(JR.inheritStatics "DemoLockedWithCostLayerInterfaceFactoryInterface" "CostLayerInterfaceFactoryInterface")
 
 
-function DemoLockedWithCostLayerInterfaceFactoryInterface:isDemoLocked()
-    error("abstract method isDemoLocked")
-end
-
-return DemoLockedWithCostLayerInterfaceFactoryInterface
+(JR.classPackage "DemoLockedWithCostLayerInterfaceFactoryInterface" "org.allbinary.game.layer")
 

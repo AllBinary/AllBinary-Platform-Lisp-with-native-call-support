@@ -26,14 +26,19 @@
 (defun BasicInputMappingHelpPaintable.jnew_2 (_gameInputMappingArray _basicColor)
   (declare (ignorable _gameInputMappingArray _basicColor))
   (let ((this (make-instance 'BasicInputMappingHelpPaintable)))
-    
-    (setf (slot-value this 'f_NONE) (slot-value (GameKeyFactory.jm_getInstance_0) 'f_NONE))
+    (BasicInputMappingHelpPaintable.jinit_2 this _gameInputMappingArray _basicColor)
+    this))
+
+(defun BasicInputMappingHelpPaintable.jinit_2 (this _gameInputMappingArray _basicColor)
+  (declare (ignorable this _gameInputMappingArray _basicColor))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "HelpPaintable" 3 this "Help Screen" (slot-value (BasicColorFactory.jm_getInstance_0) 'f_BLACK) _basicColor)
+    
+    (setf (slot-value this 'f_NONE) (slot-value (GameKeyFactory.jm_getInstance_0) 'f_NONE)) nil)
         (setf (slot-value this 'f_gameInputMappingArray) _gameInputMappingArray)
         (jm_update_2 this (slot-value this 'f_NONE) (slot-value this 'f_NONE))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_update_2) (defgeneric jm_update_2 (this p1 p2)))
@@ -94,6 +99,8 @@
                         (jm_append_1 _stringBuffer (slot-value _commonSeps 'f_COMMA_SEP)))))))))
                 (setf _index (JR.i32 (+ _index 1))))))
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
+(JR.inheritStatics "BasicInputMappingHelpPaintable" "HelpPaintable")
 
 
+(JR.classPackage "BasicInputMappingHelpPaintable" "org.allbinary.game.paint.help")
 

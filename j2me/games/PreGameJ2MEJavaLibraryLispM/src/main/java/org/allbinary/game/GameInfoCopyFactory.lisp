@@ -23,7 +23,11 @@
 
 (defun GameInfoCopyFactory.jnew_0 ()
   (let ((this (make-instance 'GameInfoCopyFactory)))
+    (GameInfoCopyFactory.jinit_0 this)
     this))
+
+(defun GameInfoCopyFactory.jinit_0 (this)
+  this)
 
     
 (defun GameInfoCopyFactory.jm_getInstanceMaxLevel_2 (_gameInfo _maxLevel)
@@ -40,4 +44,5 @@
         (return-from jreturn (GameInfo.jnew_5 (jm_getGameType_0 _gameInfo) (jm_getGameMode_0 _gameInfo) (jm_getPlayerType_0 _gameInfo) (jm_getHighestLevel_0 _gameInfo) (jm_getCurrentLevel_0 _gameInfo))))))
 
 
+(JR.classPackage "GameInfoCopyFactory" "org.allbinary.game")
 

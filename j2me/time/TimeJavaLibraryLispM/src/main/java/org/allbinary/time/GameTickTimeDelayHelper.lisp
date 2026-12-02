@@ -27,6 +27,11 @@
 (defun GameTickTimeDelayHelper.jnew_1 (_startTime)
   (declare (ignorable _startTime))
   (let ((this (make-instance 'GameTickTimeDelayHelper)))
+    (GameTickTimeDelayHelper.jinit_1 this _startTime)
+    this))
+
+(defun GameTickTimeDelayHelper.jinit_1 (this _startTime)
+  (declare (ignorable this _startTime))
     
     
     
@@ -34,7 +39,7 @@
     (block jreturn
         (setf (slot-value this 'f_startTime) _startTime)
         (setf (slot-value this 'f_lastStartTime) 0)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setStartTime_0) (defgeneric jm_setStartTime_0 (this)))
@@ -66,4 +71,5 @@
         (return-from jreturn (JR.i64 (- (slot-value this 'f_startTime) (slot-value this 'f_lastStartTime)))))))
 
 
+(JR.classPackage "GameTickTimeDelayHelper" "org.allbinary.time")
 

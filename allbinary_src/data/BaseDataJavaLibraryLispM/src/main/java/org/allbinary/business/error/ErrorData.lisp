@@ -37,11 +37,17 @@
     
 (defun ErrorData.jnew_0 ()
   (let ((this (make-instance 'ErrorData)))
+    (ErrorData.jinit_0 this)
+    this))
+
+(defun ErrorData.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_NAME) "ERROR_NAME")
     (setf (slot-value this 'f_TEXT) "ERROR_TEXT")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
 
+(JR.classPackage "ErrorData" "org.allbinary.business.error")
 

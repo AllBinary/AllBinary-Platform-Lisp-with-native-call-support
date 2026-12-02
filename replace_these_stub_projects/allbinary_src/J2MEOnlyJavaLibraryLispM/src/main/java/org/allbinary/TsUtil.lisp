@@ -30,7 +30,11 @@
 
 (defun TsUtil.jnew_0 ()
   (let ((this (make-instance 'TsUtil)))
+    (TsUtil.jinit_0 this)
     this))
+
+(defun TsUtil.jinit_0 (this)
+  this)
 
     
 (defun TsUtil.jm_getInstance_0 ()
@@ -66,7 +70,7 @@
         (setf _recordStore _anyType)
         (setf _data nil)
         (progn
-            (setf _data (JR.newArray 0 (jm_getRecordSize_1 _recordStore _recordId)))
+            (setf _data (JR.tagArray "B" (JR.newArray 0 (jm_getRecordSize_1 _recordStore _recordId))))
             (jm_getRecord_3 _recordStore _recordId _data 0))
         (return-from jreturn (if (< (length _data) 1) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_BYTE_ARRAY) _data)))))
 
@@ -146,4 +150,5 @@
         (System.jm_gc_0))))
 
 
+(JR.classPackage "TsUtil" "org.allbinary")
 

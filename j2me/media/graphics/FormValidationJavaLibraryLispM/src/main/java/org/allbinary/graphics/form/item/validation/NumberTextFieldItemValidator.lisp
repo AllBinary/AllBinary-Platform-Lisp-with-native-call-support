@@ -28,6 +28,12 @@
 (defun NumberTextFieldItemValidator.jnew_4 (_textFieldItem _maxChars _min _max)
   (declare (ignorable _textFieldItem _maxChars _min _max))
   (let ((this (make-instance 'NumberTextFieldItemValidator)))
+    (NumberTextFieldItemValidator.jinit_4 this _textFieldItem _maxChars _min _max)
+    this))
+
+(defun NumberTextFieldItemValidator.jinit_4 (this _textFieldItem _maxChars _min _max)
+  (declare (ignorable this _textFieldItem _maxChars _min _max))
+  (JR.superInit "ValidatorBase" 0 this)
     
     
     
@@ -38,7 +44,7 @@
         (setf (slot-value this 'f_min) _min)
         (setf (slot-value this 'f_max) _max)
         (setf (slot-value this 'f_maxChars) _maxChars)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_isNumberValid_1) (defgeneric jm_isNumberValid_1 (this p1)))
@@ -70,8 +76,8 @@
             (progn
             (handler-case (progn
                 (Integer.jm_parseInt_1 (jm_getString_0 (slot-value this 'f_textFieldItem))))
-                (error (_e) (declare (ignorable _e))
-                (setf _result (slot-value (BooleanFactory.jm_getInstance_0) 'f_FALSE)))))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (setf _result (slot-value (BooleanFactory.jm_getInstance_0) 'f_FALSE))))))
             (progn
             (if (< _textLength 1)
                 (progn
@@ -107,9 +113,9 @@
                     (progn
                     (jm_delete_2 _stringMaker 0 (jm_length_0 _stringMaker))
                     (jm_add_1 _list (jm_toString_0 (jm_append_1 (jm_append_1 _stringMaker _name) " is to large")))))))
-                (error (_e) (declare (ignorable _e))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
                 (jm_delete_2 _stringMaker 0 (jm_length_0 _stringMaker))
-                (jm_add_1 _list (jm_toString_0 (jm_append_1 (jm_append_1 _stringMaker _name) " is not a number"))))))
+                (jm_add_1 _list (jm_toString_0 (jm_append_1 (jm_append_1 _stringMaker _name) " is not a number")))))))
             (progn
             (if (< _textLength 1)
                 (progn
@@ -120,6 +126,8 @@
                 (jm_delete_2 _stringMaker 0 (jm_length_0 _stringMaker))
                 (jm_add_1 _list (jm_toString_0 (jm_append_1 (jm_append_1 _stringMaker _name) " is to long"))))))))
         (return-from jreturn _list))))
+(JR.inheritStatics "NumberTextFieldItemValidator" "ValidatorBase")
 
 
+(JR.classPackage "NumberTextFieldItemValidator" "org.allbinary.graphics.form.item.validation")
 

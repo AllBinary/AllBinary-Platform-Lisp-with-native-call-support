@@ -43,10 +43,15 @@
     
 (defun ResourceUtil.jnew_0 ()
   (let ((this (make-instance 'ResourceUtil)))
+    (ResourceUtil.jinit_0 this)
+    this))
+
+(defun ResourceUtil.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setLoadingPaths_2) (defgeneric jm_setLoadingPaths_2 (this p1 p2)))
@@ -78,7 +83,7 @@
             (setf _inputStream (jm_getResourceAsStreamAtStart_2 this _resource 1))
             (if (null _inputStream)
                 (progn
-                (error (JR.newException "Exception" (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "Unable to obtain: ") _resource))))))))
+                (JR.throw (JR.newException "Exception" (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "Unable to obtain: ") _resource))))))))
         (return-from jreturn _inputStream))))
 
     
@@ -114,4 +119,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "ResourceUtil" "org.allbinary.data.resource")
 

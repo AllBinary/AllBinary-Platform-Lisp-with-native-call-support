@@ -39,6 +39,12 @@
     
 (defun OwnershipPaintable.jnew_0 ()
   (let ((this (make-instance 'OwnershipPaintable)))
+    (OwnershipPaintable.jinit_0 this)
+    this))
+
+(defun OwnershipPaintable.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "Paintable" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_displayInfo) (DisplayInfoSingleton.jm_getInstance_0))
     (setf (slot-value this 'f_myFontProcessor) (UpdateMyFontProcessor.jnew_1 this))
@@ -50,7 +56,7 @@
     
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -93,6 +99,9 @@
         (setf _halfWidth (jm_getLastHalfWidth_0 (slot-value this 'f_displayInfo)))
         (setf _height (jm_getLastHeight_0 (slot-value this 'f_displayInfo)))
         (jm_drawString_4 _graphics (slot-value this 'f_COPYRIGHT) (JR.i32 (- _halfWidth (slot-value this 'f_beginWidth))) (JR.i32 (- _height (slot-value this 'f_COPYRIGHT_Y))) (slot-value this 'f_anchor)))))
+(JR.inheritStatics "OwnershipPaintable" "Paintable")
+(JR.inheritStatics "OwnershipPaintable" "UpdateMyFontInterface")
 
 
+(JR.classPackage "OwnershipPaintable" "org.allbinary.game.paint")
 

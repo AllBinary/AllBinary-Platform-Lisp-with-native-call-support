@@ -24,9 +24,14 @@
     
 (defun PrimitiveIntUtil.jnew_0 ()
   (let ((this (make-instance 'PrimitiveIntUtil)))
+    (PrimitiveIntUtil.jinit_0 this)
+    this))
+
+(defun PrimitiveIntUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun PrimitiveIntUtil.jm_getArrayInstance_0 ()
@@ -41,4 +46,5 @@
         (return-from jreturn (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_INT_ARRAY_ARRAY)))))
 
 
+(JR.classPackage "PrimitiveIntUtil" "org.allbinary.logic.math")
 

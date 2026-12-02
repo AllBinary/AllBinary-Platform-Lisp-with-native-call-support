@@ -29,6 +29,11 @@
 (defun ExitRunnable.jnew_3 (_midlet _processor _isProgress)
   (declare (ignorable _midlet _processor _isProgress))
   (let ((this (make-instance 'ExitRunnable)))
+    (ExitRunnable.jinit_3 this _midlet _processor _isProgress)
+    this))
+
+(defun ExitRunnable.jinit_3 (this _midlet _processor _isProgress)
+  (declare (ignorable this _midlet _processor _isProgress))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     
@@ -39,7 +44,7 @@
         (setf (slot-value this 'f_midlet) _midlet)
         (setf (slot-value this 'f_isProgress) _isProgress)
         (setf (slot-value this 'f_processor) _processor)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_run_0) (defgeneric jm_run_0 (this)))
@@ -54,12 +59,14 @@
             (jm_notifyDestroyed_0 (slot-value this 'f_midlet))
             (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_END_RUNNABLE) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN))
             (jm_process_0 (slot-value this 'f_processor)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN) _e)
             (handler-case (progn
                 (jm_process_0 (slot-value this 'f_processor)))
-                (error (_e2) (declare (ignorable _e2))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN) _e))))))))
+                (error (jcaught) (let ((_e2 (JR.caught jcaught))) (declare (ignorable _e2))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN) _e))))))))))
+(JR.inheritStatics "ExitRunnable" "Runnable")
 
 
+(JR.classPackage "ExitRunnable" "org.allbinary.midlet")
 

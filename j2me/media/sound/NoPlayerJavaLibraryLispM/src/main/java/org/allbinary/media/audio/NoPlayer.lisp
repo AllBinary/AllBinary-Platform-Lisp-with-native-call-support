@@ -30,9 +30,15 @@
     
 (defun NoPlayer.jnew_0 ()
   (let ((this (make-instance 'NoPlayer)))
+    (NoPlayer.jinit_0 this)
+    this))
+
+(defun NoPlayer.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicPlayer" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_close_0) (defgeneric jm_close_0 (this)))
@@ -64,6 +70,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (JR.newArray nil 0)))))
+(JR.inheritStatics "NoPlayer" "BasicPlayer")
 
 
+(JR.classPackage "NoPlayer" "org.allbinary.media.audio")
 

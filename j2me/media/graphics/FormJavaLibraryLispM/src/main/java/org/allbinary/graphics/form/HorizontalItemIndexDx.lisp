@@ -25,11 +25,17 @@
 (defun HorizontalItemIndexDx.jnew_1 (_scrollCurrentSelectionForm)
   (declare (ignorable _scrollCurrentSelectionForm))
   (let ((this (make-instance 'HorizontalItemIndexDx)))
+    (HorizontalItemIndexDx.jinit_1 this _scrollCurrentSelectionForm)
+    this))
+
+(defun HorizontalItemIndexDx.jinit_1 (this _scrollCurrentSelectionForm)
+  (declare (ignorable this _scrollCurrentSelectionForm))
+  (JR.superInit "ItemIndexDx" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_scrollCurrentSelectionForm) _scrollCurrentSelectionForm)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getDx_4) (defgeneric jm_getDx_4 (this p1 p2 p3 p4)))
@@ -38,6 +44,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_getXHorizontalForm_4 (slot-value this 'f_scrollCurrentSelectionForm) _index _item _dx _dy)))))
+(JR.inheritStatics "HorizontalItemIndexDx" "ItemIndexDx")
 
 
+(JR.classPackage "HorizontalItemIndexDx" "org.allbinary.graphics.form")
 

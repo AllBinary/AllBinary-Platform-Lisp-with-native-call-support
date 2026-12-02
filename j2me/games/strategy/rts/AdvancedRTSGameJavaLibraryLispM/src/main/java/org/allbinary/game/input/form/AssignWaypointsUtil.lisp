@@ -1,84 +1,76 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input.form
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2006 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.input.form
 
-local AdvancedRTSGameLayer = require("org.allbinary.game.layer.AdvancedRTSGameLayer")
-local NullPathFindingLayer = require("org.allbinary.game.layer.NullPathFindingLayer")
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local RTSLayer = require("org.allbinary.game.layer.RTSLayer")
-local RTSLayerEvent = require("org.allbinary.game.layer.RTSLayerEvent")
-local UnitLayer = require("org.allbinary.game.layer.unit.UnitLayer")
-local UnitWaypointBehavior = require("org.allbinary.game.layer.unit.UnitWaypointBehavior")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass AssignWaypointsUtil (JObject)
+  ((f_logUtil :initform nil)
+   (f_WAYPOINT_EVENT :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar AssignWaypointsUtil.jcell_instance :jnone)
+(defun AssignWaypointsUtil.jstatic_instance ()
+  (when (eq AssignWaypointsUtil.jcell_instance :jnone) (setf AssignWaypointsUtil.jcell_instance (AssignWaypointsUtil.jnew_0)))
+  AssignWaypointsUtil.jcell_instance)
+(defun (setf AssignWaypointsUtil.jstatic_instance) (value) (setf AssignWaypointsUtil.jcell_instance value))
 
-local AssignWaypointsUtil = {}
-AssignWaypointsUtil.__index = AssignWaypointsUtil
-AssignWaypointsUtil.className = "AssignWaypointsUtil"
+(defun AssignWaypointsUtil.jnew_0 ()
+  (let ((this (make-instance 'AssignWaypointsUtil)))
+    (AssignWaypointsUtil.jinit_0 this)
+    this))
 
-function AssignWaypointsUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.WAYPOINT_EVENT = RTSLayerEvent.new(NullPathFindingLayer.NULL_PATH_FINDING_LAYER)
-end
+(defun AssignWaypointsUtil.jinit_0 (this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (setf (slot-value this 'f_WAYPOINT_EVENT) (RTSLayerEvent.jnew_1 (NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER)))
+  this)
 
-function AssignWaypointsUtil.new()
-    local self = setmetatable({}, AssignWaypointsUtil)
-    self:_init_fields()
-    return self
-end
+    
+(defun AssignWaypointsUtil.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (AssignWaypointsUtil.jstatic_instance)))))
+
+    
+(unless (fboundp 'jm_set_2) (defgeneric jm_set_2 (this p1 p2)))
+(defmethod jm_set_2 ((this AssignWaypointsUtil) _unitLayer _ownerAdvancedRTSGameLayer)
+  (declare (ignorable this _unitLayer _ownerAdvancedRTSGameLayer))
+  (let (_list _unitWaypointBehavior _ownedWaypointLayer _index _waypointLayer _commonStrings)
+  (declare (ignorable _list _unitWaypointBehavior _ownedWaypointLayer _index _waypointLayer _commonStrings))
+    (block jreturn
+        (handler-case (progn
+            (setf _list (jm_getOwnedWaypointList_0 (jm_getWaypointBehavior_0 _ownerAdvancedRTSGameLayer)))
+            (setf _unitWaypointBehavior (jm_getWaypointBehavior_0 _unitLayer))
+            (progn
+                (setf _index (JR.i32 (- (jm_size_0 _list) 1)))
+                (block jbreak (loop while (>= _index 0) do
+                    (block jcontinue
+                (setf _ownedWaypointLayer (jm_get_1 _list _index))
+                (jm_setRtsLayer_1 (slot-value this 'f_WAYPOINT_EVENT) _ownedWaypointLayer)
+                (jm_onWaypointEvent_1 _unitWaypointBehavior (slot-value this 'f_WAYPOINT_EVENT)))
+                    (setf _index (JR.i32 (- _index 1))))))
+            (setf _waypointLayer (jm_getWaypointLayer_0 (PrimaryWaypointHelper.jm_getInstance_0)))
+            (if (not (eq _waypointLayer (NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER)))
+                (progn
+                (jm_setRtsLayer_1 (slot-value this 'f_WAYPOINT_EVENT) _waypointLayer)
+                (jm_onWaypointEvent_1 _unitWaypointBehavior (slot-value this 'f_WAYPOINT_EVENT)))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (setf _commonStrings (CommonStrings.jm_getInstance_0))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "set" _e)))))))
 
 
-function AssignWaypointsUtil.getInstance()
-        return AssignWaypointsUtil.instance
-end
-
-
-function AssignWaypointsUtil:set(unitLayer, ownerAdvancedRTSGameLayer)
-        local try_ok, try_error = pcall(function()
-            local list = ownerAdvancedRTSGameLayer:getWaypointBehavior():getOwnedWaypointList()
-            local unitWaypointBehavior = unitLayer:getWaypointBehavior()
-            for index = list:size() - 1, 0, -1 do
-                local waypointLayer = list:get(index)
-                self.WAYPOINT_EVENT:setRtsLayer(waypointLayer)
-                unitWaypointBehavior:onWaypointEvent(self.WAYPOINT_EVENT)
-            end
-            local waypointLayer = PrimaryWaypointHelper.getInstance():getWaypointLayer()
-            if waypointLayer ~= NullPathFindingLayer.NULL_PATH_FINDING_LAYER then
-                self.WAYPOINT_EVENT:setRtsLayer(waypointLayer)
-                unitWaypointBehavior:onWaypointEvent(self.WAYPOINT_EVENT)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:put(commonStrings.EXCEPTION, self, "set", e)
-        end
-end
-
-AssignWaypointsUtil.instance = AssignWaypointsUtil.new()
-
-return AssignWaypointsUtil
+(JR.classPackage "AssignWaypointsUtil" "org.allbinary.game.input.form")
 

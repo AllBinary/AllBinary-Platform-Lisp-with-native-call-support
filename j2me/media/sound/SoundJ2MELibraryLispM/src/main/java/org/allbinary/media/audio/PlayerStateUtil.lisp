@@ -34,13 +34,17 @@
 
 (defun PlayerStateUtil.jnew_0 ()
   (let ((this (make-instance 'PlayerStateUtil)))
+    (PlayerStateUtil.jinit_0 this)
+    this))
+
+(defun PlayerStateUtil.jinit_0 (this)
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_UNREALIZED) "UNREALIZED")
     (setf (slot-value this 'f_REALIZED) "REALIZED")
     (setf (slot-value this 'f_PREFETCHED) "PREFETCHED")
     (setf (slot-value this 'f_STARTED) "STARTED")
     (setf (slot-value this 'f_CLOSED) "CLOSED")
-    this))
+  this)
 
     
 (defun PlayerStateUtil.jm_getInstance_0 ()
@@ -72,4 +76,5 @@
         (return-from jreturn (slot-value (slot-value this 'f_commonStrings) 'f_UNKNOWN)))))
 
 
+(JR.classPackage "PlayerStateUtil" "org.allbinary.media.audio")
 

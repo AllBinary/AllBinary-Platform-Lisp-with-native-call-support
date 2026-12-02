@@ -37,11 +37,17 @@
     
 (defun FileExtensionData.jnew_0 ()
   (let ((this (make-instance 'FileExtensionData)))
+    (FileExtensionData.jinit_0 this)
+    this))
+
+(defun FileExtensionData.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_DOT_JAVA_SOURCE) ".java")
     (setf (slot-value this 'f_JAVA_SOURCE) "java")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
 
+(JR.classPackage "FileExtensionData" "org.allbinary.logic.java")
 

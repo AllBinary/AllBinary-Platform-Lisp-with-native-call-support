@@ -17,7 +17,11 @@
 
 (defun E.jnew_0 ()
   (let ((this (make-instance 'E)))
+    (E.jinit_0 this)
     this))
+
+(defun E.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_newInstance_0) (defgeneric jm_newInstance_0 (this)))
@@ -28,4 +32,5 @@
         (return-from jreturn (E.jstatic_e)))))
 
 
+(JR.classPackage "E" "org.allbinary.graph")
 

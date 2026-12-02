@@ -42,6 +42,12 @@
     
 (defun InputToGameKeyMapping.jnew_0 ()
   (let ((this (make-instance 'InputToGameKeyMapping)))
+    (InputToGameKeyMapping.jinit_0 this)
+    this))
+
+(defun InputToGameKeyMapping.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "InputMapping" 0 this)
     (setf (slot-value this 'f_gameKeyFactory) (GameKeyFactory.jm_getInstance_0))
     (setf (slot-value this 'f_mappedGameKeys) (vector (slot-value (slot-value this 'f_gameKeyFactory) 'f_UP) (slot-value (slot-value this 'f_gameKeyFactory) 'f_DOWN) (slot-value (slot-value this 'f_gameKeyFactory) 'f_LEFT) (slot-value (slot-value this 'f_gameKeyFactory) 'f_RIGHT)))
     (setf (slot-value this 'f_platformToGameKeyMapping) (JR.newArray nil (slot-value (InputFactory.jm_getInstance_0) 'f_MAX)))
@@ -50,7 +56,7 @@
     (block jreturn
         (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))
         (jm_clear_0 this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_clear_0) (defgeneric jm_clear_0 (this)))
@@ -159,7 +165,7 @@
             (setf _index 0)
             (block jbreak (loop while (< _index (length (slot-value this 'f_platformToGameKeyMapping))) do
                 (block jcontinue
-            (if (eq (jm_getId_0 (aref (slot-value this 'f_platformToGameKeyMapping) _index)) _id)
+            (if (= (jm_getId_0 (aref (slot-value this 'f_platformToGameKeyMapping) _index)) _id)
                 (progn
                 (setf _input (jm_getInstanceById_1 _inputFactory _index))
                 (if (not (null _input))
@@ -234,8 +240,8 @@
                 (block jbreak (loop while (>= (setf _index (JR.i32 (- _index 1))) 0) do
                     (block jcontinue
                 (jm_initGameKey_2 this _canvas (aref (slot-value this 'f_mappedGameKeys) _index)))))))
-            (error (_t) (declare (ignorable _t))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_INIT) _t))))))
+            (error (jcaught) (let ((_t (JR.caught jcaught))) (declare (ignorable _t))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_INIT) _t)))))))
 
     
 (unless (fboundp 'jm_getInstanceForCanvas_2) (defgeneric jm_getInstanceForCanvas_2 (this p1 p2)))
@@ -266,6 +272,8 @@
             (return-from jreturn (aref (slot-value this 'f_negativePlatformToGameKeyMapping) (JR.i32 (- _id)))))
             (progn
             (return-from jreturn (slot-value (slot-value this 'f_gameKeyFactory) 'f_NONE))))))))
+(JR.inheritStatics "InputToGameKeyMapping" "InputMapping")
 
 
+(JR.classPackage "InputToGameKeyMapping" "org.allbinary.game.input.mapping")
 

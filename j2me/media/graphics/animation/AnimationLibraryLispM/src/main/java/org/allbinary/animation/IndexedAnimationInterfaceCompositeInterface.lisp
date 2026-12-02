@@ -23,7 +23,12 @@
 
 (defun IndexedAnimationInterfaceCompositeInterface.jnew_0 ()
   (let ((this (make-instance 'IndexedAnimationInterfaceCompositeInterface)))
+    (IndexedAnimationInterfaceCompositeInterface.jinit_0 this)
     this))
 
+(defun IndexedAnimationInterfaceCompositeInterface.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "IndexedAnimationInterfaceCompositeInterface" "org.allbinary.animation")
 

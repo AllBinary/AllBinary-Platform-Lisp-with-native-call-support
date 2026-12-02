@@ -31,11 +31,16 @@
     
 (defun RegistrationConfiguration.jnew_0 ()
   (let ((this (make-instance 'RegistrationConfiguration)))
+    (RegistrationConfiguration.jinit_0 this)
+    this))
+
+(defun RegistrationConfiguration.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_registrationCode) "No Registration Code")
     (setf (slot-value this 'f_NAME) "registrationid")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun RegistrationConfiguration.jm_getInstance_0 ()
@@ -82,4 +87,5 @@
         (return-from jreturn (slot-value this 'f_registrationCode)))))
 
 
+(JR.classPackage "RegistrationConfiguration" "org.allbinary.logic.system.security.licensing.registration")
 

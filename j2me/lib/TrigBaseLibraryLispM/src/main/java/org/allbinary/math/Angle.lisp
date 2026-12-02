@@ -25,11 +25,16 @@
 (defun Angle.jnew_1 (_angle)
   (declare (ignorable _angle))
   (let ((this (make-instance 'Angle)))
+    (Angle.jinit_1 this _angle)
+    this))
+
+(defun Angle.jinit_1 (this _angle)
+  (declare (ignorable this _angle))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_value) _angle)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getValue_0) (defgeneric jm_getValue_0 (this)))
@@ -40,4 +45,5 @@
         (return-from jreturn (slot-value this 'f_value)))))
 
 
+(JR.classPackage "Angle" "org.allbinary.math")
 

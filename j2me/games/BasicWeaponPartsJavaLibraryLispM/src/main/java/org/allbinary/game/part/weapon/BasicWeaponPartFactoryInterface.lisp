@@ -23,7 +23,11 @@
 
 (defun BasicWeaponPartFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'BasicWeaponPartFactoryInterface)))
+    (BasicWeaponPartFactoryInterface.jinit_0 this)
     this))
+
+(defun BasicWeaponPartFactoryInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_0) (defgeneric jm_getInstance_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getInstance")))
 
 
+(JR.classPackage "BasicWeaponPartFactoryInterface" "org.allbinary.game.part.weapon")
 

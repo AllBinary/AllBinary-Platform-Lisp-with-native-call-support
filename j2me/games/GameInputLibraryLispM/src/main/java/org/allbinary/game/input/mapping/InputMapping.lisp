@@ -27,13 +27,18 @@
     
 (defun InputMapping.jnew_0 ()
   (let ((this (make-instance 'InputMapping)))
+    (InputMapping.jinit_0 this)
+    this))
+
+(defun InputMapping.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_hashtable) (jm_createHashtable_0 (StdUtil.jm_getInstance_0)))
     (setf (slot-value this 'f_mappedList) (BasicArrayListD.jnew_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getTotalMapped_0) (defgeneric jm_getTotalMapped_0 (this)))
@@ -107,7 +112,7 @@
   (declare (ignorable this _inputToGameKeyMapping))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_add_2) (defgeneric jm_add_2 (this p1 p2)))
@@ -154,4 +159,5 @@
         (return-from jreturn (slot-value this 'f_hashtable)))))
 
 
+(JR.classPackage "InputMapping" "org.allbinary.game.input.mapping")
 

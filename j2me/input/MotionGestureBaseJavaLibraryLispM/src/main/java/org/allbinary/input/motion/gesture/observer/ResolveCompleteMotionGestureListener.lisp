@@ -24,6 +24,11 @@
     
 (defun ResolveCompleteMotionGestureListener.jnew_0 ()
   (let ((this (make-instance 'ResolveCompleteMotionGestureListener)))
+    (ResolveCompleteMotionGestureListener.jinit_0 this)
+    this))
+
+(defun ResolveCompleteMotionGestureListener.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
   (let (_commonStrings)
   (declare (ignorable _commonStrings))
@@ -31,7 +36,7 @@
         (setf _commonStrings (CommonStrings.jm_getInstance_0))
         (jm_putF_3 (slot-value this 'f_logUtil) "MotionGesture to CompleteMotionGesture Reciever" this (slot-value _commonStrings 'f_CONSTRUCTOR))
         (jm_addListener_1 (CompleteMotionGestureInputEventHandler.jm_getInstance_0) (GameKeyFromMotionGestureEventListener.jnew_0))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_onMotionGestureCompleted_1) (defgeneric jm_onMotionGestureCompleted_1 (this p1)))
@@ -54,6 +59,8 @@
                 (jm_fireEvent_1 (CompleteMotionGestureInputEventHandler.jm_getInstance_0) _completeMotionGestureInputEvent)
                 (return-from jbreak))))
                 (setf _index (JR.i32 (- _index 1)))))))))
+(JR.inheritStatics "ResolveCompleteMotionGestureListener" "CompleteMotionGestureListenerInterface")
 
 
+(JR.classPackage "ResolveCompleteMotionGestureListener" "org.allbinary.input.motion.gesture.observer")
 

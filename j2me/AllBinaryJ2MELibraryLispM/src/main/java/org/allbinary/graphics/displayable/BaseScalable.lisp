@@ -23,7 +23,11 @@
 
 (defun BaseScalable.jnew_0 ()
   (let ((this (make-instance 'BaseScalable)))
+    (BaseScalable.jinit_0 this)
     this))
+
+(defun BaseScalable.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getRatio_1) (defgeneric jm_getRatio_1 (this p1)))
@@ -55,6 +59,8 @@
   (declare (ignorable this _ratio))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "BaseScalable" "ScalableListener")
 
 
+(JR.classPackage "BaseScalable" "org.allbinary.graphics.displayable")
 

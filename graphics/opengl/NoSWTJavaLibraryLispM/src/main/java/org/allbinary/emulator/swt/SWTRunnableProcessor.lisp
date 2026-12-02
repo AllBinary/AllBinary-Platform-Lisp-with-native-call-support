@@ -29,7 +29,12 @@
 
 (defun SWTRunnableProcessor.jnew_0 ()
   (let ((this (make-instance 'SWTRunnableProcessor)))
+    (SWTRunnableProcessor.jinit_0 this)
     this))
+
+(defun SWTRunnableProcessor.jinit_0 (this)
+  (JR.superInit "SWTProcessor" 0 this)
+  this)
 
     
 (defun SWTRunnableProcessor.jm_getInstance_0 ()
@@ -43,6 +48,8 @@
   (declare (ignorable this _display))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "SWTRunnableProcessor" "SWTProcessor")
 
 
+(JR.classPackage "SWTRunnableProcessor" "org.allbinary.emulator.swt")
 

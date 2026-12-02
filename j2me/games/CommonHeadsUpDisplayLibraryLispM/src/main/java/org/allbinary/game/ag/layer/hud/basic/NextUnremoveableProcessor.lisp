@@ -25,11 +25,17 @@
 (defun NextUnremoveableProcessor.jnew_1 (_updateMeasurementProcessor)
   (declare (ignorable _updateMeasurementProcessor))
   (let ((this (make-instance 'NextUnremoveableProcessor)))
+    (NextUnremoveableProcessor.jinit_1 this _updateMeasurementProcessor)
+    this))
+
+(defun NextUnremoveableProcessor.jinit_1 (this _updateMeasurementProcessor)
+  (declare (ignorable this _updateMeasurementProcessor))
+  (JR.superInit "Processor" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_updateMeasurementProcessor) _updateMeasurementProcessor)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_0) (defgeneric jm_process_0 (this)))
@@ -38,6 +44,8 @@
   (let ()
     (block jreturn
         (jm_setNextUnremoveableProcess_0 (slot-value this 'f_updateMeasurementProcessor)))))
+(JR.inheritStatics "NextUnremoveableProcessor" "Processor")
 
 
+(JR.classPackage "NextUnremoveableProcessor" "org.allbinary.game.ag.layer.hud.basic")
 

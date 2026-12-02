@@ -33,12 +33,17 @@
 (defun MotionEventCircularPool.jnew_1 (_id)
   (declare (ignorable _id))
   (let ((this (make-instance 'MotionEventCircularPool)))
+    (MotionEventCircularPool.jinit_1 this _id)
+    this))
+
+(defun MotionEventCircularPool.jinit_1 (this _id)
+  (declare (ignorable this _id))
     (setf (slot-value this 'f_MIN) (jm_getId_0 (slot-value (TouchMotionGestureFactory.jm_getInstance_0) 'f_LAST_MOTION)))
     (setf (slot-value this 'f_eventPool) (AllBinaryEventCircularPool.jnew_1 (JR.i32 (- (JR.i32 (- (slot-value (InputFactory.jm_getInstance_0) 'f_MAX) 1)) (slot-value this 'f_MIN)))))
   (let ()
     (block jreturn
         (jm_initAllBinaryEventCircularPool_1 (slot-value this 'f_eventPool) (MotionEventFactory.jnew_2 (slot-value this 'f_eventPool) _id))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -49,4 +54,5 @@
         (return-from jreturn (jm_getInstance_1 (slot-value this 'f_eventPool) (JR.i32 (- (jm_getId_0 _motionGestureInput) (slot-value this 'f_MIN))))))))
 
 
+(JR.classPackage "MotionEventCircularPool" "org.allbinary.input.motion.gesture.observer")
 

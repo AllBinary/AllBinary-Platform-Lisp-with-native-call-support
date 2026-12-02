@@ -56,14 +56,6 @@
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-<!-- PlannedLanguageSwtPomFixer: the SWT jar has no planned language version
-        <dependency>
-            <groupId>org.eclipse.swt</groupId>
-            <artifactId>org.eclipse.swt.win32.win32.x86_64Lisp</artifactId>
-            <version>4.3</version>
-            <optional>true</optional>
-        </dependency>
-        -->
         
     </dependencies>
 

@@ -23,7 +23,13 @@
 
 (defun ColorChangeListener.jnew_0 ()
   (let ((this (make-instance 'ColorChangeListener)))
+    (ColorChangeListener.jinit_0 this)
     this))
 
+(defun ColorChangeListener.jinit_0 (this)
+  this)
+(JR.inheritStatics "ColorChangeListener" "EventListenerInterface")
 
+
+(JR.classPackage "ColorChangeListener" "org.allbinary.graphics.color")
 

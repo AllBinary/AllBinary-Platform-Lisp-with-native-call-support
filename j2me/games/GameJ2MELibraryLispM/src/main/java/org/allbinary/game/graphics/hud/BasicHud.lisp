@@ -43,6 +43,11 @@
 (defun BasicHud.jnew_4 (_location _direction _bufferZone _basicColor)
   (declare (ignorable _location _direction _bufferZone _basicColor))
   (let ((this (make-instance 'BasicHud)))
+    (BasicHud.jinit_4 this _location _direction _bufferZone _basicColor)
+    this))
+
+(defun BasicHud.jinit_4 (this _location _direction _bufferZone _basicColor)
+  (declare (ignorable this _location _direction _bufferZone _basicColor))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_canvasStrings) (CanvasStrings.jm_getInstance_0))
@@ -70,7 +75,7 @@
         (jm_onDisplayChangeEvent_1 this (slot-value (DisplayInfoSingleton.jm_getInstance_0) 'f_displayChangeEvent))
         (jm_setBasicColorP_1 this _basicColor)
         (setf (slot-value this 'f_color) (jm_intValue_0 _basicColor))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -83,9 +88,9 @@
             (setf (slot-value this 'f_hudGraphicsPosition) (jm_getHudGraphicsPositionWH_4 this (jm_getLastWidth_0 (slot-value this 'f_displayInfo)) (jm_getLastHeight_0 (slot-value this 'f_displayInfo)) (slot-value this 'f_updateMaxWidth) (slot-value this 'f_updateMaxHeight)))
             (setf (slot-value this 'f_x) (jm_getX_0 (jm_getPoint_0 (slot-value this 'f_hudGraphicsPosition))))
             (jm_setY_1 this (jm_getY_0 (jm_getPoint_0 (slot-value this 'f_hudGraphicsPosition)))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value (slot-value this 'f_canvasStrings) 'f_ON_DISPLAY_CHANGE_EVENT) _e)))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value (slot-value this 'f_canvasStrings) 'f_ON_DISPLAY_CHANGE_EVENT) _e))))
         (setf (slot-value this 'f_myFontProcessor) (MyFontProcessor.jm_getInstance_0)))))
 
     
@@ -115,37 +120,37 @@
         (setf _y 0)
         (setf _anchor 0)
         (setf _basicHudFactory (BasicHudFactory.jm_getInstance_0))
-        (if (eq (slot-value _basicHudFactory 'f_BOTTOMLEFT) (jm_getLocation_0 this))
+        (if (= (slot-value _basicHudFactory 'f_BOTTOMLEFT) (jm_getLocation_0 this))
             (progn
             (setf _x (JR.i32 (+ (slot-value this 'f_bufferZone) 2)))
             (setf _y (JR.i32 (- (JR.i32 (- _height _maxHeight)) (slot-value this 'f_bufferZone))))
             (setf _anchor (logand (Graphics.jstatic_BOTTOM) (Graphics.jstatic_LEFT))))
-            (if (eq (slot-value _basicHudFactory 'f_BOTTOMRIGHT) (jm_getLocation_0 this))
+            (if (= (slot-value _basicHudFactory 'f_BOTTOMRIGHT) (jm_getLocation_0 this))
             (progn
             (setf _x (JR.i32 (- _width _maxWidth)))
             (setf _y (JR.i32 (- (JR.i32 (- _height _maxHeight)) (slot-value this 'f_bufferZone))))
             (setf _anchor (logand (Graphics.jstatic_BOTTOM) (Graphics.jstatic_RIGHT))))
-            (if (eq (slot-value _basicHudFactory 'f_TOPLEFT) (jm_getLocation_0 this))
+            (if (= (slot-value _basicHudFactory 'f_TOPLEFT) (jm_getLocation_0 this))
             (progn
             (setf _x (JR.i32 (+ (slot-value this 'f_bufferZone) 2)))
             (setf _y (slot-value this 'f_bufferZoneY))
             (setf _anchor (Anchor.jstatic_TOP_LEFT)))
-            (if (eq (slot-value _basicHudFactory 'f_TOPRIGHT) (jm_getLocation_0 this))
+            (if (= (slot-value _basicHudFactory 'f_TOPRIGHT) (jm_getLocation_0 this))
             (progn
             (setf _x (JR.i32 (- _width _maxWidth)))
             (setf _y (slot-value this 'f_bufferZoneY))
             (setf _anchor (logand (Graphics.jstatic_TOP) (Graphics.jstatic_RIGHT))))
-            (if (eq (slot-value _basicHudFactory 'f_TOPCENTER) (jm_getLocation_0 this))
+            (if (= (slot-value _basicHudFactory 'f_TOPCENTER) (jm_getLocation_0 this))
             (progn
             (setf _x (JR.idiv (JR.i32 (- _width _maxWidth)) 2))
             (setf _y (slot-value this 'f_bufferZoneY))
             (setf _anchor (logand (Graphics.jstatic_TOP) (Graphics.jstatic_HCENTER))))
-            (if (eq (slot-value _basicHudFactory 'f_BOTTOMCENTER) (jm_getLocation_0 this))
+            (if (= (slot-value _basicHudFactory 'f_BOTTOMCENTER) (jm_getLocation_0 this))
             (progn
             (setf _x (JR.idiv (JR.i32 (- _width _maxWidth)) 2))
             (setf _y (JR.i32 (- (JR.i32 (- _height _maxHeight)) (slot-value this 'f_bufferZone))))
             (setf _anchor (logand (Graphics.jstatic_BOTTOM) (Graphics.jstatic_HCENTER))))
-            (if (eq (slot-value _basicHudFactory 'f_ABSOLUTE) (jm_getLocation_0 this))
+            (if (= (slot-value _basicHudFactory 'f_ABSOLUTE) (jm_getLocation_0 this))
             (progn
             (setf _x _maxHeight)
             (setf _y _maxWidth)
@@ -348,6 +353,8 @@
         (jm_setBasicColorP_2 (slot-value this 'f_basicSetColorUtil) _graphics (jm_getBasicColorP_0 this))
         (setf _y (JR.i32 (+ (jm_getY_0 this) (slot-value this 'f_offsetY))))
         (jm_drawString_4 _graphics _string (slot-value this 'f_x) _y (jm_getAnchor_0 (slot-value this 'f_hudGraphicsPosition))))))
+(JR.inheritStatics "BasicHud" "UpdateMyFontInterface")
 
 
+(JR.classPackage "BasicHud" "org.allbinary.game.graphics.hud")
 

@@ -13,12 +13,17 @@
     
 (defun StringMaker.jnew_0 ()
   (let ((this (make-instance 'StringMaker)))
+    (StringMaker.jinit_0 this)
+    this))
+
+(defun StringMaker.jinit_0 (this)
+  (declare (ignorable this))
     
     
   (let ()
     (block jreturn
-        (setf (slot-value this 'f_charArray) (JR.newArray 0 20))))
-    this))
+        (setf (slot-value this 'f_charArray) (JR.tagArray "C" (JR.newArray 0 20)))))
+  this)
 
     
 (unless (fboundp 'jm_append_1) (defgeneric jm_append_1 (this p1)))
@@ -140,7 +145,7 @@
             (if (< _newCapacity _minSize)
                 (progn
                 (setf _newCapacity _minSize)))
-            (setf _copy (JR.newArray 0 _newCapacity))
+            (setf _copy (JR.tagArray "C" (JR.newArray 0 _newCapacity)))
             (setf _min (jm_min_2 this (length (slot-value this 'f_charArray)) _newCapacity))
             (JR.arraycopy (slot-value this 'f_charArray) 0 _copy 0 _min)
             (setf (slot-value this 'f_charArray) _copy))))))
@@ -179,4 +184,5 @@
         (return-from jreturn (JR.fromChars (slot-value this 'f_charArray) 0 (slot-value this 'f_currentLength))))))
 
 
+(JR.classPackage "StringMaker" "org.allbinary.logic.string")
 

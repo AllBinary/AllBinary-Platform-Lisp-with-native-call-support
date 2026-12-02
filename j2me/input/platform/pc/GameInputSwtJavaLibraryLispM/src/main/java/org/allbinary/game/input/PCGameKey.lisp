@@ -25,15 +25,20 @@
 (defun PCGameKey.jnew_2 (_keyCode _name)
   (declare (ignorable _keyCode _name))
   (let ((this (make-instance 'PCGameKey)))
+    (PCGameKey.jinit_2 this _keyCode _name)
+    this))
+
+(defun PCGameKey.jinit_2 (this _keyCode _name)
+  (declare (ignorable this _keyCode _name))
   (let (_id)
   (declare (ignorable _id))
     (block jreturn
-        nil
+        (progn (JR.superInit "Input" 2 this _keyCode _name) nil)
         (setf _id (jm_getId_0 this))
         (if (>= _id 0)
             (progn
             (jm_add_2 (InputFactory.jm_getInstance_0) _id this)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_toString_0) (defgeneric jm_toString_0 (this)))
@@ -55,6 +60,8 @@
             (return-from jreturn (jm_getName_0 _input)))
             (progn
             (return-from jreturn (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING)))))))
+(JR.inheritStatics "PCGameKey" "Input")
 
 
+(JR.classPackage "PCGameKey" "org.allbinary.game.input")
 

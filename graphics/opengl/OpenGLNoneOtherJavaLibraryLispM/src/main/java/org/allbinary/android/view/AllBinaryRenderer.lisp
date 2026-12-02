@@ -29,7 +29,11 @@
 
 (defun AllBinaryRenderer.jnew_0 ()
   (let ((this (make-instance 'AllBinaryRenderer)))
+    (AllBinaryRenderer.jinit_0 this)
     this))
+
+(defun AllBinaryRenderer.jinit_0 (this)
+  this)
 
     
 (defun AllBinaryRenderer.jm_getInstance_0 ()
@@ -52,4 +56,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "AllBinaryRenderer" "org.allbinary.android.view")
 

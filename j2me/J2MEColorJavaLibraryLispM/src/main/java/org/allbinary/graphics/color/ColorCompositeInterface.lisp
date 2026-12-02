@@ -23,13 +23,19 @@
 
 (defun ColorCompositeInterface.jnew_0 ()
   (let ((this (make-instance 'ColorCompositeInterface)))
+    (ColorCompositeInterface.jinit_0 this)
     this))
+
+(defun ColorCompositeInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getBasicColorP_0) (defgeneric jm_getBasicColorP_0 (this)))
 (defmethod jm_getBasicColorP_0 ((this ColorCompositeInterface))
   (declare (ignorable this))
   (error (JR.newException "AbstractMethodError" "getBasicColorP")))
+(JR.inheritStatics "ColorCompositeInterface" "BasicColorCompositeSetterInterface")
 
 
+(JR.classPackage "ColorCompositeInterface" "org.allbinary.graphics.color")
 

@@ -23,7 +23,11 @@
 
 (defun CustomGameMenuUtil.jnew_0 ()
   (let ((this (make-instance 'CustomGameMenuUtil)))
+    (CustomGameMenuUtil.jinit_0 this)
     this))
+
+(defun CustomGameMenuUtil.jinit_0 (this)
+  this)
 
     
 (defun CustomGameMenuUtil.jm_add_1 (_canvas)
@@ -42,4 +46,5 @@
             (jm_addCommand_1 _canvas (slot-value _gameCommandsFactory 'f_EXIT_COMMAND))))))))
 
 
+(JR.classPackage "CustomGameMenuUtil" "org.allbinary.canvas")
 

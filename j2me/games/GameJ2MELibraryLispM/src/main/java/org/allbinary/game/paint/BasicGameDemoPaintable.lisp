@@ -28,6 +28,12 @@
 (defun BasicGameDemoPaintable.jnew_3 (_mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface)
   (declare (ignorable _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface))
   (let ((this (make-instance 'BasicGameDemoPaintable)))
+    (BasicGameDemoPaintable.jinit_3 this _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface)
+    this))
+
+(defun BasicGameDemoPaintable.jinit_3 (this _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface)
+  (declare (ignorable this _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface))
+  (JR.superInit "StatePaintable" 0 this)
     
     
     
@@ -38,7 +44,7 @@
         (jm_setCurrentStatePaintable_1 this (NullPaintable.jm_getInstance_0))
         (setf (slot-value this 'f_ownershipPaintable) _ownershipPaintable)
         (setf (slot-value this 'f_helpPaintableInterface) _helpPaintableInterface)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setState_1) (defgeneric jm_setState_1 (this p1)))
@@ -94,6 +100,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_mainDemoStatePaintable)))))
+(JR.inheritStatics "BasicGameDemoPaintable" "StatePaintable")
 
 
+(JR.classPackage "BasicGameDemoPaintable" "org.allbinary.game.paint")
 

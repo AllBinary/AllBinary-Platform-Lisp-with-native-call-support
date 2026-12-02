@@ -29,7 +29,11 @@
 
 (defun LicenseStupidTimerFactory.jnew_0 ()
   (let ((this (make-instance 'LicenseStupidTimerFactory)))
+    (LicenseStupidTimerFactory.jinit_0 this)
     this))
+
+(defun LicenseStupidTimerFactory.jinit_0 (this)
+  this)
 
     
 (defun LicenseStupidTimerFactory.jm_getInstance_0 ()
@@ -38,4 +42,5 @@
         (return-from jreturn (LicenseStupidTimerFactory.jstatic_instance)))))
 
 
+(JR.classPackage "LicenseStupidTimerFactory" "org.allbinary.time")
 

@@ -23,7 +23,12 @@
 
 (defun FullScreenInterface.jnew_0 ()
   (let ((this (make-instance 'FullScreenInterface)))
+    (FullScreenInterface.jinit_0 this)
     this))
 
+(defun FullScreenInterface.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "FullScreenInterface" "org.allbinary.canvas")
 

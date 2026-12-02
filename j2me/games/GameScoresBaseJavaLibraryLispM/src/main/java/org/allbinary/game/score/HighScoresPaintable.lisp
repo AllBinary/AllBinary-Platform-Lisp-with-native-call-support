@@ -29,6 +29,12 @@
     
 (defun HighScoresPaintable.jnew_0 ()
   (let ((this (make-instance 'HighScoresPaintable)))
+    (HighScoresPaintable.jinit_0 this)
+    this))
+
+(defun HighScoresPaintable.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "Paintable" 0 this)
     (setf (slot-value this 'f_displayInfoSingleton) (DisplayInfoSingleton.jm_getInstance_0))
     (setf (slot-value this 'f_myFontProcessor) (UpdateMyFontProcessor.jnew_1 this))
     (setf (slot-value this 'f_basicColor) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_WHITE))
@@ -37,7 +43,7 @@
     
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -125,6 +131,10 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_highScores) _highScores))))
+(JR.inheritStatics "HighScoresPaintable" "Paintable")
+(JR.inheritStatics "HighScoresPaintable" "ColorChangeListener")
+(JR.inheritStatics "HighScoresPaintable" "UpdateMyFontInterface")
 
 
+(JR.classPackage "HighScoresPaintable" "org.allbinary.game.score")
 

@@ -23,7 +23,11 @@
 
 (defun HealthInterface.jnew_0 ()
   (let ((this (make-instance 'HealthInterface)))
+    (HealthInterface.jinit_0 this)
     this))
+
+(defun HealthInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_isAlive_0) (defgeneric jm_isAlive_0 (this)))
@@ -74,4 +78,5 @@
   (error (JR.newException "AbstractMethodError" "addListener")))
 
 
+(JR.classPackage "HealthInterface" "org.allbinary.game.health")
 

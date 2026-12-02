@@ -25,10 +25,17 @@
 (defun AbDataInputStream.jnew_1 (_out)
   (declare (ignorable _out))
   (let ((this (make-instance 'AbDataInputStream)))
-  (let ()
-    (block jreturn
-        nil))
+    (AbDataInputStream.jinit_1 this _out)
     this))
 
+(defun AbDataInputStream.jinit_1 (this _out)
+  (declare (ignorable this _out))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "DataInputStream" 1 this _out) nil)))
+  this)
+(JR.inheritStatics "AbDataInputStream" "DataInputStream")
 
+
+(JR.classPackage "AbDataInputStream" "org.allbinary.logic.io")
 

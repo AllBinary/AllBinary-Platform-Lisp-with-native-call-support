@@ -23,7 +23,11 @@
 
 (defun HighScoresHelperBaseInterface.jnew_0 ()
   (let ((this (make-instance 'HighScoresHelperBaseInterface)))
+    (HighScoresHelperBaseInterface.jinit_0 this)
     this))
+
+(defun HighScoresHelperBaseInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_setSelectedHighScores_1) (defgeneric jm_setSelectedHighScores_1 (this p1)))
@@ -42,6 +46,8 @@
 (defmethod jm_getSelectedHighScores_0 ((this HighScoresHelperBaseInterface))
   (declare (ignorable this))
   (error (JR.newException "AbstractMethodError" "getSelectedHighScores")))
+(JR.inheritStatics "HighScoresHelperBaseInterface" "HighScoresResultsListener")
 
 
+(JR.classPackage "HighScoresHelperBaseInterface" "org.allbinary.game.score")
 

@@ -1,47 +1,43 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.unit
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2006 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer.unit
 
-local GameInputProcessor = require("org.allbinary.game.input.GameInputProcessor")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass UnitGameInputProcessor (GameInputProcessor)
+  ((f_unitLayer :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun UnitGameInputProcessor.jnew_1 (_unitLayer)
+  (declare (ignorable _unitLayer))
+  (let ((this (make-instance 'UnitGameInputProcessor)))
+    (UnitGameInputProcessor.jinit_1 this _unitLayer)
+    this))
 
-local UnitGameInputProcessor = {}
-UnitGameInputProcessor.__index = UnitGameInputProcessor
-UnitGameInputProcessor.className = "UnitGameInputProcessor"
-setmetatable(UnitGameInputProcessor, {__index = GameInputProcessor})
+(defun UnitGameInputProcessor.jinit_1 (this _unitLayer)
+  (declare (ignorable this _unitLayer))
+  (JR.superInit "GameInputProcessor" 0 this)
+    
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_unitLayer) _unitLayer)))
+  this)
+(JR.inheritStatics "UnitGameInputProcessor" "GameInputProcessor")
 
-function UnitGameInputProcessor:_init_fields()
-    self.unitLayer = nil
-end
 
-
-function UnitGameInputProcessor.new(unitLayer)
-    local self = setmetatable(GameInputProcessor.new(), UnitGameInputProcessor)
-    self:_init_fields()
-        self.unitLayer = unitLayer
-    return self
-end
-
-return UnitGameInputProcessor
+(JR.classPackage "UnitGameInputProcessor" "org.allbinary.game.layer.unit")
 

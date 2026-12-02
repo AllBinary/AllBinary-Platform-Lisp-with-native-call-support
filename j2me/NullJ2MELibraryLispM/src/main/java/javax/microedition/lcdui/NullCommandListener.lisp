@@ -17,7 +17,11 @@
 
 (defun NullCommandListener.jnew_0 ()
   (let ((this (make-instance 'NullCommandListener)))
+    (NullCommandListener.jinit_0 this)
     this))
+
+(defun NullCommandListener.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_commandAction_2) (defgeneric jm_commandAction_2 (this p1 p2)))
@@ -25,6 +29,8 @@
   (declare (ignorable this _c _d))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NullCommandListener" "CommandListener")
 
 
+(JR.classPackage "NullCommandListener" "javax.microedition.lcdui")
 

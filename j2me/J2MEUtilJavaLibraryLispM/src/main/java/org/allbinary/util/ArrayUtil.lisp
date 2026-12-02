@@ -17,8 +17,12 @@
 
 (defun ArrayUtil.jnew_0 ()
   (let ((this (make-instance 'ArrayUtil)))
-    (setf (slot-value this 'f_mathUtil) (MathUtil.jm_getInstance_0))
+    (ArrayUtil.jinit_0 this)
     this))
+
+(defun ArrayUtil.jinit_0 (this)
+    (setf (slot-value this 'f_mathUtil) (MathUtil.jm_getInstance_0))
+  this)
 
     
 (defun ArrayUtil.jm_getInstance_0 ()
@@ -52,7 +56,7 @@
   (let (_copy)
   (declare (ignorable _copy))
     (block jreturn
-        (setf _copy (JR.newArray 0 _newLength))
+        (setf _copy (JR.tagArray "B" (JR.newArray 0 _newLength)))
         (JR.arraycopy _original 0 _copy 0 (jm_min_2 (slot-value this 'f_mathUtil) (length _original) _newLength))
         (return-from jreturn _copy))))
 
@@ -63,7 +67,7 @@
   (let (_copy)
   (declare (ignorable _copy))
     (block jreturn
-        (setf _copy (JR.newArray 0 _newLength))
+        (setf _copy (JR.tagArray "S" (JR.newArray 0 _newLength)))
         (JR.arraycopy _original 0 _copy 0 (jm_min_2 (slot-value this 'f_mathUtil) (length _original) _newLength))
         (return-from jreturn _copy))))
 
@@ -74,7 +78,7 @@
   (let (_copy)
   (declare (ignorable _copy))
     (block jreturn
-        (setf _copy (JR.newArray 0 _newLength))
+        (setf _copy (JR.tagArray "I" (JR.newArray 0 _newLength)))
         (JR.arraycopy _original 0 _copy 0 (jm_min_2 (slot-value this 'f_mathUtil) (length _original) _newLength))
         (return-from jreturn _copy))))
 
@@ -85,7 +89,7 @@
   (let (_copy)
   (declare (ignorable _copy))
     (block jreturn
-        (setf _copy (JR.newArray 0 _newLength))
+        (setf _copy (JR.tagArray "J" (JR.newArray 0 _newLength)))
         (JR.arraycopy _original 0 _copy 0 (jm_min_2 (slot-value this 'f_mathUtil) (length _original) _newLength))
         (return-from jreturn _copy))))
 
@@ -96,7 +100,7 @@
   (let (_copy)
   (declare (ignorable _copy))
     (block jreturn
-        (setf _copy (JR.newArray 0 _newLength))
+        (setf _copy (JR.tagArray "C" (JR.newArray 0 _newLength)))
         (JR.arraycopy _original 0 _copy 0 (jm_min_2 (slot-value this 'f_mathUtil) (length _original) _newLength))
         (return-from jreturn _copy))))
 
@@ -107,7 +111,7 @@
   (let (_copy)
   (declare (ignorable _copy))
     (block jreturn
-        (setf _copy (JR.newArray 0.0f0 _newLength))
+        (setf _copy (JR.tagArray "F" (JR.newArray 0.0f0 _newLength)))
         (JR.arraycopy _original 0 _copy 0 (jm_min_2 (slot-value this 'f_mathUtil) (length _original) _newLength))
         (return-from jreturn _copy))))
 
@@ -118,7 +122,7 @@
   (let (_copy)
   (declare (ignorable _copy))
     (block jreturn
-        (setf _copy (JR.newArray 0.0d0 _newLength))
+        (setf _copy (JR.tagArray "D" (JR.newArray 0.0d0 _newLength)))
         (JR.arraycopy _original 0 _copy 0 (jm_min_2 (slot-value this 'f_mathUtil) (length _original) _newLength))
         (return-from jreturn _copy))))
 
@@ -129,7 +133,7 @@
   (let (_copy)
   (declare (ignorable _copy))
     (block jreturn
-        (setf _copy (JR.newArray nil _newLength))
+        (setf _copy (JR.tagArray "Z" (JR.newArray nil _newLength)))
         (JR.arraycopy _original 0 _copy 0 (jm_min_2 (slot-value this 'f_mathUtil) (length _original) _newLength))
         (return-from jreturn _copy))))
 
@@ -244,4 +248,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "ArrayUtil" "org.allbinary.util")
 

@@ -29,8 +29,12 @@
 
 (defun NullTickable.jnew_0 ()
   (let ((this (make-instance 'NullTickable)))
-    (setf (slot-value this 'f_NAME) "NulLTickable")
+    (NullTickable.jinit_0 this)
     this))
+
+(defun NullTickable.jinit_0 (this)
+    (setf (slot-value this 'f_NAME) "NulLTickable")
+  this)
 
     
 (defun NullTickable.jm_getInstance_0 ()
@@ -52,6 +56,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_NAME)))))
+(JR.inheritStatics "NullTickable" "TickableInterface")
 
 
+(JR.classPackage "NullTickable" "org.allbinary.game.tick")
 

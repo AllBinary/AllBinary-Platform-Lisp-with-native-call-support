@@ -39,10 +39,17 @@
     
 (defun UpOrientationInputToGameKeyEventAction.jnew_0 ()
   (let ((this (make-instance 'UpOrientationInputToGameKeyEventAction)))
-  (let ()
-    (block jreturn
-        nil))
+    (UpOrientationInputToGameKeyEventAction.jinit_0 this)
     this))
 
+(defun UpOrientationInputToGameKeyEventAction.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "GameKeyCompleteMotionGestureInputEvent" 3 this "Up Action" (slot-value (OrientationMotionGestureFactory.jm_getInstance_0) 'f_UP) (jm_getInputMapping_0 (jm_getPersistentInputMappingInstance_0 (PlatformInputMappingFactory.jm_getInstance_0)))) nil)))
+  this)
+(JR.inheritStatics "UpOrientationInputToGameKeyEventAction" "GameKeyCompleteMotionGestureInputEvent")
 
+
+(JR.classPackage "UpOrientationInputToGameKeyEventAction" "org.allbinary.input.motion.gyro.action")
 

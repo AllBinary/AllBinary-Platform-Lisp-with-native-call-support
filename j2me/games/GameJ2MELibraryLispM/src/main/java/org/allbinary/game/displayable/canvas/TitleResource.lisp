@@ -29,7 +29,12 @@
 
 (defun TitleResource.jnew_0 ()
   (let ((this (make-instance 'TitleResource)))
+    (TitleResource.jinit_0 this)
     this))
 
+(defun TitleResource.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "TitleResource" "org.allbinary.game.displayable.canvas")
 

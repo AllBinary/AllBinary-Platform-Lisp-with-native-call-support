@@ -24,13 +24,18 @@
     
 (defun NullCompleteMotionGestureReceiver.jnew_0 ()
   (let ((this (make-instance 'NullCompleteMotionGestureReceiver)))
+    (NullCompleteMotionGestureReceiver.jinit_0 this)
+    this))
+
+(defun NullCompleteMotionGestureReceiver.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
   (let (_commonStrings)
   (declare (ignorable _commonStrings))
     (block jreturn
         (setf _commonStrings (CommonStrings.jm_getInstance_0))
         (jm_putF_3 (slot-value this 'f_logUtil) "Null Gesture Reciever" this (slot-value _commonStrings 'f_CONSTRUCTOR))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_onMotionGestureCompleted_1) (defgeneric jm_onMotionGestureCompleted_1 (this p1)))
@@ -38,6 +43,8 @@
   (declare (ignorable this _list))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NullCompleteMotionGestureReceiver" "CompleteMotionGestureListenerInterface")
 
 
+(JR.classPackage "NullCompleteMotionGestureReceiver" "org.allbinary.input.motion.gesture.observer")
 

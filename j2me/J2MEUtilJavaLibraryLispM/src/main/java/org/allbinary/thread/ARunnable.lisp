@@ -23,7 +23,11 @@
 
 (defun ARunnable.jnew_0 ()
   (let ((this (make-instance 'ARunnable)))
+    (ARunnable.jinit_0 this)
     this))
+
+(defun ARunnable.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_run_0) (defgeneric jm_run_0 (this)))
@@ -31,6 +35,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "ARunnable" "Runnable")
 
 
+(JR.classPackage "ARunnable" "org.allbinary.thread")
 

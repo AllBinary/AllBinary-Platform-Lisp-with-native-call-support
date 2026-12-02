@@ -27,13 +27,19 @@
 (defun LineAnimation.jnew_1 (_basicColor)
   (declare (ignorable _basicColor))
   (let ((this (make-instance 'LineAnimation)))
+    (LineAnimation.jinit_1 this _basicColor)
+    this))
+
+(defun LineAnimation.jinit_1 (this _basicColor)
+  (declare (ignorable this _basicColor))
+  (JR.superInit "Animation" 0 this)
     (setf (slot-value this 'f_newLine) (JR.newArray 0 2 2))
     (setf (slot-value this 'f_tempLine) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_INT_ARRAY_ARRAY))
     (setf (slot-value this 'f_line) (JR.newArray 0 2 2))
   (let ()
     (block jreturn
         (jm_setBasicColorP_1 this _basicColor)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_2) (defgeneric jm_init_2 (this p1 p2)))
@@ -96,6 +102,10 @@
   (let ()
     (block jreturn
         (call-next-method this _basicColor))))
+(JR.inheritStatics "LineAnimation" "Animation")
+(JR.inheritStatics "LineAnimation" "ColorCompositeInterface")
+(JR.inheritStatics "LineAnimation" "PositionInterface")
 
 
+(JR.classPackage "LineAnimation" "org.allbinary.animation.vector")
 

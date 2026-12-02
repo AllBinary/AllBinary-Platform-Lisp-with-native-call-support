@@ -25,12 +25,17 @@
 (defun DemoGameMidletEvent.jnew_2 (_anyType _demoGameMidletState)
   (declare (ignorable _anyType _demoGameMidletState))
   (let ((this (make-instance 'DemoGameMidletEvent)))
-    
+    (DemoGameMidletEvent.jinit_2 this _anyType _demoGameMidletState)
+    this))
+
+(defun DemoGameMidletEvent.jinit_2 (this _anyType _demoGameMidletState)
+  (declare (ignorable this _anyType _demoGameMidletState))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "AllBinaryEventObject" 1 this _anyType)
+     nil)
         (setf (slot-value this 'f_demoGameMidletState) _demoGameMidletState)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_1) (defgeneric jm_init_1 (this p1)))
@@ -55,6 +60,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_demoGameMidletState)))))
+(JR.inheritStatics "DemoGameMidletEvent" "AllBinaryEventObject")
 
 
+(JR.classPackage "DemoGameMidletEvent" "org.allbinary.game.midlet")
 

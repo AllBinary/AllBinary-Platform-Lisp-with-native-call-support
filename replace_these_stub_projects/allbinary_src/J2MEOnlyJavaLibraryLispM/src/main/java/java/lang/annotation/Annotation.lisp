@@ -11,7 +11,11 @@
 
 (defun Annotation.jnew_0 ()
   (let ((this (make-instance 'Annotation)))
+    (Annotation.jinit_0 this)
     this))
+
+(defun Annotation.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_annotationType_0) (defgeneric jm_annotationType_0 (this)))
@@ -20,4 +24,5 @@
   (error (JR.newException "AbstractMethodError" "annotationType")))
 
 
+(JR.classPackage "Annotation" "java.lang.annotation")
 

@@ -25,12 +25,17 @@
 (defun RelativeLayerRelationship.jnew_3 (_layer _point _typesAllowedList)
   (declare (ignorable _layer _point _typesAllowedList))
   (let ((this (make-instance 'RelativeLayerRelationship)))
-    (setf (slot-value this 'f_layer) (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
+    (RelativeLayerRelationship.jinit_3 this _layer _point _typesAllowedList)
+    this))
+
+(defun RelativeLayerRelationship.jinit_3 (this _layer _point _typesAllowedList)
+  (declare (ignorable this _layer _point _typesAllowedList))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "RelativeRelationship" 2 this _point _typesAllowedList)
+    (setf (slot-value this 'f_layer) (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER)) nil)
         (setf (slot-value this 'f_layer) _layer)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getX_0) (defgeneric jm_getX_0 (this)))
@@ -55,6 +60,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (JR.i32 (+ (jm_getZP_0 (slot-value this 'f_layer)) (call-next-method this)))))))
+(JR.inheritStatics "RelativeLayerRelationship" "RelativeRelationship")
 
 
+(JR.classPackage "RelativeLayerRelationship" "org.allbinary.layer.relationship")
 

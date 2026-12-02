@@ -25,11 +25,17 @@
     
 (defun KeylessBasicArrayListCache.jnew_0 ()
   (let ((this (make-instance 'KeylessBasicArrayListCache)))
+    (KeylessBasicArrayListCache.jinit_0 this)
+    this))
+
+(defun KeylessBasicArrayListCache.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "IndexedBasicArrayListCache" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_basicArrayListUtil) (BasicArrayListUtil.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_get_0) (defgeneric jm_get_0 (this)))
@@ -44,9 +50,9 @@
                 (jm_addDefault_0 this)))
             (setf _list (jm_getAt_1 this (prog1 (slot-value this 'f_index) (setf (slot-value this 'f_index) (JR.i32 (+ (slot-value this 'f_index) 1))))))
             (return-from jreturn _list))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_GET) _e)
-            (return-from jreturn (jm_getImmutableInstance_0 (slot-value this 'f_basicArrayListUtil))))))))
+            (return-from jreturn (jm_getImmutableInstance_0 (slot-value this 'f_basicArrayListUtil)))))))))
 
     
 (unless (fboundp 'jm_clear_0) (defgeneric jm_clear_0 (this)))
@@ -86,6 +92,8 @@
             (jm_appendint_1 _stringBuffer (jm_size_0 _basicArrayList)))
                 (setf _index (JR.i32 (- _index 1))))))
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
+(JR.inheritStatics "KeylessBasicArrayListCache" "IndexedBasicArrayListCache")
 
 
+(JR.classPackage "KeylessBasicArrayListCache" "org.allbinary.logic.util.cache")
 

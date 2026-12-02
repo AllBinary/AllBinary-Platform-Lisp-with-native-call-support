@@ -34,6 +34,11 @@
 (defun InputProbability.jnew_4 (_likelyhoodIntegerArray _repeatLikelyhoodIntegerArray _max _timeDelayHelper)
   (declare (ignorable _likelyhoodIntegerArray _repeatLikelyhoodIntegerArray _max _timeDelayHelper))
   (let ((this (make-instance 'InputProbability)))
+    (InputProbability.jinit_4 this _likelyhoodIntegerArray _repeatLikelyhoodIntegerArray _max _timeDelayHelper)
+    this))
+
+(defun InputProbability.jinit_4 (this _likelyhoodIntegerArray _repeatLikelyhoodIntegerArray _max _timeDelayHelper)
+  (declare (ignorable this _likelyhoodIntegerArray _repeatLikelyhoodIntegerArray _max _timeDelayHelper))
     
     
     
@@ -44,7 +49,7 @@
         (setf (slot-value this 'f_repeatLikelyhoodIntegerArray) _repeatLikelyhoodIntegerArray)
         (setf (slot-value this 'f_max) _max)
         (setf (slot-value this 'f_timeDelayHelper) _timeDelayHelper)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getLikelyhoodIntegerArray_0) (defgeneric jm_getLikelyhoodIntegerArray_0 (this)))
@@ -90,4 +95,5 @@
         (return-from jreturn _hashtable))))
 
 
+(JR.classPackage "InputProbability" "org.allbinary.game.ag.ai")
 

@@ -30,9 +30,14 @@
     
 (defun WebappClassLoaderInfo.jnew_0 ()
   (let ((this (make-instance 'WebappClassLoaderInfo)))
+    (WebappClassLoaderInfo.jinit_0 this)
+    this))
+
+(defun WebappClassLoaderInfo.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun WebappClassLoaderInfo.jm_setLoader_1 (_classLoader)
@@ -48,4 +53,5 @@
         (return-from jreturn (WebappClassLoaderInfo.jstatic_classLoader)))))
 
 
+(JR.classPackage "WebappClassLoaderInfo" "org.allbinary.logic.system.loader")
 

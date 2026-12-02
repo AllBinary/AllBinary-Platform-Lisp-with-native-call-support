@@ -25,10 +25,15 @@
 (defun Special4GameInputInterfaceProcessor.jnew_1 (_collidableDestroyableDamageableLayer)
   (declare (ignorable _collidableDestroyableDamageableLayer))
   (let ((this (make-instance 'Special4GameInputInterfaceProcessor)))
+    (Special4GameInputInterfaceProcessor.jinit_1 this _collidableDestroyableDamageableLayer)
+    this))
+
+(defun Special4GameInputInterfaceProcessor.jinit_1 (this _collidableDestroyableDamageableLayer)
+  (declare (ignorable this _collidableDestroyableDamageableLayer))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "SpecialGameInputInterfaceProcessor" 1 this _collidableDestroyableDamageableLayer) nil)))
+  this)
 
     
 (unless (fboundp 'jm_processEvent_2) (defgeneric jm_processEvent_2 (this p1 p2)))
@@ -37,6 +42,8 @@
   (let ()
     (block jreturn
         (jm_special4_2 (slot-value this 'f_specialGameInputInterface) _allbinaryLayerManager _gameKeyEvent))))
+(JR.inheritStatics "Special4GameInputInterfaceProcessor" "SpecialGameInputInterfaceProcessor")
 
 
+(JR.classPackage "Special4GameInputInterfaceProcessor" "org.allbinary.game.layer.special")
 

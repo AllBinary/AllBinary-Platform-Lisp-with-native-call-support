@@ -19,11 +19,16 @@
     
 (defun PlacedLayerFactory.jnew_0 ()
   (let ((this (make-instance 'PlacedLayerFactory)))
+    (PlacedLayerFactory.jinit_0 this)
+    this))
+
+(defun PlacedLayerFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
     (setf (slot-value this 'f_basicArrayListUtil) (BasicArrayListUtil.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_clear_0) (defgeneric jm_clear_0 (this)))
@@ -64,4 +69,5 @@
         (jm_add_1 (slot-value this 'f_list) _layerInterfaceFactoryInterface))))
 
 
+(JR.classPackage "PlacedLayerFactory" "org.allbinary.game.layer.drop")
 

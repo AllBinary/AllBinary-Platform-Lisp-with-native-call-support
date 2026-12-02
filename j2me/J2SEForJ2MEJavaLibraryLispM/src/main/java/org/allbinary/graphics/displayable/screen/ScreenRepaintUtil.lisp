@@ -23,7 +23,11 @@
 
 (defun ScreenRepaintUtil.jnew_0 ()
   (let ((this (make-instance 'ScreenRepaintUtil)))
+    (ScreenRepaintUtil.jinit_0 this)
     this))
+
+(defun ScreenRepaintUtil.jinit_0 (this)
+  this)
 
     
 (defun ScreenRepaintUtil.jm_repaint_1 (_displayable)
@@ -32,4 +36,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "ScreenRepaintUtil" "org.allbinary.graphics.displayable.screen")
 

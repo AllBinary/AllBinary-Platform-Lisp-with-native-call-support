@@ -28,6 +28,11 @@
 (defun Line.jnew_2 (_p1 _p2)
   (declare (ignorable _p1 _p2))
   (let ((this (make-instance 'Line)))
+    (Line.jinit_2 this _p1 _p2)
+    this))
+
+(defun Line.jinit_2 (this _p1 _p2)
+  (declare (ignorable this _p1 _p2))
     
     
     
@@ -38,7 +43,7 @@
         (setf (slot-value this 'f_p2) (slot-value this 'f_p1))
         (jm_setP1_1 this _p1)
         (jm_setP2_1 this _p2)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getGradient_0) (defgeneric jm_getGradient_0 (this)))
@@ -54,8 +59,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (setf (slot-value this 'f_deltaX) (- (coerce (jm_getX_0 (jm_getP1_0 this)) 'double-float) (jm_getX_0 (jm_getP2_0 this))))
-        (setf (slot-value this 'f_deltaY) (- (coerce (jm_getY_0 (jm_getP1_0 this)) 'double-float) (jm_getY_0 (jm_getP2_0 this)))))))
+        (setf (slot-value this 'f_deltaX) (- (coerce (jm_getX_0 (jm_getP1_0 this)) 'double-float) (coerce (jm_getX_0 (jm_getP2_0 this)) 'double-float)))
+        (setf (slot-value this 'f_deltaY) (- (coerce (jm_getY_0 (jm_getP1_0 this)) 'double-float) (coerce (jm_getY_0 (jm_getP2_0 this)) 'double-float))))))
 
     
 (unless (fboundp 'jm_getDeltaX_0) (defgeneric jm_getDeltaX_0 (this)))
@@ -108,4 +113,5 @@
         (jm_update_0 this))))
 
 
+(JR.classPackage "Line" "org.allbinary.graphics")
 

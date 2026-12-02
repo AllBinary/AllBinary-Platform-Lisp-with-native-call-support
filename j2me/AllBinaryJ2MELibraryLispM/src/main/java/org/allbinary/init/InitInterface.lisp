@@ -23,7 +23,11 @@
 
 (defun InitInterface.jnew_0 ()
   (let ((this (make-instance 'InitInterface)))
+    (InitInterface.jinit_0 this)
     this))
+
+(defun InitInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "init")))
 
 
+(JR.classPackage "InitInterface" "org.allbinary.init")
 

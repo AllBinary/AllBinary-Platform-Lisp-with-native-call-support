@@ -40,6 +40,11 @@
 (defun GPoint.jnew_3 (_x _y _z)
   (declare (ignorable _x _y _z))
   (let ((this (make-instance 'GPoint)))
+    (GPoint.jinit_3 this _x _y _z)
+    this))
+
+(defun GPoint.jinit_3 (this _x _y _z)
+  (declare (ignorable this _x _y _z))
     
     
     
@@ -48,7 +53,7 @@
         (setf (slot-value this 'f_x) _x)
         (setf (slot-value this 'f_y) _y)
         (setf (slot-value this 'f_z) _z)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getX_0) (defgeneric jm_getX_0 (this)))
@@ -126,4 +131,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "GPoint" "org.allbinary.graphics")
 

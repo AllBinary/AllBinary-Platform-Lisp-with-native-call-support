@@ -26,16 +26,21 @@
 (defun UpDownVectorAI.jnew_2 (_ownerLayerInterface _gameInput)
   (declare (ignorable _ownerLayerInterface _gameInput))
   (let ((this (make-instance 'UpDownVectorAI)))
-    
-    (setf (slot-value this 'f_index) 0)
+    (UpDownVectorAI.jinit_2 this _ownerLayerInterface _gameInput)
+    this))
+
+(defun UpDownVectorAI.jinit_2 (this _ownerLayerInterface _gameInput)
+  (declare (ignorable this _ownerLayerInterface _gameInput))
   (let (_velocityInterfaceCompositeInterface)
   (declare (ignorable _velocityInterfaceCompositeInterface))
     (block jreturn
-        nil
+        (progn (JR.superInit "BasicAI" 2 this _ownerLayerInterface _gameInput)
+    
+    (setf (slot-value this 'f_index) 0) nil)
         (setf _velocityInterfaceCompositeInterface (jm_getOwnerLayerInterface_0 this))
         (setf (slot-value this 'f_velocityInterface) (jm_getVelocityProperties_0 _velocityInterfaceCompositeInterface))
         (jm_setint_1 (jm_getVelocityYBasicDecimalP_0 (slot-value this 'f_velocityInterface)) 0)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
@@ -60,6 +65,8 @@
             (progn
             (setf (slot-value this 'f_index) 0)
             (jm_processAI_1 this _allBinaryLayerManager)))))))
+(JR.inheritStatics "UpDownVectorAI" "BasicAI")
 
 
+(JR.classPackage "UpDownVectorAI" "org.allbinary.game.ag.ai")
 

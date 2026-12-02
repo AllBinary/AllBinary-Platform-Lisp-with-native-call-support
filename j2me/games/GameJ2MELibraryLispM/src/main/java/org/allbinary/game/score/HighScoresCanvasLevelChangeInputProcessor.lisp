@@ -29,15 +29,20 @@
 (defun HighScoresCanvasLevelChangeInputProcessor.jnew_1 (_highScoresCanvas)
   (declare (ignorable _highScoresCanvas))
   (let ((this (make-instance 'HighScoresCanvasLevelChangeInputProcessor)))
+    (HighScoresCanvasLevelChangeInputProcessor.jinit_1 this _highScoresCanvas)
+    this))
+
+(defun HighScoresCanvasLevelChangeInputProcessor.jinit_1 (this _highScoresCanvas)
+  (declare (ignorable this _highScoresCanvas))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "HighScoresCanvasInputProcessor" 1 this _highScoresCanvas)
     (setf (slot-value this 'f_displayInfoSingleton) (DisplayInfoSingleton.jm_getInstance_0))
     (setf (slot-value this 'f_INSTRUCTIONS) "(Right = Next Track, Left = Previous Track)")
     (setf (slot-value this 'f_myFontProcessor) (UpdateMyFontProcessor.jnew_1 this))
     (setf (slot-value this 'f_anchor) (Anchor.jstatic_TOP_LEFT))
-    (setf (slot-value this 'f_fontHeight) 0)
-  (let ()
-    (block jreturn
-        nil))
-    this))
+    (setf (slot-value this 'f_fontHeight) 0) nil)))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -102,6 +107,9 @@
         (setf _width (jm_getLastWidth_0 (slot-value this 'f_displayInfoSingleton)))
         (setf _topScoresWidth (ash (jm_stringWidth_1 (jm_getFont_0 _graphics) (slot-value this 'f_INSTRUCTIONS)) (- (logand 1 31))))
         (jm_drawString_4 _graphics (slot-value this 'f_INSTRUCTIONS) (JR.i32 (- (ash _width (- (logand 1 31))) _topScoresWidth)) (JR.i32 (* (slot-value this 'f_fontHeight) 2)) (slot-value this 'f_anchor)))))
+(JR.inheritStatics "HighScoresCanvasLevelChangeInputProcessor" "HighScoresCanvasInputProcessor")
+(JR.inheritStatics "HighScoresCanvasLevelChangeInputProcessor" "UpdateMyFontInterface")
 
 
+(JR.classPackage "HighScoresCanvasLevelChangeInputProcessor" "org.allbinary.game.score")
 

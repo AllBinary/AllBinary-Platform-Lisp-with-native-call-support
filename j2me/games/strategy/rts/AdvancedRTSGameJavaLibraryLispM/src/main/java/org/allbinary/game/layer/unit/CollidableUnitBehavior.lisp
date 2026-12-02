@@ -1,207 +1,190 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.unit
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2006 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer.unit
 
--- local Canvas = require("javax.microedition.lcdui.Canvas")
-local SteeringVisitor = require("org.allbinary.game.layer.SteeringVisitor")
-local AdvancedRTSGameLayer = require("org.allbinary.game.layer.AdvancedRTSGameLayer")
-local CollidableCompositeLayer = require("org.allbinary.game.layer.CollidableCompositeLayer")
-local CollidableRTSBehavior = require("org.allbinary.game.layer.CollidableRTSBehavior")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local GameKeyEventFactory = require("org.allbinary.game.input.event.GameKeyEventFactory")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local TiledLayerUtil = require("org.allbinary.game.layer.TiledLayerUtil")
-local LayerPartialCellPositionsUtil = require("org.allbinary.game.layer.geographic.map.LayerPartialCellPositionsUtil")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local BooleanFactory = require("org.allbinary.logic.java.bool.BooleanFactory")
-local AngleInfo = require("org.allbinary.math.AngleInfo")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCompositeInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface")
-local DropCellPositionHistory = require("org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(defclass CollidableUnitBehavior (CollidableRTSBehavior)
+  ((f_layerPartialCellPositionsUtil :initform nil)
+   (f_simpleSteeringVisitor :initform nil)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass CollidableUnitBehavior_SimpleSteeringVisitor (SteeringVisitor)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun CollidableUnitBehavior_SimpleSteeringVisitor.jnew_0 ()
+  (let ((this (make-instance 'CollidableUnitBehavior_SimpleSteeringVisitor)))
+    (CollidableUnitBehavior_SimpleSteeringVisitor.jinit_0 this)
+    this))
 
-local CollidableUnitBehavior = {}
-CollidableUnitBehavior.__index = CollidableUnitBehavior
-CollidableUnitBehavior.className = "CollidableUnitBehavior"
-setmetatable(CollidableUnitBehavior, {__index = CollidableRTSBehavior})
-local SimpleSteeringVisitor = {}
-    SimpleSteeringVisitor.__index = SimpleSteeringVisitor
-    SimpleSteeringVisitor.className = "SimpleSteeringVisitor"
-    setmetatable(SimpleSteeringVisitor, {__index = SteeringVisitor})
-    CollidableUnitBehavior.SimpleSteeringVisitor = SimpleSteeringVisitor
+(defun CollidableUnitBehavior_SimpleSteeringVisitor.jinit_0 (this)
+  (JR.superInit "SteeringVisitor" 0 this)
+  this)
 
-    function SimpleSteeringVisitor.new()
-        local self = setmetatable(SteeringVisitor.new(), SimpleSteeringVisitor)
-        return self
-    end
+        
+(unless (fboundp 'jm_visit_1) (defgeneric jm_visit_1 (this p1)))
+(defmethod jm_visit_1 ((this CollidableUnitBehavior_SimpleSteeringVisitor) _anyType)
+  (declare (ignorable this _anyType))
+  (let (_logUtil _ownerLayer _allbinaryLayer _clear _commonStrings)
+  (declare (ignorable _logUtil _ownerLayer _allbinaryLayer _clear _commonStrings))
+    (block jreturn
+            (setf _logUtil (LogUtil.jm_getInstance_0))
+            (handler-case (progn
+                (setf _ownerLayer _anyType)
+                (if (> (jm_size_0 (jm_getList_0 this)) 0)
+                    (progn
+                    (setf _allbinaryLayer (jm_get_1 (jm_getList_0 this) 0))
+                    (setf _clear (jm_steer_2 this _ownerLayer _allbinaryLayer))
+                    (if _clear
+                        (progn
+                        (jm_clear_0 (jm_getList_0 this))
+                        (return-from jreturn (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_OBJECT))))
+                    (return-from jreturn (slot-value (BooleanFactory.jm_getInstance_0) 'f_TRUE))))
+                (return-from jreturn (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_OBJECT)))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (setf _commonStrings (CommonStrings.jm_getInstance_0))
+                (jm_put_4 _logUtil (slot-value _commonStrings 'f_EXCEPTION) this "visit" _e)
+                (return-from jreturn (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_OBJECT))))))))
+(JR.inheritStatics "CollidableUnitBehavior_SimpleSteeringVisitor" "SteeringVisitor")
+
+
     
+(defun CollidableUnitBehavior.jnew_1 (_collidable)
+  (declare (ignorable _collidable))
+  (let ((this (make-instance 'CollidableUnitBehavior)))
+    (CollidableUnitBehavior.jinit_1 this _collidable)
+    this))
 
-    function CollidableUnitBehavior:visit(anyType)
-            local logUtil = LogUtil.getInstance()
-            local try_ok, try_error = pcall(function()
-                local ownerLayer = anyType
-                if self:getList():size() > 0 then
-                    local allbinaryLayer = self:getList():get(0)
-                    local clear = self:steer(ownerLayer, allbinaryLayer)
-                    if clear then
-                        self:getList():clear()
-                        return NullUtil.getInstance().NULL_OBJECT
-                    end
-                    return BooleanFactory.getInstance().TRUE
-                end
-                return NullUtil.getInstance().NULL_OBJECT
-            end)
-            if not try_ok then
-                local e = try_error
-                local commonStrings = CommonStrings.getInstance()
-                logUtil:put(commonStrings.EXCEPTION, self, "visit", e)
-                return NullUtil.getInstance().NULL_OBJECT
-            end
-    end
+(defun CollidableUnitBehavior.jinit_1 (this _collidable)
+  (declare (ignorable this _collidable))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "CollidableRTSBehavior" 1 this _collidable)
+    (setf (slot-value this 'f_layerPartialCellPositionsUtil) (LayerPartialCellPositionsUtil.jm_getInstance_0))
+    (setf (slot-value this 'f_simpleSteeringVisitor) (CollidableUnitBehavior_SimpleSteeringVisitor.jnew_0)) nil)))
+  this)
+
+    
+(unless (fboundp 'jm_collideNone_2) (defgeneric jm_collideNone_2 (this p1 p2)))
+(defmethod jm_collideNone_2 ((this CollidableUnitBehavior) _ownerLayer _collidableInterfaceCompositeInterface)
+  (declare (ignorable this _ownerLayer _collidableInterfaceCompositeInterface))
+  (let (_rtsLayer)
+  (declare (ignorable _rtsLayer))
+    (block jreturn
+        (jm_chase_2 this _ownerLayer _collidableInterfaceCompositeInterface)
+        (setf _rtsLayer _collidableInterfaceCompositeInterface)
+        (if (= (jm_getType_0 _rtsLayer) (UnitLayer.jm_getStaticType_0))
+            (progn
+            (jm_collideUnit_2 this _ownerLayer _rtsLayer))))))
+
+    
+(unless (fboundp 'jm_steer_2) (defgeneric jm_steer_2 (this p1 p2)))
+(defmethod jm_steer_2 ((this CollidableUnitBehavior) _ownerLayer _collidableInterfaceCompositeInterface)
+  (declare (ignorable this _ownerLayer _collidableInterfaceCompositeInterface))
+  (let (_ownerUnitLayer _unitLayer _angleInfo2 _angleInfo _angle)
+  (declare (ignorable _ownerUnitLayer _unitLayer _angleInfo2 _angleInfo _angle))
+    (block jreturn
+        (setf _ownerUnitLayer _ownerLayer)
+        (setf _unitLayer _collidableInterfaceCompositeInterface)
+        (setf _angleInfo2 (jm_getAngleInfoP_0 (jm_getRotationAnimationInterface_0 _unitLayer)))
+        (setf _angleInfo (jm_getAngleInfoP_0 (jm_getRotationAnimationInterface_0 _ownerUnitLayer)))
+        (setf _angle (JR.i32 (- (jm_getAngle_0 _angleInfo) (jm_getAngle_0 _angleInfo2))))
+        (if (or (< _angle 90) (> _angle 270))
+            (progn
+            (return-from jreturn t))
+            (if (or (>= _angle 90) (<= _angle 270))
+            (progn
+            (jm_add_1 (jm_getGameKeyEventList_0 _ownerUnitLayer) (jm_getInstanceForKey_2 (GameKeyEventFactory.jm_getInstance_0) _ownerUnitLayer (Canvas.jstatic_RIGHT)))
+            (return-from jreturn nil))))
+        (JR.throw (JR.newException "Exception" "Error")))))
+
+    
+(unless (fboundp 'jm_chase_2) (defgeneric jm_chase_2 (this p1 p2)))
+(defmethod jm_chase_2 ((this CollidableUnitBehavior) _ownerLayer _collidableInterfaceCompositeInterface)
+  (declare (ignorable this _ownerLayer _collidableInterfaceCompositeInterface))
+  (let (_rtsLayer _ownerUnitLayer _list)
+  (declare (ignorable _rtsLayer _ownerUnitLayer _list))
+    (block jreturn
+        (setf _rtsLayer _collidableInterfaceCompositeInterface)
+        (if (= (jm_getType_0 _rtsLayer) (UnitLayer.jm_getStaticType_0))
+            (progn
+            (if (not (jm_contains_1 (jm_getList_0 (slot-value this 'f_simpleSteeringVisitor)) _collidableInterfaceCompositeInterface))
+                (progn
+                (jm_add_1 (jm_getList_0 (slot-value this 'f_simpleSteeringVisitor)) _collidableInterfaceCompositeInterface)))
+            (setf _ownerUnitLayer _ownerLayer)
+            (setf _list (jm_getSteeringVisitorList_0 (jm_getUnitWaypointBehavior_0 _ownerUnitLayer)))
+            (if (not (jm_contains_1 _list (slot-value this 'f_simpleSteeringVisitor)))
+                (progn
+                (jm_add_1 _list (slot-value this 'f_simpleSteeringVisitor)))))))))
+
+    
+(unless (fboundp 'jm_collideUnit_2) (defgeneric jm_collideUnit_2 (this p1 p2)))
+(defmethod jm_collideUnit_2 ((this CollidableUnitBehavior) _ownerLayer _unitLayer)
+  (declare (ignorable this _ownerLayer _unitLayer))
+  (let (_ownerUnitLayer _partialPositionList _geographicMapCompositeInterface _geographicMapInterface _basicGeographicMap _dropCellPositionHistory _tiledLayerUtil _tiledLayer _diff _x _y)
+  (declare (ignorable _ownerUnitLayer _partialPositionList _geographicMapCompositeInterface _geographicMapInterface _basicGeographicMap _dropCellPositionHistory _tiledLayerUtil _tiledLayer _diff _x _y))
+    (block jreturn
+        (setf _ownerUnitLayer _ownerLayer)
+        (setf _partialPositionList (UnitLayer.jm_getPartialpositionlist_0))
+        (setf _geographicMapCompositeInterface (slot-value _ownerUnitLayer 'f_allBinaryGameLayerManagerP))
+        (setf _geographicMapInterface (aref (jm_getGeographicMapInterface_0 _geographicMapCompositeInterface) 0))
+        (setf _basicGeographicMap _geographicMapInterface)
+        (setf _dropCellPositionHistory (DropCellPositionHistory.jm_getInstance_0))
+        (setf _tiledLayerUtil (TiledLayerUtil.jm_getInstance_0))
+        (setf _tiledLayer (jm_getAllBinaryTiledLayer_0 _basicGeographicMap))
+        (if (and (< (jm_getXP_0 _ownerLayer) (jm_getXP_0 _unitLayer)) (> (jm_getX2_0 _ownerLayer) (jm_getXP_0 _unitLayer)))
+            (progn
+            (setf _diff (JR.i32 (+ (jm_getWidth_0 _ownerLayer) 1)))
+            (jm_getAllDXY_5 (slot-value this 'f_layerPartialCellPositionsUtil) _basicGeographicMap _ownerLayer (JR.i32 (- _diff)) 0 _partialPositionList)
+            (if (not (jm_anyCellPositionWithDrop_1 _dropCellPositionHistory _partialPositionList))
+                (progn
+                (setf _x (JR.i32 (- (jm_getXP_0 _unitLayer) _diff)))
+                (setf _y (jm_getYP_0 _ownerLayer))
+                (setf _x (jm_keepOnMapX_3 _tiledLayerUtil _tiledLayer _x (jm_getWidth_0 _ownerLayer)))
+                (setf _y (jm_keepOnMapY_3 _tiledLayerUtil _tiledLayer _y (jm_getHeight_0 _ownerLayer)))
+                (jm_setPosition_3 _ownerLayer _x _y (jm_getZP_0 _ownerLayer))))
+            (jm_getAllDXY_5 (slot-value this 'f_layerPartialCellPositionsUtil) _basicGeographicMap _unitLayer _diff 0 _partialPositionList)
+            (if (not (jm_anyCellPositionWithDrop_1 _dropCellPositionHistory _partialPositionList))
+                (progn
+                (setf _x (JR.i32 (+ (jm_getXP_0 _unitLayer) _diff)))
+                (setf _y (jm_getYP_0 _unitLayer))
+                (setf _x (jm_keepOnMapX_3 _tiledLayerUtil _tiledLayer _x (jm_getWidth_0 _unitLayer)))
+                (setf _y (jm_keepOnMapY_3 _tiledLayerUtil _tiledLayer _y (jm_getHeight_0 _unitLayer)))
+                (jm_setPosition_3 _unitLayer _x _y (jm_getZP_0 _unitLayer))))))
+        (if (and (< (jm_getYP_0 _ownerLayer) (jm_getYP_0 _unitLayer)) (> (jm_getY2_0 _ownerLayer) (jm_getYP_0 _unitLayer)))
+            (progn
+            (setf _diff (JR.i32 (+ (jm_getHeight_0 _ownerLayer) 1)))
+            (jm_getAllDXY_5 (slot-value this 'f_layerPartialCellPositionsUtil) _basicGeographicMap _ownerLayer 0 (JR.i32 (- _diff)) _partialPositionList)
+            (if (not (jm_anyCellPositionWithDrop_1 _dropCellPositionHistory _partialPositionList))
+                (progn
+                (setf _x (jm_getXP_0 _ownerLayer))
+                (setf _y (JR.i32 (- (jm_getYP_0 _unitLayer) _diff)))
+                (setf _x (jm_keepOnMapX_3 _tiledLayerUtil _tiledLayer _x (jm_getWidth_0 _ownerLayer)))
+                (setf _y (jm_keepOnMapY_3 _tiledLayerUtil _tiledLayer _y (jm_getHeight_0 _ownerLayer)))
+                (jm_setPosition_3 _ownerLayer _x _y (jm_getZP_0 _ownerLayer))))
+            (jm_getAllDXY_5 (slot-value this 'f_layerPartialCellPositionsUtil) _basicGeographicMap _unitLayer 0 _diff _partialPositionList)
+            (if (not (jm_anyCellPositionWithDrop_1 _dropCellPositionHistory _partialPositionList))
+                (progn
+                (setf _x (jm_getXP_0 _unitLayer))
+                (setf _y (JR.i32 (+ (jm_getYP_0 _unitLayer) _diff)))
+                (setf _x (jm_keepOnMapX_3 _tiledLayerUtil _tiledLayer _x (jm_getWidth_0 _unitLayer)))
+                (setf _y (jm_keepOnMapY_3 _tiledLayerUtil _tiledLayer _y (jm_getHeight_0 _unitLayer)))
+                (jm_setPosition_3 _unitLayer _x _y (jm_getZP_0 _unitLayer)))))))))
+(JR.inheritStatics "CollidableUnitBehavior" "CollidableRTSBehavior")
 
 
-function CollidableUnitBehavior:_init_fields()
-    self.layerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance()
-    self.simpleSteeringVisitor = SimpleSteeringVisitor.new()
-end
-
-
-function CollidableUnitBehavior.new(collidable)
-    local self = setmetatable(CollidableRTSBehavior.new(collidable), CollidableUnitBehavior)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
--- throws Exception
-function CollidableUnitBehavior:collideNone(ownerLayer, collidableInterfaceCompositeInterface)
-        self:chase(ownerLayer, collidableInterfaceCompositeInterface)
-        local rtsLayer = collidableInterfaceCompositeInterface
-        if rtsLayer:getType() == UnitLayer.getStaticType() then
-            self:collideUnit(ownerLayer, rtsLayer)
-        end
-end
-
-
--- throws Exception
-function CollidableUnitBehavior:steer(ownerLayer, collidableInterfaceCompositeInterface)
-        local ownerUnitLayer = ownerLayer
-        local unitLayer = collidableInterfaceCompositeInterface
-        local angleInfo2 = unitLayer:getRotationAnimationInterface():getAngleInfoP()
-        local angleInfo = ownerUnitLayer:getRotationAnimationInterface():getAngleInfoP()
-        local angle = angleInfo:getAngle() - angleInfo2:getAngle()
-        if angle < 90 or angle > 270 then
-            return true
-        elseif angle >= 90 or angle <= 270 then
-            ownerUnitLayer:getGameKeyEventList():add(GameKeyEventFactory.getInstance():getInstanceForKey(ownerUnitLayer, Canvas.RIGHT))
-            return false
-        end
-        error(java_exception("Exception", "Error"), 0)
-end
-
-
--- throws Exception
-function CollidableUnitBehavior:chase(ownerLayer, collidableInterfaceCompositeInterface)
-        local rtsLayer = collidableInterfaceCompositeInterface
-        if rtsLayer:getType() == UnitLayer.getStaticType() then
-            if not self.simpleSteeringVisitor:getList():contains(collidableInterfaceCompositeInterface) then
-                self.simpleSteeringVisitor:getList():add(collidableInterfaceCompositeInterface)
-            end
-            local ownerUnitLayer = ownerLayer
-            local list = ownerUnitLayer:getUnitWaypointBehavior():getSteeringVisitorList()
-            if not list:contains(self.simpleSteeringVisitor) then
-                list:add(self.simpleSteeringVisitor)
-            end
-        end
-end
-
-
--- throws Exception
-function CollidableUnitBehavior:collideUnit(ownerLayer, unitLayer)
-        local ownerUnitLayer = ownerLayer
-        local partialPositionList = UnitLayer.getPartialpositionlist()
-        local geographicMapCompositeInterface = ownerUnitLayer.allBinaryGameLayerManagerP
-        local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-        local basicGeographicMap = geographicMapInterface
-        local dropCellPositionHistory = DropCellPositionHistory.getInstance()
-        local tiledLayerUtil = TiledLayerUtil.getInstance()
-        local tiledLayer = basicGeographicMap:getAllBinaryTiledLayer()
-        if ownerLayer:getXP() < unitLayer:getXP() and ownerLayer:getX2() > unitLayer:getXP() then
-            local diff = ownerLayer:getWidth() + 1
-            self.layerPartialCellPositionsUtil:getAllDXY(basicGeographicMap, ownerLayer, -diff, 0, partialPositionList)
-            if not dropCellPositionHistory:anyCellPositionWithDrop(partialPositionList) then
-                local x = unitLayer:getXP() - diff
-                local y = ownerLayer:getYP()
-                x = tiledLayerUtil:keepOnMapX(tiledLayer, x, ownerLayer:getWidth())
-                y = tiledLayerUtil:keepOnMapY(tiledLayer, y, ownerLayer:getHeight())
-                ownerLayer:setPosition(x, y, ownerLayer:getZP())
-            end
-            self.layerPartialCellPositionsUtil:getAllDXY(basicGeographicMap, unitLayer, diff, 0, partialPositionList)
-            if not dropCellPositionHistory:anyCellPositionWithDrop(partialPositionList) then
-                local x = unitLayer:getXP() + diff
-                local y = unitLayer:getYP()
-                x = tiledLayerUtil:keepOnMapX(tiledLayer, x, unitLayer:getWidth())
-                y = tiledLayerUtil:keepOnMapY(tiledLayer, y, unitLayer:getHeight())
-                unitLayer:setPosition(x, y, unitLayer:getZP())
-            end
-        end
-        if ownerLayer:getYP() < unitLayer:getYP() and ownerLayer:getY2() > unitLayer:getYP() then
-            local diff = ownerLayer:getHeight() + 1
-            self.layerPartialCellPositionsUtil:getAllDXY(basicGeographicMap, ownerLayer, 0, -diff, partialPositionList)
-            if not dropCellPositionHistory:anyCellPositionWithDrop(partialPositionList) then
-                local x = ownerLayer:getXP()
-                local y = unitLayer:getYP() - diff
-                x = tiledLayerUtil:keepOnMapX(tiledLayer, x, ownerLayer:getWidth())
-                y = tiledLayerUtil:keepOnMapY(tiledLayer, y, ownerLayer:getHeight())
-                ownerLayer:setPosition(x, y, ownerLayer:getZP())
-            end
-            self.layerPartialCellPositionsUtil:getAllDXY(basicGeographicMap, unitLayer, 0, diff, partialPositionList)
-            if not dropCellPositionHistory:anyCellPositionWithDrop(partialPositionList) then
-                local x = unitLayer:getXP()
-                local y = unitLayer:getYP() + diff
-                x = tiledLayerUtil:keepOnMapX(tiledLayer, x, unitLayer:getWidth())
-                y = tiledLayerUtil:keepOnMapY(tiledLayer, y, unitLayer:getHeight())
-                unitLayer:setPosition(x, y, unitLayer:getZP())
-            end
-        end
-end
-
-return CollidableUnitBehavior
+(JR.classPackage "CollidableUnitBehavior" "org.allbinary.game.layer.unit")
 

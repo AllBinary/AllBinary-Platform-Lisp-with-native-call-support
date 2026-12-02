@@ -36,10 +36,15 @@
     
 (defun NoScoreable.jnew_0 ()
   (let ((this (make-instance 'NoScoreable)))
+    (NoScoreable.jinit_0 this)
+    this))
+
+(defun NoScoreable.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "Scoreable" 1 this 0) nil)))
+  this)
 
     
 (unless (fboundp 'jm_addPoints_1) (defgeneric jm_addPoints_1 (this p1)))
@@ -54,6 +59,8 @@
   (declare (ignorable this _points))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NoScoreable" "Scoreable")
 
 
+(JR.classPackage "NoScoreable" "org.allbinary.game.score")
 

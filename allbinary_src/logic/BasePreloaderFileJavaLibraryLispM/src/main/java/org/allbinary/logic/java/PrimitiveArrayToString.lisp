@@ -23,7 +23,11 @@
 
 (defun PrimitiveArrayToString.jnew_0 ()
   (let ((this (make-instance 'PrimitiveArrayToString)))
+    (PrimitiveArrayToString.jinit_0 this)
     this))
+
+(defun PrimitiveArrayToString.jinit_0 (this)
+  this)
 
     
 (defun PrimitiveArrayToString.jm_toString_1 (_floats)
@@ -41,4 +45,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "PrimitiveArrayToString" "org.allbinary.logic.java")
 

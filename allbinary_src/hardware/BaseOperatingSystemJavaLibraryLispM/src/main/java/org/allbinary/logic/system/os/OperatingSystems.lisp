@@ -41,6 +41,11 @@
     
 (defun OperatingSystems.jnew_0 ()
   (let ((this (make-instance 'OperatingSystems)))
+    (OperatingSystems.jinit_0 this)
+    this))
+
+(defun OperatingSystems.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_LINUX) "Linux")
     (setf (slot-value this 'f_WINDOWS) "Windows")
     (setf (slot-value this 'f_SOLARIS) "Solaris")
@@ -55,7 +60,7 @@
     (setf (slot-value this 'f_unknownSpecificOSAllowed) t)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_isUnknownSpecificOSAllowed_0) (defgeneric jm_isUnknownSpecificOSAllowed_0 (this)))
@@ -80,4 +85,5 @@
         (return-from jreturn (OperatingSystems.jstatic_instance)))))
 
 
+(JR.classPackage "OperatingSystems" "org.allbinary.logic.system.os")
 

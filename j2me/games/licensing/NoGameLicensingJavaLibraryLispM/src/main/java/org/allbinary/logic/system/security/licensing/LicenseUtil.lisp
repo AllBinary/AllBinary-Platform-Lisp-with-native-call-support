@@ -29,7 +29,11 @@
 
 (defun LicenseUtil.jnew_0 ()
   (let ((this (make-instance 'LicenseUtil)))
+    (LicenseUtil.jinit_0 this)
     this))
+
+(defun LicenseUtil.jinit_0 (this)
+  this)
 
     
 (defun LicenseUtil.jm_getInstance_0 ()
@@ -68,4 +72,5 @@
         (return-from jreturn (jm_isRunning_0 this)))))
 
 
+(JR.classPackage "LicenseUtil" "org.allbinary.logic.system.security.licensing")
 

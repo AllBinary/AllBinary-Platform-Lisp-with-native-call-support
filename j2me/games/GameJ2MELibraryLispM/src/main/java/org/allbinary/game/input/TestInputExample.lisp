@@ -23,8 +23,12 @@
 
 (defun TestInputExample.jnew_0 ()
   (let ((this (make-instance 'TestInputExample)))
-    
+    (TestInputExample.jinit_0 this)
     this))
+
+(defun TestInputExample.jinit_0 (this)
+    
+  this)
 
     
 (unless (fboundp 'jm_up_0) (defgeneric jm_up_0 (this)))
@@ -83,6 +87,8 @@
   (declare (ignorable this _graphics))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "TestInputExample" "TestInputInterface")
 
 
+(JR.classPackage "TestInputExample" "org.allbinary.game.input")
 

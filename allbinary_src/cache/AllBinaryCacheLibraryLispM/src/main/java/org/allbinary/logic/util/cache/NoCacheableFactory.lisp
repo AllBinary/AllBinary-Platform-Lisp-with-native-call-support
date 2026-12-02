@@ -24,9 +24,14 @@
     
 (defun NoCacheableFactory.jnew_0 ()
   (let ((this (make-instance 'NoCacheableFactory)))
+    (NoCacheableFactory.jinit_0 this)
+    this))
+
+(defun NoCacheableFactory.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -34,7 +39,9 @@
   (declare (ignorable this _key))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" "This Factory Does Not")))))
+        (JR.throw (JR.newException "Exception" "This Factory Does Not")))))
+(JR.inheritStatics "NoCacheableFactory" "CacheableInterfaceFactoryInterface")
 
 
+(JR.classPackage "NoCacheableFactory" "org.allbinary.logic.util.cache")
 

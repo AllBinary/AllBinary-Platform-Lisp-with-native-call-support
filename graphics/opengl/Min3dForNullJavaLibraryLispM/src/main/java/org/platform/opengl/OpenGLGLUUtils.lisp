@@ -1,66 +1,53 @@
--- Generated Code Do Not Modify
--- package org.platform.opengl
+;;;; Generated Code Do Not Modify
+;;;; package org.platform.opengl
 
--- local ByteBuffer = require("java.nio.ByteBuffer")
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
-local OpenGLBitmap = require("org.allbinary.graphics.OpenGLBitmap")
-local OpenGLESImage = require("org.allbinary.image.opengles.OpenGLESImage")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(defclass OpenGLGLUUtils (JObject)
+  ())
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defvar OpenGLGLUUtils.jcell_instance :jnone)
+(defun OpenGLGLUUtils.jstatic_instance ()
+  (when (eq OpenGLGLUUtils.jcell_instance :jnone) (setf OpenGLGLUUtils.jcell_instance (OpenGLGLUUtils.jnew_0)))
+  OpenGLGLUUtils.jcell_instance)
+(defun (setf OpenGLGLUUtils.jstatic_instance) (value) (setf OpenGLGLUUtils.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun OpenGLGLUUtils.jnew_0 ()
+  (let ((this (make-instance 'OpenGLGLUUtils)))
+    (OpenGLGLUUtils.jinit_0 this)
+    this))
 
-local OpenGLGLUUtils = {}
-OpenGLGLUUtils.__index = OpenGLGLUUtils
-OpenGLGLUUtils.className = "OpenGLGLUUtils"
+(defun OpenGLGLUUtils.jinit_0 (this)
+  this)
 
-function OpenGLGLUUtils.new()
-    local self = setmetatable({}, OpenGLGLUUtils)
-    return self
-end
+    
+(defun OpenGLGLUUtils.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (OpenGLGLUUtils.jstatic_instance)))))
 
+    
+(unless (fboundp 'jm_makeByteBuffer_2) (defgeneric jm_makeByteBuffer_2 (this p1 p2)))
+(defmethod jm_makeByteBuffer_2 ((this OpenGLGLUUtils) _bmp _flip)
+  (declare (ignorable this _bmp _flip))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
 
-function OpenGLGLUUtils.getInstance()
-        return OpenGLGLUUtils.instance
-end
+    
+;; Java overload texImage2D has the Lisp parameter classes of a later overload, which CLOS keeps
 
-
-function OpenGLGLUUtils:makeByteBuffer(bmp, flip)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function OpenGLGLUUtils:texImage2D(gl, glVersion, target, level, generateMipMap, openGLESImage, border, flip)
-        error(java_exception("RuntimeException"), 0)
-end
+    
+(unless (fboundp 'jm_texImage2D_8) (defgeneric jm_texImage2D_8 (this p1 p2 p3 p4 p5 p6 p7 p8)))
+(defmethod jm_texImage2D_8 ((this OpenGLGLUUtils) (_gl t) (_glVersion string) (_target integer) (_level integer) (_generateMipMap t) (_bitmap t) (_border integer) (_flip t))
+  (declare (ignorable this _gl _glVersion _target _level _generateMipMap _bitmap _border _flip))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
 
 
--- Java overloaded method: Lua keeps the last definition
-function OpenGLGLUUtils:texImage2D(gl, glVersion, target, level, generateMipMap, bitmap, border, flip)
-        error(java_exception("RuntimeException"), 0)
-end
-
-OpenGLGLUUtils.instance = OpenGLGLUUtils.new()
-
-return OpenGLGLUUtils
+(JR.classPackage "OpenGLGLUUtils" "org.platform.opengl")
 

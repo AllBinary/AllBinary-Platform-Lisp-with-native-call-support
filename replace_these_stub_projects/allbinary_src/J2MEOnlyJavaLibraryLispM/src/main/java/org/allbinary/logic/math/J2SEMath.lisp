@@ -29,7 +29,11 @@
 
 (defun J2SEMath.jnew_0 ()
   (let ((this (make-instance 'J2SEMath)))
+    (J2SEMath.jinit_0 this)
     this))
+
+(defun J2SEMath.jinit_0 (this)
+  this)
 
     
 (defun J2SEMath.jm_getInstance_0 ()
@@ -62,4 +66,5 @@
         (return-from jreturn (if (< _value 0.0d0) (- _value) _value)))))
 
 
+(JR.classPackage "J2SEMath" "org.allbinary.logic.math")
 

@@ -33,12 +33,16 @@
 
 (defun WeaponLayerArrayLayerCircularStaticPool.jnew_0 ()
   (let ((this (make-instance 'WeaponLayerArrayLayerCircularStaticPool)))
+    (WeaponLayerArrayLayerCircularStaticPool.jinit_0 this)
+    this))
+
+(defun WeaponLayerArrayLayerCircularStaticPool.jinit_0 (this)
     (setf (slot-value this 'f_MAX) 5)
     (setf (slot-value this 'f_circularIndexUtil) (CircularIndexUtil.jm_createInstance_1 (slot-value this 'f_MAX)))
     (setf (slot-value this 'f_WEAPONLAYER_ARRAY) (JR.newArray nil (JR.i32 (* (slot-value this 'f_MAX) 2))))
     (setf (slot-value this 'f_TWO_WEAPONLAYER_ARRAY) (JR.newArray nil (slot-value this 'f_MAX)))
     (setf (slot-value this 'f_THREE_WEAPONLAYER_ARRAY) (JR.newArray nil (slot-value this 'f_MAX)))
-    this))
+  this)
 
     
 (defun WeaponLayerArrayLayerCircularStaticPool.jm_getInstance_0 ()
@@ -80,7 +84,7 @@
             (if (= _size 3)
             (progn
             (return-from jreturn (slot-value this 'f_THREE_WEAPONLAYER_ARRAY))))))
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getInstanceArray_1) (defgeneric jm_getInstanceArray_1 (this p1)))
@@ -94,4 +98,5 @@
         (return-from jreturn _weaponLayerArray))))
 
 
+(JR.classPackage "WeaponLayerArrayLayerCircularStaticPool" "org.allbinary.game.layer.weapon")
 

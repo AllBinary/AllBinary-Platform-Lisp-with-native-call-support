@@ -23,7 +23,11 @@
 
 (defun LicensedDemoSetupFactory.jnew_0 ()
   (let ((this (make-instance 'LicensedDemoSetupFactory)))
+    (LicensedDemoSetupFactory.jinit_0 this)
     this))
+
+(defun LicensedDemoSetupFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_0) (defgeneric jm_getInstance_0 (this)))
@@ -34,4 +38,5 @@
         (return-from jreturn (DemoSetup.jnew_0)))))
 
 
+(JR.classPackage "LicensedDemoSetupFactory" "org.allbinary.game.midlet")
 

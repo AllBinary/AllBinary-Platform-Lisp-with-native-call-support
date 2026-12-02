@@ -23,7 +23,11 @@
 
 (defun PaintableInterface.jnew_0 ()
   (let ((this (make-instance 'PaintableInterface)))
+    (PaintableInterface.jinit_0 this)
     this))
+
+(defun PaintableInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -38,4 +42,5 @@
   (error (JR.newException "AbstractMethodError" "paintThreed")))
 
 
+(JR.classPackage "PaintableInterface" "org.allbinary.graphics.paint")
 

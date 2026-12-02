@@ -25,10 +25,14 @@
 
 (defun Advertisements.jnew_0 ()
   (let ((this (make-instance 'Advertisements)))
+    (Advertisements.jinit_0 this)
+    this))
+
+(defun Advertisements.jinit_0 (this)
     (setf (slot-value this 'f_bannerList) (BasicArrayListD.jnew_0))
     (setf (slot-value this 'f_pageList) (BasicArrayListD.jnew_0))
     (setf (slot-value this 'f_myRandomFactory) (MyRandomFactory.jm_getInstance_0))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_addPage_1) (defgeneric jm_addPage_1 (this p1)))
@@ -142,4 +146,5 @@
         (jm_stopAllPage_0 this))))
 
 
+(JR.classPackage "Advertisements" "org.allbinary.business.advertisement")
 

@@ -23,7 +23,11 @@
 
 (defun VelocityInterfaceCompositeInterface.jnew_0 ()
   (let ((this (make-instance 'VelocityInterfaceCompositeInterface)))
+    (VelocityInterfaceCompositeInterface.jinit_0 this)
     this))
+
+(defun VelocityInterfaceCompositeInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getVelocityProperties_0) (defgeneric jm_getVelocityProperties_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getVelocityProperties")))
 
 
+(JR.classPackage "VelocityInterfaceCompositeInterface" "org.allbinary.game.physics.velocity")
 

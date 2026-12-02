@@ -25,10 +25,17 @@
 (defun PlatformShaderComposite.jnew_7 (_requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor)
   (declare (ignorable _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor))
   (let ((this (make-instance 'PlatformShaderComposite)))
-  (let ()
-    (block jreturn
-        nil))
+    (PlatformShaderComposite.jinit_7 this _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor)
     this))
 
+(defun PlatformShaderComposite.jinit_7 (this _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor)
+  (declare (ignorable this _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "ShaderComposite" 8 this _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor (NullOpenGLProcessorFactory.jm_getInstance_0)) nil)))
+  this)
+(JR.inheritStatics "PlatformShaderComposite" "ShaderComposite")
 
+
+(JR.classPackage "PlatformShaderComposite" "org.allbinary.graphics.opengles.shader")
 

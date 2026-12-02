@@ -34,6 +34,11 @@
 (defun RelativeRelationship.jnew_2 (_point _typesAllowedList)
   (declare (ignorable _point _typesAllowedList))
   (let ((this (make-instance 'RelativeRelationship)))
+    (RelativeRelationship.jinit_2 this _point _typesAllowedList)
+    this))
+
+(defun RelativeRelationship.jinit_2 (this _point _typesAllowedList)
+  (declare (ignorable this _point _typesAllowedList))
     
     
     
@@ -44,7 +49,7 @@
         (setf (slot-value this 'f_y) (jm_getY_0 _point))
         (setf (slot-value this 'f_z) (jm_getZ_0 _point))
         (setf (slot-value this 'f_typesAllowedList) _typesAllowedList)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getX_0) (defgeneric jm_getX_0 (this)))
@@ -87,4 +92,5 @@
         (setf (slot-value this 'f_typesAllowedList) _typesAllowedList))))
 
 
+(JR.classPackage "RelativeRelationship" "org.allbinary.graphics")
 

@@ -40,6 +40,11 @@
     
 (defun NumberInSameGroupSequence.jnew_0 ()
   (let ((this (make-instance 'NumberInSameGroupSequence)))
+    (NumberInSameGroupSequence.jinit_0 this)
+    this))
+
+(defun NumberInSameGroupSequence.jinit_0 (this)
+  (declare (ignorable this))
     
     
     
@@ -66,7 +71,8 @@
         (setf (slot-value this 'f_NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT) (jm_getAt_1 _smallIntegerSingletonFactory 108))
         (setf (slot-value this 'f_NUMBER_ON_SAME_TEAM_SEQUENCE_NINE) (jm_getAt_1 _smallIntegerSingletonFactory 109))
         (setf (slot-value this 'f_NUMBER_ON_SAME_TEAM_SEQUENCE) (vector (slot-value this 'f_NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO) (slot-value this 'f_NUMBER_ON_SAME_TEAM_SEQUENCE_ONE) (slot-value this 'f_NUMBER_ON_SAME_TEAM_SEQUENCE_THREE) (slot-value this 'f_NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR) (slot-value this 'f_NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE) (slot-value this 'f_NUMBER_ON_SAME_TEAM_SEQUENCE_SIX) (slot-value this 'f_NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN) (slot-value this 'f_NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT) (slot-value this 'f_NUMBER_ON_SAME_TEAM_SEQUENCE_NINE)))))
-    this))
+  this)
 
 
+(JR.classPackage "NumberInSameGroupSequence" "org.allbinary.game.ag.ai")
 

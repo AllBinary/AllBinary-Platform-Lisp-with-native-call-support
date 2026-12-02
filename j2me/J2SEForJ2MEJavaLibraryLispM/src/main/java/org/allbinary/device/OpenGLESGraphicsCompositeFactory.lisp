@@ -29,8 +29,12 @@
 
 (defun OpenGLESGraphicsCompositeFactory.jnew_0 ()
   (let ((this (make-instance 'OpenGLESGraphicsCompositeFactory)))
-    (setf (slot-value this 'f_openGLESGraphicsFactory) (OpenGLESGraphicsFactory.jnew_0))
+    (OpenGLESGraphicsCompositeFactory.jinit_0 this)
     this))
+
+(defun OpenGLESGraphicsCompositeFactory.jinit_0 (this)
+    (setf (slot-value this 'f_openGLESGraphicsFactory) (OpenGLESGraphicsFactory.jnew_0))
+  this)
 
     
 (defun OpenGLESGraphicsCompositeFactory.jm_getInstance_0 ()
@@ -55,4 +59,5 @@
         (return-from jreturn (slot-value this 'f_openGLESGraphicsFactory)))))
 
 
+(JR.classPackage "OpenGLESGraphicsCompositeFactory" "org.allbinary.device")
 

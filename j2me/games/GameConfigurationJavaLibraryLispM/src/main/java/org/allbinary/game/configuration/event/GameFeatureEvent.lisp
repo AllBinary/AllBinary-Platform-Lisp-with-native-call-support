@@ -25,12 +25,17 @@
 (defun GameFeatureEvent.jnew_2 (_anyType _whatChanged)
   (declare (ignorable _anyType _whatChanged))
   (let ((this (make-instance 'GameFeatureEvent)))
-    
+    (GameFeatureEvent.jinit_2 this _anyType _whatChanged)
+    this))
+
+(defun GameFeatureEvent.jinit_2 (this _anyType _whatChanged)
+  (declare (ignorable this _anyType _whatChanged))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "AllBinaryEventObject" 1 this _anyType)
+     nil)
         (setf (slot-value this 'f_whatChanged) _whatChanged)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getWhatChanged_0) (defgeneric jm_getWhatChanged_0 (this)))
@@ -47,6 +52,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_getSource_0 this)))))
+(JR.inheritStatics "GameFeatureEvent" "AllBinaryEventObject")
 
 
+(JR.classPackage "GameFeatureEvent" "org.allbinary.game.configuration.event")
 

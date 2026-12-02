@@ -23,7 +23,12 @@
 
 (defun MonitorInterface.jnew_0 ()
   (let ((this (make-instance 'MonitorInterface)))
+    (MonitorInterface.jinit_0 this)
     this))
 
+(defun MonitorInterface.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "MonitorInterface" "org.allbinary.logic.system.hardware.components.interfaces")
 

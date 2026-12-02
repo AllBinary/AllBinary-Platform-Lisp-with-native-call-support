@@ -23,7 +23,11 @@
 
 (defun ComparableObject.jnew_0 ()
   (let ((this (make-instance 'ComparableObject)))
+    (ComparableObject.jinit_0 this)
     this))
+
+(defun ComparableObject.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_compareTo_1) (defgeneric jm_compareTo_1 (this p1)))
@@ -38,6 +42,8 @@
             (progn
             (return-from jreturn 1))))
         (return-from jreturn 0))))
+(JR.inheritStatics "ComparableObject" "Comparable")
 
 
+(JR.classPackage "ComparableObject" "org.allbinary.logic.math.permutations")
 

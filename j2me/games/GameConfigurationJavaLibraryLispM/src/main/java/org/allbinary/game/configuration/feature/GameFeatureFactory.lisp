@@ -51,6 +51,11 @@
     
 (defun GameFeatureFactory.jnew_0 ()
   (let ((this (make-instance 'GameFeatureFactory)))
+    (GameFeatureFactory.jinit_0 this)
+    this))
+
+(defun GameFeatureFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_SOUND) (GameFeature.jnew_1 "Sound"))
     (setf (slot-value this 'f_MUSIC) (GameFeature.jnew_1 "Music"))
     (setf (slot-value this 'f_SCREEN_SHAKE) (Feature.jnew_1 "Screen Shake"))
@@ -69,7 +74,8 @@
     (setf (slot-value this 'f_COLLISIONS_FORCED_TWO_DIMENSIONAL) (GameFeature.jnew_1 "Collisions Forced Two Dimensional"))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
 
+(JR.classPackage "GameFeatureFactory" "org.allbinary.game.configuration.feature")
 

@@ -30,6 +30,11 @@
     
 (defun TouchButtonRecognizer.jnew_0 ()
   (let ((this (make-instance 'TouchButtonRecognizer)))
+    (TouchButtonRecognizer.jinit_0 this)
+    this))
+
+(defun TouchButtonRecognizer.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_rectangleCollisionUtil) (RectangleCollisionUtil.jm_getInstance_0))
     (setf (slot-value this 'f_upGameKeyEventHandler) (UpGameKeyEventHandler.jm_getInstance_0))
@@ -44,7 +49,7 @@
             (setf (slot-value this 'f_releaseHelper) (MultitouchReleaseHelper.jnew_1 this)))
             (progn
             (setf (slot-value this 'f_releaseHelper) (ReleaseHelper.jnew_1 this))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processRelease_2) (defgeneric jm_processRelease_2 (this p1 p2)))
@@ -128,4 +133,5 @@
         (return-from jreturn nil))))
 
 
+(JR.classPackage "TouchButtonRecognizer" "org.allbinary.input.motion.button")
 

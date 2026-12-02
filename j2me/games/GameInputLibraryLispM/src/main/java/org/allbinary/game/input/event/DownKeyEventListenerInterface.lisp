@@ -23,7 +23,11 @@
 
 (defun DownKeyEventListenerInterface.jnew_0 ()
   (let ((this (make-instance 'DownKeyEventListenerInterface)))
+    (DownKeyEventListenerInterface.jinit_0 this)
     this))
+
+(defun DownKeyEventListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onDownKeyEvent_1) (defgeneric jm_onDownKeyEvent_1 (this p1)))
@@ -36,6 +40,8 @@
 (defmethod jm_onDownKey_1 ((this DownKeyEventListenerInterface) _keyInteger)
   (declare (ignorable this _keyInteger))
   (error (JR.newException "AbstractMethodError" "onDownKey")))
+(JR.inheritStatics "DownKeyEventListenerInterface" "EventListenerInterface")
 
 
+(JR.classPackage "DownKeyEventListenerInterface" "org.allbinary.game.input.event")
 

@@ -35,6 +35,12 @@
 (defun MyCanvas.jnew_2 (_name _childNameList)
   (declare (ignorable _name _childNameList))
   (let ((this (make-instance 'MyCanvas)))
+    (MyCanvas.jinit_2 this _name _childNameList)
+    this))
+
+(defun MyCanvas.jinit_2 (this _name _childNameList)
+  (declare (ignorable this _name _childNameList))
+  (JR.superInit "Canvas" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_canvasStrings) (CanvasStrings.jm_getInstance_0))
@@ -53,7 +59,7 @@
         (setf (slot-value this 'f_name) _name)
         (setf (slot-value this 'f_childNameList) _childNameList)
         (setf (slot-value this 'f_commandStack) (jm_createStack_0 (StdUtil.jm_getInstance_0)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getWidth_0) (defgeneric jm_getWidth_0 (this)))
@@ -291,6 +297,10 @@
   (declare (ignorable this _nextSongSound _leftVolume _rightVolume))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "MyCanvas" "Canvas")
+(JR.inheritStatics "MyCanvas" "DisplayableInterface")
+(JR.inheritStatics "MyCanvas" "MyCommandInterface")
 
 
+(JR.classPackage "MyCanvas" "org.allbinary.graphics.displayable")
 

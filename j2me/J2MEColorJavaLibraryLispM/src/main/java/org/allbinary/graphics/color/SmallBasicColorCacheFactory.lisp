@@ -39,13 +39,18 @@
     
 (defun SmallBasicColorCacheFactory.jnew_0 ()
   (let ((this (make-instance 'SmallBasicColorCacheFactory)))
+    (SmallBasicColorCacheFactory.jinit_0 this)
+    this))
+
+(defun SmallBasicColorCacheFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_SIZE) 255)
-    (setf (slot-value this 'f_INDEX_TO_COLOR) (JR.newArray 0 (slot-value this 'f_SIZE)))
+    (setf (slot-value this 'f_INDEX_TO_COLOR) (JR.tagArray "I" (JR.newArray 0 (slot-value this 'f_SIZE))))
     (setf (slot-value this 'f_BASIC_COLOR_ARRAY) (JR.newArray nil (slot-value this 'f_SIZE)))
     (setf (slot-value this 'f_colorIndex) 0)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_add_1) (defgeneric jm_add_1 (this p1)))
@@ -79,4 +84,5 @@
         (return-from jreturn _basicColor))))
 
 
+(JR.classPackage "SmallBasicColorCacheFactory" "org.allbinary.graphics.color")
 

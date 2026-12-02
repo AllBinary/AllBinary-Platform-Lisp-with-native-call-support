@@ -29,8 +29,12 @@
 
 (defun NoMovementFactory.jnew_0 ()
   (let ((this (make-instance 'NoMovementFactory)))
-    (setf (slot-value this 'f_movement) (Movement.jnew_0))
+    (NoMovementFactory.jinit_0 this)
     this))
+
+(defun NoMovementFactory.jinit_0 (this)
+    (setf (slot-value this 'f_movement) (Movement.jnew_0))
+  this)
 
     
 (defun NoMovementFactory.jm_getInstance_0 ()
@@ -47,4 +51,5 @@
         (return-from jreturn (slot-value this 'f_movement)))))
 
 
+(JR.classPackage "NoMovementFactory" "org.allbinary.physics.movement")
 

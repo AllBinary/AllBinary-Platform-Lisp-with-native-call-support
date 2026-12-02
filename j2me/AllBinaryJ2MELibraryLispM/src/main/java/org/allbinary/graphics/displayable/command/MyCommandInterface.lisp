@@ -23,7 +23,11 @@
 
 (defun MyCommandInterface.jnew_0 ()
   (let ((this (make-instance 'MyCommandInterface)))
+    (MyCommandInterface.jinit_0 this)
     this))
+
+(defun MyCommandInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_addCommand_1) (defgeneric jm_addCommand_1 (this p1)))
@@ -38,4 +42,5 @@
   (error (JR.newException "AbstractMethodError" "removeAllCommands")))
 
 
+(JR.classPackage "MyCommandInterface" "org.allbinary.graphics.displayable.command")
 

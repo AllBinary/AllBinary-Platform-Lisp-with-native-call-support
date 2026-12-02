@@ -25,11 +25,16 @@
 (defun Component.jnew_1 (_componentName)
   (declare (ignorable _componentName))
   (let ((this (make-instance 'Component)))
+    (Component.jinit_1 this _componentName)
+    this))
+
+(defun Component.jinit_1 (this _componentName)
+  (declare (ignorable this _componentName))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_name) _componentName)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_toString_0) (defgeneric jm_toString_0 (this)))
@@ -40,4 +45,5 @@
         (return-from jreturn (slot-value this 'f_name)))))
 
 
+(JR.classPackage "Component" "org.allbinary.logic.system.hardware.components")
 

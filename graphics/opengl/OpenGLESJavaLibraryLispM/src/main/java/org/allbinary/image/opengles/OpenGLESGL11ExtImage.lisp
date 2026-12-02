@@ -1,104 +1,90 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.image.opengles
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.image.opengles
 
--- local GL = require("javax.microedition.khronos.opengles.GL")
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
--- local GL11 = require("javax.microedition.khronos.opengles.GL11")
--- local GL11Ext = require("javax.microedition.khronos.opengles.GL11Ext")
--- local Image = require("javax.microedition.lcdui.Image")
-local DisplayInfoSingleton = require("org.allbinary.graphics.displayable.DisplayInfoSingleton")
-local DisplayChangeEvent = require("org.allbinary.graphics.displayable.event.DisplayChangeEvent")
-local OpenGLLogUtil = require("org.allbinary.graphics.opengles.OpenGLLogUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local PlatformBitmapBaseFactory = require("org.allbinary.platform.graphics.PlatformBitmapBaseFactory")
-local PlatformTextureBaseFactory = require("org.allbinary.platform.opengles.PlatformTextureBaseFactory")
-local OpenGLESImage = require("org.allbinary.image.opengles.OpenGLESImage")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+;Many devices don't support this even though it is supposed to
+(defclass OpenGLESGL11ExtImage (OpenGLESImage)
+  ((f_logUtil :initform nil)
+   (f_a :initform 0)
+   (f_rectangle :initform nil)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+    
+(defun OpenGLESGL11ExtImage.jnew_3 (_image _bitmapFactory _textureFactory)
+  (declare (ignorable _image _bitmapFactory _textureFactory))
+  (let ((this (make-instance 'OpenGLESGL11ExtImage)))
+    (OpenGLESGL11ExtImage.jinit_3 this _image _bitmapFactory _textureFactory)
+    this))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun OpenGLESGL11ExtImage.jinit_3 (this _image _bitmapFactory _textureFactory)
+  (declare (ignorable this _image _bitmapFactory _textureFactory))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "OpenGLESImage" 3 this _image _bitmapFactory _textureFactory)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    
+     nil)
+        (jm_onDisplayChangeEvent_1 this (slot-value (DisplayInfoSingleton.jm_getInstance_0) 'f_displayChangeEvent))
+        (setf (slot-value this 'f_rectangle) (vector 0 (jm_getHeight_0 this) (jm_getWidth_0 this) (JR.i32 (- (jm_getHeight_0 this)))))))
+  this)
 
---Many devices don't support this even though it is supposed to
-local OpenGLESGL11ExtImage = {}
-OpenGLESGL11ExtImage.__index = OpenGLESGL11ExtImage
-OpenGLESGL11ExtImage.className = "OpenGLESGL11ExtImage"
-setmetatable(OpenGLESGL11ExtImage, {__index = OpenGLESImage})
+    
+(unless (fboundp 'jm_onDisplayChangeEvent_1) (defgeneric jm_onDisplayChangeEvent_1 (this p1)))
+(defmethod jm_onDisplayChangeEvent_1 ((this OpenGLESGL11ExtImage) _displayChangeEvent)
+  (declare (ignorable this _displayChangeEvent))
+  (let ()
+    (block jreturn
+        (handler-case (progn
+            (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this "onResize")
+            (setf (slot-value this 'f_a) (JR.i32 (- (jm_getLastHeight_0 (DisplayInfoSingleton.jm_getInstance_0)) (jm_getHeight_0 this)))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "onResize" _e)))))))
 
-function OpenGLESGL11ExtImage:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.a = 0
-    self.rectangle = nil
-end
+    
+(unless (fboundp 'jm_set_1) (defgeneric jm_set_1 (this p1)))
+(defmethod jm_set_1 ((this OpenGLESGL11ExtImage) _gl)
+  (declare (ignorable this _gl))
+  (let (_gl11)
+  (declare (ignorable _gl11))
+    (block jreturn
+        (jm_onDisplayChangeEvent_1 this (slot-value (DisplayInfoSingleton.jm_getInstance_0) 'f_displayChangeEvent))
+        (setf _gl11 _gl)
+        (if (jm_initTexture_1 this _gl11)
+            (progn
+            (jm_load_6 (slot-value this 'f_textureFactory) _gl11 (GL10.jstatic_GL_TEXTURE_2D) 0 this 0 t)
+            (jm_glTexParameteriv_4 _gl11 (GL10.jstatic_GL_TEXTURE_2D) (GL11Ext.jstatic_GL_TEXTURE_CROP_RECT_OES) (slot-value this 'f_rectangle) 0)
+            (jm_glDisable_1 _gl11 (GL10.jstatic_GL_TEXTURE_2D))
+            (jm_logError_2 (OpenGLLogUtil.jm_getInstance_0) _gl11 this))))))
 
-
-function OpenGLESGL11ExtImage.new(image, bitmapFactory, textureFactory)
-    local self = setmetatable(OpenGLESImage.new(image, bitmapFactory, textureFactory), OpenGLESGL11ExtImage)
-    self:_init_fields()
-        -- super(...) made self above
-        self:onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent)
-        self.rectangle = {0, self:getHeight(), self:getWidth(), -self:getHeight()}
-    return self
-end
-
-
-function OpenGLESGL11ExtImage:onDisplayChangeEvent(displayChangeEvent)
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF(self.commonStrings.START, self, "onResize")
-            self.a = DisplayInfoSingleton.getInstance():getLastHeight() - self:getHeight()
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "onResize", e)
-        end
-end
-
-
-function OpenGLESGL11ExtImage:set(gl)
-        self:onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent)
-        local gl11 = gl
-        if OpenGLESImage.initTexture(self, gl11) then
-            self.textureFactory:load(gl11, self.GL10.GL_TEXTURE_2D, 0, self, 0, true)
-            gl11:glTexParameteriv(self.GL10.GL_TEXTURE_2D, GL11Ext.GL_TEXTURE_CROP_RECT_OES, self.rectangle, 0)
-            gl11:glDisable(self.GL10.GL_TEXTURE_2D)
-            OpenGLLogUtil.getInstance():logError(gl11, self)
-        end
-end
+    
+(unless (fboundp 'jm_draw_4) (defgeneric jm_draw_4 (this p1 p2 p3 p4)))
+(defmethod jm_draw_4 ((this OpenGLESGL11ExtImage) _gl _x _y _z)
+  (declare (ignorable this _gl _x _y _z))
+  (let (_gl11Ext)
+  (declare (ignorable _gl11Ext))
+    (block jreturn
+        (jm_glEnable_1 _gl (GL10.jstatic_GL_TEXTURE_2D))
+        (jm_glBindTexture_2 _gl (GL10.jstatic_GL_TEXTURE_2D) (slot-value (slot-value this 'f_openGLESImageProperties) 'f_textureID))
+        (setf _gl11Ext _gl)
+        (jm_glDrawTexfOES_5 _gl11Ext (coerce _x 'single-float) (coerce (JR.i32 (- (slot-value this 'f_a) _y)) 'single-float) (coerce _z 'single-float) (coerce (jm_getWidth_0 this) 'single-float) (coerce (jm_getHeight_0 this) 'single-float))
+        (jm_glDisable_1 _gl (GL10.jstatic_GL_TEXTURE_2D)))))
+(JR.inheritStatics "OpenGLESGL11ExtImage" "OpenGLESImage")
 
 
-function OpenGLESGL11ExtImage:draw(gl, x, y, z)
-        gl:glEnable(self.GL10.GL_TEXTURE_2D)
-        gl:glBindTexture(self.GL10.GL_TEXTURE_2D, self.openGLESImageProperties.textureID)
-        local gl11Ext = gl
-        gl11Ext:glDrawTexfOES((x + 0.0), ((self.a - y) + 0.0), (z + 0.0), (self:getWidth() + 0.0), (self:getHeight() + 0.0))
-        gl:glDisable(self.GL10.GL_TEXTURE_2D)
-end
-
-return OpenGLESGL11ExtImage
+(JR.classPackage "OpenGLESGL11ExtImage" "org.allbinary.image.opengles")
 

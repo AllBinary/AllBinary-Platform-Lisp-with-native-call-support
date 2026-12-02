@@ -29,7 +29,12 @@
 
 (defun NullReader.jnew_0 ()
   (let ((this (make-instance 'NullReader)))
+    (NullReader.jinit_0 this)
     this))
+
+(defun NullReader.jinit_0 (this)
+  (JR.superInit "Reader" 0 this)
+  this)
 
     
 (unless (fboundp 'jm_read_0) (defgeneric jm_read_0 (this)))
@@ -69,6 +74,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NullReader" "Reader")
 
 
+(JR.classPackage "NullReader" "org.allbinary.logic.io")
 

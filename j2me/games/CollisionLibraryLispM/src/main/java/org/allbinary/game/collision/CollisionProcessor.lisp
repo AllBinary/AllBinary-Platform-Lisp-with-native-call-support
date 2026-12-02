@@ -11,7 +11,11 @@
 
 (defun CollisionProcessor.jnew_0 ()
   (let ((this (make-instance 'CollisionProcessor)))
+    (CollisionProcessor.jinit_0 this)
     this))
+
+(defun CollisionProcessor.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_isCollision_2) (defgeneric jm_isCollision_2 (this p1 p2)))
@@ -22,4 +26,5 @@
         (return-from jreturn nil))))
 
 
+(JR.classPackage "CollisionProcessor" "org.allbinary.game.collision")
 

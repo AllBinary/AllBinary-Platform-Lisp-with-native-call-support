@@ -30,9 +30,14 @@
     
 (defun ProcessPaintableSingletonFactory.jnew_0 ()
   (let ((this (make-instance 'ProcessPaintableSingletonFactory)))
+    (ProcessPaintableSingletonFactory.jinit_0 this)
+    this))
+
+(defun ProcessPaintableSingletonFactory.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun ProcessPaintableSingletonFactory.jm_getInstance_0 ()
@@ -41,4 +46,5 @@
         (return-from jreturn (ProcessPaintableSingletonFactory.jstatic_SINGLETON)))))
 
 
+(JR.classPackage "ProcessPaintableSingletonFactory" "org.allbinary.graphics.paint")
 

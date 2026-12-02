@@ -23,7 +23,11 @@
 
 (defun VelocityBehaviorBase.jnew_0 ()
   (let ((this (make-instance 'VelocityBehaviorBase)))
+    (VelocityBehaviorBase.jinit_0 this)
     this))
+
+(defun VelocityBehaviorBase.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_reduce_3) (defgeneric jm_reduce_3 (this p1 p2 p3)))
@@ -47,4 +51,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "VelocityBehaviorBase" "org.allbinary.game.physics.velocity")
 

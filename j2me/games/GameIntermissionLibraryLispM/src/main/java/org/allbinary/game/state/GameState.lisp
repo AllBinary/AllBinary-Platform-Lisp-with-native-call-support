@@ -25,11 +25,16 @@
 (defun GameState.jnew_2 (_name _state)
   (declare (ignorable _name _state))
   (let ((this (make-instance 'GameState)))
+    (GameState.jinit_2 this _name _state)
+    this))
+
+(defun GameState.jinit_2 (this _name _state)
+  (declare (ignorable this _name _state))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_name) _name)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_toString_0) (defgeneric jm_toString_0 (this)))
@@ -40,4 +45,5 @@
         (return-from jreturn (slot-value this 'f_name)))))
 
 
+(JR.classPackage "GameState" "org.allbinary.game.state")
 

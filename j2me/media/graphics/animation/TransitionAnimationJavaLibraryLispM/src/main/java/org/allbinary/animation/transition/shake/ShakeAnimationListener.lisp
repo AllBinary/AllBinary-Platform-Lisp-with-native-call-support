@@ -23,7 +23,11 @@
 
 (defun ShakeAnimationListener.jnew_0 ()
   (let ((this (make-instance 'ShakeAnimationListener)))
+    (ShakeAnimationListener.jinit_0 this)
     this))
+
+(defun ShakeAnimationListener.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onSmallShakeEvent_0) (defgeneric jm_onSmallShakeEvent_0 (this)))
@@ -62,4 +66,5 @@
         (return-from jreturn 0))))
 
 
+(JR.classPackage "ShakeAnimationListener" "org.allbinary.animation.transition.shake")
 

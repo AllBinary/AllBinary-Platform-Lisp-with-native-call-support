@@ -29,8 +29,12 @@
 
 (defun AndroidInfoFactory.jnew_0 ()
   (let ((this (make-instance 'AndroidInfoFactory)))
-    (setf (slot-value this 'f_version) 8)
+    (AndroidInfoFactory.jinit_0 this)
     this))
+
+(defun AndroidInfoFactory.jinit_0 (this)
+    (setf (slot-value this 'f_version) 8)
+  this)
 
     
 (defun AndroidInfoFactory.jm_getInstance_0 ()
@@ -47,4 +51,5 @@
         (return-from jreturn (slot-value this 'f_version)))))
 
 
+(JR.classPackage "AndroidInfoFactory" "org.allbinary.android")
 

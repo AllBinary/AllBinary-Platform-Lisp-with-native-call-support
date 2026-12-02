@@ -35,6 +35,10 @@
 
 (defun ResourceLoadingLevelFactory.jnew_0 ()
   (let ((this (make-instance 'ResourceLoadingLevelFactory)))
+    (ResourceLoadingLevelFactory.jinit_0 this)
+    this))
+
+(defun ResourceLoadingLevelFactory.jinit_0 (this)
     (setf (slot-value this 'f_LOAD_EARLY) (ResourceLoadingLevel.jnew_2 "Load Early" (Integer.jstatic_MAX_VALUE)))
     (setf (slot-value this 'f_LOAD_TOUCH) (ResourceLoadingLevel.jnew_2 "Load Touch" (JR.i32 (- (Integer.jstatic_MAX_VALUE) 1))))
     (setf (slot-value this 'f_LOAD_GAME) (ResourceLoadingLevel.jnew_2 "Load Game" (JR.i32 (- (Integer.jstatic_MAX_VALUE) 2))))
@@ -42,7 +46,7 @@
     (setf (slot-value this 'f_MAX_LEVEL) (ResourceLoadingLevel.jnew_2 "Max Level" (JR.i32 (- (Integer.jstatic_MAX_VALUE) 100))))
     (setf (slot-value this 'f_LOAD_ALL) (ResourceLoadingLevel.jnew_2 "Load All" (JR.i32 (- 1))))
     (setf (slot-value this 'f_RESOURCE_LOADING_LEVEL_ARRAY) (vector (slot-value this 'f_LOAD_ALL) (slot-value this 'f_MAX_LEVEL) (slot-value this 'f_LEVEL) (slot-value this 'f_LOAD_GAME) (slot-value this 'f_LOAD_TOUCH) (slot-value this 'f_LOAD_EARLY)))
-    this))
+  this)
 
     
 (defun ResourceLoadingLevelFactory.jm_getInstance_0 ()
@@ -68,4 +72,5 @@
         (return-from jreturn (JR.str _level)))))
 
 
+(JR.classPackage "ResourceLoadingLevelFactory" "org.allbinary.game.resource")
 

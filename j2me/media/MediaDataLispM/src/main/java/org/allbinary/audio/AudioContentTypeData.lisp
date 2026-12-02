@@ -25,11 +25,16 @@
 (defun AudioContentTypeData.jnew_1 (_name)
   (declare (ignorable _name))
   (let ((this (make-instance 'AudioContentTypeData)))
+    (AudioContentTypeData.jinit_1 this _name)
+    this))
+
+(defun AudioContentTypeData.jinit_1 (this _name)
+  (declare (ignorable this _name))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_name) _name)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getName_0) (defgeneric jm_getName_0 (this)))
@@ -40,4 +45,5 @@
         (return-from jreturn (slot-value this 'f_name)))))
 
 
+(JR.classPackage "AudioContentTypeData" "org.allbinary.audio")
 

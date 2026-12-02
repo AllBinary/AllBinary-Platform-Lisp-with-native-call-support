@@ -23,7 +23,11 @@
 
 (defun LongArrayIdentifierInterface.jnew_0 ()
   (let ((this (make-instance 'LongArrayIdentifierInterface)))
+    (LongArrayIdentifierInterface.jinit_0 this)
     this))
+
+(defun LongArrayIdentifierInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getLongArrayIdentifier_0) (defgeneric jm_getLongArrayIdentifier_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getLongArrayIdentifier")))
 
 
+(JR.classPackage "LongArrayIdentifierInterface" "org.allbinary.thirdparty.store")
 

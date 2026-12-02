@@ -34,6 +34,11 @@
     
 (defun BasicPlayer.jnew_0 ()
   (let ((this (make-instance 'BasicPlayer)))
+    (BasicPlayer.jinit_0 this)
+    this))
+
+(defun BasicPlayer.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_listenersList) (BasicArrayListD.jnew_0))
     
     
@@ -42,7 +47,7 @@
     (block jreturn
         (jm_setLoopCount_1 this 0)
         (jm_setState_1 this (Player.jstatic_UNREALIZED))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getContentType_0) (defgeneric jm_getContentType_0 (this)))
@@ -208,6 +213,10 @@
   (declare (ignorable this _leftVolume _rightVolume))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "BasicPlayer" "Player")
+(JR.inheritStatics "BasicPlayer" "TimeBaseInterface")
+(JR.inheritStatics "BasicPlayer" "Controllable2")
 
 
+(JR.classPackage "BasicPlayer" "org.allbinary.media.audio")
 

@@ -23,7 +23,11 @@
 
 (defun MidletCompositeInterface.jnew_0 ()
   (let ((this (make-instance 'MidletCompositeInterface)))
+    (MidletCompositeInterface.jinit_0 this)
     this))
+
+(defun MidletCompositeInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_setMidlet_1) (defgeneric jm_setMidlet_1 (this p1)))
@@ -44,4 +48,5 @@
   (error (JR.newException "AbstractMethodError" "getDisplayable")))
 
 
+(JR.classPackage "MidletCompositeInterface" "org.allbinary.midlet")
 

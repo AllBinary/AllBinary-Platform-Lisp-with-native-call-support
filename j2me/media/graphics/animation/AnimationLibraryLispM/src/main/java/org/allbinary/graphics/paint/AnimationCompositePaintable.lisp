@@ -25,11 +25,17 @@
 (defun AnimationCompositePaintable.jnew_1 (_animationInterface)
   (declare (ignorable _animationInterface))
   (let ((this (make-instance 'AnimationCompositePaintable)))
+    (AnimationCompositePaintable.jinit_1 this _animationInterface)
+    this))
+
+(defun AnimationCompositePaintable.jinit_1 (this _animationInterface)
+  (declare (ignorable this _animationInterface))
+  (JR.superInit "InitUpdatePaintable" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_animationInterface) _animationInterface)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -46,6 +52,8 @@
   (let ()
     (block jreturn
         (jm_paintThreedXYZ_4 (slot-value this 'f_animationInterface) _graphics 0 0 0))))
+(JR.inheritStatics "AnimationCompositePaintable" "InitUpdatePaintable")
 
 
+(JR.classPackage "AnimationCompositePaintable" "org.allbinary.graphics.paint")
 

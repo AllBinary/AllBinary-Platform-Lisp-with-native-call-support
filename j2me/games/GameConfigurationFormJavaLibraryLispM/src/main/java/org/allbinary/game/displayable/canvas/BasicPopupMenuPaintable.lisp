@@ -40,6 +40,12 @@
 (defun BasicPopupMenuPaintable.jnew_3 (_rectangle _backgroundBasicColor _foregroundBasicColor)
   (declare (ignorable _rectangle _backgroundBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'BasicPopupMenuPaintable)))
+    (BasicPopupMenuPaintable.jinit_3 this _rectangle _backgroundBasicColor _foregroundBasicColor)
+    this))
+
+(defun BasicPopupMenuPaintable.jinit_3 (this _rectangle _backgroundBasicColor _foregroundBasicColor)
+  (declare (ignorable this _rectangle _backgroundBasicColor _foregroundBasicColor))
+  (JR.superInit "Paintable" 0 this)
     (setf (slot-value this 'f_basicSetColorUtil) (BasicColorSetUtil.jm_getInstance_0))
     (setf (slot-value this 'f_drawStringUtil) (DrawVerticalStringUtil.jm_getInstance_0))
     
@@ -61,7 +67,7 @@
             (progn
             (setf (slot-value this 'f_animationInterface) (RectangleFilledAnimation.jnew_3 (jm_getWidth_0 (slot-value this 'f_rectangle)) (jm_getHeight_0 (slot-value this 'f_rectangle)) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_TRANSPARENT_GREY)))))
         (jm_init_1 this _rectangle)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -131,6 +137,9 @@
         (jm_setBasicColorP_2 (slot-value this 'f_basicSetColorUtil) _graphics (slot-value this 'f_foregroundBasicColor))
         (jm_paintVerticle_5 (slot-value this 'f_drawStringUtil) _graphics (slot-value this 'f_label) (JR.i32 (+ _x (slot-value this 'f_BORDER))) (JR.i32 (+ _y (slot-value this 'f_offset))) 0)
         (jm_drawRect_4 _graphics _x _y _width _height))))
+(JR.inheritStatics "BasicPopupMenuPaintable" "Paintable")
+(JR.inheritStatics "BasicPopupMenuPaintable" "UpdateMyFontInterface")
 
 
+(JR.classPackage "BasicPopupMenuPaintable" "org.allbinary.game.displayable.canvas")
 

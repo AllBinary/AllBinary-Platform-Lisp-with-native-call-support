@@ -23,8 +23,12 @@
 
 (defun SensorGameUpdateProcessor.jnew_0 ()
   (let ((this (make-instance 'SensorGameUpdateProcessor)))
-    
+    (SensorGameUpdateProcessor.jinit_0 this)
     this))
+
+(defun SensorGameUpdateProcessor.jinit_0 (this)
+    
+  this)
 
     
 (unless (fboundp 'jm_setInputSensor_1) (defgeneric jm_setInputSensor_1 (this p1)))
@@ -79,4 +83,5 @@
         (jm_setInputSensor_1 this (NoAllBinarySensor.jm_getInstance_0)))))
 
 
+(JR.classPackage "SensorGameUpdateProcessor" "org.allbinary.input.gyro")
 

@@ -17,8 +17,12 @@
 
 (defun MathUtil.jnew_0 ()
   (let ((this (make-instance 'MathUtil)))
-    (setf (slot-value this 'f_ACCURACY) 100)
+    (MathUtil.jinit_0 this)
     this))
+
+(defun MathUtil.jinit_0 (this)
+    (setf (slot-value this 'f_ACCURACY) 100)
+  this)
 
     
 (defun MathUtil.jm_getInstance_0 ()
@@ -114,4 +118,5 @@
         (return-from jreturn (if (>= _value _value2) _value _value2)))))
 
 
+(JR.classPackage "MathUtil" "org.allbinary.logic.math")
 

@@ -23,7 +23,11 @@
 
 (defun GameStateCompositeInterface.jnew_0 ()
   (let ((this (make-instance 'GameStateCompositeInterface)))
+    (GameStateCompositeInterface.jinit_0 this)
     this))
+
+(defun GameStateCompositeInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_setGameState_1) (defgeneric jm_setGameState_1 (this p1)))
@@ -38,4 +42,5 @@
   (error (JR.newException "AbstractMethodError" "getGameState")))
 
 
+(JR.classPackage "GameStateCompositeInterface" "org.allbinary.game.state")
 

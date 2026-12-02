@@ -25,11 +25,16 @@
 (defun CollidableDestroyableDamageableBehavior.jnew_1 (_collidable)
   (declare (ignorable _collidable))
   (let ((this (make-instance 'CollidableDestroyableDamageableBehavior)))
-    (setf (slot-value this 'f_damageUtil) (DamageUtil.jm_getInstance_0))
+    (CollidableDestroyableDamageableBehavior.jinit_1 this _collidable)
+    this))
+
+(defun CollidableDestroyableDamageableBehavior.jinit_1 (this _collidable)
+  (declare (ignorable this _collidable))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "CollidableBaseBehavior" 1 this _collidable)
+    (setf (slot-value this 'f_damageUtil) (DamageUtil.jm_getInstance_0)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_isCollision_2) (defgeneric jm_isCollision_2 (this p1 p2)))
@@ -69,6 +74,8 @@
   (let ()
     (block jreturn
         (ForcedLogUtil.jm_log_2 "No Longer Used" this))))
+(JR.inheritStatics "CollidableDestroyableDamageableBehavior" "CollidableBaseBehavior")
 
 
+(JR.classPackage "CollidableDestroyableDamageableBehavior" "org.allbinary.game.layer.special")
 

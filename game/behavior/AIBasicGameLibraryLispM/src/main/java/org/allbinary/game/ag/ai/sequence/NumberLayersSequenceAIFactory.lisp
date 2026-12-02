@@ -23,7 +23,11 @@
 
 (defun NumberLayersSequenceAIFactory.jnew_0 ()
   (let ((this (make-instance 'NumberLayersSequenceAIFactory)))
+    (NumberLayersSequenceAIFactory.jinit_0 this)
     this))
+
+(defun NumberLayersSequenceAIFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_4) (defgeneric jm_getInstance_4 (this p1 p2 p3 p4)))
@@ -34,4 +38,5 @@
         (return-from jreturn (NumberLayersSequenceAI.jnew_4 _numberOfEnemiesLeft _artificialIntelligenceInterface _ownerLayerInterface _gameInput)))))
 
 
+(JR.classPackage "NumberLayersSequenceAIFactory" "org.allbinary.game.ag.ai.sequence")
 

@@ -27,6 +27,11 @@
 (defun Group.jnew_2 (_teamName _teamId)
   (declare (ignorable _teamName _teamId))
   (let ((this (make-instance 'Group)))
+    (Group.jinit_2 this _teamName _teamId)
+    this))
+
+(defun Group.jinit_2 (this _teamName _teamId)
+  (declare (ignorable this _teamName _teamId))
     (setf (slot-value this 'f_name) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
     
     (setf (slot-value this 'f_string) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
@@ -34,7 +39,7 @@
     (block jreturn
         (setf (slot-value this 'f_teamId) _teamId)
         (jm_setName_1 this _teamName)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getGroupName_0) (defgeneric jm_getGroupName_0 (this)))
@@ -75,6 +80,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_string)))))
+(JR.inheritStatics "Group" "GroupInterface")
 
 
+(JR.classPackage "Group" "org.allbinary.game.identification")
 

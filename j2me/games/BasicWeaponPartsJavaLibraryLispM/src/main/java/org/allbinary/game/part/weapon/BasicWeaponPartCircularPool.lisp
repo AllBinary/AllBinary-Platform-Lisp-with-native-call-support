@@ -29,8 +29,12 @@
 
 (defun BasicWeaponPartCircularPool.jnew_0 ()
   (let ((this (make-instance 'BasicWeaponPartCircularPool)))
-    (setf (slot-value this 'f_basicWeaponPart) (BasicWeaponPart.jstatic_NULL_BASIC_WEAPON_PART))
+    (BasicWeaponPartCircularPool.jinit_0 this)
     this))
+
+(defun BasicWeaponPartCircularPool.jinit_0 (this)
+    (setf (slot-value this 'f_basicWeaponPart) (BasicWeaponPart.jstatic_NULL_BASIC_WEAPON_PART))
+  this)
 
     
 (unless (fboundp 'jm_init_1) (defgeneric jm_init_1 (this p1)))
@@ -50,4 +54,5 @@
         (return-from jreturn (slot-value this 'f_basicWeaponPart)))))
 
 
+(JR.classPackage "BasicWeaponPartCircularPool" "org.allbinary.game.part.weapon")
 

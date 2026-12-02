@@ -23,7 +23,11 @@
 
 (defun HealthListenerInterface.jnew_0 ()
   (let ((this (make-instance 'HealthListenerInterface)))
+    (HealthListenerInterface.jinit_0 this)
     this))
+
+(defun HealthListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onHealthChange_0) (defgeneric jm_onHealthChange_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "onHealthChange")))
 
 
+(JR.classPackage "HealthListenerInterface" "org.allbinary.game.health")
 

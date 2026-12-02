@@ -36,9 +36,14 @@
     
 (defun HardwareFactory.jnew_0 ()
   (let ((this (make-instance 'HardwareFactory)))
+    (HardwareFactory.jinit_0 this)
+    this))
+
+(defun HardwareFactory.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun HardwareFactory.jm_getInstance_1 (_os)
@@ -54,9 +59,10 @@
                 (if (>= (jm_indexOf_1 (jm_getName_0 _os) (slot-value _operatingSystems 'f_WINDOWS)) 0)
                 (progn
                 (return-from jreturn (WindowsHardware.jnew_0)))))
-            (error (JR.newException "Exception" (JR.concat "No Hardware Imp for: " (jm_getName_0 _os)))))
-            (error (_e) (declare (ignorable _e))
-            (error _e))))))
+            (JR.throw (JR.newException "Exception" (JR.concat "No Hardware Imp for: " (jm_getName_0 _os)))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (JR.throw _e)))))))
 
 
+(JR.classPackage "HardwareFactory" "org.allbinary.logic.system.hardware")
 

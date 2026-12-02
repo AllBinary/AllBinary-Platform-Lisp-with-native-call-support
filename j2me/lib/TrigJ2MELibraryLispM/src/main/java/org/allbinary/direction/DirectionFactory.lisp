@@ -49,6 +49,11 @@
     
 (defun DirectionFactory.jnew_0 ()
   (let ((this (make-instance 'DirectionFactory)))
+    (DirectionFactory.jinit_0 this)
+    this))
+
+(defun DirectionFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_NAME) "DIRECTION")
     (setf (slot-value this 'f_LEFT) (Direction.jnew_4 (slot-value (CommonPhoneStrings.jm_getInstance_0) 'f_LEFT) "WEST" 0 1))
     (setf (slot-value this 'f_RIGHT) (Direction.jnew_4 (slot-value (CommonPhoneStrings.jm_getInstance_0) 'f_RIGHT) "EAST" 1 0))
@@ -75,7 +80,8 @@
         (setf (slot-value this 'f_DOWN_LEFT) (Direction.jnew_4 "DOWN LEFT" (jm_toString_0 (jm_append_1 (jm_append_1 (jm_append_1 _stringBuffer (jm_getOtherName_0 (slot-value this 'f_DOWN))) (slot-value _commonSeps 'f_SPACE)) (jm_getOtherName_0 (slot-value this 'f_LEFT)))) 6 0))
         (jm_delete_2 _stringBuffer 0 (jm_length_0 _stringBuffer))
         (setf (slot-value this 'f_DOWN_RIGHT) (Direction.jnew_4 "DOWN RIGHT" (jm_toString_0 (jm_append_1 (jm_append_1 (jm_append_1 _stringBuffer (jm_getOtherName_0 (slot-value this 'f_DOWN))) (slot-value _commonSeps 'f_SPACE)) (jm_getOtherName_0 (slot-value this 'f_RIGHT)))) 7 0))))
-    this))
+  this)
 
 
+(JR.classPackage "DirectionFactory" "org.allbinary.direction")
 

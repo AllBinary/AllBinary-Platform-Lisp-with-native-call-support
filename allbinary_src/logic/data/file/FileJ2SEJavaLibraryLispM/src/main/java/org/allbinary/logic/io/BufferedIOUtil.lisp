@@ -23,7 +23,11 @@
 
 (defun BufferedIOUtil.jnew_0 ()
   (let ((this (make-instance 'BufferedIOUtil)))
+    (BufferedIOUtil.jinit_0 this)
     this))
+
+(defun BufferedIOUtil.jinit_0 (this)
+  this)
 
     
 (defun BufferedIOUtil.jm_copy_2 (_backupFile _backupFileBak)
@@ -42,4 +46,5 @@
         (jm_flush_0 _tmpOut))))
 
 
+(JR.classPackage "BufferedIOUtil" "org.allbinary.logic.io")
 

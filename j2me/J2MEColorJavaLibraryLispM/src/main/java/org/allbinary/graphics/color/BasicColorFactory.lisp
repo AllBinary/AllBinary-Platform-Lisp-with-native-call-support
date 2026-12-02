@@ -57,6 +57,10 @@
 
 (defun BasicColorFactory.jnew_0 ()
   (let ((this (make-instance 'BasicColorFactory)))
+    (BasicColorFactory.jinit_0 this)
+    this))
+
+(defun BasicColorFactory.jinit_0 (this)
     (setf (slot-value this 'f_NULL_COLOR) (jm_createInstanceARGB_5 this 255 255 255 255 "null color"))
     (setf (slot-value this 'f_TAN) (jm_createInstance_1 this #xE9D8B5))
     (setf (slot-value this 'f_SKIN_PINK) (jm_createInstance_1 this #xFDCECE))
@@ -86,7 +90,7 @@
     (setf (slot-value this 'f_TRANSPARENT_RED) (jm_createInstanceAN_3 this #x52000000 #xFF0000 (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING)))
     (setf (slot-value this 'f_CLEAR_COLOR) (slot-value this 'f_BLACK))
     (setf (slot-value this 'f_BORDER_COLOR) (slot-value this 'f_WHITE))
-    this))
+  this)
 
     
 (defun BasicColorFactory.jm_getInstance_0 ()
@@ -129,4 +133,5 @@
         (return-from jreturn (BasicColor.jnew_3 _alphaValue (JR.i32 (+ (JR.i32 (+ (JR.i32 (+ (logand (JR.i32 (ash _alphaValue (logand 24 31))) _ALPHA_MASK) (logand (JR.i32 (ash _r (logand 16 31))) #x00FF0000))) (logand (JR.i32 (ash _g (logand 8 31))) #x0000FF00))) (logand _b #x000000FF))) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))))))
 
 
+(JR.classPackage "BasicColorFactory" "org.allbinary.graphics.color")
 

@@ -26,12 +26,17 @@
     
 (defun Intermission.jnew_0 ()
   (let ((this (make-instance 'Intermission)))
+    (Intermission.jinit_0 this)
+    this))
+
+(defun Intermission.jinit_0 (this)
+  (declare (ignorable this))
     
     (setf (slot-value this 'f_timeElapsedHelper) (TimeDelayHelper.jnew_1 0))
     (setf (slot-value this 'f_intermissionEnableListener) (NullIntermissionEnableListener.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setListener_1) (defgeneric jm_setListener_1 (this p1)))
@@ -68,6 +73,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_enabled)))))
+(JR.inheritStatics "Intermission" "IntermissionInterface")
 
 
+(JR.classPackage "Intermission" "org.allbinary.game")
 

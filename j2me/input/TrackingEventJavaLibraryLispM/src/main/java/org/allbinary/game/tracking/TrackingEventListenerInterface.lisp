@@ -23,13 +23,19 @@
 
 (defun TrackingEventListenerInterface.jnew_0 ()
   (let ((this (make-instance 'TrackingEventListenerInterface)))
+    (TrackingEventListenerInterface.jinit_0 this)
     this))
+
+(defun TrackingEventListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onMovement_1) (defgeneric jm_onMovement_1 (this p1)))
 (defmethod jm_onMovement_1 ((this TrackingEventListenerInterface) _trackingEvent)
   (declare (ignorable this _trackingEvent))
   (error (JR.newException "AbstractMethodError" "onMovement")))
+(JR.inheritStatics "TrackingEventListenerInterface" "EventListenerInterface")
 
 
+(JR.classPackage "TrackingEventListenerInterface" "org.allbinary.game.tracking")
 

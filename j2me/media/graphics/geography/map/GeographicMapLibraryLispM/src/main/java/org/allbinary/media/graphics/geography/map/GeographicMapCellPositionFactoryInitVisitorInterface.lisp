@@ -1,41 +1,40 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.map
 
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass GeographicMapCellPositionFactoryInitVisitorInterface (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun GeographicMapCellPositionFactoryInitVisitorInterface.jnew_0 ()
+  (let ((this (make-instance 'GeographicMapCellPositionFactoryInitVisitorInterface)))
+    (GeographicMapCellPositionFactoryInitVisitorInterface.jinit_0 this)
+    this))
 
--- Java interface
-local GeographicMapCellPositionFactoryInitVisitorInterface = {}
-GeographicMapCellPositionFactoryInitVisitorInterface.__index = GeographicMapCellPositionFactoryInitVisitorInterface
-GeographicMapCellPositionFactoryInitVisitorInterface.className = "GeographicMapCellPositionFactoryInitVisitorInterface"
+(defun GeographicMapCellPositionFactoryInitVisitorInterface.jinit_0 (this)
+  this)
+
+    
+(unless (fboundp 'jm_visit_2) (defgeneric jm_visit_2 (this p1 p2)))
+(defmethod jm_visit_2 ((this GeographicMapCellPositionFactoryInitVisitorInterface) _tiledLayer _cellPosition)
+  (declare (ignorable this _tiledLayer _cellPosition))
+  (error (JR.newException "AbstractMethodError" "visit")))
 
 
--- throws Exception
-function GeographicMapCellPositionFactoryInitVisitorInterface:visit(tiledLayer, cellPosition)
-    error("abstract method visit")
-end
-
-return GeographicMapCellPositionFactoryInitVisitorInterface
+(JR.classPackage "GeographicMapCellPositionFactoryInitVisitorInterface" "org.allbinary.media.graphics.geography.map")
 

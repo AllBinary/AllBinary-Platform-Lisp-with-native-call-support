@@ -19,6 +19,11 @@
 (defun LayerManager.jnew_1 (_layerManagerLogging)
   (declare (ignorable _layerManagerLogging))
   (let ((this (make-instance 'LayerManager)))
+    (LayerManager.jinit_1 this _layerManagerLogging)
+    this))
+
+(defun LayerManager.jinit_1 (this _layerManagerLogging)
+  (declare (ignorable this _layerManagerLogging))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_systemWrapper) (ABSystemWrapper.jm_getInstance_0))
@@ -30,7 +35,7 @@
     (block jreturn
         (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))
         (setf (slot-value this 'f_layerManagerLogging) _layerManagerLogging)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_contains_1) (defgeneric jm_contains_1 (this p1)))
@@ -162,4 +167,5 @@
                     (jm_paint_1 _comp _g)))))))))))
 
 
+(JR.classPackage "LayerManager" "org.allbinary.layer")
 

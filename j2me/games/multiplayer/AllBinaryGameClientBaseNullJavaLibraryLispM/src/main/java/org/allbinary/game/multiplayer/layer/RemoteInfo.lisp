@@ -29,9 +29,15 @@
 (defun RemoteInfo.jnew_4 (_username _actorSessionId _playerInputId _id)
   (declare (ignorable _username _actorSessionId _playerInputId _id))
   (let ((this (make-instance 'RemoteInfo)))
-  (let ()
-    (block jreturn nil))
+    (RemoteInfo.jinit_4 this _username _actorSessionId _playerInputId _id)
     this))
 
+(defun RemoteInfo.jinit_4 (this _username _actorSessionId _playerInputId _id)
+  (declare (ignorable this _username _actorSessionId _playerInputId _id))
+  (let ()
+    (block jreturn nil))
+  this)
 
+
+(JR.classPackage "RemoteInfo" "org.allbinary.game.multiplayer.layer")
 

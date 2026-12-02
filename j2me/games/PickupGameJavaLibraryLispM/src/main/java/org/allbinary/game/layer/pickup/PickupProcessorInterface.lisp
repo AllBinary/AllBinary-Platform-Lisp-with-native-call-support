@@ -23,7 +23,11 @@
 
 (defun PickupProcessorInterface.jnew_0 ()
   (let ((this (make-instance 'PickupProcessorInterface)))
+    (PickupProcessorInterface.jinit_0 this)
     this))
+
+(defun PickupProcessorInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_process_1) (defgeneric jm_process_1 (this p1)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "process")))
 
 
+(JR.classPackage "PickupProcessorInterface" "org.allbinary.game.layer.pickup")
 

@@ -31,10 +31,15 @@
 (defun GameKey.jnew_2 (_key _name)
   (declare (ignorable _key _name))
   (let ((this (make-instance 'GameKey)))
+    (GameKey.jinit_2 this _key _name)
+    this))
+
+(defun GameKey.jinit_2 (this _key _name)
+  (declare (ignorable this _key _name))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "Input" 2 this _key _name) nil)))
+  this)
 
     
 (unless (fboundp 'jm_toString_0) (defgeneric jm_toString_0 (this)))
@@ -43,6 +48,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "GameKey ") (call-next-method this)))))))
+(JR.inheritStatics "GameKey" "Input")
 
 
+(JR.classPackage "GameKey" "org.allbinary.game.input")
 

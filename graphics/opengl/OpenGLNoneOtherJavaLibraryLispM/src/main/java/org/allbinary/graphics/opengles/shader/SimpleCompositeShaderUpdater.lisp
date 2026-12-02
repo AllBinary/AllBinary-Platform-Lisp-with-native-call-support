@@ -25,10 +25,17 @@
 (defun SimpleCompositeShaderUpdater.jnew_4 (_uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
   (declare (ignorable _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray))
   (let ((this (make-instance 'SimpleCompositeShaderUpdater)))
-  (let ()
-    (block jreturn
-        nil))
+    (SimpleCompositeShaderUpdater.jinit_4 this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
     this))
 
+(defun SimpleCompositeShaderUpdater.jinit_4 (this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
+  (declare (ignorable this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "CompositeShaderUpdater" 4 this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray) nil)))
+  this)
+(JR.inheritStatics "SimpleCompositeShaderUpdater" "CompositeShaderUpdater")
 
+
+(JR.classPackage "SimpleCompositeShaderUpdater" "org.allbinary.graphics.opengles.shader")
 

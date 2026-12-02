@@ -1,56 +1,51 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.displayable.canvas
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.displayable.canvas
 
-local ItemPaintable = require("org.allbinary.graphics.form.ItemPaintable")
-local ItemPaintableFactory = require("org.allbinary.graphics.form.ItemPaintableFactory")
-local PaintableForm = require("org.allbinary.graphics.form.PaintableForm")
-local ScrollCurrentSelectionForm = require("org.allbinary.graphics.form.ScrollCurrentSelectionForm")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass PreGameLockableFormPaintableFactory (ItemPaintableFactory)
+  ((f_lockedIndex :initform 0)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun PreGameLockableFormPaintableFactory.jnew_1 (_lockedIndex)
+  (declare (ignorable _lockedIndex))
+  (let ((this (make-instance 'PreGameLockableFormPaintableFactory)))
+    (PreGameLockableFormPaintableFactory.jinit_1 this _lockedIndex)
+    this))
 
-local PreGameLockableFormPaintableFactory = {}
-PreGameLockableFormPaintableFactory.__index = PreGameLockableFormPaintableFactory
-PreGameLockableFormPaintableFactory.className = "PreGameLockableFormPaintableFactory"
-setmetatable(PreGameLockableFormPaintableFactory, {__index = ItemPaintableFactory})
+(defun PreGameLockableFormPaintableFactory.jinit_1 (this _lockedIndex)
+  (declare (ignorable this _lockedIndex))
+  (JR.superInit "ItemPaintableFactory" 0 this)
+    
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_lockedIndex) _lockedIndex)))
+  this)
 
-function PreGameLockableFormPaintableFactory:_init_fields()
-    self.lockedIndex = nil
-end
+    
+(unless (fboundp 'jm_getInstanceItemPaintable_1) (defgeneric jm_getInstanceItemPaintable_1 (this p1)))
+(defmethod jm_getInstanceItemPaintable_1 ((this PreGameLockableFormPaintableFactory) _paintableForm)
+  (declare (ignorable this _paintableForm))
+  (let ()
+    (block jreturn
+        (return-from jreturn (PreGameLockablePaintable.jnew_2 _paintableForm (slot-value this 'f_lockedIndex))))))
+(JR.inheritStatics "PreGameLockableFormPaintableFactory" "ItemPaintableFactory")
 
 
-function PreGameLockableFormPaintableFactory.new(lockedIndex)
-    local self = setmetatable(ItemPaintableFactory.new(), PreGameLockableFormPaintableFactory)
-    self:_init_fields()
-        self.lockedIndex = lockedIndex
-    return self
-end
-
-
--- throws Exception
-function PreGameLockableFormPaintableFactory:getInstanceItemPaintable(paintableForm)
-        return PreGameLockablePaintable.new(paintableForm, self.lockedIndex)
-end
-
-return PreGameLockableFormPaintableFactory
+(JR.classPackage "PreGameLockableFormPaintableFactory" "org.allbinary.game.displayable.canvas")
 

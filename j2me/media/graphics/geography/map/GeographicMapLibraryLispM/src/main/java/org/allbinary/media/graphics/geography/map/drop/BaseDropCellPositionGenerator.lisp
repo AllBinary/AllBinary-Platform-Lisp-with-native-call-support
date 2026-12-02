@@ -1,64 +1,65 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.drop
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.map.drop
 
-local AllBinaryGameLayerManager = require("org.allbinary.game.layer.AllBinaryGameLayerManager")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local DropCellPositionGeneratorInterface = require("org.allbinary.media.graphics.geography.map.drop.DropCellPositionGeneratorInterface")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass BaseDropCellPositionGenerator (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun BaseDropCellPositionGenerator.jnew_0 ()
+  (let ((this (make-instance 'BaseDropCellPositionGenerator)))
+    (BaseDropCellPositionGenerator.jinit_0 this)
+    this))
 
-local BaseDropCellPositionGenerator = {}
-BaseDropCellPositionGenerator.__index = BaseDropCellPositionGenerator
-BaseDropCellPositionGenerator.className = "BaseDropCellPositionGenerator"
+(defun BaseDropCellPositionGenerator.jinit_0 (this)
+  this)
 
-function BaseDropCellPositionGenerator.new()
-    local self = setmetatable({}, BaseDropCellPositionGenerator)
-    return self
-end
+    
+(unless (fboundp 'jm_getName_0) (defgeneric jm_getName_0 (this)))
+(defmethod jm_getName_0 ((this BaseDropCellPositionGenerator))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (JR.className this)))))
+
+    
+(unless (fboundp 'jm_update_2) (defgeneric jm_update_2 (this p1 p2)))
+(defmethod jm_update_2 ((this BaseDropCellPositionGenerator) _allBinaryGameLayerManager _geographicMapInterface)
+  (declare (ignorable this _allBinaryGameLayerManager _geographicMapInterface))
+  (let ()
+    (block jreturn nil)))
+
+    
+(unless (fboundp 'jm_isDropAllowedAt_1) (defgeneric jm_isDropAllowedAt_1 (this p1)))
+(defmethod jm_isDropAllowedAt_1 ((this BaseDropCellPositionGenerator) _geographicMapCellPosition)
+  (declare (ignorable this _geographicMapCellPosition))
+  (let ()
+    (block jreturn
+        (return-from jreturn t))))
+
+    
+(unless (fboundp 'jm_processTick_1) (defgeneric jm_processTick_1 (this p1)))
+(defmethod jm_processTick_1 ((this BaseDropCellPositionGenerator) _allBinaryLayerManager)
+  (declare (ignorable this _allBinaryLayerManager))
+  (let ()
+    (block jreturn nil)))
+(JR.inheritStatics "BaseDropCellPositionGenerator" "DropCellPositionGeneratorInterface")
 
 
-function BaseDropCellPositionGenerator:getName()
-        return getmetatable(self).className
-end
-
-
--- throws Exception
-function BaseDropCellPositionGenerator:update(allBinaryGameLayerManager, geographicMapInterface)
-end
-
-
--- throws Exception
-function BaseDropCellPositionGenerator:isDropAllowedAt(geographicMapCellPosition)
-        return true
-end
-
-
--- throws Exception
-function BaseDropCellPositionGenerator:processTick(allBinaryLayerManager)
-end
-
-return BaseDropCellPositionGenerator
+(JR.classPackage "BaseDropCellPositionGenerator" "org.allbinary.media.graphics.geography.map.drop")
 

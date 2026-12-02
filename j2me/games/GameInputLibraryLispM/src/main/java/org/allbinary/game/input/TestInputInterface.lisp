@@ -23,7 +23,11 @@
 
 (defun TestInputInterface.jnew_0 ()
   (let ((this (make-instance 'TestInputInterface)))
+    (TestInputInterface.jinit_0 this)
     this))
+
+(defun TestInputInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_up_0) (defgeneric jm_up_0 (this)))
@@ -60,6 +64,8 @@
 (defmethod jm_strafeRight_0 ((this TestInputInterface))
   (declare (ignorable this))
   (error (JR.newException "AbstractMethodError" "strafeRight")))
+(JR.inheritStatics "TestInputInterface" "PaintableInterface")
 
 
+(JR.classPackage "TestInputInterface" "org.allbinary.game.input")
 

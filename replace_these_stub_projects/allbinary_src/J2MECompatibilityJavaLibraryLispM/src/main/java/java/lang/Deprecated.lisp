@@ -12,7 +12,12 @@
 
 (defun Deprecated.jnew_0 ()
   (let ((this (make-instance 'Deprecated)))
+    (Deprecated.jinit_0 this)
     this))
 
+(defun Deprecated.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "Deprecated" "java.lang")
 

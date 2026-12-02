@@ -23,7 +23,11 @@
 
 (defun LurchRotationAIFactory.jnew_0 ()
   (let ((this (make-instance 'LurchRotationAIFactory)))
+    (LurchRotationAIFactory.jinit_0 this)
     this))
+
+(defun LurchRotationAIFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_3) (defgeneric jm_getInstance_3 (this p1 p2 p3)))
@@ -32,6 +36,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (LurchRotationAI.jnew_2 _ownerLayerInterface _gameInput)))))
+(JR.inheritStatics "LurchRotationAIFactory" "ArtificialIntelligenceInterfaceFactoryInterface")
 
 
+(JR.classPackage "LurchRotationAIFactory" "org.allbinary.game.ag.ai")
 

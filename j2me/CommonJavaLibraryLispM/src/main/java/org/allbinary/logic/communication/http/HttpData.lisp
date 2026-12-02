@@ -39,6 +39,11 @@
     
 (defun HttpData.jnew_0 ()
   (let ((this (make-instance 'HttpData)))
+    (HttpData.jinit_0 this)
+    this))
+
+(defun HttpData.jinit_0 (this)
+  (declare (ignorable this))
     
     
     
@@ -50,7 +55,8 @@
         (setf (slot-value this 'f_EQUALS) (slot-value _commonSeps 'f_EQUALS))
         (setf (slot-value this 'f_PARAM_SEP) (slot-value _commonSeps 'f_AMPERSAND))
         (setf (slot-value this 'f_URL_PARAM_SEP) (slot-value _commonSeps 'f_QUESTION))))
-    this))
+  this)
 
 
+(JR.classPackage "HttpData" "org.allbinary.logic.communication.http")
 

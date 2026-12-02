@@ -36,9 +36,15 @@
     
 (defun GameTickTimeDelayHelperFactory.jnew_0 ()
   (let ((this (make-instance 'GameTickTimeDelayHelperFactory)))
-  (let ()
-    (block jreturn nil))
+    (GameTickTimeDelayHelperFactory.jinit_0 this)
     this))
 
+(defun GameTickTimeDelayHelperFactory.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn nil))
+  this)
 
+
+(JR.classPackage "GameTickTimeDelayHelperFactory" "org.allbinary.time")
 

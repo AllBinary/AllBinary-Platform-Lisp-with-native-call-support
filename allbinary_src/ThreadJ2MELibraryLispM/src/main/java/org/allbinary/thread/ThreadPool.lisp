@@ -48,6 +48,11 @@
 (defun ThreadPool.jnew_3 (_poolName _numThreads _priority)
   (declare (ignorable _poolName _numThreads _priority))
   (let ((this (make-instance 'ThreadPool)))
+    (ThreadPool.jinit_3 this _poolName _numThreads _priority)
+    this))
+
+(defun ThreadPool.jinit_3 (this _poolName _numThreads _priority)
+  (declare (ignorable this _poolName _numThreads _priority))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_NULL_RUNNABLE) (NullRunnable.jm_getInstance_0))
@@ -65,7 +70,7 @@
         (setf (slot-value this 'f_poolName) _poolName)
         (setf (slot-value this 'f_priority) _priority)
         (setf (slot-value this 'f_numThreads) _numThreads)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -94,7 +99,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_runTaskWithPriority_1) (defgeneric jm_runTaskWithPriority_1 (this p1)))
@@ -254,4 +259,5 @@
         (return-from jreturn (jm_toString_0 (jm_appendint_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (slot-value this 'f_poolName)) (ThreadPool.jstatic_ROOT_NAME)) (prog1 (slot-value this 'f_threadID) (setf (slot-value this 'f_threadID) (JR.i32 (+ (slot-value this 'f_threadID) 1))))))))))
 
 
+(JR.classPackage "ThreadPool" "org.allbinary.thread")
 

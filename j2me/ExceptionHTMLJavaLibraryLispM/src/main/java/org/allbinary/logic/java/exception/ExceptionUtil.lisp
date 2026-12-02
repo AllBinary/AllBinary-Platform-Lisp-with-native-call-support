@@ -43,10 +43,15 @@
     
 (defun ExceptionUtil.jnew_0 ()
   (let ((this (make-instance 'ExceptionUtil)))
+    (ExceptionUtil.jinit_0 this)
+    this))
+
+(defun ExceptionUtil.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_NONE) "No Stack Trace")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getStackTrace_1) (defgeneric jm_getStackTrace_1 (this p1)))
@@ -58,4 +63,5 @@
         (return-from jreturn (slot-value this 'f_NONE)))))
 
 
+(JR.classPackage "ExceptionUtil" "org.allbinary.logic.java.exception")
 

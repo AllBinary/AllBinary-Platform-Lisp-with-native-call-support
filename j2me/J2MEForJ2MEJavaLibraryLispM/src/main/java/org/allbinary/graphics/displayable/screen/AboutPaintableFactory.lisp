@@ -36,6 +36,11 @@
     
 (defun AboutPaintableFactory.jnew_0 ()
   (let ((this (make-instance 'AboutPaintableFactory)))
+    (AboutPaintableFactory.jinit_0 this)
+    this))
+
+(defun AboutPaintableFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_paintableArray) (vector (NullPaintable.jm_getInstance_0)))
   (let (_INFO _DEVELOPERS)
   (declare (ignorable _INFO _DEVELOPERS))
@@ -43,7 +48,8 @@
         (setf _INFO (vector "Built with the" "AllBinary Platform" (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) "Comments or Questions:" "support@allbinary.com"))
         (setf _DEVELOPERS (vector "Developed By:" "Travis Berthelot"))
         (setf (slot-value this 'f_paintableArray) (jm_getPaintableArrayInstance_0 (AboutPaintable.jm_getInstance_2 _INFO _DEVELOPERS)))))
-    this))
+  this)
 
 
+(JR.classPackage "AboutPaintableFactory" "org.allbinary.graphics.displayable.screen")
 

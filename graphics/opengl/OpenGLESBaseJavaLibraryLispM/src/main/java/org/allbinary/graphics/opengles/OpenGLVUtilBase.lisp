@@ -23,7 +23,11 @@
 
 (defun OpenGLVUtilBase.jnew_0 ()
   (let ((this (make-instance 'OpenGLVUtilBase)))
+    (OpenGLVUtilBase.jinit_0 this)
     this))
+
+(defun OpenGLVUtilBase.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_glTexEnvix_4) (defgeneric jm_glTexEnvix_4 (this p1 p2 p3 p4)))
@@ -47,4 +51,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "OpenGLVUtilBase" "org.allbinary.graphics.opengles")
 

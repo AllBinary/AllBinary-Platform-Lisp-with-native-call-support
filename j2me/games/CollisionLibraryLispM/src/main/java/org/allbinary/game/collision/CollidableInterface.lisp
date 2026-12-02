@@ -23,7 +23,11 @@
 
 (defun CollidableInterface.jnew_0 ()
   (let ((this (make-instance 'CollidableInterface)))
+    (CollidableInterface.jinit_0 this)
     this))
+
+(defun CollidableInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_isCollidable_1) (defgeneric jm_isCollidable_1 (this p1)))
@@ -48,6 +52,8 @@
 (defmethod jm_getCollisionTypeWith_1 ((this CollidableInterface) _layerInterface)
   (declare (ignorable this _layerInterface))
   (error (JR.newException "AbstractMethodError" "getCollisionTypeWith")))
+(JR.inheritStatics "CollidableInterface" "NamedInterface")
 
 
+(JR.classPackage "CollidableInterface" "org.allbinary.game.collision")
 

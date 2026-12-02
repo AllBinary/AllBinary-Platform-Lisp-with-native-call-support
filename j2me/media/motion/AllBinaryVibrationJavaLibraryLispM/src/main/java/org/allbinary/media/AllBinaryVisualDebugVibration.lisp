@@ -28,13 +28,18 @@
 
 (defun AllBinaryVisualDebugVibration.jnew_0 ()
   (let ((this (make-instance 'AllBinaryVisualDebugVibration)))
+    (AllBinaryVisualDebugVibration.jinit_0 this)
+    this))
+
+(defun AllBinaryVisualDebugVibration.jinit_0 (this)
+  (JR.superInit "AllBinaryVibrationME" 0 this)
     (setf (slot-value this 'f_displayInfoSingleton) (DisplayInfoSingleton.jm_getInstance_0))
     (setf (slot-value this 'f_timeDelayHelper) (TimeDelayHelper.jnew_1 (Integer.jstatic_MAX_VALUE)))
     (setf (slot-value this 'f_VIBRATING) "Vibrating")
     (setf (slot-value this 'f_myFontProcessor) (UpdateMyFontProcessor.jnew_1 this))
     (setf (slot-value this 'f_anchor) (Anchor.jstatic_TOP_LEFT))
     
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -66,6 +71,9 @@
             (setf (slot-value (slot-value this 'f_timeDelayHelper) 'f_delay) (Integer.jstatic_MAX_VALUE))
             (jm_process_1 (slot-value this 'f_myFontProcessor) _graphics)
             (jm_drawString_4 _graphics (slot-value this 'f_VIBRATING) (JR.i32 (- (jm_getLastHalfWidth_0 (slot-value this 'f_displayInfoSingleton)) (ash (slot-value this 'f_width) (- (logand 1 31))))) 0 (slot-value this 'f_anchor)))))))
+(JR.inheritStatics "AllBinaryVisualDebugVibration" "AllBinaryVibrationME")
+(JR.inheritStatics "AllBinaryVisualDebugVibration" "UpdateMyFontInterface")
 
 
+(JR.classPackage "AllBinaryVisualDebugVibration" "org.allbinary.media")
 

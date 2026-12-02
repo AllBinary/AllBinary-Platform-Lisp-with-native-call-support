@@ -1,86 +1,72 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.behavior.topview
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2022 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.behavior.topview
 
-local MultiGeographicMapBehavior = require("org.allbinary.media.graphics.geography.map.MultiGeographicMapBehavior")
-local Direction = require("org.allbinary.direction.Direction")
-local DirectionFactory = require("org.allbinary.direction.DirectionFactory")
-local BasicTerrainInfo = require("org.allbinary.game.terrain.BasicTerrainInfo")
-local TerrainEvent = require("org.allbinary.game.terrain.TerrainEvent")
-local TerrainEventCircularStaticPool = require("org.allbinary.game.terrain.TerrainEventCircularStaticPool")
-local TerrainEventHandler = require("org.allbinary.game.terrain.TerrainEventHandler")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local AngleFactory = require("org.allbinary.math.AngleFactory")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local BasicGeographicMapCellPositionFactory = require("org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCellType = require("org.allbinary.media.graphics.geography.map.GeographicMapCellType")
-local SimpleGeographicMapCellPositionFactory = require("org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory")
-local TopViewCharacterBehavior = require("org.allbinary.game.behavior.topview.TopViewCharacterBehavior")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass NonPlayerTopViewCharacterBehavior (TopViewCharacterBehavior)
+  ((f_geographicMapBehavior :initform nil)
+   (f_CLIFF :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun NonPlayerTopViewCharacterBehavior.jnew_0 ()
+  (let ((this (make-instance 'NonPlayerTopViewCharacterBehavior)))
+    (NonPlayerTopViewCharacterBehavior.jinit_0 this)
+    this))
 
-local NonPlayerTopViewCharacterBehavior = {}
-NonPlayerTopViewCharacterBehavior.__index = NonPlayerTopViewCharacterBehavior
-NonPlayerTopViewCharacterBehavior.className = "NonPlayerTopViewCharacterBehavior"
-setmetatable(NonPlayerTopViewCharacterBehavior, {__index = TopViewCharacterBehavior})
+(defun NonPlayerTopViewCharacterBehavior.jinit_0 (this)
+  (JR.superInit "TopViewCharacterBehavior" 0 this)
+    (setf (slot-value this 'f_geographicMapBehavior) (MultiGeographicMapBehavior.jnew_0))
+    (setf (slot-value this 'f_CLIFF) (BasicTerrainInfo.jnew_1 (slot-value (AngleFactory.jm_getInstance_0) 'f_DOWN)))
+  this)
 
-function NonPlayerTopViewCharacterBehavior:_init_fields()
-    self.geographicMapBehavior = MultiGeographicMapBehavior.new()
-    self.CLIFF = BasicTerrainInfo.new(AngleFactory.getInstance().DOWN)
-end
+    
+(unless (fboundp 'jm_terrainEvent_7) (defgeneric jm_terrainEvent_7 (this p1 p2 p3 p4 p5 p6 p7)))
+(defmethod jm_terrainEvent_7 ((this NonPlayerTopViewCharacterBehavior) _layer _direction _x _y _geographicMapInterfaceArray _geographicMapCellTypeArray _geographicMapCellPosition)
+  (declare (ignorable this _layer _direction _x _y _geographicMapInterfaceArray _geographicMapCellTypeArray _geographicMapCellPosition))
+  (let (_maxColumns _nextTerrainGeographicMapCellPosition _geographicMapCellPositionFactory _hasSolidBlock _terrainEvent)
+  (declare (ignorable _maxColumns _nextTerrainGeographicMapCellPosition _geographicMapCellPositionFactory _hasSolidBlock _terrainEvent))
+    (block jreturn
+        (setf _maxColumns (jm_getColumns_0 (jm_getAllBinaryTiledLayer_0 (aref _geographicMapInterfaceArray 0))))
+        (if (and (> (jm_getColumn_0 _geographicMapCellPosition) 0) (< (jm_getColumn_0 _geographicMapCellPosition) _maxColumns))
+            (progn
+            (setf _nextTerrainGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+            (setf _geographicMapCellPositionFactory (jm_getGeographicMapCellPositionFactory_0 (aref _geographicMapInterfaceArray 0)))
+            (if (eq _direction (slot-value (DirectionFactory.jm_getInstance_0) 'f_LEFT))
+                (progn
+                (setf _nextTerrainGeographicMapCellPosition (jm_getAt_2 _geographicMapCellPositionFactory (JR.i32 (- (jm_getColumn_0 _geographicMapCellPosition) 1)) (jm_getRow_0 _geographicMapCellPosition))))
+                (if (eq _direction (slot-value (DirectionFactory.jm_getInstance_0) 'f_RIGHT))
+                (progn
+                (setf _nextTerrainGeographicMapCellPosition (jm_getAt_2 _geographicMapCellPositionFactory (JR.i32 (+ (jm_getColumn_0 _geographicMapCellPosition) 1)) (jm_getRow_0 _geographicMapCellPosition))))))
+            (jm_getCellTypeAt_3 (slot-value this 'f_geographicMapBehavior) _geographicMapInterfaceArray _geographicMapCellTypeArray _nextTerrainGeographicMapCellPosition)
+            (setf _hasSolidBlock (jm_hasSolidBlock_2 this _geographicMapInterfaceArray _geographicMapCellTypeArray))
+            (if (not _hasSolidBlock)
+                (progn
+                (setf _terrainEvent (jm_getNext_1 (TerrainEventCircularStaticPool.jm_getInstance_0) (slot-value this 'f_CLIFF)))
+                (jm_fireEvent_1 (TerrainEventHandler.jm_getInstance_1 _layer) _terrainEvent))))))))
 
-function NonPlayerTopViewCharacterBehavior.new()
-    local self = setmetatable(TopViewCharacterBehavior.new(), NonPlayerTopViewCharacterBehavior)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function NonPlayerTopViewCharacterBehavior:terrainEvent(layer, direction, x, y, geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition)
-        local maxColumns = geographicMapInterfaceArray[1]:getAllBinaryTiledLayer():getColumns()
-        if geographicMapCellPosition:getColumn() > 0 and geographicMapCellPosition:getColumn() < maxColumns then
-            local nextTerrainGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-            local geographicMapCellPositionFactory = geographicMapInterfaceArray[1]:getGeographicMapCellPositionFactory()
-            if direction == DirectionFactory.getInstance().LEFT then
-                nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory:getAt(geographicMapCellPosition:getColumn() - 1, geographicMapCellPosition:getRow())
-            elseif direction == DirectionFactory.getInstance().RIGHT then
-                nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory:getAt(geographicMapCellPosition:getColumn() + 1, geographicMapCellPosition:getRow())
-            end
-            self.geographicMapBehavior:getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, nextTerrainGeographicMapCellPosition)
-            local hasSolidBlock = self:hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
-            if not hasSolidBlock then
-                local terrainEvent = TerrainEventCircularStaticPool.getInstance():getNext(self.CLIFF)
-                TerrainEventHandler.getInstance(layer):fireEvent(terrainEvent)
-            end
-        end
-end
+    
+(unless (fboundp 'jm_terrainMove_4) (defgeneric jm_terrainMove_4 (this p1 p2 p3 p4)))
+(defmethod jm_terrainMove_4 ((this NonPlayerTopViewCharacterBehavior) _layer _geographicMapInterfaceArray _x _y)
+  (declare (ignorable this _layer _geographicMapInterfaceArray _x _y))
+  (let ()
+    (block jreturn
+        (jm_moveDXY_2 _layer _x _y))))
+(JR.inheritStatics "NonPlayerTopViewCharacterBehavior" "TopViewCharacterBehavior")
 
 
-function NonPlayerTopViewCharacterBehavior:terrainMove(layer, geographicMapInterfaceArray, x, y)
-        layer:moveDXY(x, y)
-end
-
-return NonPlayerTopViewCharacterBehavior
+(JR.classPackage "NonPlayerTopViewCharacterBehavior" "org.allbinary.game.behavior.topview")
 

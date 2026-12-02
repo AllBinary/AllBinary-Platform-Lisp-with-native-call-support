@@ -1,82 +1,91 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.building
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2025 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer.building
 
-local DamageFloaters = require("org.allbinary.game.combat.damage.DamageFloaters")
-local TrackingEvent = require("org.allbinary.game.tracking.TrackingEvent")
-local TrackingEventHandler = require("org.allbinary.game.tracking.TrackingEventHandler")
-local NullPaintable = require("org.allbinary.graphics.paint.NullPaintable")
-local Paintable = require("org.allbinary.graphics.paint.Paintable")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
-local BuildingPropertiesFactory = require("org.allbinary.game.layer.building.BuildingPropertiesFactory")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass SimulatedBuildingPropertiesFactory (BuildingPropertiesFactory)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar SimulatedBuildingPropertiesFactory.jcell_instanceC :jnone)
+(defun SimulatedBuildingPropertiesFactory.jstatic_instanceC ()
+  (when (eq SimulatedBuildingPropertiesFactory.jcell_instanceC :jnone) (setf SimulatedBuildingPropertiesFactory.jcell_instanceC (SimulatedBuildingPropertiesFactory.jnew_0)))
+  SimulatedBuildingPropertiesFactory.jcell_instanceC)
+(defun (setf SimulatedBuildingPropertiesFactory.jstatic_instanceC) (value) (setf SimulatedBuildingPropertiesFactory.jcell_instanceC value))
 
-local SimulatedBuildingPropertiesFactory = {}
-SimulatedBuildingPropertiesFactory.__index = SimulatedBuildingPropertiesFactory
-SimulatedBuildingPropertiesFactory.className = "SimulatedBuildingPropertiesFactory"
-setmetatable(SimulatedBuildingPropertiesFactory, {__index = BuildingPropertiesFactory})
+(defun SimulatedBuildingPropertiesFactory.jnew_0 ()
+  (let ((this (make-instance 'SimulatedBuildingPropertiesFactory)))
+    (SimulatedBuildingPropertiesFactory.jinit_0 this)
+    this))
 
-function SimulatedBuildingPropertiesFactory.new()
-    local self = setmetatable(BuildingPropertiesFactory.new(), SimulatedBuildingPropertiesFactory)
-    return self
-end
+(defun SimulatedBuildingPropertiesFactory.jinit_0 (this)
+  (JR.superInit "BuildingPropertiesFactory" 0 this)
+  this)
+
+    
+(defun SimulatedBuildingPropertiesFactory.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (SimulatedBuildingPropertiesFactory.jstatic_instanceC)))))
+
+    
+(unless (fboundp 'jm_getEfficiencyPerLevel_1) (defgeneric jm_getEfficiencyPerLevel_1 (this p1)))
+(defmethod jm_getEfficiencyPerLevel_1 ((this SimulatedBuildingPropertiesFactory) _buildingLayer)
+  (declare (ignorable this _buildingLayer))
+  (let ()
+    (block jreturn
+        (return-from jreturn 0))))
+
+    
+(unless (fboundp 'jm_getDamageFloaters_1) (defgeneric jm_getDamageFloaters_1 (this p1)))
+(defmethod jm_getDamageFloaters_1 ((this SimulatedBuildingPropertiesFactory) _buildingLayer)
+  (declare (ignorable this _buildingLayer))
+  (let (_damageFloaters)
+  (declare (ignorable _damageFloaters))
+    (block jreturn
+        (setf _damageFloaters (DamageFloaters.jm_getInstance_0))
+        (setf (slot-value this 'f_damageFloatersPaintableInterface) _damageFloaters)
+        (return-from jreturn _damageFloaters))))
+
+    
+(unless (fboundp 'jm_getHealthBar_1) (defgeneric jm_getHealthBar_1 (this p1)))
+(defmethod jm_getHealthBar_1 ((this SimulatedBuildingPropertiesFactory) _buildingLayer)
+  (declare (ignorable this _buildingLayer))
+  (let ()
+    (block jreturn
+        (return-from jreturn (NullPaintable.jm_getInstance_0)))))
+
+    
+(unless (fboundp 'jm_getHashtable_0) (defgeneric jm_getHashtable_0 (this)))
+(defmethod jm_getHashtable_0 ((this SimulatedBuildingPropertiesFactory))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value (StdUtil.jm_getInstance_0) 'f_NULL_TABLE)))))
+
+    
+(unless (fboundp 'jm_getTrackingEvent_1) (defgeneric jm_getTrackingEvent_1 (this p1)))
+(defmethod jm_getTrackingEvent_1 ((this SimulatedBuildingPropertiesFactory) _buildingLayer)
+  (declare (ignorable this _buildingLayer))
+  (let ()
+    (block jreturn
+        (return-from jreturn (TrackingEvent.jnew_1 (TrackingEventHandler.jm_getInstance_0))))))
+(JR.inheritStatics "SimulatedBuildingPropertiesFactory" "BuildingPropertiesFactory")
 
 
-function SimulatedBuildingPropertiesFactory.getInstance()
-        return SimulatedBuildingPropertiesFactory.instanceC
-end
-
-
-function SimulatedBuildingPropertiesFactory:getEfficiencyPerLevel(buildingLayer)
-        return 0
-end
-
-
-function SimulatedBuildingPropertiesFactory:getDamageFloaters(buildingLayer)
-        local damageFloaters = DamageFloaters.getInstance()
-        self.damageFloatersPaintableInterface = damageFloaters
-        return damageFloaters
-end
-
-
--- throws Exception
-function SimulatedBuildingPropertiesFactory:getHealthBar(buildingLayer)
-        return NullPaintable.getInstance()
-end
-
-
-function SimulatedBuildingPropertiesFactory:getHashtable()
-        return StdUtil.getInstance().NULL_TABLE
-end
-
-
-function SimulatedBuildingPropertiesFactory:getTrackingEvent(buildingLayer)
-        return TrackingEvent.new(TrackingEventHandler.getInstance())
-end
-
-SimulatedBuildingPropertiesFactory.instanceC = SimulatedBuildingPropertiesFactory.new()
-
-return SimulatedBuildingPropertiesFactory
+(JR.classPackage "SimulatedBuildingPropertiesFactory" "org.allbinary.game.layer.building")
 

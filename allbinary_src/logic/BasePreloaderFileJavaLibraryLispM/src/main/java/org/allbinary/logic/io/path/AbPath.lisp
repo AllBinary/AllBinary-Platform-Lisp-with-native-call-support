@@ -43,13 +43,18 @@
         (handler-case (progn
             (setf _EMPTY_STRING (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
             (return-from jreturn (AbPath.jnew_2 _EMPTY_STRING _EMPTY_STRING)))
-            (error (_ex) (declare (ignorable _ex))
-            (error (JR.newException "RuntimeException")))))))
+            (error (jcaught) (let ((_ex (JR.caught jcaught))) (declare (ignorable _ex))
+            (JR.throw (JR.newException "RuntimeException"))))))))
 
     
 (defun AbPath.jnew_2 (_aPath _name)
   (declare (ignorable _aPath _name))
   (let ((this (make-instance 'AbPath)))
+    (AbPath.jinit_2 this _aPath _name)
+    this))
+
+(defun AbPath.jinit_2 (this _aPath _name)
+  (declare (ignorable this _aPath _name))
     (setf (slot-value this 'f_commonSeps) (CommonSeps.jm_getInstance_0))
     (setf (slot-value this 'f_abPathData) (AbPathData.jm_getInstance_0))
     (setf (slot-value this 'f_abPathUtil) (PathUtil.jm_getInstance_0))
@@ -73,7 +78,7 @@
             (if (not (jm_isEmpty_1 _stringValidationUtil _name))
                 (progn
                 (setf (slot-value this 'f_nameP) _name)))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -131,7 +136,7 @@
                     (setf (slot-value this 'f_numberOfSeps) (JR.i32 (+ (slot-value this 'f_numberOfSeps) 1)))
                     (if (> (slot-value this 'f_numberOfSeps) 2)
                         (progn
-                        (error (JR.newException "Exception" "Should Not Have More Than Two Seps")))))))
+                        (JR.throw (JR.newException "Exception" "Should Not Have More Than Two Seps")))))))
                 (setf _tempPath (JR.substring _tempPath _beginIndex (length _tempPath)))))))
         (return-from jreturn _tempPath))))
 
@@ -185,7 +190,7 @@
             (jm_append_1 _stringBuffer (slot-value this 'f_nameP))
             (return-from jreturn (jm_toString_0 _stringBuffer)))
             (progn
-            (return-from jreturn (JR.concat (JR.str (FilePathUtil.jm_adjust_1 (jm_getPath_0 this))) (slot-value this 'f_nameP))))))))
+            (return-from jreturn (JR.concat (FilePathUtil.jm_adjust_1 (jm_getPath_0 this)) (slot-value this 'f_nameP))))))))
 
     
 (unless (fboundp 'jm_getPath_0) (defgeneric jm_getPath_0 (this)))
@@ -204,4 +209,5 @@
         (setf (slot-value this 'f_path) _path))))
 
 
+(JR.classPackage "AbPath" "org.allbinary.logic.io.path")
 

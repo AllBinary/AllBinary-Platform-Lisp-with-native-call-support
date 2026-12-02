@@ -29,6 +29,11 @@
 (defun HighScores.jnew_3 (_name _heading _columnTwoHeading)
   (declare (ignorable _name _heading _columnTwoHeading))
   (let ((this (make-instance 'HighScores)))
+    (HighScores.jinit_3 this _name _heading _columnTwoHeading)
+    this))
+
+(defun HighScores.jinit_3 (this _name _heading _columnTwoHeading)
+  (declare (ignorable this _name _heading _columnTwoHeading))
     (setf (slot-value this 'f_orderedHighScoresList) (BasicArrayListD.jnew_0))
     
     
@@ -39,7 +44,7 @@
         (setf (slot-value this 'f_name) _name)
         (setf (slot-value this 'f_heading) _heading)
         (setf (slot-value this 'f_columnTwoHeading) _columnTwoHeading)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setList_1) (defgeneric jm_setList_1 (this p1)))
@@ -127,6 +132,8 @@
         (jm_append_1 _stringBuffer (slot-value (CommonLabels.jm_getInstance_0) 'f_TOTAL_LABEL))
         (jm_appendint_1 _stringBuffer (jm_size_0 (slot-value this 'f_orderedHighScoresList)))
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
+(JR.inheritStatics "HighScores" "HighScoresInterface")
 
 
+(JR.classPackage "HighScores" "org.allbinary.game.score")
 

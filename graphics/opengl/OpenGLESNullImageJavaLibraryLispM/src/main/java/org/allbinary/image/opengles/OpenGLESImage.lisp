@@ -49,6 +49,12 @@
 (defun OpenGLESImage.jnew_3 (_image _bitmapFactory _textureFactory)
   (declare (ignorable _image _bitmapFactory _textureFactory))
   (let ((this (make-instance 'OpenGLESImage)))
+    (OpenGLESImage.jinit_3 this _image _bitmapFactory _textureFactory)
+    this))
+
+(defun OpenGLESImage.jinit_3 (this _image _bitmapFactory _textureFactory)
+  (declare (ignorable this _image _bitmapFactory _textureFactory))
+  (JR.superInit "Image" 0 this)
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     
     
@@ -59,7 +65,7 @@
     (block jreturn
         (setf (slot-value this 'f_openGLBitmap) (jm_createBitmap_1 _bitmapFactory _image))
         (setf (slot-value this 'f_textureFactory) _textureFactory)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_set_1) (defgeneric jm_set_1 (this p1)))
@@ -67,7 +73,7 @@
   (declare (ignorable this _gl))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_initTexture_1) (defgeneric jm_initTexture_1 (this p1)))
@@ -98,6 +104,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (OpenGLESImage.jstatic_TYPE)))))
+(JR.inheritStatics "OpenGLESImage" "Image")
+(JR.inheritStatics "OpenGLESImage" "OpenGLSurfaceChangedInterface")
 
 
+(JR.classPackage "OpenGLESImage" "org.allbinary.image.opengles")
 

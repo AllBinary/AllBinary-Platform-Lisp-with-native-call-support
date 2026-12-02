@@ -25,12 +25,17 @@
 (defun ArrayAI.jnew_3 (_artificialIntelligenceInterface _ownerLayerInterface _gameInput)
   (declare (ignorable _artificialIntelligenceInterface _ownerLayerInterface _gameInput))
   (let ((this (make-instance 'ArrayAI)))
-    
+    (ArrayAI.jinit_3 this _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
+    this))
+
+(defun ArrayAI.jinit_3 (this _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
+  (declare (ignorable this _artificialIntelligenceInterface _ownerLayerInterface _gameInput))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "BasicAI" 2 this _ownerLayerInterface _gameInput)
+     nil)
         (setf (slot-value this 'f_artificialIntelligenceInterfaceArray) _artificialIntelligenceInterface)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
@@ -54,6 +59,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_artificialIntelligenceInterfaceArray)))))
+(JR.inheritStatics "ArrayAI" "BasicAI")
 
 
+(JR.classPackage "ArrayAI" "org.allbinary.game.ag.ai")
 

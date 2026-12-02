@@ -1,245 +1,208 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.audio
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.audio
 
-local ARunnable = require("org.allbinary.thread.ARunnable")
--- local ByteArrayInputStream = require("java.io.ByteArrayInputStream")
--- local InputStream = require("java.io.InputStream")
--- local Control = require("javax.microedition.media.Control")
--- local MediaException = require("javax.microedition.media.MediaException")
--- local PlayerListener = require("javax.microedition.media.PlayerListener")
--- local AudioInputStream = require("javax.sound.sampled.AudioInputStream")
--- local AudioSystem = require("javax.sound.sampled.AudioSystem")
--- local Clip = require("javax.sound.sampled.Clip")
--- local FloatControl = require("javax.sound.sampled.FloatControl")
--- local LineEvent = require("javax.sound.sampled.LineEvent")
--- local LineListener = require("javax.sound.sampled.LineListener")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local MusicThreadPool = require("org.allbinary.thread.MusicThreadPool")
-local BasicPlayer = require("org.allbinary.media.audio.BasicPlayer")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(defclass PCClipWavPlayer (BasicPlayer)
+  ((f_logUtil :initform nil)
+   (f_audioInputStream :initform nil)
+   (f_clip :initform nil)))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+    
+(defun PCClipWavPlayer.jnew_1 (_inputStream)
+  (declare (ignorable _inputStream))
+  (let ((this (make-instance 'PCClipWavPlayer)))
+    (PCClipWavPlayer.jinit_1 this _inputStream)
+    this))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defun PCClipWavPlayer.jinit_1 (this _inputStream)
+  (declare (ignorable this _inputStream))
+  (JR.superInit "BasicPlayer" 0 this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    
+    
+  (let (_audioInputStream _clip)
+  (declare (ignorable _audioInputStream _clip))
+    (block jreturn
+        (setf _audioInputStream (AudioInputStream.jnew_3 (ByteArrayInputStream.jnew_1 (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_BYTE_ARRAY)) (NullAudioFormat.jstatic_NULL_AUDIO_FORMAT) 0))
+        (setf _clip (NullClip.jnew_0))
+        (handler-case (progn
+            (setf _audioInputStream (AudioSystem.jm_getAudioInputStream_1 _inputStream))
+            (setf _clip (jm_create_1 this _audioInputStream))
+            (if (null _clip)
+                (progn
+                (jm_put_4 (slot-value this 'f_logUtil) "Clip was null" this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR) (JR.newException "Exception"))
+                (JR.throw (JR.newException "RuntimeException")))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR) _e))))
+        (setf (slot-value this 'f_audioInputStream) _audioInputStream)
+        (setf (slot-value this 'f_clip) _clip)))
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(unless (fboundp 'jm_close_0) (defgeneric jm_close_0 (this)))
+(defmethod jm_close_0 ((this PCClipWavPlayer))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (jm_runTask_1 (MusicThreadPool.jm_getInstance_0) (ARunnable.jnew_0)))))
 
-local PCClipWavPlayer = {}
-PCClipWavPlayer.__index = PCClipWavPlayer
-PCClipWavPlayer.className = "PCClipWavPlayer"
-setmetatable(PCClipWavPlayer, {__index = BasicPlayer})
+    
+(unless (fboundp 'jm_close2_0) (defgeneric jm_close2_0 (this)))
+(defmethod jm_close2_0 ((this PCClipWavPlayer))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (jm_drain_0 (slot-value this 'f_clip))
+        (jm_flush_0 (slot-value this 'f_clip))
+        (jm_close_0 (slot-value this 'f_clip)))))
 
-function PCClipWavPlayer:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.audioInputStream = nil
-    self.clip = nil
-end
+    
+(unless (fboundp 'jm_getContentType_0) (defgeneric jm_getContentType_0 (this)))
+(defmethod jm_getContentType_0 ((this PCClipWavPlayer))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING)))))
 
+    
+(unless (fboundp 'jm_start_0) (defgeneric jm_start_0 (this)))
+(defmethod jm_start_0 ((this PCClipWavPlayer))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (jm_runTask_1 (MusicThreadPool.jm_getInstance_0) (ARunnable.jnew_0)))))
 
-function PCClipWavPlayer.new(inputStream)
-    local self = setmetatable(BasicPlayer.new(), PCClipWavPlayer)
-    self:_init_fields()
-        local audioInputStream = AudioInputStream.new(ByteArrayInputStream.new(NullUtil.getInstance().NULL_BYTE_ARRAY), NullAudioFormat.NULL_AUDIO_FORMAT, 0)
-        local clip = NullClip.new()
-        local try_ok, try_error = pcall(function()
-            audioInputStream = AudioSystem.getAudioInputStream(inputStream)
-            clip = self:create(audioInputStream)
-            if clip == nil then
-                self.logUtil:put("Clip was null", self, self.commonStrings.CONSTRUCTOR, java_exception("Exception"))
-                error(java_exception("RuntimeException"), 0)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-        end
-        self.audioInputStream = audioInputStream
-        self.clip = clip
-    return self
-end
+    
+(unless (fboundp 'jm_start2_0) (defgeneric jm_start2_0 (this)))
+(defmethod jm_start2_0 ((this PCClipWavPlayer))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (jm_setFramePosition_1 (slot-value this 'f_clip) 0)
+        (jm_loop_1 (slot-value this 'f_clip) (jm_getLoopCount_0 this))
+        (jm_start_0 (slot-value this 'f_clip))
+        (jm_start_0 this))))
 
+    
+(unless (fboundp 'jm_create_1) (defgeneric jm_create_1 (this p1)))
+(defmethod jm_create_1 ((this PCClipWavPlayer) _audioInputStream)
+  (declare (ignorable this _audioInputStream))
+  (let (_clip)
+  (declare (ignorable _clip))
+    (block jreturn
+        (setf _clip (AudioSystem.jm_getClip_0))
+        (jm_addLineListener_1 _clip this)
+        (jm_open_1 _clip _audioInputStream)
+        (return-from jreturn _clip))))
 
-function PCClipWavPlayer:close()
-        MusicThreadPool.getInstance():runTask((function()
-            local o = ARunnable.new and ARunnable.new() or setmetatable({}, {__index = ARunnable})
-            
+    
+(unless (fboundp 'jm_stop_0) (defgeneric jm_stop_0 (this)))
+(defmethod jm_stop_0 ((this PCClipWavPlayer))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (jm_runTask_1 (MusicThreadPool.jm_getInstance_0) (ARunnable.jnew_0)))))
 
-            function o:run()
-                local try_ok, try_error = pcall(function()
-                    self:close2()
-                end)
-                if not try_ok then
-                    local e = try_error
-                    PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-                end
-            end
-            return o
-        end)())
-end
+    
+(unless (fboundp 'jm_stop2_0) (defgeneric jm_stop2_0 (this)))
+(defmethod jm_stop2_0 ((this PCClipWavPlayer))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (jm_stop_0 (slot-value this 'f_clip))
+        (jm_stop_0 this))))
 
+    
+(unless (fboundp 'jm_getControl_1) (defgeneric jm_getControl_1 (this p1)))
+(defmethod jm_getControl_1 ((this PCClipWavPlayer) _controlType)
+  (declare (ignorable this _controlType))
+  (let ()
+    (block jreturn
+        (return-from jreturn (NullControl.jnew_0)))))
 
--- throws Exception
-function PCClipWavPlayer:close2()
-        self.clip:drain()
-        self.clip:flush()
-        self.clip:close()
-end
+    
+(unless (fboundp 'jm_getControls_0) (defgeneric jm_getControls_0 (this)))
+(defmethod jm_getControls_0 ((this PCClipWavPlayer))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (JR.newArray nil 0)))))
 
+    
+(unless (fboundp 'jm_setVolume_2) (defgeneric jm_setVolume_2 (this p1 p2)))
+(defmethod jm_setVolume_2 ((this PCClipWavPlayer) _leftVolume _rightVolume)
+  (declare (ignorable this _leftVolume _rightVolume))
+  (let ()
+    (block jreturn
+        (jm_setVolumeF_1 this (/ (coerce _leftVolume 'single-float) 100.0f0)))))
 
-function PCClipWavPlayer:getContentType()
-        return StringUtil.getInstance().EMPTY_STRING
-end
+    
+(unless (fboundp 'jm_getVolume_0) (defgeneric jm_getVolume_0 (this)))
+(defmethod jm_getVolume_0 ((this PCClipWavPlayer))
+  (declare (ignorable this))
+  (let (_masterGainFloatControl)
+  (declare (ignorable _masterGainFloatControl))
+    (block jreturn
+        (setf _masterGainFloatControl (jm_getControl_1 (slot-value this 'f_clip) (slot-value (FloatControl.jstatic_Type) 'f_MASTER_GAIN)))
+        (return-from jreturn (coerce (JR.pow 10f0 (/ (jm_getValue_0 _masterGainFloatControl) 20f0)) 'single-float)))))
 
+    
+(unless (fboundp 'jm_setVolumeF_1) (defgeneric jm_setVolumeF_1 (this p1)))
+(defmethod jm_setVolumeF_1 ((this PCClipWavPlayer) _volume)
+  (declare (ignorable this _volume))
+  (let (_masterGainFloatControl)
+  (declare (ignorable _masterGainFloatControl))
+    (block jreturn
+        (if (or (< _volume 0f0) (> _volume 1f0))
+            (progn
+            (JR.throw (JR.newException "IllegalArgumentException" (JR.concat "Volume: " (JR.float _volume))))))
+        (setf _masterGainFloatControl (jm_getControl_1 (slot-value this 'f_clip) (slot-value (FloatControl.jstatic_Type) 'f_MASTER_GAIN)))
+        (jm_setValue_1 _masterGainFloatControl (* 20f0 (coerce (JR.log10 _volume) 'single-float))))))
 
--- throws MediaException
-function PCClipWavPlayer:start()
-        MusicThreadPool.getInstance():runTask((function()
-            local o = ARunnable.new and ARunnable.new() or setmetatable({}, {__index = ARunnable})
-            
+    
+(unless (fboundp 'jm_getDuration_0) (defgeneric jm_getDuration_0 (this)))
+(defmethod jm_getDuration_0 ((this PCClipWavPlayer))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (JR.ldiv (jm_getMicrosecondLength_0 (slot-value this 'f_clip)) 1000)))))
 
-            function o:run()
-                local try_ok, try_error = pcall(function()
-                    self:start2()
-                end)
-                if not try_ok then
-                    local e = try_error
-                    PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-                end
-            end
-            return o
-        end)())
-end
-
-
--- throws Exception
-function PCClipWavPlayer:start2()
-        self.clip:setFramePosition(0)
-        self.clip:loop(self:getLoopCount())
-        self.clip:start()
-        BasicPlayer.start(self)
-end
-
-
--- throws Exception
-function PCClipWavPlayer:create(audioInputStream)
-        local clip = AudioSystem.getClip()
-        clip:addLineListener(self)
-        clip:open(audioInputStream)
-        return clip
-end
-
-
--- throws MediaException
-function PCClipWavPlayer:stop()
-        MusicThreadPool.getInstance():runTask((function()
-            local o = ARunnable.new and ARunnable.new() or setmetatable({}, {__index = ARunnable})
-            
-
-            function o:run()
-                local try_ok, try_error = pcall(function()
-                    self:stop2()
-                end)
-                if not try_ok then
-                    local e = try_error
-                    PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-                end
-            end
-            return o
-        end)())
-end
-
-
--- throws Exception
-function PCClipWavPlayer:stop2()
-        self.clip:stop()
-        BasicPlayer.stop(self)
-end
-
-
-function PCClipWavPlayer:getControl(controlType)
-        return NullControl.new()
-end
-
-
-function PCClipWavPlayer:getControls()
-        return java_new_array(nil, 0)
-end
+    
+(unless (fboundp 'jm_update_1) (defgeneric jm_update_1 (this p1)))
+(defmethod jm_update_1 ((this PCClipWavPlayer) _event)
+  (declare (ignorable this _event))
+  (let (_size _listener _index)
+  (declare (ignorable _size _listener _index))
+    (block jreturn
+        (if (eq (jm_getType_0 _event) (slot-value (LineEvent.jstatic_Type) 'f_STOP))
+            (progn
+            (setf _size (jm_size_0 (slot-value this 'f_listenersList)))
+            (progn
+                (setf _index 0)
+                (block jbreak (loop while (< _index _size) do
+                    (block jcontinue
+                (setf _listener (jm_get_1 (slot-value this 'f_listenersList) _size))
+                (jm_playerUpdate_3 _listener this (PlayerListener.jstatic_END_OF_MEDIA) nil))
+                    (setf _index (JR.i32 (+ _index 1)))))))))))
+(JR.inheritStatics "PCClipWavPlayer" "BasicPlayer")
+(JR.inheritStatics "PCClipWavPlayer" "LineListener")
 
 
-function PCClipWavPlayer:setVolume(leftVolume, rightVolume)
-        self:setVolumeF(((leftVolume + 0.0)) / 100.0)
-end
-
-
-function PCClipWavPlayer:getVolume()
-        local masterGainFloatControl = self.clip:getControl(FloatControl.Type.MASTER_GAIN)
-        return (((10.0) ^ (masterGainFloatControl:getValue() / 20.0)) + 0.0)
-end
-
-
-function PCClipWavPlayer:setVolumeF(volume)
-        if volume < 0.0 or volume > 1.0 then
-            error(java_exception("IllegalArgumentException", "Volume: " .. tostring(volume)), 0)
-        end
-        local masterGainFloatControl = self.clip:getControl(FloatControl.Type.MASTER_GAIN)
-        masterGainFloatControl:setValue(20.0 * (Math.log10(volume) + 0.0))
-end
-
-
-function PCClipWavPlayer:getDuration()
-        return self.clip:getMicrosecondLength() / 1000
-end
-
-
-function PCClipWavPlayer:update(event)
-        if event:getType():equals(LineEvent.Type.STOP) then
-            local size = self.listenersList:size()
-            for index = 0, size - 1 do
-                local listener = self.listenersList:get(size)
-                listener:playerUpdate(self, PlayerListener.END_OF_MEDIA, nil)
-            end
-        end
-end
-
-return PCClipWavPlayer
+(JR.classPackage "PCClipWavPlayer" "org.allbinary.media.audio")
 

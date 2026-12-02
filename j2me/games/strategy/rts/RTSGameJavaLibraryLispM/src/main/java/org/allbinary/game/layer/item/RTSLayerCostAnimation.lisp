@@ -1,116 +1,122 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.item
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer.item
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
--- local Image = require("javax.microedition.lcdui.Image")
-local CostLayerInterfaceFactoryInterface = require("org.allbinary.game.layer.CostLayerInterfaceFactoryInterface")
-local TechEventListenerInterface = require("org.allbinary.game.rts.technology.event.TechEventListenerInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local ForcedLogUtil = require("org.allbinary.logic.communication.log.ForcedLogUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local Animation = require("org.allbinary.animation.Animation")
-local MyFontProcessor = require("org.allbinary.graphics.font.MyFontProcessor")
-local UpdateMyFontInterface = require("org.allbinary.graphics.font.UpdateMyFontInterface")
-local UpdateMyFontProcessor = require("org.allbinary.graphics.font.UpdateMyFontProcessor")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local PrimitiveLongUtil = require("org.allbinary.logic.math.PrimitiveLongUtil")
-local EventStrings = require("org.allbinary.logic.util.event.EventStrings")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass RTSLayerCostAnimation (Animation)
+  ((f_logUtil :initform nil)
+   (f_primitiveLongUtil :initform nil)
+   (f_DOLLAR :initform nil)
+   (f_image :initform nil)
+   (f_layerInterfaceFactoryInterface :initform nil)
+   (f_myFontProcessor :initform nil)
+   (f_costString :initform nil)
+   (f_len :initform 0)
+   (f_adjustedCostX :initform 0)
+   (f_fontHeight :initform 0)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun RTSLayerCostAnimation.jnew_2 (_image _layerInterfaceFactoryInterface)
+  (declare (ignorable _image _layerInterfaceFactoryInterface))
+  (let ((this (make-instance 'RTSLayerCostAnimation)))
+    (RTSLayerCostAnimation.jinit_2 this _image _layerInterfaceFactoryInterface)
+    this))
 
-local RTSLayerCostAnimation = {}
-RTSLayerCostAnimation.__index = RTSLayerCostAnimation
-RTSLayerCostAnimation.className = "RTSLayerCostAnimation"
-setmetatable(RTSLayerCostAnimation, {__index = Animation})
+(defun RTSLayerCostAnimation.jinit_2 (this _image _layerInterfaceFactoryInterface)
+  (declare (ignorable this _image _layerInterfaceFactoryInterface))
+  (JR.superInit "Animation" 0 this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (setf (slot-value this 'f_primitiveLongUtil) (PrimitiveLongUtil.jm_createPowerOfTen_1 10000))
+    (setf (slot-value this 'f_DOLLAR) "$")
+    
+    
+    (setf (slot-value this 'f_myFontProcessor) (UpdateMyFontProcessor.jnew_1 this))
+    (setf (slot-value this 'f_costString) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_CHAR_ARRAY))
+    
+    
+    (setf (slot-value this 'f_fontHeight) 0)
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_image) _image)
+        (setf (slot-value this 'f_layerInterfaceFactoryInterface) _layerInterfaceFactoryInterface)
+        (jm_update_0 this)))
+  this)
 
-function RTSLayerCostAnimation:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000)
-    self.DOLLAR = "$"
-    self.image = nil
-    self.layerInterfaceFactoryInterface = nil
-    self.myFontProcessor = UpdateMyFontProcessor.new(self)
-    self.costString = NullUtil.getInstance().NULL_CHAR_ARRAY
-    self.len = 0
-    self.adjustedCostX = 0
-    self.fontHeight = 0
-end
+    
+(unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
+(defmethod jm_updateMeasurement_1 ((this RTSLayerCostAnimation) _graphics)
+  (declare (ignorable this _graphics))
+  (let (_font)
+  (declare (ignorable _font))
+    (block jreturn
+        (setf _font (jm_getFont_0 _graphics))
+        (setf (slot-value this 'f_fontHeight) (jm_getHeight_0 _font))
+        (setf (slot-value this 'f_adjustedCostX) (jm_stringWidth_1 _font (slot-value this 'f_DOLLAR)))
+        (setf (slot-value this 'f_myFontProcessor) (MyFontProcessor.jm_getInstance_0)))))
+
+    
+(unless (fboundp 'jm_onEvent_1) (defgeneric jm_onEvent_1 (this p1)))
+(defmethod jm_onEvent_1 ((this RTSLayerCostAnimation) _event)
+  (declare (ignorable this _event))
+  (let ()
+    (block jreturn
+        (ForcedLogUtil.jm_log_2 (slot-value (EventStrings.jm_getInstance_0) 'f_PERFORMANCE_MESSAGE) this))))
+
+    
+(unless (fboundp 'jm_onTechEvent_1) (defgeneric jm_onTechEvent_1 (this p1)))
+(defmethod jm_onTechEvent_1 ((this RTSLayerCostAnimation) _event)
+  (declare (ignorable this _event))
+  (let (_commonStrings)
+  (declare (ignorable _commonStrings))
+    (block jreturn
+        (handler-case (progn
+            (jm_update_0 this))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (setf _commonStrings (CommonStrings.jm_getInstance_0))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "onTechEvent" _e)))))))
+
+    
+(unless (fboundp 'jm_update_0) (defgeneric jm_update_0 (this)))
+(defmethod jm_update_0 ((this RTSLayerCostAnimation))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_len) 0)
+        (setf (slot-value this 'f_costString) (jm_getCharArray_1 (slot-value this 'f_primitiveLongUtil) (jm_getCost_0 (slot-value this 'f_layerInterfaceFactoryInterface))))
+        (setf (slot-value this 'f_len) (jm_getCurrentTotalDigits_0 (slot-value this 'f_primitiveLongUtil))))))
+
+    
+(unless (fboundp 'jm_paintXY_3) (defgeneric jm_paintXY_3 (this p1 p2 p3)))
+(defmethod jm_paintXY_3 ((this RTSLayerCostAnimation) _graphics _x _y)
+  (declare (ignorable this _graphics _x _y))
+  (let (_adjustedCostY _xa)
+  (declare (ignorable _adjustedCostY _xa))
+    (block jreturn
+        (jm_process_1 (slot-value this 'f_myFontProcessor) _graphics)
+        (call-next-method this _graphics _x _y)
+        (setf _adjustedCostY (JR.i32 (- (jm_getHeight_0 (slot-value this 'f_image)) (slot-value this 'f_fontHeight))))
+        (setf _xa (JR.i32 (+ _x 2)))
+        (jm_drawString_4 _graphics (slot-value this 'f_DOLLAR) _xa (JR.i32 (+ _y _adjustedCostY)) 0)
+        (jm_drawChars_6 _graphics (slot-value this 'f_costString) 0 (slot-value this 'f_len) (JR.i32 (+ _x (slot-value this 'f_adjustedCostX))) (JR.i32 (+ _y _adjustedCostY)) 0))))
+(JR.inheritStatics "RTSLayerCostAnimation" "Animation")
+(JR.inheritStatics "RTSLayerCostAnimation" "TechEventListenerInterface")
+(JR.inheritStatics "RTSLayerCostAnimation" "UpdateMyFontInterface")
 
 
-function RTSLayerCostAnimation.new(image, layerInterfaceFactoryInterface)
-    local self = setmetatable(Animation.new(), RTSLayerCostAnimation)
-    self:_init_fields()
-        self.image = image
-        self.layerInterfaceFactoryInterface = layerInterfaceFactoryInterface
-        self:update()
-    return self
-end
-
-
-function RTSLayerCostAnimation:updateMeasurement(graphics)
-        local font = graphics:getFont()
-        self.fontHeight = font:getHeight()
-        self.adjustedCostX = font:stringWidth(self.DOLLAR)
-        self.myFontProcessor = MyFontProcessor.getInstance()
-end
-
-
-function RTSLayerCostAnimation:onEvent(event)
-        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
-end
-
-
-function RTSLayerCostAnimation:onTechEvent(event)
-        local try_ok, try_error = pcall(function()
-            self:update()
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:put(commonStrings.EXCEPTION, self, "onTechEvent", e)
-        end
-end
-
-
--- throws Exception
-function RTSLayerCostAnimation:update()
-        self.len = 0
-        self.costString = self.primitiveLongUtil:getCharArray(self.layerInterfaceFactoryInterface:getCost())
-        self.len = self.primitiveLongUtil:getCurrentTotalDigits()
-end
-
-
-function RTSLayerCostAnimation:paintXY(graphics, x, y)
-        self.myFontProcessor:process(graphics)
-        Animation.paintXY(self, graphics, x, y)
-        local adjustedCostY = self.image:getHeight() - self.fontHeight
-        local xa = x + 2
-        graphics:drawString(self.DOLLAR, xa, y + adjustedCostY, 0)
-        graphics:drawChars(self.costString, 0, self.len, x + self.adjustedCostX, y + adjustedCostY, 0)
-end
-
-return RTSLayerCostAnimation
+(JR.classPackage "RTSLayerCostAnimation" "org.allbinary.game.layer.item")
 

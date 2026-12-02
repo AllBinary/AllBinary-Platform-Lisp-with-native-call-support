@@ -26,14 +26,19 @@
 (defun BasicPaintablesCanvas.jnew_4 (_cmdListener _name _allBinaryGameLayerManager _paintableArray)
   (declare (ignorable _cmdListener _name _allBinaryGameLayerManager _paintableArray))
   (let ((this (make-instance 'BasicPaintablesCanvas)))
-    
-    
+    (BasicPaintablesCanvas.jinit_4 this _cmdListener _name _allBinaryGameLayerManager _paintableArray)
+    this))
+
+(defun BasicPaintablesCanvas.jinit_4 (this _cmdListener _name _allBinaryGameLayerManager _paintableArray)
+  (declare (ignorable this _cmdListener _name _allBinaryGameLayerManager _paintableArray))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "GameCommandCanvas" 4 this _cmdListener _name (jm_getBackgroundBasicColor_0 _allBinaryGameLayerManager) (jm_getForegroundBasicColor_0 _allBinaryGameLayerManager))
+    
+     nil)
         (setf (slot-value this 'f_paintableArray) _paintableArray)
         (setf (slot-value this 'f_colorFillPaintable) (jm_getInstance_2 (ColorFillPaintableFactory.jm_getInstance_0) (jm_getBackgroundBasicColor_0 _allBinaryGameLayerManager) nil))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -51,6 +56,8 @@
             (jm_paint_1 (aref (slot-value this 'f_paintableArray) _index) _graphics))
                 (setf _index (JR.i32 (- _index 1))))))
         (call-next-method this _graphics))))
+(JR.inheritStatics "BasicPaintablesCanvas" "GameCommandCanvas")
 
 
+(JR.classPackage "BasicPaintablesCanvas" "org.allbinary.game.displayable.canvas")
 

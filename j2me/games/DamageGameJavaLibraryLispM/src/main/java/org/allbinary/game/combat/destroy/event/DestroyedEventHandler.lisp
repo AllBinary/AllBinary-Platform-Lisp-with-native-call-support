@@ -36,10 +36,16 @@
     
 (defun DestroyedEventHandler.jnew_0 ()
   (let ((this (make-instance 'DestroyedEventHandler)))
+    (DestroyedEventHandler.jinit_0 this)
+    this))
+
+(defun DestroyedEventHandler.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicEventHandler" 0 this)
     (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_addListener_1) (defgeneric jm_addListener_1 (this p1)))
@@ -83,8 +89,8 @@
             (handler-case (progn
                 (setf _collidableDestroyableDamageableLayer (aref (slot-value (slot-value this 'f_list) 'f_objectArray) _index))
                 (jm_onDestroyed_1 _collidableDestroyableDamageableLayer _eventObject))
-                (error (_e) (declare (ignorable _e))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e)))))))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e))))))))
         (call-next-method this _eventObject))))
 
     
@@ -96,6 +102,8 @@
     (block jreturn
         (setf _destroyedEventListenerInterface _eventListenerInterface)
         (jm_onDestroyed_1 _destroyedEventListenerInterface _eventObject))))
+(JR.inheritStatics "DestroyedEventHandler" "BasicEventHandler")
 
 
+(JR.classPackage "DestroyedEventHandler" "org.allbinary.game.combat.destroy.event")
 

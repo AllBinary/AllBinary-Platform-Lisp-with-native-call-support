@@ -1,107 +1,119 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local SelectionHudPaintable = require("org.allbinary.game.layer.SelectionHudPaintable")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass MultiSelectPaintable (SelectionHudPaintable)
+  ((f_rootNameList :initform nil)
+   (f_totalCharArray :initform nil)
+   (f_rootNamesString :initform nil)
+   (f_TOTAL :initform nil)
+   (f_backgroundColor :initform 0)
+   (f_totalWidth :initform 0)
+   (f_textLine2Y :initform 0)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun MultiSelectPaintable.jnew_0 ()
+  (let ((this (make-instance 'MultiSelectPaintable)))
+    (MultiSelectPaintable.jinit_0 this)
+    this))
 
-local MultiSelectPaintable = {}
-MultiSelectPaintable.__index = MultiSelectPaintable
-MultiSelectPaintable.className = "MultiSelectPaintable"
-setmetatable(MultiSelectPaintable, {__index = SelectionHudPaintable})
+(defun MultiSelectPaintable.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "SelectionHudPaintable" 0 this)
+    (setf (slot-value this 'f_rootNameList) (BasicArrayListD.jnew_0))
+    (setf (slot-value this 'f_totalCharArray) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_CHAR_ARRAY))
+    (setf (slot-value this 'f_rootNamesString) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
+    (setf (slot-value this 'f_TOTAL) "Total Selected: ")
+    (setf (slot-value this 'f_backgroundColor) (jm_intValue_0 (slot-value (BasicColorFactory.jm_getInstance_0) 'f_GREY)))
+    
+    
+  (let ()
+    (block jreturn nil))
+  this)
 
-function MultiSelectPaintable:_init_fields()
-    self.rootNameList = BasicArrayListD.new()
-    self.totalCharArray = NullUtil.getInstance().NULL_CHAR_ARRAY
-    self.rootNamesString = StringUtil.getInstance().EMPTY_STRING
-    self.TOTAL = "Total Selected: "
-    self.backgroundColor = math.tointeger(BasicColorFactory.getInstance().GREY // 1)
-    self.totalWidth = 0
-    self.textLine2Y = 0
-end
+    
+(unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
+(defmethod jm_updateMeasurement_1 ((this MultiSelectPaintable) _graphics)
+  (declare (ignorable this _graphics))
+  (let (_font)
+  (declare (ignorable _font))
+    (block jreturn
+        (call-next-method this _graphics)
+        (setf _font (jm_getFont_0 _graphics))
+        (setf (slot-value this 'f_totalWidth) (jm_stringWidth_1 _font (slot-value this 'f_TOTAL)))
+        (setf (slot-value this 'f_textLine2Y) (JR.i32 (+ (slot-value this 'f_y) (jm_getHeight_0 _font)))))))
+
+    
+(unless (fboundp 'jm_update_1) (defgeneric jm_update_1 (this p1)))
+(defmethod jm_update_1 ((this MultiSelectPaintable) _list)
+  (declare (ignorable this _list))
+  (let (_size _rtsLayer _index _COMMA_SEP _stringBuffer _rootName)
+  (declare (ignorable _size _rtsLayer _index _COMMA_SEP _stringBuffer _rootName))
+    (block jreturn
+        (jm_clear_0 this)
+        (setf _size (jm_size_0 _list))
+        (setf (slot-value this 'f_totalCharArray) (jm_getCharArray_1 (jm_getPrimitiveLongUtil_0 this) _size))
+        (progn
+            (setf _index (JR.i32 (- (jm_size_0 _list) 1)))
+            (block jbreak (loop while (>= _index 0) do
+                (block jcontinue
+            (setf _rtsLayer (jm_get_1 _list _index))
+            (if (not (jm_contains_1 (slot-value this 'f_rootNameList) (jm_getRootName_0 _rtsLayer)))
+                (progn
+                (jm_add_1 (slot-value this 'f_rootNameList) (jm_getRootName_0 _rtsLayer)))))
+                (setf _index (JR.i32 (- _index 1))))))
+        (setf _COMMA_SEP (slot-value (CommonSeps.jm_getInstance_0) 'f_COMMA_SEP))
+        (setf _stringBuffer (StringMaker.jnew_0))
+        (progn
+            (setf _index (JR.i32 (- (jm_size_0 (slot-value this 'f_rootNameList)) 1)))
+            (block jbreak (loop while (>= _index 0) do
+                (block jcontinue
+            (setf _rootName (jm_get_1 (slot-value this 'f_rootNameList) _index))
+            (jm_append_1 _stringBuffer _rootName)
+            (if (/= _index 0)
+                (progn
+                (jm_append_1 _stringBuffer _COMMA_SEP))))
+                (setf _index (JR.i32 (- _index 1))))))
+        (setf (slot-value this 'f_rootNamesString) (jm_toString_0 _stringBuffer)))))
+
+    
+(unless (fboundp 'jm_clear_0) (defgeneric jm_clear_0 (this)))
+(defmethod jm_clear_0 ((this MultiSelectPaintable))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (jm_clear_0 (slot-value this 'f_rootNameList)))))
+
+    
+(unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
+(defmethod jm_paint_1 ((this MultiSelectPaintable) _graphics)
+  (declare (ignorable this _graphics))
+  (let ()
+    (block jreturn
+        (jm_setColor_1 _graphics (slot-value this 'f_backgroundColor))
+        (jm_drawRect_4 _graphics (jm_getX_0 this) (slot-value this 'f_y) (jm_getWidth_0 this) (jm_getHeight_0 this))
+        (jm_setColor_1 _graphics (jm_getColor_0 this))
+        (jm_drawString_4 _graphics (slot-value this 'f_TOTAL) (slot-value this 'f_textX) (slot-value this 'f_y) 0)
+        (jm_drawChars_6 _graphics (slot-value this 'f_totalCharArray) 0 (jm_getCurrentTotalDigits_0 (jm_getPrimitiveLongUtil_0 this)) (JR.i32 (+ (slot-value this 'f_textX) (slot-value this 'f_totalWidth))) (slot-value this 'f_y) 0)
+        (jm_drawString_4 _graphics (slot-value this 'f_rootNamesString) (slot-value this 'f_textX) (slot-value this 'f_textLine2Y) 0))))
+(JR.inheritStatics "MultiSelectPaintable" "SelectionHudPaintable")
 
 
-function MultiSelectPaintable.new()
-    local self = setmetatable(SelectionHudPaintable.new(), MultiSelectPaintable)
-    self:_init_fields()
-    return self
-end
-
-
-function MultiSelectPaintable:updateMeasurement(graphics)
-        SelectionHudPaintable.updateMeasurement(self, graphics)
-        local font = graphics:getFont()
-        self.totalWidth = font:stringWidth(self.TOTAL)
-        self.textLine2Y = (self.y + font:getHeight())
-end
-
-
-function MultiSelectPaintable:update(list)
-        self:clear()
-        local size = list:size()
-        self.totalCharArray = self:getPrimitiveLongUtil():getCharArray(size)
-        for index = list:size() - 1, 0, -1 do
-            local rtsLayer = list:get(index)
-            if not self.rootNameList:contains(rtsLayer:getRootName()) then
-                self.rootNameList:add(rtsLayer:getRootName())
-            end
-        end
-        local COMMA_SEP = CommonSeps.getInstance().COMMA_SEP
-        local stringBuffer = StringMaker.new()
-        for index = self.rootNameList:size() - 1, 0, -1 do
-            local rootName = self.rootNameList:get(index)
-            stringBuffer:append(rootName)
-            if index ~= 0 then
-                stringBuffer:append(COMMA_SEP)
-            end
-        end
-        self.rootNamesString = tostring(stringBuffer)
-end
-
-
-function MultiSelectPaintable:clear()
-        self.rootNameList:clear()
-end
-
-
-function MultiSelectPaintable:paint(graphics)
-        graphics:setColor(self.backgroundColor)
-        graphics:drawRect(self:getX(), self.y, self:getWidth(), self:getHeight())
-        graphics:setColor(self:getColor())
-        graphics:drawString(self.TOTAL, self.textX, self.y, 0)
-        graphics:drawChars(self.totalCharArray, 0, self:getPrimitiveLongUtil():getCurrentTotalDigits(), self.textX + self.totalWidth, self.y, 0)
-        graphics:drawString(self.rootNamesString, self.textX, self.textLine2Y, 0)
-end
-
-return MultiSelectPaintable
+(JR.classPackage "MultiSelectPaintable" "org.allbinary.game.layer")
 

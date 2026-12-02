@@ -13,10 +13,17 @@
 (defun XmlRpcException.jnew_2 (_code _message)
   (declare (ignorable _code _message))
   (let ((this (make-instance 'XmlRpcException)))
-  (let ()
-    (block jreturn
-        nil))
+    (XmlRpcException.jinit_2 this _code _message)
     this))
 
+(defun XmlRpcException.jinit_2 (this _code _message)
+  (declare (ignorable this _code _message))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "Exception" 1 this _message) nil)))
+  this)
+(JR.inheritStatics "XmlRpcException" "Exception")
 
+
+(JR.classPackage "XmlRpcException" "org.apache.xmlrpc")
 

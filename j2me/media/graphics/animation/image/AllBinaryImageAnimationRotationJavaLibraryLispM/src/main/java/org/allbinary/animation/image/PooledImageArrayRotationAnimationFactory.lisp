@@ -47,6 +47,11 @@
 (defun PooledImageArrayRotationAnimationFactory.jnew_7 (_image _width _height _dx _dy _angleIncrement _animationBehaviorFactory)
   (declare (ignorable _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory))
   (let ((this (make-instance 'PooledImageArrayRotationAnimationFactory)))
+    (PooledImageArrayRotationAnimationFactory.jinit_7 this _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory)
+    this))
+
+(defun PooledImageArrayRotationAnimationFactory.jinit_7 (this _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory)
+  (declare (ignorable this _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory))
     (setf (slot-value this 'f_allBinaryImageRotationAnimationInfo) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_OBJECT))
     
   (let (_totalAngle _imageArray)
@@ -56,7 +61,7 @@
         (setf _totalAngle (slot-value (AngleFactory.jm_getInstance_0) 'f_TOTAL_ANGLE))
         (setf _imageArray (jm_generate_3 (ImageToRotationImageArrayUtil.jm_getInstance_0) _image _angleIncrement _totalAngle))
         (setf (slot-value this 'f_allBinaryImageRotationAnimationInfo) (ImageArrayRotationAnimationInfo.jnew_5 _imageArray _angleIncrement _totalAngle _dx _dy))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -72,6 +77,8 @@
   (declare (ignorable this _scaleProperties))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "PooledImageArrayRotationAnimationFactory" "AnimationInterfaceFactoryInterface")
 
 
+(JR.classPackage "PooledImageArrayRotationAnimationFactory" "org.allbinary.animation.image")
 

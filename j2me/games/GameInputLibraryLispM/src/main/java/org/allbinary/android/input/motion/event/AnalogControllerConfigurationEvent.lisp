@@ -25,10 +25,17 @@
 (defun AnalogControllerConfigurationEvent.jnew_1 (_anyType)
   (declare (ignorable _anyType))
   (let ((this (make-instance 'AnalogControllerConfigurationEvent)))
-  (let ()
-    (block jreturn
-        nil))
+    (AnalogControllerConfigurationEvent.jinit_1 this _anyType)
     this))
 
+(defun AnalogControllerConfigurationEvent.jinit_1 (this _anyType)
+  (declare (ignorable this _anyType))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "AllBinaryEventObject" 1 this _anyType) nil)))
+  this)
+(JR.inheritStatics "AnalogControllerConfigurationEvent" "AllBinaryEventObject")
 
+
+(JR.classPackage "AnalogControllerConfigurationEvent" "org.allbinary.android.input.motion.event")
 

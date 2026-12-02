@@ -1,52 +1,53 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2006 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
+
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
+
+(defclass SensorActionFactory (JObject)
+  ((f_ATTACK :initform nil)
+   (f_EVADE :initform nil)))
+
+(defvar SensorActionFactory.jcell_instance :jnone)
+(defun SensorActionFactory.jstatic_instance ()
+  (when (eq SensorActionFactory.jcell_instance :jnone) (setf SensorActionFactory.jcell_instance (SensorActionFactory.jnew_0)))
+  SensorActionFactory.jcell_instance)
+(defun (setf SensorActionFactory.jstatic_instance) (value) (setf SensorActionFactory.jcell_instance value))
+
+    
+(defun SensorActionFactory.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (SensorActionFactory.jstatic_instance)))))
+
+    
+(defun SensorActionFactory.jnew_0 ()
+  (let ((this (make-instance 'SensorActionFactory)))
+    (SensorActionFactory.jinit_0 this)
+    this))
+
+(defun SensorActionFactory.jinit_0 (this)
+  (declare (ignorable this))
+    (setf (slot-value this 'f_ATTACK) (SensorAction.jnew_1 "Attack"))
+    (setf (slot-value this 'f_EVADE) (SensorAction.jnew_1 "Evade"))
+  (let ()
+    (block jreturn nil))
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local SensorActionFactory = {}
-SensorActionFactory.__index = SensorActionFactory
-SensorActionFactory.className = "SensorActionFactory"
-
-function SensorActionFactory:_init_fields()
-    self.ATTACK = SensorAction.new("Attack")
-    self.EVADE = SensorAction.new("Evade")
-end
-
-
-function SensorActionFactory.getInstance()
-        return SensorActionFactory.instance
-end
-
-
-function SensorActionFactory.new()
-    local self = setmetatable({}, SensorActionFactory)
-    self:_init_fields()
-    return self
-end
-
-SensorActionFactory.instance = SensorActionFactory.new()
-
-return SensorActionFactory
+(JR.classPackage "SensorActionFactory" "org.allbinary.game.layer")
 

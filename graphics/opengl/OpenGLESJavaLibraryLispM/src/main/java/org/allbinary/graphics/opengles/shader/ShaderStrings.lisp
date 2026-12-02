@@ -1,53 +1,53 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles.shader
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2025 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.graphics.opengles.shader
+
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
+
+(defclass ShaderStrings (JObject)
+  ((f_NO_PROGRAM_HANDLE :initform nil)
+   (f_UNIFORM_BLOCK_HANDLE :initform nil)
+   (f_UNIFORM_HANDLE :initform nil)
+   (f_UNIFORM_ATTRIBUTE_HANDLE :initform nil)))
+
+(defvar ShaderStrings.jcell_instance :jnone)
+(defun ShaderStrings.jstatic_instance ()
+  (when (eq ShaderStrings.jcell_instance :jnone) (setf ShaderStrings.jcell_instance (ShaderStrings.jnew_0)))
+  ShaderStrings.jcell_instance)
+(defun (setf ShaderStrings.jstatic_instance) (value) (setf ShaderStrings.jcell_instance value))
+
+(defun ShaderStrings.jnew_0 ()
+  (let ((this (make-instance 'ShaderStrings)))
+    (ShaderStrings.jinit_0 this)
+    this))
+
+(defun ShaderStrings.jinit_0 (this)
+    (setf (slot-value this 'f_NO_PROGRAM_HANDLE) "No program handle")
+    (setf (slot-value this 'f_UNIFORM_BLOCK_HANDLE) "Uniform Block Handle: ")
+    (setf (slot-value this 'f_UNIFORM_HANDLE) "Uniform Handle: ")
+    (setf (slot-value this 'f_UNIFORM_ATTRIBUTE_HANDLE) "Uniform Attribute Handle: ")
+  this)
+
+    
+(defun ShaderStrings.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (ShaderStrings.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ShaderStrings = {}
-ShaderStrings.__index = ShaderStrings
-ShaderStrings.className = "ShaderStrings"
-
-function ShaderStrings:_init_fields()
-    self.NO_PROGRAM_HANDLE = "No program handle"
-    self.UNIFORM_BLOCK_HANDLE = "Uniform Block Handle: "
-    self.UNIFORM_HANDLE = "Uniform Handle: "
-    self.UNIFORM_ATTRIBUTE_HANDLE = "Uniform Attribute Handle: "
-end
-
-function ShaderStrings.new()
-    local self = setmetatable({}, ShaderStrings)
-    self:_init_fields()
-    return self
-end
-
-
-function ShaderStrings.getInstance()
-        return ShaderStrings.instance
-end
-
-ShaderStrings.instance = ShaderStrings.new()
-
-return ShaderStrings
+(JR.classPackage "ShaderStrings" "org.allbinary.graphics.opengles.shader")
 

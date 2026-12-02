@@ -1,121 +1,108 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2006 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.map.racetrack
 
-local AdvancedRTSGameLayer = require("org.allbinary.game.layer.AdvancedRTSGameLayer")
-local WaypointLayer = require("org.allbinary.game.layer.waypoint.WaypointLayer")
-local CellPosition = require("org.allbinary.graphics.CellPosition")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local BasicGeographicMapCellPositionFactory = require("org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory")
-local GeographicMapCellTypeFactory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory")
-local DropCellPositionHistory = require("org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory")
-local CustomMapGeneratorBase = require("org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorBase")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(defclass CustomMapGenerator (CustomMapGeneratorBase)
+  ((f_customMapArray :initform nil)
+   (f_raceTrackGeographicMap :initform nil)
+   (f_geographicMapCellTypeFactory :initform nil)
+   (f_dropCellPositionHistory :initform nil)))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+    
+(defun CustomMapGenerator.jnew_1 (_raceTrackGeographicMap)
+  (declare (ignorable _raceTrackGeographicMap))
+  (let ((this (make-instance 'CustomMapGenerator)))
+    (CustomMapGenerator.jinit_1 this _raceTrackGeographicMap)
+    this))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defun CustomMapGenerator.jinit_1 (this _raceTrackGeographicMap)
+  (declare (ignorable this _raceTrackGeographicMap))
+  (JR.superInit "CustomMapGeneratorBase" 0 this)
+    
+    
+    
+    (setf (slot-value this 'f_dropCellPositionHistory) (DropCellPositionHistory.jm_getInstance_0))
+  (let (_mapArray _size2)
+  (declare (ignorable _mapArray _size2))
+    (block jreturn
+        (setf (slot-value this 'f_raceTrackGeographicMap) _raceTrackGeographicMap)
+        (setf (slot-value this 'f_geographicMapCellTypeFactory) (jm_getGeographicMapCellTypeFactory_0 (slot-value this 'f_raceTrackGeographicMap)))
+        (setf _mapArray (jm_getMapArray_0 (jm_getRaceTrackData_0 _raceTrackGeographicMap)))
+        (setf _size2 (length (aref _mapArray 0)))
+        (setf (slot-value this 'f_customMapArray) (JR.newArray 0 (length _mapArray) _size2))
+        (if (or (/= (length _mapArray) (length (slot-value this 'f_customMapArray))) (/= (length (aref _mapArray 0)) (length (aref (slot-value this 'f_customMapArray) 0))))
+            (progn
+            (JR.throw (JR.newException "Exception" "Array Incorrect"))))))
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(unless (fboundp 'jm_copyMapIntoCustomMap_0) (defgeneric jm_copyMapIntoCustomMap_0 (this)))
+(defmethod jm_copyMapIntoCustomMap_0 ((this CustomMapGenerator))
+  (declare (ignorable this))
+  (let (_mapArray _startIndex2 _index2 _index)
+  (declare (ignorable _mapArray _startIndex2 _index2 _index))
+    (block jreturn
+        (setf _mapArray (jm_getMapArray_0 (jm_getRaceTrackData_0 (slot-value this 'f_raceTrackGeographicMap))))
+        (setf _startIndex2 (JR.i32 (- (length (aref _mapArray 0)) 1)))
+        (progn
+            (setf _index (JR.i32 (- (length _mapArray) 1)))
+            (block jbreak (loop while (>= _index 0) do
+                (block jcontinue
+            (progn
+                (setf _index2 _startIndex2)
+                (block jbreak (loop while (>= _index2 0) do
+                    (block jcontinue
+                (setf (aref (aref (slot-value this 'f_customMapArray) _index) _index2) (jm_getCustomType_3 this _index2 _index (aref (aref _mapArray _index) _index2))))
+                    (setf _index2 (JR.i32 (- _index2 1)))))))
+                (setf _index (JR.i32 (- _index 1)))))))))
 
-local CustomMapGenerator = {}
-CustomMapGenerator.__index = CustomMapGenerator
-CustomMapGenerator.className = "CustomMapGenerator"
-setmetatable(CustomMapGenerator, {__index = CustomMapGeneratorBase})
+    
+(unless (fboundp 'jm_getCustomType_3) (defgeneric jm_getCustomType_3 (this p1 p2 p3)))
+(defmethod jm_getCustomType_3 ((this CustomMapGenerator) _column _row _currentType)
+  (declare (ignorable this _column _row _currentType))
+  (let (_emptyType _geographicMapCellPositionFactory _cellPosition _layer _rtsLayer)
+  (declare (ignorable _emptyType _geographicMapCellPositionFactory _cellPosition _layer _rtsLayer))
+    (block jreturn
+        (setf _emptyType (jm_getEmptyType_0 (slot-value this 'f_geographicMapCellTypeFactory)))
+        (setf _geographicMapCellPositionFactory (jm_getGeographicMapCellPositionFactory_0 (slot-value this 'f_raceTrackGeographicMap)))
+        (setf _cellPosition (jm_getAt_2 _geographicMapCellPositionFactory _column _row))
+        (if (jm_isCellPositionWithDrop_1 (slot-value this 'f_dropCellPositionHistory) _cellPosition)
+            (progn
+            (setf _layer (jm_getLayerInterface_1 (slot-value this 'f_dropCellPositionHistory) _cellPosition))
+            (if (eq _layer (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
+                (progn
+                (return-from jreturn _emptyType)))
+            (setf _rtsLayer _layer)
+            (if (not (= (jm_getType_0 _rtsLayer) (WaypointLayer.jm_getStaticType_0)))
+                (progn
+                (return-from jreturn _emptyType)))))
+        (return-from jreturn _currentType))))
 
-function CustomMapGenerator:_init_fields()
-    self.customMapArray = nil
-    self.raceTrackGeographicMap = nil
-    self.geographicMapCellTypeFactory = nil
-    self.dropCellPositionHistory = DropCellPositionHistory.getInstance()
-end
-
-
-function CustomMapGenerator.new(raceTrackGeographicMap)
-    local self = setmetatable(CustomMapGeneratorBase.new(), CustomMapGenerator)
-    self:_init_fields()
-        self.raceTrackGeographicMap = raceTrackGeographicMap
-        self.geographicMapCellTypeFactory = self.raceTrackGeographicMap:getGeographicMapCellTypeFactory()
-        local mapArray = raceTrackGeographicMap:getRaceTrackData():getMapArray()
-        local size2 = (mapArray[1].n or #mapArray[1])
-        self.customMapArray = java_new_array(0, (mapArray.n or #mapArray), size2)
-        if (mapArray.n or #mapArray) ~= (self.customMapArray.n or #self.customMapArray) or (mapArray[1].n or #mapArray[1]) ~= (self.customMapArray[1].n or #self.customMapArray[1]) then
-            error(java_exception("Exception", "Array Incorrect"), 0)
-        end
-    return self
-end
-
-
--- throws Exception
-function CustomMapGenerator:copyMapIntoCustomMap()
-        local mapArray = self.raceTrackGeographicMap:getRaceTrackData():getMapArray()
-        local startIndex2 = (mapArray[1].n or #mapArray[1]) - 1
-        for index = (mapArray.n or #mapArray) - 1, 0, -1 do
-            for index2 = startIndex2, 0, -1 do
-                self.customMapArray[index + 1][index2 + 1] = self:getCustomType(index2, index, mapArray[index + 1][index2 + 1])
-            end
-        end
-end
-
-
--- throws Exception
-function CustomMapGenerator:getCustomType(column, row, currentType)
-        local emptyType = self.geographicMapCellTypeFactory:getEmptyType()
-        local geographicMapCellPositionFactory = self.raceTrackGeographicMap:getGeographicMapCellPositionFactory()
-        local cellPosition = geographicMapCellPositionFactory:getAt(column, row)
-        if self.dropCellPositionHistory:isCellPositionWithDrop(cellPosition) then
-            local layer = self.dropCellPositionHistory:getLayerInterface(cellPosition)
-            if layer == AllBinaryLayer.NULL_ALLBINARY_LAYER then
-                return emptyType
-            end
-            local rtsLayer = layer
-            if not (rtsLayer:getType() == WaypointLayer.getStaticType()) then
-                return emptyType
-            end
-        end
-        return currentType
-end
+    
+(unless (fboundp 'jm_getCustomMapArray_0) (defgeneric jm_getCustomMapArray_0 (this)))
+(defmethod jm_getCustomMapArray_0 ((this CustomMapGenerator))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_customMapArray)))))
+(JR.inheritStatics "CustomMapGenerator" "CustomMapGeneratorBase")
 
 
-function CustomMapGenerator:getCustomMapArray()
-        return self.customMapArray
-end
-
-return CustomMapGenerator
+(JR.classPackage "CustomMapGenerator" "org.allbinary.media.graphics.geography.map.racetrack")
 

@@ -23,7 +23,11 @@
 
 (defun CollidableBaseBehaviorFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'CollidableBaseBehaviorFactoryInterface)))
+    (CollidableBaseBehaviorFactoryInterface.jinit_0 this)
     this))
+
+(defun CollidableBaseBehaviorFactoryInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_createBehavior_0) (defgeneric jm_createBehavior_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "createBehavior")))
 
 
+(JR.classPackage "CollidableBaseBehaviorFactoryInterface" "org.allbinary.game.collision")
 

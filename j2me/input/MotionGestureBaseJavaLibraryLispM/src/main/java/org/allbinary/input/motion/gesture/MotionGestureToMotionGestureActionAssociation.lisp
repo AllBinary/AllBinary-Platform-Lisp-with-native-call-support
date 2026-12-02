@@ -26,13 +26,18 @@
 (defun MotionGestureToMotionGestureActionAssociation.jnew_2 (_list _commandAction)
   (declare (ignorable _list _commandAction))
   (let ((this (make-instance 'MotionGestureToMotionGestureActionAssociation)))
+    (MotionGestureToMotionGestureActionAssociation.jinit_2 this _list _commandAction)
+    this))
+
+(defun MotionGestureToMotionGestureActionAssociation.jinit_2 (this _list _commandAction)
+  (declare (ignorable this _list _commandAction))
     
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_list) _list)
         (setf (slot-value this 'f_motionGestureAction) _commandAction)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getMotionGesture_0) (defgeneric jm_getMotionGesture_0 (this)))
@@ -88,4 +93,5 @@
         (return-from jreturn t))))
 
 
+(JR.classPackage "MotionGestureToMotionGestureActionAssociation" "org.allbinary.input.motion.gesture")
 

@@ -41,12 +41,17 @@
     
 (defun AllBinarySensorManager.jnew_0 ()
   (let ((this (make-instance 'AllBinarySensorManager)))
+    (AllBinarySensorManager.jinit_0 this)
+    this))
+
+(defun AllBinarySensorManager.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_ORIENTATION_SENSOR_INPUT) "Orientation Sensor Input")
     (setf (slot-value this 'f_ORIENTATION_TYPE) "Orientation Type")
     (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -71,4 +76,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "AllBinarySensorManager" "org.allbinary.input")
 

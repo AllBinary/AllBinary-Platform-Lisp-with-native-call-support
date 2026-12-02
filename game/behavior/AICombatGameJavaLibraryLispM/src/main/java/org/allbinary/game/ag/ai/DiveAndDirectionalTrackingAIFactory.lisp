@@ -23,7 +23,11 @@
 
 (defun DiveAndDirectionalTrackingAIFactory.jnew_0 ()
   (let ((this (make-instance 'DiveAndDirectionalTrackingAIFactory)))
+    (DiveAndDirectionalTrackingAIFactory.jinit_0 this)
     this))
+
+(defun DiveAndDirectionalTrackingAIFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_3) (defgeneric jm_getInstance_3 (this p1 p2 p3)))
@@ -40,6 +44,8 @@
         (jm_put_2 _hashtable2 (BasicAI.jstatic_AI_VISITOR) (LastKeyAIVisitorFactory.jm_getInstance_0))
         (setf _artificialIntelligenceInterface (jm_getInstance_3 (BasicRandomAIFactory.jnew_0) _hashtable2 _ownerLayerInterface _gameInput))
         (return-from jreturn (DiveAndDirectionalTrackingAI.jnew_4 _ownerLayerInterface _artificialIntelligenceInterface _gameInput _visitorCanBeNull)))))
+(JR.inheritStatics "DiveAndDirectionalTrackingAIFactory" "ArtificialIntelligenceInterfaceFactoryInterface")
 
 
+(JR.classPackage "DiveAndDirectionalTrackingAIFactory" "org.allbinary.game.ag.ai")
 

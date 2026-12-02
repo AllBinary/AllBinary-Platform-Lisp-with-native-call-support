@@ -31,18 +31,23 @@
 (defun TextAnimation.jnew_2 (_text _animationBehavior)
   (declare (ignorable _text _animationBehavior))
   (let ((this (make-instance 'TextAnimation)))
+    (TextAnimation.jinit_2 this _text _animationBehavior)
+    this))
+
+(defun TextAnimation.jinit_2 (this _text _animationBehavior)
+  (declare (ignorable this _text _animationBehavior))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "IndexedAnimation" 1 this _animationBehavior)
     (setf (slot-value this 'f_updateMyFontProcessor) (UpdateMyFontProcessor.jnew_1 this))
     (setf (slot-value this 'f_myFontProcessor) (slot-value this 'f_updateMyFontProcessor))
     (setf (slot-value this 'f_textArrayP) (slot-value (StringUtil.jm_getInstance_0) 'f_ONE_EMPTY_STRING_ARRAY))
     (setf (slot-value this 'f_anchor) (Anchor.jstatic_TOP_LEFT))
     (setf (slot-value this 'f_fontHeight) 0)
     (setf (slot-value this 'f_offsetY) 0)
-    (setf (slot-value this 'f_textChangeListener) (TextChangeListener.jm_getInstance_0))
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_textChangeListener) (TextChangeListener.jm_getInstance_0)) nil)
         (jm_setText_1 this _text)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -156,6 +161,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_fontHeight)))))
+(JR.inheritStatics "TextAnimation" "IndexedAnimation")
+(JR.inheritStatics "TextAnimation" "UpdateMyFontInterface")
 
 
+(JR.classPackage "TextAnimation" "org.allbinary.animation.text")
 

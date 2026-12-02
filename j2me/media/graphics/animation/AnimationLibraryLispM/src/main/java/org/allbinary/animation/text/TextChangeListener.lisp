@@ -29,7 +29,11 @@
 
 (defun TextChangeListener.jnew_0 ()
   (let ((this (make-instance 'TextChangeListener)))
+    (TextChangeListener.jinit_0 this)
     this))
+
+(defun TextChangeListener.jinit_0 (this)
+  this)
 
     
 (defun TextChangeListener.jm_getInstance_0 ()
@@ -45,4 +49,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "TextChangeListener" "org.allbinary.animation.text")
 

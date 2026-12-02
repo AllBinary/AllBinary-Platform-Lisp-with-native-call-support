@@ -31,10 +31,14 @@
 
 (defun PlayerTypesFactory.jnew_0 ()
   (let ((this (make-instance 'PlayerTypesFactory)))
+    (PlayerTypesFactory.jinit_0 this)
+    this))
+
+(defun PlayerTypesFactory.jinit_0 (this)
     (setf (slot-value this 'f_PLAYER_TYPE_ONE) (PlayerType.jnew_2 "Player Type One" 0))
     (setf (slot-value this 'f_PLAYER_TYPE_TWO) (PlayerType.jnew_2 "Player Type Two" 1))
     (setf (slot-value this 'f_PLAYER_TYPE_THREE) (PlayerType.jnew_2 "Player Type Three" 2))
-    this))
+  this)
 
     
 (defun PlayerTypesFactory.jm_getInstance_0 ()
@@ -43,4 +47,5 @@
         (return-from jreturn (PlayerTypesFactory.jstatic_SINGLETON)))))
 
 
+(JR.classPackage "PlayerTypesFactory" "org.allbinary.game")
 

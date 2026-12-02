@@ -36,12 +36,18 @@
     
 (defun IndexedBasicArrayListCache.jnew_0 ()
   (let ((this (make-instance 'IndexedBasicArrayListCache)))
+    (IndexedBasicArrayListCache.jinit_0 this)
+    this))
+
+(defun IndexedBasicArrayListCache.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BaseBasicArrayListCache" 0 this)
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_size) 0)
     (setf (slot-value this 'f_index) 0)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_1) (defgeneric jm_init_1 (this p1)))
@@ -98,7 +104,7 @@
   (declare (ignorable this _cacheableInterfaces))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" "No Imple")))))
+        (JR.throw (JR.newException "Exception" "No Imple")))))
 
     
 (unless (fboundp 'jm_clear_0) (defgeneric jm_clear_0 (this)))
@@ -107,6 +113,9 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_index) 0))))
+(JR.inheritStatics "IndexedBasicArrayListCache" "BaseBasicArrayListCache")
+(JR.inheritStatics "IndexedBasicArrayListCache" "CacheInterface")
 
 
+(JR.classPackage "IndexedBasicArrayListCache" "org.allbinary.logic.util.cache")
 

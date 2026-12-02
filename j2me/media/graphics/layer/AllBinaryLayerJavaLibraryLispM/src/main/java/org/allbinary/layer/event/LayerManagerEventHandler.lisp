@@ -38,12 +38,18 @@
     
 (defun LayerManagerEventHandler.jnew_0 ()
   (let ((this (make-instance 'LayerManagerEventHandler)))
+    (LayerManagerEventHandler.jinit_0 this)
+    this))
+
+(defun LayerManagerEventHandler.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicEventHandler" 0 this)
     (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
     (setf (slot-value this 'f_CREATE) "Create")
     (setf (slot-value this 'f_DELETE) "Delete")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_addListener_1) (defgeneric jm_addListener_1 (this p1)))
@@ -87,8 +93,8 @@
             (handler-case (progn
                 (setf _layerManagerEventListener (aref (slot-value (slot-value this 'f_list) 'f_objectArray) _index))
                 (jm_onCreateLayerManagerEvent_1 _layerManagerEventListener _eventObject))
-                (error (_e) (declare (ignorable _e))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e)))))))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e))))))))
         (call-next-method this _eventObject))))
 
     
@@ -105,8 +111,8 @@
             (handler-case (progn
                 (setf _layerManagerEventListener (aref (slot-value (slot-value this 'f_list) 'f_objectArray) _index))
                 (jm_onDeleteLayerManagerEvent_1 _layerManagerEventListener _eventObject))
-                (error (_e) (declare (ignorable _e))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e)))))))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e))))))))
         (setf _eventListenerInterfaceList (slot-value this 'f_eventListenerInterfaceList))
         (setf _eventListenerInterface nil)
         (setf _layerManagerEventListenerInterface nil)
@@ -117,8 +123,8 @@
                 (setf _eventListenerInterface (aref (slot-value _eventListenerInterfaceList 'f_objectArray) _listenerIndex))
                 (setf _layerManagerEventListenerInterface _eventListenerInterface)
                 (jm_onDeleteLayerManagerEvent_1 _layerManagerEventListenerInterface _eventObject))
-                (error (_e) (declare (ignorable _e))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e)))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e))))
             (setf _listenerIndex (JR.i32 (+ _listenerIndex 1)))))))))
 
     
@@ -130,6 +136,8 @@
     (block jreturn
         (setf _layerManagerEventListenerInterface _eventListenerInterface)
         (jm_onCreateLayerManagerEvent_1 _layerManagerEventListenerInterface _eventObject))))
+(JR.inheritStatics "LayerManagerEventHandler" "BasicEventHandler")
 
 
+(JR.classPackage "LayerManagerEventHandler" "org.allbinary.layer.event")
 

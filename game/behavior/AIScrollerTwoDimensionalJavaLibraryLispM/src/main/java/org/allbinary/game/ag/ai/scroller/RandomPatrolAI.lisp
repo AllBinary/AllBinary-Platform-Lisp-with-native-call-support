@@ -25,12 +25,17 @@
 (defun RandomPatrolAI.jnew_3 (_hashtable _ownerLayerInterface _gameInput)
   (declare (ignorable _hashtable _ownerLayerInterface _gameInput))
   (let ((this (make-instance 'RandomPatrolAI)))
-    (setf (slot-value this 'f_changedDirection) t)
+    (RandomPatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
+    this))
+
+(defun RandomPatrolAI.jinit_3 (this _hashtable _ownerLayerInterface _gameInput)
+  (declare (ignorable this _hashtable _ownerLayerInterface _gameInput))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "BasePatrolAI" 3 this _hashtable _ownerLayerInterface _gameInput)
+    (setf (slot-value this 'f_changedDirection) t) nil)
         (jm_updateRandomDistance_0 this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateRandomDistance_0) (defgeneric jm_updateRandomDistance_0 (this)))
@@ -62,6 +67,8 @@
     (block jreturn
         (call-next-method this)
         (setf (slot-value this 'f_changedDirection) t))))
+(JR.inheritStatics "RandomPatrolAI" "BasePatrolAI")
 
 
+(JR.classPackage "RandomPatrolAI" "org.allbinary.game.ag.ai.scroller")
 

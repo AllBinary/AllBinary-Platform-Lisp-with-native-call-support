@@ -29,7 +29,11 @@
 
 (defun PostGameCommandFactory.jnew_0 ()
   (let ((this (make-instance 'PostGameCommandFactory)))
+    (PostGameCommandFactory.jinit_0 this)
     this))
+
+(defun PostGameCommandFactory.jinit_0 (this)
+  this)
 
     
 (defun PostGameCommandFactory.jm_getInstance_0 ()
@@ -46,4 +50,5 @@
         (jm_addCommands_1 (MultiPlayerGameFeatureFactory.jm_getInstance_0) _canvas))))
 
 
+(JR.classPackage "PostGameCommandFactory" "org.allbinary")
 

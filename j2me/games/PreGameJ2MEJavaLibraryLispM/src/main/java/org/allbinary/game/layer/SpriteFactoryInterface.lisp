@@ -23,7 +23,11 @@
 
 (defun SpriteFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'SpriteFactoryInterface)))
+    (SpriteFactoryInterface.jinit_0 this)
     this))
+
+(defun SpriteFactoryInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_createSprite_3) (defgeneric jm_createSprite_3 (this p1 p2 p3)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "createSprite")))
 
 
+(JR.classPackage "SpriteFactoryInterface" "org.allbinary.game.layer")
 

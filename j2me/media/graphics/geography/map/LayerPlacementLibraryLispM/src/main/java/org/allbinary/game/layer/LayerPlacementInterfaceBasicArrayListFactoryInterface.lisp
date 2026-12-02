@@ -23,7 +23,11 @@
 
 (defun LayerPlacementInterfaceBasicArrayListFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'LayerPlacementInterfaceBasicArrayListFactoryInterface)))
+    (LayerPlacementInterfaceBasicArrayListFactoryInterface.jinit_0 this)
     this))
+
+(defun LayerPlacementInterfaceBasicArrayListFactoryInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_0) (defgeneric jm_getInstance_0 (this)))
@@ -38,4 +42,5 @@
   (error (JR.newException "AbstractMethodError" "getOnDemandResources")))
 
 
+(JR.classPackage "LayerPlacementInterfaceBasicArrayListFactoryInterface" "org.allbinary.game.layer")
 

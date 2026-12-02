@@ -26,6 +26,12 @@
 (defun RectangleFilledAnimation.jnew_3 (_width _height _basicColor)
   (declare (ignorable _width _height _basicColor))
   (let ((this (make-instance 'RectangleFilledAnimation)))
+    (RectangleFilledAnimation.jinit_3 this _width _height _basicColor)
+    this))
+
+(defun RectangleFilledAnimation.jinit_3 (this _width _height _basicColor)
+  (declare (ignorable this _width _height _basicColor))
+  (JR.superInit "Animation" 0 this)
     
     
   (let ()
@@ -33,7 +39,7 @@
         (setf (slot-value this 'f_widthP) _width)
         (setf (slot-value this 'f_heightP) _height)
         (jm_setBasicColorP_1 this _basicColor)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_nextFrame_0) (defgeneric jm_nextFrame_0 (this)))
@@ -82,6 +88,9 @@
   (let ()
     (block jreturn
         (call-next-method this _basicColor))))
+(JR.inheritStatics "RectangleFilledAnimation" "Animation")
+(JR.inheritStatics "RectangleFilledAnimation" "ColorCompositeInterface")
 
 
+(JR.classPackage "RectangleFilledAnimation" "org.allbinary.animation.vector")
 

@@ -27,10 +27,15 @@
 (defun NullRotationAnimation.jnew_3 (_angleInfo _circularIndexUtil _animationBehavior)
   (declare (ignorable _angleInfo _circularIndexUtil _animationBehavior))
   (let ((this (make-instance 'NullRotationAnimation)))
+    (NullRotationAnimation.jinit_3 this _angleInfo _circularIndexUtil _animationBehavior)
+    this))
+
+(defun NullRotationAnimation.jinit_3 (this _angleInfo _circularIndexUtil _animationBehavior)
+  (declare (ignorable this _angleInfo _circularIndexUtil _animationBehavior))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "RotationAnimation" 3 this _angleInfo _circularIndexUtil _animationBehavior) nil)))
+  this)
 
     
 (unless (fboundp 'jm_getAnimationSize_0) (defgeneric jm_getAnimationSize_0 (this)))
@@ -39,6 +44,8 @@
   (let ()
     (block jreturn
         (return-from jreturn 0))))
+(JR.inheritStatics "NullRotationAnimation" "RotationAnimation")
 
 
+(JR.classPackage "NullRotationAnimation" "org.allbinary.animation")
 

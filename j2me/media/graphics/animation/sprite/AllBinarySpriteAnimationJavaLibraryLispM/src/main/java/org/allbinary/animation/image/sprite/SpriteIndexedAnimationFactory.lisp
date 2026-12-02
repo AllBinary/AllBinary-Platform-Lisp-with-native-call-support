@@ -50,13 +50,18 @@
 (defun SpriteIndexedAnimationFactory.jnew_8 (_image _basicColorArray _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
   (declare (ignorable _image _basicColorArray _sequenceArray _width _height _dx _dy _animationBehaviorFactory))
   (let ((this (make-instance 'SpriteIndexedAnimationFactory)))
-    (setf (slot-value this 'f_animationFactorySpriteScaleUtil) (AnimationFactorySpriteScaleUtil.jm_getInstance_0))
-    (setf (slot-value this 'f_basicColorArray) (slot-value (BasicColorUtil.jm_getInstance_0) 'f_ZERO_ARRAY))
+    (SpriteIndexedAnimationFactory.jinit_8 this _image _basicColorArray _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
+    this))
+
+(defun SpriteIndexedAnimationFactory.jinit_8 (this _image _basicColorArray _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
+  (declare (ignorable this _image _basicColorArray _sequenceArray _width _height _dx _dy _animationBehaviorFactory))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "BaseImageAnimationFactory" 7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
+    (setf (slot-value this 'f_animationFactorySpriteScaleUtil) (AnimationFactorySpriteScaleUtil.jm_getInstance_0))
+    (setf (slot-value this 'f_basicColorArray) (slot-value (BasicColorUtil.jm_getInstance_0) 'f_ZERO_ARRAY)) nil)
         (setf (slot-value this 'f_basicColorArray) _basicColorArray)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_initHWH_0) (defgeneric jm_initHWH_0 (this)))
@@ -78,7 +83,7 @@
   (declare (ignorable _sprite))
     (block jreturn
         (setf _sprite (jm_createImage_5 (slot-value this 'f_animationFactorySpriteScaleUtil) (jm_getImage_0 this) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_width) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_height) (slot-value (slot-value this 'f_scaleProperties) 'f_scaleWidth) (slot-value (slot-value this 'f_scaleProperties) 'f_scaleHeight)))
-        (if (or (not (eq (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dx) 0)) (not (eq (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dy) 0)))
+        (if (or (/= (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dx) 0) (/= (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dy) 0))
             (progn
             (return-from jreturn (AdjustedSpriteIndexedAnimation.jnew_6 _sprite (jm_getImage_0 this) (slot-value this 'f_basicColorArray) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dx) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dy) (jm_getOrCreateInstance_0 (slot-value this 'f_animationBehaviorFactory)))))
             (progn
@@ -91,6 +96,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_getInstance_1 this 0)))))
+(JR.inheritStatics "SpriteIndexedAnimationFactory" "BaseImageAnimationFactory")
+(JR.inheritStatics "SpriteIndexedAnimationFactory" "ProceduralAnimationInterfaceFactoryInterface")
 
 
+(JR.classPackage "SpriteIndexedAnimationFactory" "org.allbinary.animation.image.sprite")
 

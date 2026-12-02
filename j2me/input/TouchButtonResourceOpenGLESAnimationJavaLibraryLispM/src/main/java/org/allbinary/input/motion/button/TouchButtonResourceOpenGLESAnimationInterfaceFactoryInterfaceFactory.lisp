@@ -24,10 +24,15 @@
     
 (defun TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory.jnew_0 ()
   (let ((this (make-instance 'TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory)))
+    (TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory.jinit_0 this)
+    this))
+
+(defun TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory" 1 this "OpenGL TouchButton Animations") nil)))
+  this)
 
     
 (unless (fboundp 'jm_init_1) (defgeneric jm_init_1 (this p1)))
@@ -48,6 +53,8 @@
             (return-from jreturn t))
             (progn
             (return-from jreturn nil))))))
+(JR.inheritStatics "TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory" "TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory")
 
 
+(JR.classPackage "TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory" "org.allbinary.input.motion.button")
 

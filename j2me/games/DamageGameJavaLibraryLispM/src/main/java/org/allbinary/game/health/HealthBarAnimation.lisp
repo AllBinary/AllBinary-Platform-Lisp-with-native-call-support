@@ -29,6 +29,12 @@
 (defun HealthBarAnimation.jnew_2 (_layerInterface _location)
   (declare (ignorable _layerInterface _location))
   (let ((this (make-instance 'HealthBarAnimation)))
+    (HealthBarAnimation.jinit_2 this _layerInterface _location)
+    this))
+
+(defun HealthBarAnimation.jinit_2 (this _layerInterface _location)
+  (declare (ignorable this _layerInterface _location))
+  (JR.superInit "Animation" 0 this)
     (setf (slot-value this 'f_basicColorFactory) (BasicColorFactory.jm_getInstance_0))
     
     
@@ -42,7 +48,7 @@
         (setf _basicHudFactory (BasicHudFactory.jm_getInstance_0))
         (if (and (/= (slot-value this 'f_location) (slot-value _basicHudFactory 'f_TOPLEFT)) (/= (slot-value this 'f_location) (slot-value _basicHudFactory 'f_BOTTOMLEFT)))
             (progn
-            (error (JR.newException "Exception" "Location Not Valid"))))
+            (JR.throw (JR.newException "Exception" "Location Not Valid"))))
         (if (> (jm_getWidth_0 _layerInterface) 40)
             (progn
             (setf (slot-value this 'f_thickness) 3))
@@ -51,7 +57,7 @@
             (setf (slot-value this 'f_thickness) 2))
             (progn
             (setf (slot-value this 'f_thickness) 1))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_onHealthChange_1) (defgeneric jm_onHealthChange_1 (this p1)))
@@ -93,6 +99,8 @@
             (progn
             (return-from jreturn (JR.i32 (+ (jm_getY2_0 (jm_getViewPosition_0 (slot-value this 'f_allbinaryLayer))) 4))))))
         (return-from jreturn (JR.i32 (- 1))))))
+(JR.inheritStatics "HealthBarAnimation" "Animation")
 
 
+(JR.classPackage "HealthBarAnimation" "org.allbinary.game.health")
 

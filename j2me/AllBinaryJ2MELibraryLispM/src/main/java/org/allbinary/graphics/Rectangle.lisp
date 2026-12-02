@@ -27,6 +27,11 @@
 (defun Rectangle.jnew_3 (_point _width _height)
   (declare (ignorable _point _width _height))
   (let ((this (make-instance 'Rectangle)))
+    (Rectangle.jinit_3 this _point _width _height)
+    this))
+
+(defun Rectangle.jinit_3 (this _point _width _height)
+  (declare (ignorable this _point _width _height))
     
     
     
@@ -35,7 +40,7 @@
         (setf (slot-value this 'f_point) _point)
         (setf (slot-value this 'f_width) _width)
         (setf (slot-value this 'f_height) _height)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getPoint_0) (defgeneric jm_getPoint_0 (this)))
@@ -123,4 +128,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "Rectangle" "org.allbinary.graphics")
 

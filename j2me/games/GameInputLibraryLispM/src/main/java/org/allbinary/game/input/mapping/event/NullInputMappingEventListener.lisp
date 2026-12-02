@@ -29,7 +29,11 @@
 
 (defun NullInputMappingEventListener.jnew_0 ()
   (let ((this (make-instance 'NullInputMappingEventListener)))
+    (NullInputMappingEventListener.jinit_0 this)
     this))
+
+(defun NullInputMappingEventListener.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onInputMappingEvent_1) (defgeneric jm_onInputMappingEvent_1 (this p1)))
@@ -44,6 +48,8 @@
   (declare (ignorable this _eventObject))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NullInputMappingEventListener" "InputMappingEventListenerInterface")
 
 
+(JR.classPackage "NullInputMappingEventListener" "org.allbinary.game.input.mapping.event")
 

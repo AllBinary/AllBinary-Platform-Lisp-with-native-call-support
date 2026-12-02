@@ -29,8 +29,12 @@
 
 (defun ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jnew_0 ()
   (let ((this (make-instance 'ArtificialIntelligenceInterfaceFactoryInterfaceFactory)))
-    (setf (slot-value this 'f_list) (jm_getImmutableInstance_0 (BasicArrayListUtil.jm_getInstance_0)))
+    (ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jinit_0 this)
     this))
+
+(defun ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jinit_0 (this)
+    (setf (slot-value this 'f_list) (jm_getImmutableInstance_0 (BasicArrayListUtil.jm_getInstance_0)))
+  this)
 
     
 (unless (fboundp 'jm_clear_0) (defgeneric jm_clear_0 (this)))
@@ -67,4 +71,5 @@
         (jm_add_1 (slot-value this 'f_list) _artificialIntelligenceInterfaceFactoryInterface))))
 
 
+(JR.classPackage "ArtificialIntelligenceInterfaceFactoryInterfaceFactory" "org.allbinary.game.ai")
 

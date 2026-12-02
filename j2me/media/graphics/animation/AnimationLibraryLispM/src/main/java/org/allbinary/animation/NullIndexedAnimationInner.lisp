@@ -24,10 +24,15 @@
     
 (defun NullIndexedAnimationInner.jnew_0 ()
   (let ((this (make-instance 'NullIndexedAnimationInner)))
+    (NullIndexedAnimationInner.jinit_0 this)
+    this))
+
+(defun NullIndexedAnimationInner.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "NullIndexedAnimation" 1 this (IndexedAnimationBehavior.jnew_2 1 250)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_paintXY_3) (defgeneric jm_paintXY_3 (this p1 p2 p3)))
@@ -35,6 +40,8 @@
   (declare (ignorable this _graphics _x _y))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NullIndexedAnimationInner" "NullIndexedAnimation")
 
 
+(JR.classPackage "NullIndexedAnimationInner" "org.allbinary.animation")
 

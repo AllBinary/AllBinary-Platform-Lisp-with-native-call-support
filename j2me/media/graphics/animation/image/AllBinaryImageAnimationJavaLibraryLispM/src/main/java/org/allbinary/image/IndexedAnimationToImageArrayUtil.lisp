@@ -23,7 +23,11 @@
 
 (defun IndexedAnimationToImageArrayUtil.jnew_0 ()
   (let ((this (make-instance 'IndexedAnimationToImageArrayUtil)))
+    (IndexedAnimationToImageArrayUtil.jinit_0 this)
     this))
+
+(defun IndexedAnimationToImageArrayUtil.jinit_0 (this)
+  this)
 
     
 (defun IndexedAnimationToImageArrayUtil.jm_getInstance_3 (_width _height _sequentialAnimationInterface)
@@ -43,4 +47,5 @@
         (return-from jreturn _imageArray))))
 
 
+(JR.classPackage "IndexedAnimationToImageArrayUtil" "org.allbinary.image")
 

@@ -32,10 +32,15 @@
 (defun ImageAnimationFactory.jnew_6 (_image _width _height _dx _dy _animationBehaviorFactory)
   (declare (ignorable _image _width _height _dx _dy _animationBehaviorFactory))
   (let ((this (make-instance 'ImageAnimationFactory)))
+    (ImageAnimationFactory.jinit_6 this _image _width _height _dx _dy _animationBehaviorFactory)
+    this))
+
+(defun ImageAnimationFactory.jinit_6 (this _image _width _height _dx _dy _animationBehaviorFactory)
+  (declare (ignorable this _image _width _height _dx _dy _animationBehaviorFactory))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "BaseImageAnimationFactory" 7 this _image (PrimitiveIntUtil.jm_getArrayInstance_0) _width _height _dx _dy _animationBehaviorFactory) nil)))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -47,12 +52,14 @@
         (setf _scaledImage (jm_createImage_5 (slot-value this 'f_animationFactoryImageScaleUtil) (jm_getImage_0 this) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_width) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_height) (slot-value (slot-value this 'f_scaleProperties) 'f_scaleWidth) (slot-value (slot-value this 'f_scaleProperties) 'f_scaleHeight)))
         (setf _openGLUtil (OpenGLUtil.jm_getInstance_0))
         (setf _scaledImage (jm_addImage_1 _openGLUtil _scaledImage))
-        (if (or (not (eq (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dx) 0)) (not (eq (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dy) 0)))
+        (if (or (/= (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dx) 0) (/= (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dy) 0))
             (progn
             (jm_processAdjust_1 (slot-value this 'f_animationFactoryImageScaleUtil) this)
             (return-from jreturn (AdjustedImageAnimation.jnew_4 _scaledImage (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dx) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dy) (jm_getOrCreateInstance_0 (slot-value this 'f_animationBehaviorFactory)))))
             (progn
             (return-from jreturn (ImageAnimation.jnew_2 _scaledImage (jm_getOrCreateInstance_0 (slot-value this 'f_animationBehaviorFactory)))))))))
+(JR.inheritStatics "ImageAnimationFactory" "BaseImageAnimationFactory")
 
 
+(JR.classPackage "ImageAnimationFactory" "org.allbinary.animation.image")
 

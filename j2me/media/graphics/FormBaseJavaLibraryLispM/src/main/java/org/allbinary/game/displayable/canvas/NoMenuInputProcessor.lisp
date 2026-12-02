@@ -36,10 +36,15 @@
     
 (defun NoMenuInputProcessor.jnew_0 ()
   (let ((this (make-instance 'NoMenuInputProcessor)))
+    (NoMenuInputProcessor.jinit_0 this)
+    this))
+
+(defun NoMenuInputProcessor.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "BasicMenuInputProcessor" 3 this (jm_getImmutableInstance_0 (BasicArrayListUtil.jm_getInstance_0)) (JR.i32 (- 1)) (NullCanvas.jstatic_NULL_CANVAS)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_onDownGameKeyEvent_1) (defgeneric jm_onDownGameKeyEvent_1 (this p1)))
@@ -61,6 +66,8 @@
   (declare (ignorable this _motionGestureEvent))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NoMenuInputProcessor" "BasicMenuInputProcessor")
 
 
+(JR.classPackage "NoMenuInputProcessor" "org.allbinary.game.displayable.canvas")
 

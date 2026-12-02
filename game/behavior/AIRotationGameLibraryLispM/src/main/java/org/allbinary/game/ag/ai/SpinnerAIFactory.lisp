@@ -23,7 +23,11 @@
 
 (defun SpinnerAIFactory.jnew_0 ()
   (let ((this (make-instance 'SpinnerAIFactory)))
+    (SpinnerAIFactory.jinit_0 this)
     this))
+
+(defun SpinnerAIFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_3) (defgeneric jm_getInstance_3 (this p1 p2 p3)))
@@ -34,6 +38,8 @@
     (block jreturn
         (setf _direction (vector (Canvas.jstatic_LEFT)))
         (return-from jreturn (SpinnerAI.jnew_3 _direction _ownerLayerInterface _gameInput)))))
+(JR.inheritStatics "SpinnerAIFactory" "ArtificialIntelligenceInterfaceFactoryInterface")
 
 
+(JR.classPackage "SpinnerAIFactory" "org.allbinary.game.ag.ai")
 

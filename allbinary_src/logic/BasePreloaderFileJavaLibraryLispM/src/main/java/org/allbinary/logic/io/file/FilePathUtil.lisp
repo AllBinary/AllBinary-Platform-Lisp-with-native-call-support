@@ -25,9 +25,14 @@
     
 (defun FilePathUtil.jnew_0 ()
   (let ((this (make-instance 'FilePathUtil)))
+    (FilePathUtil.jinit_0 this)
+    this))
+
+(defun FilePathUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun FilePathUtil.jm_adjust_1 (_path)
@@ -45,4 +50,5 @@
         (return-from jreturn _path))))
 
 
+(JR.classPackage "FilePathUtil" "org.allbinary.logic.io.file")
 

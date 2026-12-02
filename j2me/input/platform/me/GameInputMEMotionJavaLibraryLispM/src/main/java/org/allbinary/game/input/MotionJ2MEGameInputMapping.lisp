@@ -23,7 +23,12 @@
 
 (defun MotionJ2MEGameInputMapping.jnew_0 ()
   (let ((this (make-instance 'MotionJ2MEGameInputMapping)))
+    (MotionJ2MEGameInputMapping.jinit_0 this)
     this))
+
+(defun MotionJ2MEGameInputMapping.jinit_0 (this)
+  (JR.superInit "J2MEGameInputMapping" 0 this)
+  this)
 
     
 (unless (fboundp 'jm_getDefault_0) (defgeneric jm_getDefault_0 (this)))
@@ -32,6 +37,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_getInputMapping_0 (MotionJ2MEDefaultGameInputMapping.jnew_0))))))
+(JR.inheritStatics "MotionJ2MEGameInputMapping" "J2MEGameInputMapping")
 
 
+(JR.classPackage "MotionJ2MEGameInputMapping" "org.allbinary.game.input")
 

@@ -23,7 +23,11 @@
 
 (defun CacheInterface.jnew_0 ()
   (let ((this (make-instance 'CacheInterface)))
+    (CacheInterface.jinit_0 this)
     this))
+
+(defun CacheInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_add_1) (defgeneric jm_add_1 (this p1)))
@@ -44,4 +48,5 @@
   (error (JR.newException "AbstractMethodError" "clear")))
 
 
+(JR.classPackage "CacheInterface" "org.allbinary.logic.util.cache")
 

@@ -23,7 +23,11 @@
 
 (defun PartFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'PartFactoryInterface)))
+    (PartFactoryInterface.jinit_0 this)
     this))
+
+(defun PartFactoryInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_2) (defgeneric jm_getInstance_2 (this p1 p2)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getInstance")))
 
 
+(JR.classPackage "PartFactoryInterface" "org.allbinary.game.part")
 

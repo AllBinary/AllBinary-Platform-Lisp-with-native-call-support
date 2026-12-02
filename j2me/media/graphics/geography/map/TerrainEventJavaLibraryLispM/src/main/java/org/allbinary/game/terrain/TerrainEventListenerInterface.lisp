@@ -23,13 +23,19 @@
 
 (defun TerrainEventListenerInterface.jnew_0 ()
   (let ((this (make-instance 'TerrainEventListenerInterface)))
+    (TerrainEventListenerInterface.jinit_0 this)
     this))
+
+(defun TerrainEventListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onTerrainEvent_1) (defgeneric jm_onTerrainEvent_1 (this p1)))
 (defmethod jm_onTerrainEvent_1 ((this TerrainEventListenerInterface) _trackingEvent)
   (declare (ignorable this _trackingEvent))
   (error (JR.newException "AbstractMethodError" "onTerrainEvent")))
+(JR.inheritStatics "TerrainEventListenerInterface" "EventListenerInterface")
 
 
+(JR.classPackage "TerrainEventListenerInterface" "org.allbinary.game.terrain")
 

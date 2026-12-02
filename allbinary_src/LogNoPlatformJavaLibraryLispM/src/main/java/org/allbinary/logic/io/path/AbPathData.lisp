@@ -38,12 +38,17 @@
     
 (defun AbPathData.jnew_0 ()
   (let ((this (make-instance 'AbPathData)))
+    (AbPathData.jinit_0 this)
+    this))
+
+(defun AbPathData.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_EXTENSION_SEP) (slot-value (CommonSeps.jm_getInstance_0) 'f_PERIOD))
     (setf (slot-value this 'f_SEPARATORCHAR) (char-code #\/))
     (setf (slot-value this 'f_SEPARATOR) (slot-value (CommonSeps.jm_getInstance_0) 'f_FORWARD_SLASH))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getExtensionIndex_1) (defgeneric jm_getExtensionIndex_1 (this p1)))
@@ -134,4 +139,5 @@
             (return-from jreturn _pathWithoutName))))))
 
 
+(JR.classPackage "AbPathData" "org.allbinary.logic.io.path")
 

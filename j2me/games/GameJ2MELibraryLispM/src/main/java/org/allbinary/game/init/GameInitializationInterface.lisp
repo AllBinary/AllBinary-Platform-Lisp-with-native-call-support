@@ -23,7 +23,11 @@
 
 (defun GameInitializationInterface.jnew_0 ()
   (let ((this (make-instance 'GameInitializationInterface)))
+    (GameInitializationInterface.jinit_0 this)
     this))
+
+(defun GameInitializationInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_init_3) (defgeneric jm_init_3 (this p1 p2 p3)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "init")))
 
 
+(JR.classPackage "GameInitializationInterface" "org.allbinary.game.init")
 

@@ -1,98 +1,106 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.media.graphics.geography.map.racetrack
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.media.graphics.geography.map.racetrack
 
-local GraphPath = require("org.jgrapht.GraphPath")
-local SimpleWeightedGraph = require("org.jgrapht.graph.SimpleWeightedGraph")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local PathFinderGraphVisitorBase = require("org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorBase")
-local PathFindingNode = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingNode")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass BasePathFinderGraphVisitor (PathFinderGraphVisitorBase)
+  ((f_geographicMapInterface :initform nil)
+   (f_edgeMinimum :initform 0)
+   (f_minPathWeight :initform 0)
+   (f_maxPathWeight :initform 0)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun BasePathFinderGraphVisitor.jnew_4 (_geographicMapInterface _edgeMinimum _minPathWeight _maxPathWeight)
+  (declare (ignorable _geographicMapInterface _edgeMinimum _minPathWeight _maxPathWeight))
+  (let ((this (make-instance 'BasePathFinderGraphVisitor)))
+    (BasePathFinderGraphVisitor.jinit_4 this _geographicMapInterface _edgeMinimum _minPathWeight _maxPathWeight)
+    this))
 
-local BasePathFinderGraphVisitor = {}
-BasePathFinderGraphVisitor.__index = BasePathFinderGraphVisitor
-BasePathFinderGraphVisitor.className = "BasePathFinderGraphVisitor"
-setmetatable(BasePathFinderGraphVisitor, {__index = PathFinderGraphVisitorBase})
+(defun BasePathFinderGraphVisitor.jinit_4 (this _geographicMapInterface _edgeMinimum _minPathWeight _maxPathWeight)
+  (declare (ignorable this _geographicMapInterface _edgeMinimum _minPathWeight _maxPathWeight))
+  (JR.superInit "PathFinderGraphVisitorBase" 0 this)
+    
+    
+    
+    
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_geographicMapInterface) _geographicMapInterface)
+        (setf (slot-value this 'f_edgeMinimum) _edgeMinimum)
+        (setf (slot-value this 'f_minPathWeight) _minPathWeight)
+        (setf (slot-value this 'f_maxPathWeight) _maxPathWeight)))
+  this)
 
-function BasePathFinderGraphVisitor:_init_fields()
-    self.geographicMapInterface = nil
-    self.edgeMinimum = nil
-    self.minPathWeight = nil
-    self.maxPathWeight = nil
-end
+    
+(unless (fboundp 'jm_visit_3) (defgeneric jm_visit_3 (this p1 p2 p3)))
+(defmethod jm_visit_3 ((this BasePathFinderGraphVisitor) _graph _startPathFindingNodeList _endPathFindingNodeList)
+  (declare (ignorable this _graph _startPathFindingNodeList _endPathFindingNodeList))
+  (let ()
+    (block jreturn nil)))
+
+    
+(unless (fboundp 'jm_fixPath_3) (defgeneric jm_fixPath_3 (this p1 p2 p3)))
+(defmethod jm_fixPath_3 ((this BasePathFinderGraphVisitor) _startPathFindingNodeList _endPathFindingNodeList _pathList)
+  (declare (ignorable this _startPathFindingNodeList _endPathFindingNodeList _pathList))
+  (let (_startPathFindingNode _index)
+  (declare (ignorable _startPathFindingNode _index))
+    (block jreturn
+        (progn
+            (setf _index (JR.i32 (- (jm_size_0 _startPathFindingNodeList) 1)))
+            (block jbreak (loop while (>= _index 0) do
+                (block jcontinue
+            (setf _startPathFindingNode (jm_get_1 _startPathFindingNodeList _index))
+            (jm_remove_1 _pathList (slot-value _startPathFindingNode 'f_geographicMapCellPosition))
+            (jm_addAt_2 _pathList 0 (slot-value _startPathFindingNode 'f_geographicMapCellPosition)))
+                (setf _index (JR.i32 (- _index 1)))))))))
+
+    
+(unless (fboundp 'jm_isValid_1) (defgeneric jm_isValid_1 (this p1)))
+(defmethod jm_isValid_1 ((this BasePathFinderGraphVisitor) _graphPath)
+  (declare (ignorable this _graphPath))
+  (let ()
+    (block jreturn
+        (if (and (and (> (jm_size_0 (jm_getEdgeList_0 _graphPath)) (slot-value this 'f_edgeMinimum)) (< (jm_getWeight_0 _graphPath) (slot-value this 'f_maxPathWeight))) (> (jm_getWeight_0 _graphPath) (slot-value this 'f_minPathWeight)))
+            (progn
+            (return-from jreturn t))
+            (progn
+            (return-from jreturn nil))))))
+
+    
+(unless (fboundp 'jm_getInvalidReason_1) (defgeneric jm_getInvalidReason_1 (this p1)))
+(defmethod jm_getInvalidReason_1 ((this BasePathFinderGraphVisitor) _graphPath)
+  (declare (ignorable this _graphPath))
+  (let (_stringBuffer)
+  (declare (ignorable _stringBuffer))
+    (block jreturn
+        (setf _stringBuffer (StringMaker.jnew_0))
+        (if (< (jm_size_0 (jm_getEdgeList_0 _graphPath)) (slot-value this 'f_edgeMinimum))
+            (progn
+            (jm_append_1 _stringBuffer (JR.concat "Ignoring Small: " (JR.str (jm_size_0 (jm_getEdgeList_0 _graphPath)))))))
+        (if (<= (jm_getWeight_0 _graphPath) (slot-value this 'f_minPathWeight))
+            (progn
+            (jm_append_1 _stringBuffer (JR.concat " Low Weighted Path: " (JR.str (jm_getWeight_0 _graphPath))))))
+        (if (>= (jm_getWeight_0 _graphPath) (slot-value this 'f_maxPathWeight))
+            (progn
+            (jm_append_1 _stringBuffer (JR.concat " To High Weighted Path: " (JR.str (jm_getWeight_0 _graphPath))))))
+        (return-from jreturn (jm_toString_0 _stringBuffer)))))
+(JR.inheritStatics "BasePathFinderGraphVisitor" "PathFinderGraphVisitorBase")
 
 
-function BasePathFinderGraphVisitor.new(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
-    local self = setmetatable(PathFinderGraphVisitorBase.new(), BasePathFinderGraphVisitor)
-    self:_init_fields()
-        self.geographicMapInterface = geographicMapInterface
-        self.edgeMinimum = edgeMinimum
-        self.minPathWeight = minPathWeight
-        self.maxPathWeight = maxPathWeight
-    return self
-end
-
-
--- throws Exception
-function BasePathFinderGraphVisitor:visit(graph, startPathFindingNodeList, endPathFindingNodeList)
-end
-
-
--- throws Exception
-function BasePathFinderGraphVisitor:fixPath(startPathFindingNodeList, endPathFindingNodeList, pathList)
-        for index = startPathFindingNodeList:size() - 1, 0, -1 do
-            local startPathFindingNode = startPathFindingNodeList:get(index)
-            pathList:remove(startPathFindingNode.geographicMapCellPosition)
-            pathList:addAt(0, startPathFindingNode.geographicMapCellPosition)
-        end
-end
-
-
-function BasePathFinderGraphVisitor:isValid(graphPath)
-        if graphPath:getEdgeList():size() > self.edgeMinimum and graphPath:getWeight() < self.maxPathWeight and graphPath:getWeight() > self.minPathWeight then
-            return true
-        else
-            return false
-        end
-end
-
-
-function BasePathFinderGraphVisitor:getInvalidReason(graphPath)
-        local stringBuffer = StringMaker.new()
-        if graphPath:getEdgeList():size() < self.edgeMinimum then
-            stringBuffer:append("Ignoring Small: " .. tostring(graphPath:getEdgeList():size()))
-        end
-        if graphPath:getWeight() <= self.minPathWeight then
-            stringBuffer:append(" Low Weighted Path: " .. tostring(graphPath:getWeight()))
-        end
-        if graphPath:getWeight() >= self.maxPathWeight then
-            stringBuffer:append(" To High Weighted Path: " .. tostring(graphPath:getWeight()))
-        end
-        return tostring(stringBuffer)
-end
-
-return BasePathFinderGraphVisitor
+(JR.classPackage "BasePathFinderGraphVisitor" "org.allbinary.game.media.graphics.geography.map.racetrack")
 

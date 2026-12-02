@@ -26,6 +26,11 @@
 (defun BasicCrypt.jnew_1 (_keyAsString)
   (declare (ignorable _keyAsString))
   (let ((this (make-instance 'BasicCrypt)))
+    (BasicCrypt.jinit_1 this _keyAsString)
+    this))
+
+(defun BasicCrypt.jinit_1 (this _keyAsString)
+  (declare (ignorable this _keyAsString))
     (setf (slot-value this 'f_byteUtil) (ByteUtil.jm_getInstance_0))
     
   (let (_key _commonStrings)
@@ -34,11 +39,11 @@
         (setf _key (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_BYTE_ARRAY))
         (handler-case (progn
             (setf _key (jm_getByteArray_1 (TsUtil.jm_getInstance_0) _keyAsString)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (PreLogUtil.jm_putOE_4 (slot-value _commonStrings 'f_EXCEPTION) this "AbCrypt(alg,key)" _e)))
+            (PreLogUtil.jm_putOE_4 (slot-value _commonStrings 'f_EXCEPTION) this "AbCrypt(alg,key)" _e))))
         (setf (slot-value this 'f_key) _key)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_encrypt_1) (defgeneric jm_encrypt_1 (this p1)))
@@ -48,9 +53,9 @@
     (block jreturn
         (handler-case (progn
             (return-from jreturn (jm_mutilate_1 this _array)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (PreLogUtil.jm_putOE_4 "Encrypt Failed" this "encrypt" _e)
-            (return-from jreturn (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_BYTE_ARRAY)))))))
+            (return-from jreturn (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_BYTE_ARRAY))))))))
 
     
 (unless (fboundp 'jm_decrypt_1) (defgeneric jm_decrypt_1 (this p1)))
@@ -60,9 +65,9 @@
     (block jreturn
         (handler-case (progn
             (return-from jreturn (jm_mutilate_1 this _array)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (PreLogUtil.jm_putOE_4 "decrypt Failed" this "decrypt" _e)
-            (return-from jreturn (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_BYTE_ARRAY)))))))
+            (return-from jreturn (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_BYTE_ARRAY))))))))
 
     
 (unless (fboundp 'jm_mutilate_1) (defgeneric jm_mutilate_1 (this p1)))
@@ -80,6 +85,8 @@
             (setf _array (jm_xor_2 (slot-value this 'f_byteUtil) _array _value)))
                 (setf _index (JR.i32 (+ _index 1))))))
         (return-from jreturn _array))))
+(JR.inheritStatics "BasicCrypt" "CryptInterface")
 
 
+(JR.classPackage "BasicCrypt" "org.allbinary.logic.system.security.crypt.jcehelper")
 

@@ -23,7 +23,13 @@
 
 (defun CompleteMotionGestureInputInterface.jnew_0 ()
   (let ((this (make-instance 'CompleteMotionGestureInputInterface)))
+    (CompleteMotionGestureInputInterface.jinit_0 this)
     this))
 
+(defun CompleteMotionGestureInputInterface.jinit_0 (this)
+  this)
+(JR.inheritStatics "CompleteMotionGestureInputInterface" "NamedInterface")
 
+
+(JR.classPackage "CompleteMotionGestureInputInterface" "org.allbinary.game.input")
 

@@ -49,6 +49,14 @@
 (defun GameCommandCanvas.jnew_4 (_cmdListener _name _backgroundBasicColor _foregroundBasicColor)
   (declare (ignorable _cmdListener _name _backgroundBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'GameCommandCanvas)))
+    (GameCommandCanvas.jinit_4 this _cmdListener _name _backgroundBasicColor _foregroundBasicColor)
+    this))
+
+(defun GameCommandCanvas.jinit_4 (this _cmdListener _name _backgroundBasicColor _foregroundBasicColor)
+  (declare (ignorable this _cmdListener _name _backgroundBasicColor _foregroundBasicColor))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "MyCanvas" 2 this _name (slot-value (CanvasStrings.jm_getInstance_0) 'f_EMPTY_CHILD_NAME_LIST))
     (setf (slot-value this 'f_repaintProcessor) (jm_create_1 (ScreenRepaintProcessorFactory.jm_getInstance_0) this))
     (setf (slot-value this 'f_gameInputStrings) (GameInputStrings.jm_getInstance_0))
     
@@ -67,10 +75,7 @@
     (setf (slot-value this 'f_menuPaintable) (NullPaintable.jm_getInstance_0))
     (setf (slot-value this 'f_menuForm) (PaintableForm.jm_getNullPaintableForm_0))
     (setf (slot-value this 'f_isSingleKeyRepeatableProcessing) (jm_isFeature_1 (Features.jm_getInstance_0) (slot-value (InputFeatureFactory.jm_getInstance_0) 'f_SINGLE_KEY_REPEAT_PRESS)))
-    (setf (slot-value this 'f_fontHeight) 0)
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_fontHeight) 0) nil)
         (setf (slot-value this 'f_repaintBehavior) (RepaintBehavior.jm_getInstance_0))
         (setf (slot-value this 'f_foregroundBasicColor) _foregroundBasicColor)
         (setf (slot-value this 'f_backgroundBasicColor) _backgroundBasicColor)
@@ -82,9 +87,9 @@
             (handler-case (progn
                 (jm_initMenu_0 this)
                 (jm_process_0 (slot-value this 'f_repaintProcessor)))
-                (error (_e) (declare (ignorable _e))
-                (error (JR.newException "RuntimeException"))))))))
-    this))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (JR.throw (JR.newException "RuntimeException")))))))))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -100,8 +105,8 @@
             (setf _rectangle (jm_createRectangle_1 this (jm_size_0 (slot-value this 'f_menuForm))))
             (jm_init_2 (slot-value this 'f_menuForm) _rectangle (slot-value (FormTypeFactory.jm_getInstance_0) 'f_VERTICAL_CENTER_FORM))
             (jm_update_0 this))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_canvasStrings) 'f_ON_DISPLAY_CHANGE_EVENT) _e)))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_canvasStrings) 'f_ON_DISPLAY_CHANGE_EVENT) _e))))
         (setf (slot-value this 'f_myFontProcessor) (MyFontProcessor.jm_getInstance_0)))))
 
     
@@ -275,8 +280,8 @@
                 (jm_fireEvent_1 (jm_getInstanceForDevice_1 (slot-value this 'f_downGameKeyEventHandler) _deviceId) _gameKeyEvent))
                 (progn
                 (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (slot-value this 'f_gameInputStrings) 'f_NO_KEY)) _keyCode)) this (slot-value (slot-value this 'f_gameInputStrings) 'f_ADD_KEY_EVENT)))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) "Key Event Error" this (slot-value (slot-value this 'f_gameInputStrings) 'f_ADD_KEY_EVENT) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) "Key Event Error" this (slot-value (slot-value this 'f_gameInputStrings) 'f_ADD_KEY_EVENT) _e)))))))
 
     
 (unless (fboundp 'jm_removeGameKeyEvent_3) (defgeneric jm_removeGameKeyEvent_3 (this p1 p2 p3)))
@@ -294,8 +299,8 @@
                 (jm_fireEvent_1 (jm_getInstanceForDevice_1 (slot-value this 'f_upGameKeyEventHandler) _deviceId) _gameKeyEvent))
                 (progn
                 (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (slot-value this 'f_gameInputStrings) 'f_NO_KEY)) _keyCode)) this (slot-value (slot-value this 'f_gameInputStrings) 'f_REMOVE_KEY_EVENT)))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) "Key Event Error" this (slot-value (slot-value this 'f_gameInputStrings) 'f_REMOVE_KEY_EVENT) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) "Key Event Error" this (slot-value (slot-value this 'f_gameInputStrings) 'f_REMOVE_KEY_EVENT) _e)))))))
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -322,6 +327,11 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_menuInputProcessor)))))
+(JR.inheritStatics "GameCommandCanvas" "MyCanvas")
+(JR.inheritStatics "GameCommandCanvas" "MenuListener")
+(JR.inheritStatics "GameCommandCanvas" "DisplayChangeEventListener")
+(JR.inheritStatics "GameCommandCanvas" "UpdateMyFontInterface")
 
 
+(JR.classPackage "GameCommandCanvas" "org.allbinary.game.displayable.canvas")
 

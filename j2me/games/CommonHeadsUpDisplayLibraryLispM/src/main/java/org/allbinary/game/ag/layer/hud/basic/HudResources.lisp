@@ -37,11 +37,17 @@
     
 (defun HudResources.jnew_0 ()
   (let ((this (make-instance 'HudResources)))
+    (HudResources.jinit_0 this)
+    this))
+
+(defun HudResources.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_RESOURCE_LIFE) "/hud_life_10_by_10.png")
     (setf (slot-value this 'f_RESOURCE_HEALTH) "/hud_health_10_by_10.png")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
 
+(JR.classPackage "HudResources" "org.allbinary.game.ag.layer.hud.basic")
 

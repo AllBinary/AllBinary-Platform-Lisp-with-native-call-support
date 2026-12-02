@@ -25,11 +25,17 @@
 (defun GameCanvasPaintHelper.jnew_1 (_gameCanvas)
   (declare (ignorable _gameCanvas))
   (let ((this (make-instance 'GameCanvasPaintHelper)))
+    (GameCanvasPaintHelper.jinit_1 this _gameCanvas)
+    this))
+
+(defun GameCanvasPaintHelper.jinit_1 (this _gameCanvas)
+  (declare (ignorable this _gameCanvas))
+  (JR.superInit "ProcessPaintable" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_gameCanvas) _gameCanvas)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_0) (defgeneric jm_process_0 (this)))
@@ -45,6 +51,8 @@
   (let ()
     (block jreturn
         (jm_draw_1 (slot-value this 'f_gameCanvas) _graphics))))
+(JR.inheritStatics "GameCanvasPaintHelper" "ProcessPaintable")
 
 
+(JR.classPackage "GameCanvasPaintHelper" "org.allbinary.game.displayable.canvas")
 

@@ -54,6 +54,10 @@
 
 (defun CommonSeps.jnew_0 ()
   (let ((this (make-instance 'CommonSeps)))
+    (CommonSeps.jinit_0 this)
+    this))
+
+(defun CommonSeps.jinit_0 (this)
     (setf (slot-value this 'f_NEW_LINE) (JR.unescape "\\n"))
     (setf (slot-value this 'f_SEMICOLON) ";")
     (setf (slot-value this 'f_EQUALS) "=")
@@ -80,7 +84,7 @@
     (setf (slot-value this 'f_QUOTE_END) (JR.unescape "\\\","))
     (setf (slot-value this 'f_COMMENT) "//")
     (setf (slot-value this 'f_INDENT) "    ")
-    this))
+  this)
 
     
 (defun CommonSeps.jm_getInstance_0 ()
@@ -89,4 +93,5 @@
         (return-from jreturn (CommonSeps.jstatic_instance)))))
 
 
+(JR.classPackage "CommonSeps" "org.allbinary.string")
 

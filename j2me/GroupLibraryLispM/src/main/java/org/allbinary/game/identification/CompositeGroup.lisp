@@ -27,13 +27,18 @@
 (defun CompositeGroup.jnew_1 (_groupInterface)
   (declare (ignorable _groupInterface))
   (let ((this (make-instance 'CompositeGroup)))
+    (CompositeGroup.jinit_1 this _groupInterface)
+    this))
+
+(defun CompositeGroup.jinit_1 (this _groupInterface)
+  (declare (ignorable this _groupInterface))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
     (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
   (let ()
     (block jreturn
         (setf (slot-value this 'f_groupInterface) _groupInterface)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_clear_0) (defgeneric jm_clear_0 (this)))
@@ -81,4 +86,5 @@
         (return-from jreturn (slot-value this 'f_groupInterface)))))
 
 
+(JR.classPackage "CompositeGroup" "org.allbinary.game.identification")
 

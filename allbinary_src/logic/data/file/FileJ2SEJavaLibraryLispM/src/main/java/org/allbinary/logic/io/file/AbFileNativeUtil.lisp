@@ -23,7 +23,11 @@
 
 (defun AbFileNativeUtil.jnew_0 ()
   (let ((this (make-instance 'AbFileNativeUtil)))
+    (AbFileNativeUtil.jinit_0 this)
     this))
+
+(defun AbFileNativeUtil.jinit_0 (this)
+  this)
 
     
 (defun AbFileNativeUtil.jm_get_1 (_file)
@@ -33,4 +37,5 @@
         (return-from jreturn (jm_getFile_0 _file)))))
 
 
+(JR.classPackage "AbFileNativeUtil" "org.allbinary.logic.io.file")
 

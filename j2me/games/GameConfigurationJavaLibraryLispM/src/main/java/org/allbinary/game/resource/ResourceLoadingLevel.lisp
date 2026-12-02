@@ -26,13 +26,18 @@
 (defun ResourceLoadingLevel.jnew_2 (_name _level)
   (declare (ignorable _name _level))
   (let ((this (make-instance 'ResourceLoadingLevel)))
+    (ResourceLoadingLevel.jinit_2 this _name _level)
+    this))
+
+(defun ResourceLoadingLevel.jinit_2 (this _name _level)
+  (declare (ignorable this _name _level))
     
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_name) _name)
         (setf (slot-value this 'f_level) _level)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getLevel_0) (defgeneric jm_getLevel_0 (this)))
@@ -51,4 +56,5 @@
         (return-from jreturn (slot-value this 'f_name)))))
 
 
+(JR.classPackage "ResourceLoadingLevel" "org.allbinary.game.resource")
 

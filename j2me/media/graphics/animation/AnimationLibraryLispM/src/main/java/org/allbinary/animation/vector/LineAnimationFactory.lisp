@@ -25,11 +25,16 @@
 (defun LineAnimationFactory.jnew_1 (_basicColor)
   (declare (ignorable _basicColor))
   (let ((this (make-instance 'LineAnimationFactory)))
+    (LineAnimationFactory.jinit_1 this _basicColor)
+    this))
+
+(defun LineAnimationFactory.jinit_1 (this _basicColor)
+  (declare (ignorable this _basicColor))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_basicColor) _basicColor)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -45,6 +50,8 @@
   (declare (ignorable this _scaleProperties))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "LineAnimationFactory" "AnimationInterfaceFactoryInterface")
 
 
+(JR.classPackage "LineAnimationFactory" "org.allbinary.animation.vector")
 

@@ -34,13 +34,17 @@
 
 (defun GameConfigurationUtil.jnew_0 ()
   (let ((this (make-instance 'GameConfigurationUtil)))
+    (GameConfigurationUtil.jinit_0 this)
+    this))
+
+(defun GameConfigurationUtil.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_GAUGE_UPDATE) "Gauge Update: ")
     (setf (slot-value this 'f_FROM) " from: ")
     (setf (slot-value this 'f_TO) " to: ")
     (setf (slot-value this 'f_COMPETITION_VALUE) 1)
-    this))
+  this)
 
     
 (defun GameConfigurationUtil.jm_getInstance_0 ()
@@ -161,4 +165,5 @@
         (return-from jreturn (slot-value this 'f_COMPETITION_VALUE)))))
 
 
+(JR.classPackage "GameConfigurationUtil" "org.allbinary.game.configuration")
 

@@ -25,11 +25,17 @@
 (defun RunnableCanvasRefreshHelper.jnew_1 (_runnableCanvas)
   (declare (ignorable _runnableCanvas))
   (let ((this (make-instance 'RunnableCanvasRefreshHelper)))
+    (RunnableCanvasRefreshHelper.jinit_1 this _runnableCanvas)
+    this))
+
+(defun RunnableCanvasRefreshHelper.jinit_1 (this _runnableCanvas)
+  (declare (ignorable this _runnableCanvas))
+  (JR.superInit "Processor" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_runnableCanvas) _runnableCanvas)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_0) (defgeneric jm_process_0 (this)))
@@ -38,6 +44,8 @@
   (let ()
     (block jreturn
         (jm_repaint_0 (slot-value this 'f_runnableCanvas)))))
+(JR.inheritStatics "RunnableCanvasRefreshHelper" "Processor")
 
 
+(JR.classPackage "RunnableCanvasRefreshHelper" "org.allbinary.canvas")
 

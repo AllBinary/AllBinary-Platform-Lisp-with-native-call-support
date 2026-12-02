@@ -25,6 +25,11 @@
     
 (defun OrientationToGameKeyEvent.jnew_0 ()
   (let ((this (make-instance 'OrientationToGameKeyEvent)))
+    (OrientationToGameKeyEvent.jinit_0 this)
+    this))
+
+(defun OrientationToGameKeyEvent.jinit_0 (this)
+  (declare (ignorable this))
     
     (setf (slot-value this 'f_MIN) 15)
   (let ()
@@ -33,8 +38,8 @@
             (progn
             (setf (slot-value this 'f_allBinaryGyroSensor) (NoGyroSensor.jnew_0)))
             (progn
-            (error (JR.newException "Exception" "Not Such Feature"))))))
-    this))
+            (JR.throw (JR.newException "Exception" "Not Such Feature"))))))
+  this)
 
     
 (unless (fboundp 'jm_setAllBinaryGyroSensor_1) (defgeneric jm_setAllBinaryGyroSensor_1 (this p1)))
@@ -67,4 +72,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "OrientationToGameKeyEvent" "org.allbinary.input.gyro")
 

@@ -27,13 +27,18 @@
 (defun GameAdStateBase.jnew_1 (_adConfiguration)
   (declare (ignorable _adConfiguration))
   (let ((this (make-instance 'GameAdStateBase)))
+    (GameAdStateBase.jinit_1 this _adConfiguration)
+    this))
+
+(defun GameAdStateBase.jinit_1 (this _adConfiguration)
+  (declare (ignorable this _adConfiguration))
     
     (setf (slot-value this 'f_advertisementsP) (Advertisements.jnew_0))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_adConfigurationP) _adConfiguration)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_initViewArray_1) (defgeneric jm_initViewArray_1 (this p1)))
@@ -194,4 +199,5 @@
         (return-from jreturn nil))))
 
 
+(JR.classPackage "GameAdStateBase" "org.allbinary.business.advertisement")
 

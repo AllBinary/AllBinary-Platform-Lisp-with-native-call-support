@@ -26,13 +26,18 @@
 (defun ImageAnimation.jnew_2 (_image _animationBehavior)
   (declare (ignorable _image _animationBehavior))
   (let ((this (make-instance 'ImageAnimation)))
-    
-    (setf (slot-value this 'f_anchor) (Anchor.jstatic_TOP_LEFT))
+    (ImageAnimation.jinit_2 this _image _animationBehavior)
+    this))
+
+(defun ImageAnimation.jinit_2 (this _image _animationBehavior)
+  (declare (ignorable this _image _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "IndexedAnimation" 1 this _animationBehavior)
+    
+    (setf (slot-value this 'f_anchor) (Anchor.jstatic_TOP_LEFT)) nil)
         (setf (slot-value this 'f_image) _image)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getAnimationSize_0) (defgeneric jm_getAnimationSize_0 (this)))
@@ -125,6 +130,8 @@
   (let ()
     (block jreturn
         (jm_disposeImage_1 (DisposalUtil.jm_getInstance_0) (slot-value this 'f_image)))))
+(JR.inheritStatics "ImageAnimation" "IndexedAnimation")
 
 
+(JR.classPackage "ImageAnimation" "org.allbinary.animation.image")
 

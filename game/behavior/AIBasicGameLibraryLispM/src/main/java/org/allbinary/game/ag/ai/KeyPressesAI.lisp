@@ -26,12 +26,17 @@
 (defun KeyPressesAI.jnew_3 (_hashtable _ownerLayerInterface _gameInput)
   (declare (ignorable _hashtable _ownerLayerInterface _gameInput))
   (let ((this (make-instance 'KeyPressesAI)))
-    (setf (slot-value this 'f_on) t)
-    
+    (KeyPressesAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
+    this))
+
+(defun KeyPressesAI.jinit_3 (this _hashtable _ownerLayerInterface _gameInput)
+  (declare (ignorable this _hashtable _ownerLayerInterface _gameInput))
   (let (_objectArray _size _index)
   (declare (ignorable _objectArray _size _index))
     (block jreturn
-        nil
+        (progn (JR.superInit "BasicAI" 2 this _ownerLayerInterface _gameInput)
+    (setf (slot-value this 'f_on) t)
+     nil)
         (setf (slot-value this 'f_keys) (JR.newArray nil (jm_size_0 _hashtable)))
         (setf _objectArray (jm_getKeysAsArray_1 (HashtableUtil.jm_getInstance_0) _hashtable))
         (setf _size (length _objectArray))
@@ -41,7 +46,7 @@
                 (block jcontinue
             (setf (aref (slot-value this 'f_keys) _index) (jm_get_1 _hashtable (aref _objectArray _index))))
                 (setf _index (JR.i32 (+ _index 1))))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
@@ -102,6 +107,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_on)))))
+(JR.inheritStatics "KeyPressesAI" "BasicAI")
 
 
+(JR.classPackage "KeyPressesAI" "org.allbinary.game.ag.ai")
 

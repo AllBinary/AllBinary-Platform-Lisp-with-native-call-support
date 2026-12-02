@@ -23,7 +23,11 @@
 
 (defun ThirdPartyInApplicationPurchaseInterface.jnew_0 ()
   (let ((this (make-instance 'ThirdPartyInApplicationPurchaseInterface)))
+    (ThirdPartyInApplicationPurchaseInterface.jinit_0 this)
     this))
+
+(defun ThirdPartyInApplicationPurchaseInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_isPurchased_1) (defgeneric jm_isPurchased_1 (this p1)))
@@ -98,4 +102,5 @@
   (error (JR.newException "AbstractMethodError" "isEnabled")))
 
 
+(JR.classPackage "ThirdPartyInApplicationPurchaseInterface" "org.allbinary.logic.system.security.licensing")
 

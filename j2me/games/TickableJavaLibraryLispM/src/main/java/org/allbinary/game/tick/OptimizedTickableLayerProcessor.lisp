@@ -24,10 +24,15 @@
     
 (defun OptimizedTickableLayerProcessor.jnew_0 ()
   (let ((this (make-instance 'OptimizedTickableLayerProcessor)))
+    (OptimizedTickableLayerProcessor.jinit_0 this)
+    this))
+
+(defun OptimizedTickableLayerProcessor.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "LayerProcessor" 1 this (OptimizedTickableLayerManager.jnew_0)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_processAt_3) (defgeneric jm_processAt_3 (this p1 p2 p3)))
@@ -50,6 +55,8 @@
             (return-from jreturn t))
             (progn
             (return-from jreturn nil))))))
+(JR.inheritStatics "OptimizedTickableLayerProcessor" "LayerProcessor")
 
 
+(JR.classPackage "OptimizedTickableLayerProcessor" "org.allbinary.game.tick")
 

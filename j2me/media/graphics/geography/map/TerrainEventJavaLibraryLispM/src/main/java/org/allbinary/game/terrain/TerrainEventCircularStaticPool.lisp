@@ -29,8 +29,12 @@
 
 (defun TerrainEventCircularStaticPool.jnew_0 ()
   (let ((this (make-instance 'TerrainEventCircularStaticPool)))
-    (setf (slot-value this 'f_EVENT_POOL) (AllBinaryEventCircularPool.jnew_1 20))
+    (TerrainEventCircularStaticPool.jinit_0 this)
     this))
+
+(defun TerrainEventCircularStaticPool.jinit_0 (this)
+    (setf (slot-value this 'f_EVENT_POOL) (AllBinaryEventCircularPool.jnew_1 20))
+  this)
 
     
 (defun TerrainEventCircularStaticPool.jm_getInstance_0 ()
@@ -58,4 +62,5 @@
         (return-from jreturn _trackingEvent))))
 
 
+(JR.classPackage "TerrainEventCircularStaticPool" "org.allbinary.game.terrain")
 

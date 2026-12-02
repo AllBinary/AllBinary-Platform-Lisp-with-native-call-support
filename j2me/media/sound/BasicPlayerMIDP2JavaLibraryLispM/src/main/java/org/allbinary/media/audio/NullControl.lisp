@@ -23,7 +23,13 @@
 
 (defun NullControl.jnew_0 ()
   (let ((this (make-instance 'NullControl)))
+    (NullControl.jinit_0 this)
     this))
 
+(defun NullControl.jinit_0 (this)
+  this)
+(JR.inheritStatics "NullControl" "Control")
 
+
+(JR.classPackage "NullControl" "org.allbinary.media.audio")
 

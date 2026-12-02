@@ -23,7 +23,11 @@
 
 (defun SequentialAnimationInterface.jnew_0 ()
   (let ((this (make-instance 'SequentialAnimationInterface)))
+    (SequentialAnimationInterface.jinit_0 this)
     this))
+
+(defun SequentialAnimationInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getSize_0) (defgeneric jm_getSize_0 (this)))
@@ -36,6 +40,9 @@
 (defmethod jm_previousFrame_0 ((this SequentialAnimationInterface))
   (declare (ignorable this))
   (error (JR.newException "AbstractMethodError" "previousFrame")))
+(JR.inheritStatics "SequentialAnimationInterface" "AnimationInterface")
+(JR.inheritStatics "SequentialAnimationInterface" "SequenceInterface")
 
 
+(JR.classPackage "SequentialAnimationInterface" "org.allbinary.animation")
 

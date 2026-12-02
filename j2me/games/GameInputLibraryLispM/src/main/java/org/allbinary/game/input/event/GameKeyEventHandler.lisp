@@ -33,12 +33,16 @@
 
 (defun GameKeyEventHandler.jnew_0 ()
   (let ((this (make-instance 'GameKeyEventHandler)))
+    (GameKeyEventHandler.jinit_0 this)
+    this))
+
+(defun GameKeyEventHandler.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_pressGameKeyEventHandler) (PressGameKeyEventHandler.jm_getInstance_0))
     (setf (slot-value this 'f_upGameKeyEventHandler) (UpGameKeyEventHandler.jm_getInstance_0))
     (setf (slot-value this 'f_downGameKeyEventHandler) (DownGameKeyEventHandler.jm_getInstance_0))
-    this))
+  this)
 
     
 (defun GameKeyEventHandler.jm_getInstance_0 ()
@@ -90,4 +94,5 @@
         (jm_removeListenerSingleThreaded_1 (slot-value this 'f_downGameKeyEventHandler) _eventListenerInterface))))
 
 
+(JR.classPackage "GameKeyEventHandler" "org.allbinary.game.input.event")
 

@@ -23,7 +23,11 @@
 
 (defun ItemPaintable.jnew_0 ()
   (let ((this (make-instance 'ItemPaintable)))
+    (ItemPaintable.jinit_0 this)
     this))
+
+(defun ItemPaintable.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_paint_4) (defgeneric jm_paint_4 (this p1 p2 p3 p4)))
@@ -33,4 +37,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "ItemPaintable" "org.allbinary.graphics.form")
 

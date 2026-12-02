@@ -35,6 +35,11 @@
 (defun CanvasDrawLineString.jnew_2 (_x _y)
   (declare (ignorable _x _y))
   (let ((this (make-instance 'CanvasDrawLineString)))
+    (CanvasDrawLineString.jinit_2 this _x _y)
+    this))
+
+(defun CanvasDrawLineString.jinit_2 (this _x _y)
+  (declare (ignorable this _x _y))
     (setf (slot-value this 'f_drawStringUtil) (DrawStringUtil.jm_getInstance_0))
     (setf (slot-value this 'f_myFontProcessor) (UpdateMyFontProcessor.jnew_1 this))
     
@@ -44,7 +49,7 @@
     (block jreturn
         (setf (slot-value this 'f_x) _x)
         (setf (slot-value this 'f_y) _y)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -65,6 +70,8 @@
     (block jreturn
         (jm_process_1 (slot-value this 'f_myFontProcessor) _graphics)
         (jm_drawCenterString_6 (slot-value this 'f_drawStringUtil) _graphics _string 0 (length _string) (slot-value this 'f_x) (JR.i32 (+ (slot-value this 'f_y) (JR.i32 (* _line (slot-value this 'f_fontHeight)))))))))
+(JR.inheritStatics "CanvasDrawLineString" "UpdateMyFontInterface")
 
 
+(JR.classPackage "CanvasDrawLineString" "org.allbinary.graphics.draw")
 

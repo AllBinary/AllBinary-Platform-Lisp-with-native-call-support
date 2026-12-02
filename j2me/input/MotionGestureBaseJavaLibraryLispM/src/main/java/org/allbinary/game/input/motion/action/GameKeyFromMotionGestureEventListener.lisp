@@ -24,9 +24,14 @@
 
 (defun GameKeyFromMotionGestureEventListener.jnew_0 ()
   (let ((this (make-instance 'GameKeyFromMotionGestureEventListener)))
+    (GameKeyFromMotionGestureEventListener.jinit_0 this)
+    this))
+
+(defun GameKeyFromMotionGestureEventListener.jinit_0 (this)
+  (JR.superInit "CompleteMotionGestureInputEventListener" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_previousGameKeyEvent) (GameKeyEvent.jstatic_NONE))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_onEvent_1) (defgeneric jm_onEvent_1 (this p1)))
@@ -55,9 +60,11 @@
                 (if (and (not (null _gameKeyEvent)) (not (eq _gameKeyEvent (GameKeyEvent.jstatic_NONE))))
                     (progn
                     (jm_fireEvent_1 (DownGameKeyEventHandler.jm_getInstance_0) _gameKeyEvent))))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "onCompleteMotionGestureInputEvent" _e))))))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "onCompleteMotionGestureInputEvent" _e)))))))
+(JR.inheritStatics "GameKeyFromMotionGestureEventListener" "CompleteMotionGestureInputEventListener")
 
 
+(JR.classPackage "GameKeyFromMotionGestureEventListener" "org.allbinary.game.input.motion.action")
 

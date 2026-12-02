@@ -31,10 +31,14 @@
 
 (defun BasicCryptUtil.jnew_0 ()
   (let ((this (make-instance 'BasicCryptUtil)))
+    (BasicCryptUtil.jinit_0 this)
+    this))
+
+(defun BasicCryptUtil.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_tsUtil) (TsUtil.jm_getInstance_0))
     (setf (slot-value this 'f_XML_START) "<?xml")
-    this))
+  this)
 
     
 (defun BasicCryptUtil.jm_getInstance_0 ()
@@ -67,4 +71,5 @@
         (return-from jreturn (ByteArrayInputStream.jnew_1 (jm_getByteArray_1 (slot-value this 'f_tsUtil) _decryptedString))))))
 
 
+(JR.classPackage "BasicCryptUtil" "org.allbinary.init.crypt.jcehelper")
 

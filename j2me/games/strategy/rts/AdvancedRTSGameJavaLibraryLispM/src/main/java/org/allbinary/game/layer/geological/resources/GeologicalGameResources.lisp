@@ -1,79 +1,84 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.geological.resources
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2002 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer.geological.resources
 
-local BasicGameResources = require("org.allbinary.game.layer.resources.BasicGameResources")
-local GameGraphicsResourceUtil = require("org.allbinary.game.layer.resources.GameGraphicsResourceUtil")
-local AndroidUtil = require("org.allbinary.AndroidUtil")
-local GraphicsFeatureFactory = require("org.allbinary.game.configuration.feature.GraphicsFeatureFactory")
-local NullUtil = require("org.allbinary.logic.NullUtil")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass GeologicalGameResources (BasicGameResources)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar GeologicalGameResources.jcell_instance :jnone)
+(defun GeologicalGameResources.jstatic_instance ()
+  (when (eq GeologicalGameResources.jcell_instance :jnone) (setf GeologicalGameResources.jcell_instance (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_OBJECT)))
+  GeologicalGameResources.jcell_instance)
+(defun (setf GeologicalGameResources.jstatic_instance) (value) (setf GeologicalGameResources.jcell_instance value))
 
-local GeologicalGameResources = {}
-GeologicalGameResources.__index = GeologicalGameResources
-GeologicalGameResources.className = "GeologicalGameResources"
-setmetatable(GeologicalGameResources, {__index = BasicGameResources})
+    
+(defun GeologicalGameResources.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (if (eq (GeologicalGameResources.jstatic_instance) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_OBJECT))
+            (progn
+            (setf (GeologicalGameResources.jstatic_instance) (GeologicalGameResources.jnew_0))))
+        (return-from jreturn (GeologicalGameResources.jstatic_instance)))))
+
+    
+(defun GeologicalGameResources.jnew_0 ()
+  (let ((this (make-instance 'GeologicalGameResources)))
+    (GeologicalGameResources.jinit_0 this)
+    this))
+
+(defun GeologicalGameResources.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicGameResources" 0 this)
+  (let (_ROOT _SMALL _MEDIUM _SIZE_FOUR _SIZE_FIVE _SIZE_SIX _SIZE)
+  (declare (ignorable _ROOT _SMALL _MEDIUM _SIZE_FOUR _SIZE_FIVE _SIZE_SIX _SIZE))
+    (block jreturn
+        (setf _ROOT "/resource")
+        (setf _SMALL "_20_by_20.png")
+        (setf _MEDIUM _SMALL)
+        (setf _SIZE_FOUR _SMALL)
+        (setf _SIZE_FIVE _SMALL)
+        (setf _SIZE_SIX _SMALL)
+        (setf _SIZE (vector _SMALL _MEDIUM _SIZE_FOUR _SIZE_FIVE _SIZE_SIX))
+        (jm_init_2 this _ROOT _SIZE)))
+  this)
+
+    
+(unless (fboundp 'jm_append_2) (defgeneric jm_append_2 (this p1 p2)))
+(defmethod jm_append_2 ((this GeologicalGameResources) _ROOT _sizeString)
+  (declare (ignorable this _ROOT _sizeString))
+  (let ()
+    (block jreturn
+        (call-next-method this _ROOT _sizeString))))
+
+    
+(unless (fboundp 'jm_getString_0) (defgeneric jm_getString_0 (this)))
+(defmethod jm_getString_0 ((this GeologicalGameResources))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (if (AndroidUtil.jm_isAndroid_0)
+            (progn
+            (return-from jreturn (jm_getStringForFeature_1 (GameGraphicsResourceUtil.jm_getInstance_0) (slot-value (GraphicsFeatureFactory.jm_getInstance_0) 'f_SPRITE_QUARTER_ROTATION_GRAPHICS))))
+            (progn
+            (return-from jreturn (call-next-method this)))))))
+(JR.inheritStatics "GeologicalGameResources" "BasicGameResources")
 
 
-function GeologicalGameResources.getInstance()
-        if GeologicalGameResources.instance == NullUtil.getInstance().NULL_OBJECT then
-            GeologicalGameResources.instance = GeologicalGameResources.new()
-        end
-        return GeologicalGameResources.instance
-end
-
-
-function GeologicalGameResources.new()
-    local self = setmetatable(BasicGameResources.new(), GeologicalGameResources)
-        local ROOT = "/resource"
-        local SMALL = "_20_by_20.png"
-        local MEDIUM = SMALL
-        local SIZE_FOUR = SMALL
-        local SIZE_FIVE = SMALL
-        local SIZE_SIX = SMALL
-        local SIZE = {SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX}
-        BasicGameResources.init(self, ROOT, SIZE)
-    return self
-end
-
-
--- throws Exception
-function GeologicalGameResources:append(ROOT, sizeString)
-        BasicGameResources.append(self, ROOT, sizeString)
-end
-
-
--- throws Exception
-function GeologicalGameResources:getString()
-        if AndroidUtil.isAndroid() then
-            return GameGraphicsResourceUtil.getInstance():getStringForFeature(GraphicsFeatureFactory.getInstance().SPRITE_QUARTER_ROTATION_GRAPHICS)
-        else
-            return BasicGameResources.getString(self)
-        end
-end
-
-GeologicalGameResources.instance = NullUtil.getInstance().NULL_OBJECT
-
-return GeologicalGameResources
+(JR.classPackage "GeologicalGameResources" "org.allbinary.game.layer.geological.resources")
 

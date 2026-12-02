@@ -25,10 +25,17 @@
 (defun ViewPositionEvent.jnew_1 (_anyType)
   (declare (ignorable _anyType))
   (let ((this (make-instance 'ViewPositionEvent)))
-  (let ()
-    (block jreturn
-        nil))
+    (ViewPositionEvent.jinit_1 this _anyType)
     this))
 
+(defun ViewPositionEvent.jinit_1 (this _anyType)
+  (declare (ignorable this _anyType))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "AllBinaryEventObject" 1 this _anyType) nil)))
+  this)
+(JR.inheritStatics "ViewPositionEvent" "AllBinaryEventObject")
 
+
+(JR.classPackage "ViewPositionEvent" "org.allbinary.view.event")
 

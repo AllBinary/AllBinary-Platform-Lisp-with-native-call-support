@@ -24,10 +24,15 @@
     
 (defun BouncyCastleProvider.jnew_0 ()
   (let ((this (make-instance 'BouncyCastleProvider)))
+    (BouncyCastleProvider.jinit_0 this)
+    this))
+
+(defun BouncyCastleProvider.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "Provider" 3 this (BouncyCastleProvider.jstatic_PROVIDER_NAME) 1.41d0 (BouncyCastleProvider.jstatic_info)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_setParameter_2) (defgeneric jm_setParameter_2 (this p1 p2)))
@@ -35,6 +40,8 @@
   (declare (ignorable this _parameterName _parameter))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "BouncyCastleProvider" "Provider")
 
 
+(JR.classPackage "BouncyCastleProvider" "org.bouncycastle.jce.provider")
 

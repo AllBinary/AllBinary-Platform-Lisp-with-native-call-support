@@ -36,9 +36,14 @@
     
 (defun RectangleCollisionUtil.jnew_0 ()
   (let ((this (make-instance 'RectangleCollisionUtil)))
+    (RectangleCollisionUtil.jinit_0 this)
+    this))
+
+(defun RectangleCollisionUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_isCollision_8) (defgeneric jm_isCollision_8 (this p1 p2 p3 p4 p5 p6 p7 p8)))
@@ -65,4 +70,5 @@
             (return-from jreturn t))))))
 
 
+(JR.classPackage "RectangleCollisionUtil" "org.allbinary.math")
 

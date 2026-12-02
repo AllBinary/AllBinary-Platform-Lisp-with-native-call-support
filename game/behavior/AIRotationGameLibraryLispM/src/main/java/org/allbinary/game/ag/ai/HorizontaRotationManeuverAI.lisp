@@ -29,15 +29,20 @@
 (defun HorizontaRotationManeuverAI.jnew_2 (_ownerLayerInterface _gameInput)
   (declare (ignorable _ownerLayerInterface _gameInput))
   (let ((this (make-instance 'HorizontaRotationManeuverAI)))
+    (HorizontaRotationManeuverAI.jinit_2 this _ownerLayerInterface _gameInput)
+    this))
+
+(defun HorizontaRotationManeuverAI.jinit_2 (this _ownerLayerInterface _gameInput)
+  (declare (ignorable this _ownerLayerInterface _gameInput))
+  (let (_rotationAnimationInterfaceCompositeInterface _velocityInterfaceCompositeInterface _rotationAnimationInterface _angleIncrementInfo)
+  (declare (ignorable _rotationAnimationInterfaceCompositeInterface _velocityInterfaceCompositeInterface _rotationAnimationInterface _angleIncrementInfo))
+    (block jreturn
+        (progn (JR.superInit "BasicAI" 2 this _ownerLayerInterface _gameInput)
     (setf (slot-value this 'f_circularIndexUtil) (CircularIndexUtil.jm_createInstanceAt_2 10 (Integer.jstatic_MAX_VALUE)))
     (setf (slot-value this 'f_currentSpeedDivisor) 5)
     
     
-    
-  (let (_rotationAnimationInterfaceCompositeInterface _velocityInterfaceCompositeInterface _rotationAnimationInterface _angleIncrementInfo)
-  (declare (ignorable _rotationAnimationInterfaceCompositeInterface _velocityInterfaceCompositeInterface _rotationAnimationInterface _angleIncrementInfo))
-    (block jreturn
-        nil
+     nil)
         (setf _rotationAnimationInterfaceCompositeInterface (jm_getOwnerLayerInterface_0 this))
         (setf (slot-value this 'f_rotationAnimationInterface) (jm_getRotationAnimationInterface_0 _rotationAnimationInterfaceCompositeInterface))
         (setf _velocityInterfaceCompositeInterface (jm_getOwnerLayerInterface_0 this))
@@ -46,7 +51,7 @@
         (setf _rotationAnimationInterface (slot-value this 'f_rotationAnimationInterface))
         (setf _angleIncrementInfo (jm_getAngleIncrementInfo_0 (jm_getAngleInfoP_0 _rotationAnimationInterface)))
         (jm_setFrame_1 _rotationAnimationInterfaceCompositeInterface (jm_intValue_0 (slot-value _angleIncrementInfo 'f_RIGHT_FRAME)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_transition_0) (defgeneric jm_transition_0 (this)))
@@ -151,6 +156,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (ArtificialIntelligence.jstatic_AI_ID)))))
+(JR.inheritStatics "HorizontaRotationManeuverAI" "BasicAI")
+(JR.inheritStatics "HorizontaRotationManeuverAI" "ArtificialIntelligenceTransitionInterface")
 
 
+(JR.classPackage "HorizontaRotationManeuverAI" "org.allbinary.game.ag.ai")
 

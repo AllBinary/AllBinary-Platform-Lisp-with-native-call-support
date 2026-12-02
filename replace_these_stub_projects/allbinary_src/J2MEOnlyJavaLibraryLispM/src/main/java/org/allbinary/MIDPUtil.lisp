@@ -30,7 +30,11 @@
 
 (defun MIDPUtil.jnew_0 ()
   (let ((this (make-instance 'MIDPUtil)))
+    (MIDPUtil.jinit_0 this)
     this))
+
+(defun MIDPUtil.jinit_0 (this)
+  this)
 
     
 (defun MIDPUtil.jm_getInstance_0 ()
@@ -79,4 +83,5 @@
         (return-from jreturn (jm_append_1 _form _item)))))
 
 
+(JR.classPackage "MIDPUtil" "org.allbinary")
 

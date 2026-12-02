@@ -29,8 +29,12 @@
 
 (defun InputProcessorFactory.jnew_0 ()
   (let ((this (make-instance 'InputProcessorFactory)))
-    (setf (slot-value this 'f_inputProcessor) (InputProcessor.jnew_0))
+    (InputProcessorFactory.jinit_0 this)
     this))
+
+(defun InputProcessorFactory.jinit_0 (this)
+    (setf (slot-value this 'f_inputProcessor) (InputProcessor.jnew_0))
+  this)
 
     
 (defun InputProcessorFactory.jm_getInstance_0 ()
@@ -47,4 +51,5 @@
         (return-from jreturn (slot-value this 'f_inputProcessor)))))
 
 
+(JR.classPackage "InputProcessorFactory" "org.allbinary.game.input")
 

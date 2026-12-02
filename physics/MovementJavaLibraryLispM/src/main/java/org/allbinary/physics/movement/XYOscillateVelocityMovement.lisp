@@ -28,16 +28,21 @@
 (defun XYOscillateVelocityMovement.jnew_3 (_speedBasicDecimal _oscillateMin _oscillateMax)
   (declare (ignorable _speedBasicDecimal _oscillateMin _oscillateMax))
   (let ((this (make-instance 'XYOscillateVelocityMovement)))
-    
-    
-    
-    
+    (XYOscillateVelocityMovement.jinit_3 this _speedBasicDecimal _oscillateMin _oscillateMax)
+    this))
+
+(defun XYOscillateVelocityMovement.jinit_3 (this _speedBasicDecimal _oscillateMin _oscillateMax)
+  (declare (ignorable this _speedBasicDecimal _oscillateMin _oscillateMax))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "BasicConstantVelocityMovement" 2 this _speedBasicDecimal (VelocityProperties.jnew_2 (JR.i32 (jm_getUnscaled_0 _speedBasicDecimal)) (JR.i32 (jm_getUnscaled_0 _speedBasicDecimal))))
+    
+    
+    
+     nil)
         (setf (slot-value this 'f_oscillateMin) _oscillateMin)
         (setf (slot-value this 'f_oscillateMax) _oscillateMax)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_1) (defgeneric jm_process_1 (this p1)))
@@ -61,6 +66,8 @@
             (progn
             (setf (slot-value this 'f_oscillate) (JR.i32 (- (slot-value this 'f_oscillate) 1)))
             (jm_subtractint_1 (jm_getVelocityXBasicDecimalP_0 (jm_getVelocityProperties_0 this)) 5000))))))
+(JR.inheritStatics "XYOscillateVelocityMovement" "BasicConstantVelocityMovement")
 
 
+(JR.classPackage "XYOscillateVelocityMovement" "org.allbinary.physics.movement")
 

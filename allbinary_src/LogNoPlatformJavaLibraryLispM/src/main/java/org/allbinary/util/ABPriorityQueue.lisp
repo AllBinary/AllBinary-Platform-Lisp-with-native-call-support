@@ -23,7 +23,14 @@
 
 (defun ABPriorityQueue.jnew_0 ()
   (let ((this (make-instance 'ABPriorityQueue)))
+    (ABPriorityQueue.jinit_0 this)
     this))
 
+(defun ABPriorityQueue.jinit_0 (this)
+  (JR.superInit "PriorityQueue" 0 this)
+  this)
+(JR.inheritStatics "ABPriorityQueue" "PriorityQueue")
 
+
+(JR.classPackage "ABPriorityQueue" "org.allbinary.util")
 

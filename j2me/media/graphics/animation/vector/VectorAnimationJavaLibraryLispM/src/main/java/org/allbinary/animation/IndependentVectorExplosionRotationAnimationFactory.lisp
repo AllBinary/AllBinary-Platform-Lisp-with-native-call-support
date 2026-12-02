@@ -29,6 +29,11 @@
 (defun IndependentVectorExplosionRotationAnimationFactory.jnew_3 (_vectorInfo _basicColor _vectorAnimationFactoryInterface)
   (declare (ignorable _vectorInfo _basicColor _vectorAnimationFactoryInterface))
   (let ((this (make-instance 'IndependentVectorExplosionRotationAnimationFactory)))
+    (IndependentVectorExplosionRotationAnimationFactory.jinit_3 this _vectorInfo _basicColor _vectorAnimationFactoryInterface)
+    this))
+
+(defun IndependentVectorExplosionRotationAnimationFactory.jinit_3 (this _vectorInfo _basicColor _vectorAnimationFactoryInterface)
+  (declare (ignorable this _vectorInfo _basicColor _vectorAnimationFactoryInterface))
     (setf (slot-value this 'f_framePoints) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_INT_ARRAY_ARRAY_ARRAY))
     
     
@@ -40,7 +45,7 @@
         (setf (slot-value this 'f_basicColor) _basicColor)
         (setf (slot-value this 'f_vectorAnimationFactoryInterface) _vectorAnimationFactoryInterface)
         (jm_init_0 this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -64,6 +69,8 @@
             (setf _frame (jm_getFrame_0 _rotationAnimationInterface))))
         (setf _points (jm_getInstance_3 (slot-value this 'f_vectorExplosionGenerator) (aref (slot-value this 'f_framePoints) _frame) 6 (slot-value (slot-value this 'f_vectorExplosionGenerator) 'f_ROTATION)))
         (return-from jreturn (jm_getInstance_2 (slot-value this 'f_vectorAnimationFactoryInterface) _points (slot-value this 'f_basicColor))))))
+(JR.inheritStatics "IndependentVectorExplosionRotationAnimationFactory" "ProceduralAnimationInterfaceFactoryInterface")
 
 
+(JR.classPackage "IndependentVectorExplosionRotationAnimationFactory" "org.allbinary.animation")
 

@@ -23,7 +23,11 @@
 
 (defun PopupMenuInterface.jnew_0 ()
   (let ((this (make-instance 'PopupMenuInterface)))
+    (PopupMenuInterface.jinit_0 this)
     this))
+
+(defun PopupMenuInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_popupMenu_0) (defgeneric jm_popupMenu_0 (this)))
@@ -44,4 +48,5 @@
   (error (JR.newException "AbstractMethodError" "toggleMenu")))
 
 
+(JR.classPackage "PopupMenuInterface" "org.allbinary.game.displayable.canvas")
 

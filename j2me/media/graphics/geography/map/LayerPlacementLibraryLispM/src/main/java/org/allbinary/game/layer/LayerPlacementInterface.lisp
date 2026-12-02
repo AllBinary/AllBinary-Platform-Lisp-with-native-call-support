@@ -23,7 +23,11 @@
 
 (defun LayerPlacementInterface.jnew_0 ()
   (let ((this (make-instance 'LayerPlacementInterface)))
+    (LayerPlacementInterface.jinit_0 this)
     this))
+
+(defun LayerPlacementInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getWidth_0) (defgeneric jm_getWidth_0 (this)))
@@ -50,4 +54,5 @@
   (error (JR.newException "AbstractMethodError" "getInstance")))
 
 
+(JR.classPackage "LayerPlacementInterface" "org.allbinary.game.layer")
 

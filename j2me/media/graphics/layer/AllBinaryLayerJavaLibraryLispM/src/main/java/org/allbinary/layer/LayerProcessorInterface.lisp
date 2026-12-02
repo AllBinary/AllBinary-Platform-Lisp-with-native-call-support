@@ -23,7 +23,11 @@
 
 (defun LayerProcessorInterface.jnew_0 ()
   (let ((this (make-instance 'LayerProcessorInterface)))
+    (LayerProcessorInterface.jinit_0 this)
     this))
+
+(defun LayerProcessorInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getLayerManager_0) (defgeneric jm_getLayerManager_0 (this)))
@@ -42,6 +46,8 @@
 (defmethod jm_isProcessorLayer_1 ((this LayerProcessorInterface) _layerInterface)
   (declare (ignorable this _layerInterface))
   (error (JR.newException "AbstractMethodError" "isProcessorLayer")))
+(JR.inheritStatics "LayerProcessorInterface" "BasicLayerProcessorInterface")
 
 
+(JR.classPackage "LayerProcessorInterface" "org.allbinary.layer")
 

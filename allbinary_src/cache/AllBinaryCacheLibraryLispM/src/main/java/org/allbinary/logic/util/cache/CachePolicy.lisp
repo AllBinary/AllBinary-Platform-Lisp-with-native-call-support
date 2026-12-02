@@ -27,6 +27,11 @@
 (defun CachePolicy.jnew_3 (_name _maxTime _maxSize)
   (declare (ignorable _name _maxTime _maxSize))
   (let ((this (make-instance 'CachePolicy)))
+    (CachePolicy.jinit_3 this _name _maxTime _maxSize)
+    this))
+
+(defun CachePolicy.jinit_3 (this _name _maxTime _maxSize)
+  (declare (ignorable this _name _maxTime _maxSize))
     
     
     
@@ -35,7 +40,7 @@
         (setf (slot-value this 'f_name) _name)
         (jm_setMaxTime_1 this _maxTime)
         (jm_setMaxSize_1 this _maxSize)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getMaxTime_0) (defgeneric jm_getMaxTime_0 (this)))
@@ -78,4 +83,5 @@
         (return-from jreturn (slot-value this 'f_name)))))
 
 
+(JR.classPackage "CachePolicy" "org.allbinary.logic.util.cache")
 

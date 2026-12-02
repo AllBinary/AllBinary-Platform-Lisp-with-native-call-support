@@ -23,7 +23,11 @@
 
 (defun BasicVelocityInterface.jnew_0 ()
   (let ((this (make-instance 'BasicVelocityInterface)))
+    (BasicVelocityInterface.jinit_0 this)
     this))
+
+(defun BasicVelocityInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getVelocityXBasicDecimalP_0) (defgeneric jm_getVelocityXBasicDecimalP_0 (this)))
@@ -98,4 +102,5 @@
   (error (JR.newException "AbstractMethodError" "addVelocityi")))
 
 
+(JR.classPackage "BasicVelocityInterface" "org.allbinary.game.physics.velocity")
 

@@ -30,6 +30,11 @@
 (defun PlayerComposite.jnew_2 (_player _repeatTime)
   (declare (ignorable _player _repeatTime))
   (let ((this (make-instance 'PlayerComposite)))
+    (PlayerComposite.jinit_2 this _player _repeatTime)
+    this))
+
+(defun PlayerComposite.jinit_2 (this _player _repeatTime)
+  (declare (ignorable this _player _repeatTime))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     
@@ -39,7 +44,7 @@
     (block jreturn
         (setf (slot-value this 'f_player) _player)
         (setf (slot-value (slot-value this 'f_timeElapsedHelper) 'f_delay) _repeatTime)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_addPlayerListener_1) (defgeneric jm_addPlayerListener_1 (this p1)))
@@ -105,8 +110,8 @@
     (block jreturn
         (handler-case (progn
             (jm_prefetch_0 (slot-value this 'f_player)))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "prefetch" _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "prefetch" _e)))))))
 
     
 (unless (fboundp 'jm_realize_0) (defgeneric jm_realize_0 (this)))
@@ -116,8 +121,8 @@
     (block jreturn
         (handler-case (progn
             (jm_realize_0 (slot-value this 'f_player)))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "realize" _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "realize" _e)))))))
 
     
 (unless (fboundp 'jm_getState_0) (defgeneric jm_getState_0 (this)))
@@ -143,9 +148,9 @@
     (block jreturn
         (handler-case (progn
             (return-from jreturn (jm_setMediaTime_1 (slot-value this 'f_player) _now)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "setMediaTime" _e)
-            (return-from jreturn (JR.i32 (- 1))))))))
+            (return-from jreturn (JR.i32 (- 1)))))))))
 
     
 (unless (fboundp 'jm_start_0) (defgeneric jm_start_0 (this)))
@@ -157,8 +162,8 @@
             (if (jm_isTime_1 (slot-value this 'f_timeElapsedHelper) (slot-value (slot-value this 'f_gameTickTimeDelayHelper) 'f_startTime))
                 (progn
                 (jm_start_0 (slot-value this 'f_player)))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_START_METHOD_NAME) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_START_METHOD_NAME) _e)))))))
 
     
 (unless (fboundp 'jm_stop_0) (defgeneric jm_stop_0 (this)))
@@ -168,8 +173,8 @@
     (block jreturn
         (handler-case (progn
             (jm_stop_0 (slot-value this 'f_player)))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "stop" _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "stop" _e)))))))
 
     
 (unless (fboundp 'jm_getControl_1) (defgeneric jm_getControl_1 (this p1)))
@@ -185,7 +190,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_setVolume_2) (defgeneric jm_setVolume_2 (this p1 p2)))
@@ -204,6 +209,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_player)))))
+(JR.inheritStatics "PlayerComposite" "Controllable")
+(JR.inheritStatics "PlayerComposite" "Player")
 
 
+(JR.classPackage "PlayerComposite" "org.allbinary.media.audio")
 

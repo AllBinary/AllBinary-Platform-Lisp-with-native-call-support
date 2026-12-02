@@ -24,13 +24,19 @@
     
 (defun LimitCommandsVisitor.jnew_0 ()
   (let ((this (make-instance 'LimitCommandsVisitor)))
+    (LimitCommandsVisitor.jinit_0 this)
+    this))
+
+(defun LimitCommandsVisitor.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "Visitor" 0 this)
     
   (let (_displayInfo)
   (declare (ignorable _displayInfo))
     (block jreturn
         (setf _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
         (setf (slot-value this 'f_isNotSmallDisplay) (or (and (jm_isPortrait_0 _displayInfo) (> (jm_getLastHeight_0 _displayInfo) (slot-value (ScreenInfo.jm_getInstance_0) 'f_SMALL_WIDTH))) (and (not (jm_isPortrait_0 _displayInfo)) (> (jm_getLastHeight_0 _displayInfo) (slot-value (ScreenInfo.jm_getInstance_0) 'f_SMALL_HEIGHT)))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_visit_1) (defgeneric jm_visit_1 (this p1)))
@@ -46,6 +52,8 @@
             (return-from jreturn (slot-value _booleanFactory 'f_TRUE)))
             (progn
             (return-from jreturn (slot-value _booleanFactory 'f_FALSE)))))))
+(JR.inheritStatics "LimitCommandsVisitor" "Visitor")
 
 
+(JR.classPackage "LimitCommandsVisitor" "org.allbinary.graphics.form.item")
 

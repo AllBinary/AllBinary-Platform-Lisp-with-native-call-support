@@ -43,6 +43,11 @@
     
 (defun GameKeyEventFactory.jnew_0 ()
   (let ((this (make-instance 'GameKeyEventFactory)))
+    (GameKeyEventFactory.jinit_0 this)
+    this))
+
+(defun GameKeyEventFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_TOUCH_BUTTON_SOURCE_ID) 2)
     (setf (slot-value this 'f_MOTION_GESTURE_SOURCE_ID) 3)
@@ -50,7 +55,7 @@
     (setf (slot-value this 'f_ARRAY) (JR.newArray nil (slot-value this 'f_MAX_SOURCES) (slot-value (InputFactory.jm_getInstance_0) 'f_MAX)))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -92,4 +97,5 @@
         (return-from jreturn _gameKeyEvent))))
 
 
+(JR.classPackage "GameKeyEventFactory" "org.allbinary.game.input.event")
 

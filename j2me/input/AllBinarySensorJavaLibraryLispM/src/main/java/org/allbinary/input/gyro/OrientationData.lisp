@@ -31,11 +31,16 @@
     
 (defun OrientationData.jnew_0 ()
   (let ((this (make-instance 'OrientationData)))
+    (OrientationData.jinit_0 this)
+    this))
+
+(defun OrientationData.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_ORIENTATION_SENSOR_INPUT) "Orientation Sensor Input")
     (setf (slot-value this 'f_ORIENTATION_TYPE) "Orientation Type")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun OrientationData.jm_getInstance_0 ()
@@ -44,4 +49,5 @@
         (return-from jreturn (OrientationData.jstatic_SINGLETON)))))
 
 
+(JR.classPackage "OrientationData" "org.allbinary.input.gyro")
 

@@ -25,12 +25,17 @@
 (defun CommandTextItem.jnew_5 (_command _layout _altText _backgroundBasicColor _foregroundBasicColor)
   (declare (ignorable _command _layout _altText _backgroundBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'CommandTextItem)))
-    
+    (CommandTextItem.jinit_5 this _command _layout _altText _backgroundBasicColor _foregroundBasicColor)
+    this))
+
+(defun CommandTextItem.jinit_5 (this _command _layout _altText _backgroundBasicColor _foregroundBasicColor)
+  (declare (ignorable this _command _layout _altText _backgroundBasicColor _foregroundBasicColor))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "ABTextItem" 5 this (jm_getLabel_0 _command) _layout _altText _backgroundBasicColor _foregroundBasicColor)
+     nil)
         (setf (slot-value this 'f_command) _command)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_isFocusable_0) (defgeneric jm_isFocusable_0 (this)))
@@ -47,6 +52,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_command)))))
+(JR.inheritStatics "CommandTextItem" "ABTextItem")
 
 
+(JR.classPackage "CommandTextItem" "org.allbinary.graphics.form.item")
 

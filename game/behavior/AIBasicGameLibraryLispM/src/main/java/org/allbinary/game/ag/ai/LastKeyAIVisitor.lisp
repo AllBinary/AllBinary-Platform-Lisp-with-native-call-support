@@ -25,11 +25,17 @@
     
 (defun LastKeyAIVisitor.jnew_0 ()
   (let ((this (make-instance 'LastKeyAIVisitor)))
+    (LastKeyAIVisitor.jinit_0 this)
+    this))
+
+(defun LastKeyAIVisitor.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "Visitor" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_TRUE) (slot-value (BooleanFactory.jm_getInstance_0) 'f_TRUE))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_visit_1) (defgeneric jm_visit_1 (this p1)))
@@ -44,10 +50,12 @@
             (if (/= _key (JR.i32 (- 1)))
                 (progn
                 (jm_processKeyAI_1 _basicAI _key))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_VISIT) _e)))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_VISIT) _e))))
         (return-from jreturn (slot-value this 'f_TRUE)))))
+(JR.inheritStatics "LastKeyAIVisitor" "Visitor")
 
 
+(JR.classPackage "LastKeyAIVisitor" "org.allbinary.game.ag.ai")
 

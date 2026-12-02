@@ -46,6 +46,11 @@
 (defun GameInfo.jnew_5 (_gameType _gameMode _playerType _highestLevel _currentLevel)
   (declare (ignorable _gameType _gameMode _playerType _highestLevel _currentLevel))
   (let ((this (make-instance 'GameInfo)))
+    (GameInfo.jinit_5 this _gameType _gameMode _playerType _highestLevel _currentLevel)
+    this))
+
+(defun GameInfo.jinit_5 (this _gameType _gameMode _playerType _highestLevel _currentLevel)
+  (declare (ignorable this _gameType _gameMode _playerType _highestLevel _currentLevel))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_gameInfoData) (GameInfoData.jm_getInstance_0))
     
@@ -63,7 +68,7 @@
         (jm_setHighestLevel_1 this _highestLevel)
         (setf (slot-value this 'f_currentLevel) _currentLevel)
         (setf (slot-value this 'f_playerType) _playerType)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getGameType_0) (defgeneric jm_getGameType_0 (this)))
@@ -201,4 +206,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "GameInfo" "org.allbinary.game")
 

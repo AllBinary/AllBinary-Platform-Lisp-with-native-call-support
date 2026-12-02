@@ -22,13 +22,18 @@
 (defun BasicArrayList.jnew_1 (_objectArray)
   (declare (ignorable _objectArray))
   (let ((this (make-instance 'BasicArrayList)))
+    (BasicArrayList.jinit_1 this _objectArray)
+    this))
+
+(defun BasicArrayList.jinit_1 (this _objectArray)
+  (declare (ignorable this _objectArray))
     (setf (slot-value this 'f_arrayUtil) (ArrayUtil.jm_getInstance_0))
     
     (setf (slot-value this 'f_currentIndex) 0)
   (let ()
     (block jreturn
         (setf (slot-value this 'f_objectArray) _objectArray)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_addAt_2) (defgeneric jm_addAt_2 (this p1 p2)))
@@ -44,7 +49,7 @@
             (jm_appendint_1 _stringBuffer _index)
             (jm_append_1 _stringBuffer (BasicArrayList.jstatic_SIZE))
             (jm_appendint_1 _stringBuffer (slot-value this 'f_currentIndex))
-            (error (JR.newException "IndexOutOfBoundsException" (jm_toString_0 _stringBuffer)))))
+            (JR.throw (JR.newException "IndexOutOfBoundsException" (jm_toString_0 _stringBuffer)))))
         (jm_ensureCapacity_1 this (JR.i32 (+ (slot-value this 'f_currentIndex) 1)))
         (JR.arraycopy (slot-value this 'f_objectArray) _index (slot-value this 'f_objectArray) (JR.i32 (+ _index 1)) (JR.i32 (- (slot-value this 'f_currentIndex) _index)))
         (setf (aref (slot-value this 'f_objectArray) _index) _element)
@@ -74,7 +79,7 @@
             (jm_appendint_1 _stringBuffer _index)
             (jm_append_1 _stringBuffer (BasicArrayList.jstatic_SIZE))
             (jm_appendint_1 _stringBuffer (slot-value this 'f_currentIndex))
-            (error (JR.newException "IndexOutOfBoundsException" (jm_toString_0 _stringBuffer)))))
+            (JR.throw (JR.newException "IndexOutOfBoundsException" (jm_toString_0 _stringBuffer)))))
         (setf _oldValue (aref (slot-value this 'f_objectArray) _index))
         (setf _numMoved (JR.i32 (- (JR.i32 (- (slot-value this 'f_currentIndex) _index)) 1)))
         (if (> _numMoved 0)
@@ -280,7 +285,7 @@
             (jm_appendint_1 _stringBuffer _index)
             (jm_append_1 _stringBuffer (BasicArrayList.jstatic_SIZE))
             (jm_appendint_1 _stringBuffer (slot-value this 'f_currentIndex))
-            (error (JR.newException "IndexOutOfBoundsException" (jm_toString_0 _stringBuffer)))))
+            (JR.throw (JR.newException "IndexOutOfBoundsException" (jm_toString_0 _stringBuffer)))))
         (return-from jreturn (aref (slot-value this 'f_objectArray) _index)))))
 
     
@@ -297,7 +302,7 @@
             (jm_appendint_1 _stringBuffer _index)
             (jm_append_1 _stringBuffer (BasicArrayList.jstatic_SIZE))
             (jm_appendint_1 _stringBuffer (slot-value this 'f_currentIndex))
-            (error (JR.newException "IndexOutOfBoundsException" (jm_toString_0 _stringBuffer)))))
+            (JR.throw (JR.newException "IndexOutOfBoundsException" (jm_toString_0 _stringBuffer)))))
         (setf _oldValue (aref (slot-value this 'f_objectArray) _index))
         (setf (aref (slot-value this 'f_objectArray) _index) _element)
         (return-from jreturn _oldValue))))
@@ -402,4 +407,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "BasicArrayList" "org.allbinary.util")
 

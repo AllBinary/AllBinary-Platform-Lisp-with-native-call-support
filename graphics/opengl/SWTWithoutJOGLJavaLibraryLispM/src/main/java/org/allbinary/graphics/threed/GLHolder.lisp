@@ -24,10 +24,15 @@
     
 (defun GLHolder.jnew_0 ()
   (let ((this (make-instance 'GLHolder)))
+    (GLHolder.jinit_0 this)
+    this))
+
+(defun GLHolder.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_isCreated) t)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_runOnSurfaceCreated_1) (defgeneric jm_runOnSurfaceCreated_1 (this p1)))
@@ -51,4 +56,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "GLHolder" "org.allbinary.graphics.threed")
 

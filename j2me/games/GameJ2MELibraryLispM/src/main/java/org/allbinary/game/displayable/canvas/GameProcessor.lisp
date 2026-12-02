@@ -25,11 +25,17 @@
 (defun GameProcessor.jnew_1 (_gameCanvas)
   (declare (ignorable _gameCanvas))
   (let ((this (make-instance 'GameProcessor)))
+    (GameProcessor.jinit_1 this _gameCanvas)
+    this))
+
+(defun GameProcessor.jinit_1 (this _gameCanvas)
+  (declare (ignorable this _gameCanvas))
+  (JR.superInit "Processor" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_gameCanvas) _gameCanvas)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_0) (defgeneric jm_process_0 (this)))
@@ -38,6 +44,8 @@
   (let ()
     (block jreturn
         (jm_processPlayingGame_0 (slot-value this 'f_gameCanvas)))))
+(JR.inheritStatics "GameProcessor" "Processor")
 
 
+(JR.classPackage "GameProcessor" "org.allbinary.game.displayable.canvas")
 

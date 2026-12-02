@@ -29,7 +29,11 @@
 
 (defun ImageModifierUtil.jnew_0 ()
   (let ((this (make-instance 'ImageModifierUtil)))
+    (ImageModifierUtil.jinit_0 this)
     this))
+
+(defun ImageModifierUtil.jinit_0 (this)
+  this)
 
     
 (defun ImageModifierUtil.jm_getInstanceOrCreate_0 ()
@@ -81,4 +85,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "ImageModifierUtil" "org.allbinary.media.image")
 

@@ -1,45 +1,41 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2006 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
+
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
+
+(defclass SensorAction (JObject)
+  ((f_name :initform nil)))
+
+    
+(defun SensorAction.jnew_1 (_name)
+  (declare (ignorable _name))
+  (let ((this (make-instance 'SensorAction)))
+    (SensorAction.jinit_1 this _name)
+    this))
+
+(defun SensorAction.jinit_1 (this _name)
+  (declare (ignorable this _name))
+    
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_name) _name)))
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local SensorAction = {}
-SensorAction.__index = SensorAction
-SensorAction.className = "SensorAction"
-
-function SensorAction:_init_fields()
-    self.name = nil
-end
-
-
-function SensorAction.new(name)
-    local self = setmetatable({}, SensorAction)
-    self:_init_fields()
-        self.name = name
-    return self
-end
-
-return SensorAction
+(JR.classPackage "SensorAction" "org.allbinary.game.layer")
 

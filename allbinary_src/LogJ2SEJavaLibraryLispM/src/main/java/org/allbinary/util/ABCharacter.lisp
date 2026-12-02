@@ -23,7 +23,11 @@
 
 (defun ABCharacter.jnew_0 ()
   (let ((this (make-instance 'ABCharacter)))
+    (ABCharacter.jinit_0 this)
     this))
+
+(defun ABCharacter.jinit_0 (this)
+  this)
 
     
 (defun ABCharacter.jm_toString_1 (_ch)
@@ -33,4 +37,5 @@
         (return-from jreturn (JR.charString _ch)))))
 
 
+(JR.classPackage "ABCharacter" "org.allbinary.util")
 

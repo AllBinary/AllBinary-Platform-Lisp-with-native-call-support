@@ -25,11 +25,19 @@
 (defun SpecialGameInputProcessor.jnew_1 (_collidableDestroyableDamageableLayer)
   (declare (ignorable _collidableDestroyableDamageableLayer))
   (let ((this (make-instance 'SpecialGameInputProcessor)))
+    (SpecialGameInputProcessor.jinit_1 this _collidableDestroyableDamageableLayer)
+    this))
+
+(defun SpecialGameInputProcessor.jinit_1 (this _collidableDestroyableDamageableLayer)
+  (declare (ignorable this _collidableDestroyableDamageableLayer))
+  (JR.superInit "GameInputProcessor" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_collidableDestroyableDamageableLayer) _collidableDestroyableDamageableLayer)))
-    this))
+  this)
+(JR.inheritStatics "SpecialGameInputProcessor" "GameInputProcessor")
 
 
+(JR.classPackage "SpecialGameInputProcessor" "org.allbinary.game.layer.special")
 

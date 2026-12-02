@@ -23,7 +23,12 @@
 
 (defun GameLayerBehavior.jnew_0 ()
   (let ((this (make-instance 'GameLayerBehavior)))
+    (GameLayerBehavior.jinit_0 this)
     this))
 
+(defun GameLayerBehavior.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "GameLayerBehavior" "org.allbinary.game.layer.behavior")
 

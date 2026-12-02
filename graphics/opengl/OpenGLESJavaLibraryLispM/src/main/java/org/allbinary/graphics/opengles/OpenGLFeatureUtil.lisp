@@ -1,61 +1,64 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.graphics.opengles
 
-local Features = require("org.allbinary.game.configuration.feature.Features")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass OpenGLFeatureUtil (JObject)
+  ((f_anyThreed :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar OpenGLFeatureUtil.jcell_instance :jnone)
+(defun OpenGLFeatureUtil.jstatic_instance ()
+  (when (eq OpenGLFeatureUtil.jcell_instance :jnone) (setf OpenGLFeatureUtil.jcell_instance (OpenGLFeatureUtil.jnew_0)))
+  OpenGLFeatureUtil.jcell_instance)
+(defun (setf OpenGLFeatureUtil.jstatic_instance) (value) (setf OpenGLFeatureUtil.jcell_instance value))
 
-local OpenGLFeatureUtil = {}
-OpenGLFeatureUtil.__index = OpenGLFeatureUtil
-OpenGLFeatureUtil.className = "OpenGLFeatureUtil"
+    
+(defun OpenGLFeatureUtil.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (OpenGLFeatureUtil.jstatic_instance)))))
 
-function OpenGLFeatureUtil:_init_fields()
-    self.anyThreed = nil
-end
+    
+(defun OpenGLFeatureUtil.jnew_0 ()
+  (let ((this (make-instance 'OpenGLFeatureUtil)))
+    (OpenGLFeatureUtil.jinit_0 this)
+    this))
+
+(defun OpenGLFeatureUtil.jinit_0 (this)
+  (declare (ignorable this))
+    
+  (let (_openGLConfiguration _features _openGLFeatureFactory)
+  (declare (ignorable _openGLConfiguration _features _openGLFeatureFactory))
+    (block jreturn
+        (setf _openGLConfiguration (OpenGLConfiguration.jm_getInstance_0))
+        (setf _features (Features.jm_getInstance_0))
+        (setf _openGLFeatureFactory (OpenGLFeatureFactory.jm_getInstance_0))
+        (setf (slot-value this 'f_anyThreed) (and (jm_isOpenGL_0 _openGLConfiguration) (or (jm_isFeature_1 _features (slot-value _openGLFeatureFactory 'f_OPENGL_2D_AND_3D)) (jm_isFeature_1 _features (slot-value _openGLFeatureFactory 'f_OPENGL_3D)))))))
+  this)
+
+    
+(unless (fboundp 'jm_isAnyThreed_0) (defgeneric jm_isAnyThreed_0 (this)))
+(defmethod jm_isAnyThreed_0 ((this OpenGLFeatureUtil))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_anyThreed)))))
 
 
-function OpenGLFeatureUtil.getInstance()
-        return OpenGLFeatureUtil.instance
-end
-
-
-function OpenGLFeatureUtil.new()
-    local self = setmetatable({}, OpenGLFeatureUtil)
-    self:_init_fields()
-        local openGLConfiguration = OpenGLConfiguration.getInstance()
-        local features = Features.getInstance()
-        local openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-        self.anyThreed = openGLConfiguration:isOpenGL() and (features:isFeature(openGLFeatureFactory.OPENGL_2D_AND_3D) or features:isFeature(openGLFeatureFactory.OPENGL_3D))
-    return self
-end
-
-
-function OpenGLFeatureUtil:isAnyThreed()
-        return self.anyThreed
-end
-
-OpenGLFeatureUtil.instance = OpenGLFeatureUtil.new()
-
-return OpenGLFeatureUtil
+(JR.classPackage "OpenGLFeatureUtil" "org.allbinary.graphics.opengles")
 

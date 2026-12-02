@@ -26,13 +26,18 @@
 (defun PlayerGameInput.jnew_3 (_gameKeyEventList _removalGameKeyEventList _playerInputId)
   (declare (ignorable _gameKeyEventList _removalGameKeyEventList _playerInputId))
   (let ((this (make-instance 'PlayerGameInput)))
-    (setf (slot-value this 'f_gameInputStrings) (GameInputStrings.jm_getInstance_0))
-    
+    (PlayerGameInput.jinit_3 this _gameKeyEventList _removalGameKeyEventList _playerInputId)
+    this))
+
+(defun PlayerGameInput.jinit_3 (this _gameKeyEventList _removalGameKeyEventList _playerInputId)
+  (declare (ignorable this _gameKeyEventList _removalGameKeyEventList _playerInputId))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "GameInput" 2 this _gameKeyEventList _removalGameKeyEventList)
+    (setf (slot-value this 'f_gameInputStrings) (GameInputStrings.jm_getInstance_0))
+     nil)
         (setf (slot-value this 'f_playerInputId) _playerInputId)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_onPressGameKeyEvent_1) (defgeneric jm_onPressGameKeyEvent_1 (this p1)))
@@ -98,6 +103,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_playerInputId)))))
+(JR.inheritStatics "PlayerGameInput" "GameInput")
+(JR.inheritStatics "PlayerGameInput" "GameKeyEventListenerInterface")
 
 
+(JR.classPackage "PlayerGameInput" "org.allbinary.game.input")
 

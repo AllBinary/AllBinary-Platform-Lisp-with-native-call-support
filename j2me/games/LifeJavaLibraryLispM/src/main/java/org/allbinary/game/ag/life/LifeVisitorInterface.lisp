@@ -23,7 +23,11 @@
 
 (defun LifeVisitorInterface.jnew_0 ()
   (let ((this (make-instance 'LifeVisitorInterface)))
+    (LifeVisitorInterface.jinit_0 this)
     this))
+
+(defun LifeVisitorInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_visit_1) (defgeneric jm_visit_1 (this p1)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "visit")))
 
 
+(JR.classPackage "LifeVisitorInterface" "org.allbinary.game.ag.life")
 

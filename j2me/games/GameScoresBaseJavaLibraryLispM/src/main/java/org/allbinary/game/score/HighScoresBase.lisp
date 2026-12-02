@@ -24,10 +24,15 @@
     
 (defun HighScoresBase.jnew_0 ()
   (let ((this (make-instance 'HighScoresBase)))
+    (HighScoresBase.jinit_0 this)
+    this))
+
+(defun HighScoresBase.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_fetchHighScores_2) (defgeneric jm_fetchHighScores_2 (this p1 p2)))
@@ -35,7 +40,7 @@
   (declare (ignorable this _gameInfo _highScoresResultsListener))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_fetchHighScoresPreload_3) (defgeneric jm_fetchHighScoresPreload_3 (this p1 p2 p3)))
@@ -43,7 +48,7 @@
   (declare (ignorable this _gameInfo _highScoresResultsListener _preload))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_createHighScoresHelper_0) (defgeneric jm_createHighScoresHelper_0 (this)))
@@ -51,7 +56,9 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
+(JR.inheritStatics "HighScoresBase" "HighScoresFactoryInterface")
 
 
+(JR.classPackage "HighScoresBase" "org.allbinary.game.score")
 

@@ -29,7 +29,11 @@
 
 (defun NoHardwareComponent.jnew_0 ()
   (let ((this (make-instance 'NoHardwareComponent)))
+    (NoHardwareComponent.jinit_0 this)
     this))
+
+(defun NoHardwareComponent.jinit_0 (this)
+  this)
 
     
 (defun NoHardwareComponent.jm_getInstance_0 ()
@@ -55,6 +59,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value (StringUtil.jm_getInstance_0) 'f_NULL_STRING)))))
+(JR.inheritStatics "NoHardwareComponent" "HardwareComponentInterface")
 
 
+(JR.classPackage "NoHardwareComponent" "org.allbinary.logic.system.hardware.components.interfaces")
 

@@ -23,7 +23,11 @@
 
 (defun GameInputProcessorInterface.jnew_0 ()
   (let ((this (make-instance 'GameInputProcessorInterface)))
+    (GameInputProcessorInterface.jinit_0 this)
     this))
+
+(defun GameInputProcessorInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onInput_1) (defgeneric jm_onInput_1 (this p1)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "onInput")))
 
 
+(JR.classPackage "GameInputProcessorInterface" "org.allbinary.game.input")
 

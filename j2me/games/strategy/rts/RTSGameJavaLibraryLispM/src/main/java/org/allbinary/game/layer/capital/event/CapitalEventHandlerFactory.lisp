@@ -1,69 +1,83 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.capital.event
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer.capital.event
 
-local Group = require("org.allbinary.game.identification.Group")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(defclass CapitalEventHandlerFactory (JObject)
+  ())
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defvar CapitalEventHandlerFactory.jclinit_state nil)
+(defun CapitalEventHandlerFactory.jclinit ()
+  (unless CapitalEventHandlerFactory.jclinit_state
+    (setf CapitalEventHandlerFactory.jclinit_state t)
+    (CapitalEventHandlerFactory.jinitializer))
+  nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar CapitalEventHandlerFactory.jcell_capitalEventHandlerArray :jnone)
+(defun CapitalEventHandlerFactory.jstatic_capitalEventHandlerArray ()
+  (CapitalEventHandlerFactory.jclinit)
+  (when (eq CapitalEventHandlerFactory.jcell_capitalEventHandlerArray :jnone) (setf CapitalEventHandlerFactory.jcell_capitalEventHandlerArray (JR.newArray nil 10)))
+  CapitalEventHandlerFactory.jcell_capitalEventHandlerArray)
+(defun (setf CapitalEventHandlerFactory.jstatic_capitalEventHandlerArray) (value)
+  (CapitalEventHandlerFactory.jclinit) (setf CapitalEventHandlerFactory.jcell_capitalEventHandlerArray value))
 
-local CapitalEventHandlerFactory = {}
-CapitalEventHandlerFactory.__index = CapitalEventHandlerFactory
-CapitalEventHandlerFactory.className = "CapitalEventHandlerFactory"
+(defun CapitalEventHandlerFactory.jnew_0 ()
+  (CapitalEventHandlerFactory.jclinit)
+  (let ((this (make-instance 'CapitalEventHandlerFactory)))
+    (CapitalEventHandlerFactory.jinit_0 this)
+    this))
 
-function CapitalEventHandlerFactory.new()
-    local self = setmetatable({}, CapitalEventHandlerFactory)
-    return self
-end
+(defun CapitalEventHandlerFactory.jinit_0 (this)
+  this)
+
+    
+(defun CapitalEventHandlerFactory.jinitializer ()
+  (let (_index)
+  (declare (ignorable _index))
+    (block jreturn
+        (progn
+            (setf _index (JR.i32 (- (length (CapitalEventHandlerFactory.jstatic_capitalEventHandlerArray)) 1)))
+            (block jbreak (loop while (>= _index 0) do
+                (block jcontinue
+            (setf (aref (CapitalEventHandlerFactory.jstatic_capitalEventHandlerArray) _index) (CapitalEventHandler.jnew_0)))
+                (setf _index (JR.i32 (- _index 1)))))))))
+
+    
+(defun CapitalEventHandlerFactory.jm_getInstance_1 (_groupInterface)
+  (declare (ignorable _groupInterface))
+  (let (_groupId)
+  (declare (ignorable _groupId))
+    (block jreturn
+        (setf _groupId (jm_getGroupId_0 _groupInterface))
+        (return-from jreturn (aref (CapitalEventHandlerFactory.jstatic_capitalEventHandlerArray) _groupId)))))
+
+    
+(defun CapitalEventHandlerFactory.jm_removeAll_0 ()
+  (let (_index)
+  (declare (ignorable _index))
+    (block jreturn
+        (progn
+            (setf _index (JR.i32 (- (length (CapitalEventHandlerFactory.jstatic_capitalEventHandlerArray)) 1)))
+            (block jbreak (loop while (>= _index 0) do
+                (block jcontinue
+            (jm_removeAllListeners_0 (aref (CapitalEventHandlerFactory.jstatic_capitalEventHandlerArray) _index)))
+                (setf _index (JR.i32 (- _index 1)))))))))
 
 
-function CapitalEventHandlerFactory.getInstance(groupInterface)
-        local groupId = java_int(groupInterface:getGroupId())
-        return CapitalEventHandlerFactory.capitalEventHandlerArray[groupId + 1]
-end
-
-
-function CapitalEventHandlerFactory.removeAll()
-        for index = (CapitalEventHandlerFactory.capitalEventHandlerArray.n or #CapitalEventHandlerFactory.capitalEventHandlerArray) - 1, 0, -1 do
-            CapitalEventHandlerFactory.capitalEventHandlerArray[index + 1]:removeAllListeners()
-        end
-end
-
-CapitalEventHandlerFactory.capitalEventHandlerArray = java_new_array(nil, 10)
-
-
-do -- Java static initializer
-        for index = (CapitalEventHandlerFactory.capitalEventHandlerArray.n or #CapitalEventHandlerFactory.capitalEventHandlerArray) - 1, 0, -1 do
-            CapitalEventHandlerFactory.capitalEventHandlerArray[index + 1] = CapitalEventHandler.new()
-        end
-end
-
-return CapitalEventHandlerFactory
+(JR.classPackage "CapitalEventHandlerFactory" "org.allbinary.game.layer.capital.event")
 

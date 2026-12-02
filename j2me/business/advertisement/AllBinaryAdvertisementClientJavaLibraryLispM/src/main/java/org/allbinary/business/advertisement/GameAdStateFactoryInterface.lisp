@@ -23,7 +23,11 @@
 
 (defun GameAdStateFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'GameAdStateFactoryInterface)))
+    (GameAdStateFactoryInterface.jinit_0 this)
     this))
+
+(defun GameAdStateFactoryInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstanceForApp_1) (defgeneric jm_getInstanceForApp_1 (this p1)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getInstanceForApp")))
 
 
+(JR.classPackage "GameAdStateFactoryInterface" "org.allbinary.business.advertisement")
 

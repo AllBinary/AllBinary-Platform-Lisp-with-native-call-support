@@ -33,12 +33,17 @@
     
 (defun ImageCacheBase.jnew_0 ()
   (let ((this (make-instance 'ImageCacheBase)))
+    (ImageCacheBase.jinit_0 this)
+    this))
+
+(defun ImageCacheBase.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_imageFactory) (ImageFactory.jm_getInstance_0))
     (setf (slot-value this 'f_hashtable) (jm_createHashtable_0 (StdUtil.jm_getInstance_0)))
     (setf (slot-value this 'f_SIZE) 128)
-    (setf (slot-value this 'f_widths) (JR.newArray 0 (slot-value this 'f_SIZE)))
-    (setf (slot-value this 'f_heights) (JR.newArray 0 (slot-value this 'f_SIZE)))
+    (setf (slot-value this 'f_widths) (JR.tagArray "I" (JR.newArray 0 (slot-value this 'f_SIZE))))
+    (setf (slot-value this 'f_heights) (JR.tagArray "I" (JR.newArray 0 (slot-value this 'f_SIZE))))
     (setf (slot-value this 'f_listOfList) (JR.newArray nil (slot-value this 'f_SIZE)))
     (setf (slot-value this 'f_availableListOfList) (JR.newArray nil (slot-value this 'f_SIZE)))
     (setf (slot-value this 'f_volume) 0)
@@ -58,7 +63,7 @@
                 (block jcontinue
             (setf (aref (slot-value this 'f_availableListOfList) _index) (BasicArrayListD.jnew_0)))
                 (setf _index (JR.i32 (- _index 1))))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getImage_1) (defgeneric jm_getImage_1 (this p1)))
@@ -130,7 +135,7 @@
   (declare (ignorable this _caller _width _height))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getWithKey_1) (defgeneric jm_getWithKey_1 (this p1)))
@@ -138,7 +143,7 @@
   (declare (ignorable this _key))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_createImage_3) (defgeneric jm_createImage_3 (this p1 p2 p3)))
@@ -207,4 +212,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "ImageCacheBase" "org.allbinary.image")
 

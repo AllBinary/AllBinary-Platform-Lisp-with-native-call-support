@@ -24,10 +24,16 @@
     
 (defun WindowsOS.jnew_0 ()
   (let ((this (make-instance 'WindowsOS)))
+    (WindowsOS.jinit_0 this)
+    this))
+
+(defun WindowsOS.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "GenericOperatingSystem" 0 this)
   (let ()
     (block jreturn
         (setf (slot-value this 'f_scalable) t)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_isAutoHide_0) (defgeneric jm_isAutoHide_0 (this)))
@@ -36,6 +42,8 @@
   (let ()
     (block jreturn
         (return-from jreturn t))))
+(JR.inheritStatics "WindowsOS" "GenericOperatingSystem")
 
 
+(JR.classPackage "WindowsOS" "org.allbinary.logic.system.os.windows")
 

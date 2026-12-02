@@ -32,11 +32,15 @@
 
 (defun BasicColorUtil.jnew_0 ()
   (let ((this (make-instance 'BasicColorUtil)))
+    (BasicColorUtil.jinit_0 this)
+    this))
+
+(defun BasicColorUtil.jinit_0 (this)
     (setf (slot-value this 'f_ZERO_ARRAY) (JR.newArray nil 0))
     (setf (slot-value this 'f_ALPHA) #xFF000000)
     (setf (slot-value this 'f_isAlpha) t)
     (setf (slot-value this 'f_ffOpaque) t)
-    this))
+  this)
 
     
 (defun BasicColorUtil.jm_getInstance_0 ()
@@ -87,4 +91,5 @@
         (return-from jreturn (logior (JR.i32 (- #xFFFFFF _color)) (slot-value this 'f_ALPHA))))))
 
 
+(JR.classPackage "BasicColorUtil" "org.allbinary.graphics.color")
 

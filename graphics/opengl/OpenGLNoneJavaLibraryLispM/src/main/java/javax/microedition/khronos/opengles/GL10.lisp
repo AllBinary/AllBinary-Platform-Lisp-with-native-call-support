@@ -1433,7 +1433,11 @@
 
 (defun GL10.jnew_0 ()
   (let ((this (make-instance 'GL10)))
+    (GL10.jinit_0 this)
     this))
+
+(defun GL10.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_glActiveTexture_1) (defgeneric jm_glActiveTexture_1 (this p1)))
@@ -1998,6 +2002,8 @@
 (defmethod jm_glPolygonMode_2 ((this GL10) _i _i1)
   (declare (ignorable this _i _i1))
   (error (JR.newException "AbstractMethodError" "glPolygonMode")))
+(JR.inheritStatics "GL10" "GL")
 
 
+(JR.classPackage "GL10" "javax.microedition.khronos.opengles")
 

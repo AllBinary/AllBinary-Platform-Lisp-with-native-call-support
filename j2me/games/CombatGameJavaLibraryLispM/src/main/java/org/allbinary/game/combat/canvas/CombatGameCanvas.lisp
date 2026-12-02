@@ -31,10 +31,15 @@
 (defun CombatGameCanvas.jnew_5 (_cmdListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
   (declare (ignorable _cmdListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered))
   (let ((this (make-instance 'CombatGameCanvas)))
+    (CombatGameCanvas.jinit_5 this _cmdListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
+    this))
+
+(defun CombatGameCanvas.jinit_5 (this _cmdListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
+  (declare (ignorable this _cmdListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "AllBinaryGameCanvas" 5 this _cmdListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered) nil)))
+  this)
 
     
 (unless (fboundp 'jm_CombatGameCanvas_init_0) (defgeneric jm_CombatGameCanvas_init_0 (this)))
@@ -113,6 +118,8 @@
   (let ()
     (block jreturn
         (jm_cleanup_0 (slot-value this 'f_gameLayerManager)))))
+(JR.inheritStatics "CombatGameCanvas" "AllBinaryGameCanvas")
 
 
+(JR.classPackage "CombatGameCanvas" "org.allbinary.game.combat.canvas")
 

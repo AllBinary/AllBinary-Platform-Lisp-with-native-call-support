@@ -30,9 +30,13 @@
 
 (defun ShaderUpdater.jnew_0 ()
   (let ((this (make-instance 'ShaderUpdater)))
+    (ShaderUpdater.jinit_0 this)
+    this))
+
+(defun ShaderUpdater.jinit_0 (this)
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_rendererStrings) (RendererStrings.jm_getInstance_0))
-    this))
+  this)
 
     
 (defun ShaderUpdater.jm_getInstance_0 ()
@@ -48,4 +52,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "ShaderUpdater" "org.allbinary.graphics.opengles.shader")
 

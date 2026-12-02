@@ -30,8 +30,12 @@
 
 (defun SWTJOGLProcessor.jnew_0 ()
   (let ((this (make-instance 'SWTJOGLProcessor)))
-    (setf (slot-value this 'f_glHolder) (GLHolder.jnew_0))
+    (SWTJOGLProcessor.jinit_0 this)
     this))
+
+(defun SWTJOGLProcessor.jinit_0 (this)
+    (setf (slot-value this 'f_glHolder) (GLHolder.jnew_0))
+  this)
 
     
 (defun SWTJOGLProcessor.jm_getInstance_0 ()
@@ -152,7 +156,7 @@
   (declare (ignorable this _font _ch))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_charsWidth_4) (defgeneric jm_charsWidth_4 (this p1 p2 p3 p4)))
@@ -160,7 +164,7 @@
   (declare (ignorable this _font _ch _offset _length))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_stringWidth_2) (defgeneric jm_stringWidth_2 (this p1 p2)))
@@ -168,7 +172,7 @@
   (declare (ignorable this _font _str))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_substringWidth_4) (defgeneric jm_substringWidth_4 (this p1 p2 p3 p4)))
@@ -176,7 +180,9 @@
   (declare (ignorable this _font _str _offset _len))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
+(JR.inheritStatics "SWTJOGLProcessor" "Runnable")
 
 
+(JR.classPackage "SWTJOGLProcessor" "org.allbinary.graphics.threed")
 

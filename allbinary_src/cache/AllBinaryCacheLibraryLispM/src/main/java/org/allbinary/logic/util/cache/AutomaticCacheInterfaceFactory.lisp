@@ -24,16 +24,22 @@
     
 (defun AutomaticCacheInterfaceFactory.jnew_0 ()
   (let ((this (make-instance 'AutomaticCacheInterfaceFactory)))
+    (AutomaticCacheInterfaceFactory.jinit_0 this)
+    this))
+
+(defun AutomaticCacheInterfaceFactory.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun AutomaticCacheInterfaceFactory.jm_getInstance_3 (_cacheableInterfaceFactoryInterface _cacheType _cachePolicy)
   (declare (ignorable _cacheableInterfaceFactoryInterface _cacheType _cachePolicy))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (JR.concat "No such " (jm_toString_0 _cacheType)))))))
+        (JR.throw (JR.newException "Exception" (JR.concat "No such " (jm_toString_0 _cacheType)))))))
 
 
+(JR.classPackage "AutomaticCacheInterfaceFactory" "org.allbinary.logic.util.cache")
 

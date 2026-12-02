@@ -29,7 +29,12 @@
 
 (defun AllBinaryNoVibration.jnew_0 ()
   (let ((this (make-instance 'AllBinaryNoVibration)))
+    (AllBinaryNoVibration.jinit_0 this)
     this))
+
+(defun AllBinaryNoVibration.jinit_0 (this)
+  (JR.superInit "AllBinaryVibrationME" 0 this)
+  this)
 
     
 (unless (fboundp 'jm_vibrate_3) (defgeneric jm_vibrate_3 (this p1 p2 p3)))
@@ -37,6 +42,8 @@
   (declare (ignorable this _duration _type _volume))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "AllBinaryNoVibration" "AllBinaryVibrationME")
 
 
+(JR.classPackage "AllBinaryNoVibration" "org.allbinary.media")
 

@@ -23,13 +23,19 @@
 
 (defun PressGameKeyEventListenerInterface.jnew_0 ()
   (let ((this (make-instance 'PressGameKeyEventListenerInterface)))
+    (PressGameKeyEventListenerInterface.jinit_0 this)
     this))
+
+(defun PressGameKeyEventListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onPressGameKeyEvent_1) (defgeneric jm_onPressGameKeyEvent_1 (this p1)))
 (defmethod jm_onPressGameKeyEvent_1 ((this PressGameKeyEventListenerInterface) _gameKeyEvent)
   (declare (ignorable this _gameKeyEvent))
   (error (JR.newException "AbstractMethodError" "onPressGameKeyEvent")))
+(JR.inheritStatics "PressGameKeyEventListenerInterface" "EventListenerInterface")
 
 
+(JR.classPackage "PressGameKeyEventListenerInterface" "org.allbinary.game.input.event")
 

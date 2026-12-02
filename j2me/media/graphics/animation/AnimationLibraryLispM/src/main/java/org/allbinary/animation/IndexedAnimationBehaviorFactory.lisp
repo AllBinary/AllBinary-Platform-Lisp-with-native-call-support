@@ -26,13 +26,19 @@
 (defun IndexedAnimationBehaviorFactory.jnew_2 (_loopTotal _frameDelayTime)
   (declare (ignorable _loopTotal _frameDelayTime))
   (let ((this (make-instance 'IndexedAnimationBehaviorFactory)))
+    (IndexedAnimationBehaviorFactory.jinit_2 this _loopTotal _frameDelayTime)
+    this))
+
+(defun IndexedAnimationBehaviorFactory.jinit_2 (this _loopTotal _frameDelayTime)
+  (declare (ignorable this _loopTotal _frameDelayTime))
+  (JR.superInit "AnimationBehaviorFactory" 0 this)
     
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_loopTotal) _loopTotal)
         (setf (slot-value this 'f_frameDelayTime) _frameDelayTime)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getOrCreateInstance_0) (defgeneric jm_getOrCreateInstance_0 (this)))
@@ -41,6 +47,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (IndexedAnimationBehavior.jnew_2 (slot-value this 'f_loopTotal) (slot-value this 'f_frameDelayTime))))))
+(JR.inheritStatics "IndexedAnimationBehaviorFactory" "AnimationBehaviorFactory")
 
 
+(JR.classPackage "IndexedAnimationBehaviorFactory" "org.allbinary.animation")
 

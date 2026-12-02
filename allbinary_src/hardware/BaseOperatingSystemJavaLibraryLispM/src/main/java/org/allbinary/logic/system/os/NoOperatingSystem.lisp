@@ -30,9 +30,17 @@
     
 (defun NoOperatingSystem.jnew_0 ()
   (let ((this (make-instance 'NoOperatingSystem)))
-  (let ()
-    (block jreturn nil))
+    (NoOperatingSystem.jinit_0 this)
     this))
 
+(defun NoOperatingSystem.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "GenericOperatingSystem" 0 this)
+  (let ()
+    (block jreturn nil))
+  this)
+(JR.inheritStatics "NoOperatingSystem" "GenericOperatingSystem")
 
+
+(JR.classPackage "NoOperatingSystem" "org.allbinary.logic.system.os")
 

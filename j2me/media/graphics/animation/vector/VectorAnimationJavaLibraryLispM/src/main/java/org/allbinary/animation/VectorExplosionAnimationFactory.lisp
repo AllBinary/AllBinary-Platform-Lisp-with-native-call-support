@@ -27,6 +27,11 @@
 (defun VectorExplosionAnimationFactory.jnew_2 (_basicColor _animationBehaviorFactory)
   (declare (ignorable _basicColor _animationBehaviorFactory))
   (let ((this (make-instance 'VectorExplosionAnimationFactory)))
+    (VectorExplosionAnimationFactory.jinit_2 this _basicColor _animationBehaviorFactory)
+    this))
+
+(defun VectorExplosionAnimationFactory.jinit_2 (this _basicColor _animationBehaviorFactory)
+  (declare (ignorable this _basicColor _animationBehaviorFactory))
     (setf (slot-value this 'f_vectorExplosionGenerator) (VectorExplosionGenerator.jm_getInstance_0))
     (setf (slot-value this 'f_basicColor) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_WHITE))
     
@@ -34,7 +39,7 @@
     (block jreturn
         (setf (slot-value this 'f_animationBehaviorFactory) _animationBehaviorFactory)
         (jm_setBasicColorP_1 this _basicColor)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstanceAnimation_1) (defgeneric jm_getInstanceAnimation_1 (this p1)))
@@ -64,6 +69,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_basicColor)))))
+(JR.inheritStatics "VectorExplosionAnimationFactory" "ProceduralAnimationInterfaceFactoryInterface")
 
 
+(JR.classPackage "VectorExplosionAnimationFactory" "org.allbinary.animation")
 

@@ -24,10 +24,16 @@
     
 (defun NoGyroSensor.jnew_0 ()
   (let ((this (make-instance 'NoGyroSensor)))
+    (NoGyroSensor.jinit_0 this)
+    this))
+
+(defun NoGyroSensor.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "AllBinaryOrientationSensor" 0 this)
   (let ()
     (block jreturn
         (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getOrientation_0) (defgeneric jm_getOrientation_0 (this)))
@@ -43,6 +49,9 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NoGyroSensor" "AllBinaryOrientationSensor")
+(JR.inheritStatics "NoGyroSensor" "AllBinarySensorListener")
 
 
+(JR.classPackage "NoGyroSensor" "org.allbinary.input.gyro")
 

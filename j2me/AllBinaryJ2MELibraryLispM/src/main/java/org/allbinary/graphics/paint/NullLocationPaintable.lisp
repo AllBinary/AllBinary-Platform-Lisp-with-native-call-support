@@ -29,13 +29,20 @@
 
 (defun NullLocationPaintable.jnew_0 ()
   (let ((this (make-instance 'NullLocationPaintable)))
+    (NullLocationPaintable.jinit_0 this)
     this))
+
+(defun NullLocationPaintable.jinit_0 (this)
+  (JR.superInit "LocationPaintable" 0 this)
+  this)
 
     
 (defun NullLocationPaintable.jm_getInstance_0 ()
   (let ()
     (block jreturn
         (return-from jreturn (NullLocationPaintable.jstatic_instanceC)))))
+(JR.inheritStatics "NullLocationPaintable" "LocationPaintable")
 
 
+(JR.classPackage "NullLocationPaintable" "org.allbinary.graphics.paint")
 

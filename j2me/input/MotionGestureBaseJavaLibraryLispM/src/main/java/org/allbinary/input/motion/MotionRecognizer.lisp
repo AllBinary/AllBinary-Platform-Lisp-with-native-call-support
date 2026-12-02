@@ -23,7 +23,11 @@
 
 (defun MotionRecognizer.jnew_0 ()
   (let ((this (make-instance 'MotionRecognizer)))
+    (MotionRecognizer.jinit_0 this)
     this))
+
+(defun MotionRecognizer.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_processStartMotionEvent_4) (defgeneric jm_processStartMotionEvent_4 (this p1 p2 p3 p4)))
@@ -47,4 +51,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "MotionRecognizer" "org.allbinary.input.motion")
 

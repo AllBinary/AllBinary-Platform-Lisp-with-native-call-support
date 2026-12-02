@@ -1,83 +1,86 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2022 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
 
-local DestroyableInterface = require("org.allbinary.game.combat.destroy.DestroyableInterface")
-local GroupInterfaceCompositeInterface = require("org.allbinary.game.identification.GroupInterfaceCompositeInterface")
-local GameKeyEventSourceInterface = require("org.allbinary.game.input.GameKeyEventSourceInterface")
-local WaypointLayerInterface = require("org.allbinary.game.layer.waypoint.WaypointLayerInterface")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass PathFindingLayerInterface (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun PathFindingLayerInterface.jnew_0 ()
+  (let ((this (make-instance 'PathFindingLayerInterface)))
+    (PathFindingLayerInterface.jinit_0 this)
+    this))
 
--- Java interface
-local PathFindingLayerInterface = {}
-PathFindingLayerInterface.__index = PathFindingLayerInterface
-PathFindingLayerInterface.className = "PathFindingLayerInterface"
-setmetatable(PathFindingLayerInterface, {__index = WaypointLayerInterface})
+(defun PathFindingLayerInterface.jinit_0 (this)
+  this)
+
+    
+(unless (fboundp 'jm_getEndGeographicMapCellPositionList_0) (defgeneric jm_getEndGeographicMapCellPositionList_0 (this)))
+(defmethod jm_getEndGeographicMapCellPositionList_0 ((this PathFindingLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getEndGeographicMapCellPositionList")))
+
+    
+(unless (fboundp 'jm_shouldHandleStartSameAsEnd_0) (defgeneric jm_shouldHandleStartSameAsEnd_0 (this)))
+(defmethod jm_shouldHandleStartSameAsEnd_0 ((this PathFindingLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "shouldHandleStartSameAsEnd")))
+
+    
+(unless (fboundp 'jm_getGeographicMapCellPositionArea_0) (defgeneric jm_getGeographicMapCellPositionArea_0 (this)))
+(defmethod jm_getGeographicMapCellPositionArea_0 ((this PathFindingLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getGeographicMapCellPositionArea")))
+
+    
+(unless (fboundp 'jm_getHudPaintable_0) (defgeneric jm_getHudPaintable_0 (this)))
+(defmethod jm_getHudPaintable_0 ((this PathFindingLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getHudPaintable")))
+
+    
+(unless (fboundp 'jm_handleCost_1) (defgeneric jm_handleCost_1 (this p1)))
+(defmethod jm_handleCost_1 ((this PathFindingLayerInterface) _ownerLayer)
+  (declare (ignorable this _ownerLayer))
+  (error (JR.newException "AbstractMethodError" "handleCost")))
+
+    
+(unless (fboundp 'jm_getParentLayer_0) (defgeneric jm_getParentLayer_0 (this)))
+(defmethod jm_getParentLayer_0 ((this PathFindingLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getParentLayer")))
+
+    
+(unless (fboundp 'jm_getRTSLayer2LogHelper_0) (defgeneric jm_getRTSLayer2LogHelper_0 (this)))
+(defmethod jm_getRTSLayer2LogHelper_0 ((this PathFindingLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getRTSLayer2LogHelper")))
+
+    
+(unless (fboundp 'jm_setTarget_1) (defgeneric jm_setTarget_1 (this p1)))
+(defmethod jm_setTarget_1 ((this PathFindingLayerInterface) _targetGameLayer)
+  (declare (ignorable this _targetGameLayer))
+  (error (JR.newException "AbstractMethodError" "setTarget")))
+(JR.inheritStatics "PathFindingLayerInterface" "WaypointLayerInterface")
+(JR.inheritStatics "PathFindingLayerInterface" "GameKeyEventSourceInterface")
+(JR.inheritStatics "PathFindingLayerInterface" "GroupInterfaceCompositeInterface")
+(JR.inheritStatics "PathFindingLayerInterface" "DestroyableInterface")
 
 
--- throws Exception
-function PathFindingLayerInterface:getEndGeographicMapCellPositionList()
-    error("abstract method getEndGeographicMapCellPositionList")
-end
-
-
-function PathFindingLayerInterface:shouldHandleStartSameAsEnd()
-    error("abstract method shouldHandleStartSameAsEnd")
-end
-
-
-function PathFindingLayerInterface:getGeographicMapCellPositionArea()
-    error("abstract method getGeographicMapCellPositionArea")
-end
-
-
-function PathFindingLayerInterface:getHudPaintable()
-    error("abstract method getHudPaintable")
-end
-
-
--- throws Exception
-function PathFindingLayerInterface:handleCost(ownerLayer)
-    error("abstract method handleCost")
-end
-
-
-function PathFindingLayerInterface:getParentLayer()
-    error("abstract method getParentLayer")
-end
-
-
-function PathFindingLayerInterface:getRTSLayer2LogHelper()
-    error("abstract method getRTSLayer2LogHelper")
-end
-
-
--- throws Exception
-function PathFindingLayerInterface:setTarget(targetGameLayer)
-    error("abstract method setTarget")
-end
-
-return PathFindingLayerInterface
+(JR.classPackage "PathFindingLayerInterface" "org.allbinary.game.layer")
 

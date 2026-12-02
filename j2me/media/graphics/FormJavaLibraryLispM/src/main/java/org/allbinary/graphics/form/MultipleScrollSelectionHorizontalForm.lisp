@@ -28,21 +28,26 @@
 (defun MultipleScrollSelectionHorizontalForm.jnew_6 (_title _items _formPaintableFactory _border _backgroundBasicColor _foregroundBasicColor)
   (declare (ignorable _title _items _formPaintableFactory _border _backgroundBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'MultipleScrollSelectionHorizontalForm)))
+    (MultipleScrollSelectionHorizontalForm.jinit_6 this _title _items _formPaintableFactory _border _backgroundBasicColor _foregroundBasicColor)
+    this))
+
+(defun MultipleScrollSelectionHorizontalForm.jinit_6 (this _title _items _formPaintableFactory _border _backgroundBasicColor _foregroundBasicColor)
+  (declare (ignorable this _title _items _formPaintableFactory _border _backgroundBasicColor _foregroundBasicColor))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "ScrollSelectionForm" 7 this _title _items _formPaintableFactory _border 3 _backgroundBasicColor _foregroundBasicColor)
     (setf (slot-value this 'f_rectPaintable) (NullPaintable.jm_getInstance_0))
     (setf (slot-value this 'f_multipleScrollSelectionHorizontalFormTypeItemIndexPaintable) (ItemIndexPaintable.jm_getInstance_0))
     (setf (slot-value this 'f_backgroundColor) (jm_intValue_0 (slot-value (BasicColorFactory.jm_getInstance_0) 'f_TRANSPARENT_GREY)))
     (setf (slot-value this 'f_myFontProcessor) (UpdateMyFontProcessor.jnew_1 this))
     (setf (slot-value this 'f_logged) nil)
-    (setf (slot-value this 'f_fontHeight) 0)
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_fontHeight) 0) nil)
         (if (or (J2MEUtil.jm_isJ2ME_0) (J2MEUtil.jm_isHTML_0))
             (progn
             nil)
             (progn
             (setf (slot-value this 'f_rectPaintable) (MultipleScrollSelectionFormRectPaintable.jnew_1 this))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_fillRect_1) (defgeneric jm_fillRect_1 (this p1)))
@@ -72,7 +77,7 @@
             (progn
             nil)
             (progn
-            (error (JR.newException "Exception" (slot-value _formTypeFactory 'f_UNK))))))))))
+            (JR.throw (JR.newException "Exception" (slot-value _formTypeFactory 'f_UNK))))))))))
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -146,8 +151,11 @@
                         (PreLogUtil.jm_put_3 (jm_toString_0 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) "painting beyond maxx: ") (jm_getMaxX_0 (slot-value this 'f_rectangle)))) this (slot-value (slot-value this 'f_canvasStrings) 'f_PAINT))))))
                 (setf _dx (jm_paint_5 (slot-value this 'f_multipleScrollSelectionHorizontalFormTypeItemIndexPaintable) _graphics _index _item _dx _dy)))
                     (setf _index (JR.i32 (+ _index 1)))))))
-            (error (_e) (declare (ignorable _e))
-            (PreLogUtil.jm_put_3 (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_canvasStrings) 'f_PAINT)))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (PreLogUtil.jm_put_3 (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_canvasStrings) 'f_PAINT))))))))
+(JR.inheritStatics "MultipleScrollSelectionHorizontalForm" "ScrollSelectionForm")
+(JR.inheritStatics "MultipleScrollSelectionHorizontalForm" "UpdateMyFontInterface")
 
 
+(JR.classPackage "MultipleScrollSelectionHorizontalForm" "org.allbinary.graphics.form")
 

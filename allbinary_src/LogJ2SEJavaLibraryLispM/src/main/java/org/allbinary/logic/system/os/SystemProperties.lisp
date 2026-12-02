@@ -40,13 +40,18 @@
     
 (defun SystemProperties.jnew_0 ()
   (let ((this (make-instance 'SystemProperties)))
+    (SystemProperties.jinit_0 this)
+    this))
+
+(defun SystemProperties.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_OS_NAME) "os.name")
     (setf (slot-value this 'f_OS_ARCH) "os.arch")
     (setf (slot-value this 'f_OS_VERSION) "os.version")
     (setf (slot-value this 'f_USER_HOME) "user.home")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getName_0) (defgeneric jm_getName_0 (this)))
@@ -81,4 +86,5 @@
         (return-from jreturn (System.jm_getProperty_1 (slot-value this 'f_USER_HOME))))))
 
 
+(JR.classPackage "SystemProperties" "org.allbinary.logic.system.os")
 

@@ -25,11 +25,16 @@
 (defun RunAtEndAnimationListener.jnew_1 (_runnable)
   (declare (ignorable _runnable))
   (let ((this (make-instance 'RunAtEndAnimationListener)))
+    (RunAtEndAnimationListener.jinit_1 this _runnable)
+    this))
+
+(defun RunAtEndAnimationListener.jinit_1 (this _runnable)
+  (declare (ignorable this _runnable))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_runnable) _runnable)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_onPlatformAnimationStart_0) (defgeneric jm_onPlatformAnimationStart_0 (this)))
@@ -51,6 +56,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "RunAtEndAnimationListener" "AnimationListenerInterface")
 
 
+(JR.classPackage "RunAtEndAnimationListener" "org.allbinary.animation.transition")
 

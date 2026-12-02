@@ -25,11 +25,18 @@
 (defun CustomTextBox2.jnew_8 (_cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor)
   (declare (ignorable _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'CustomTextBox2)))
-  (let ()
-    (block jreturn
-        nil
-        (jm_setFocus_1 (jm_getTextFieldItem_0 this) t)))
+    (CustomTextBox2.jinit_8 this _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor)
     this))
 
+(defun CustomTextBox2.jinit_8 (this _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor)
+  (declare (ignorable this _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "CustomTextBox" 8 this _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor) nil)
+        (jm_setFocus_1 (jm_getTextFieldItem_0 this) t)))
+  this)
+(JR.inheritStatics "CustomTextBox2" "CustomTextBox")
 
+
+(JR.classPackage "CustomTextBox2" "org.allbinary.animation.text")
 

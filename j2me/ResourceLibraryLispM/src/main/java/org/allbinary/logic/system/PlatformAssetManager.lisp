@@ -29,7 +29,11 @@
 
 (defun PlatformAssetManager.jnew_0 ()
   (let ((this (make-instance 'PlatformAssetManager)))
+    (PlatformAssetManager.jinit_0 this)
     this))
+
+(defun PlatformAssetManager.jinit_0 (this)
+  this)
 
     
 (defun PlatformAssetManager.jm_getInstance_0 ()
@@ -49,4 +53,5 @@
         (return-from jreturn _inputStream))))
 
 
+(JR.classPackage "PlatformAssetManager" "org.allbinary.logic.system")
 

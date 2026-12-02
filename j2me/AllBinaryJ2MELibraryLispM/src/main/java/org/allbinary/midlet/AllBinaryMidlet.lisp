@@ -46,6 +46,12 @@
     
 (defun AllBinaryMidlet.jnew_0 ()
   (let ((this (make-instance 'AllBinaryMidlet)))
+    (AllBinaryMidlet.jinit_0 this)
+    this))
+
+(defun AllBinaryMidlet.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "MIDlet" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_SET_DISPLAY) "setDisplay")
@@ -57,7 +63,7 @@
   (let ()
     (block jreturn
         (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR) this "AllBinaryMidlet::AllBinaryMidlet")))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setDisplay_1) (defgeneric jm_setDisplay_1 (this p1)))
@@ -141,8 +147,8 @@
             (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this _METHOD_NAME)
             (PreLogUtil.jm_put_3 (Memory.jm_getInfo_0) this _METHOD_NAME)
             (jm_setDestroyed_1 this t))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this _METHOD_NAME _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this _METHOD_NAME _e)))))))
 
     
 (unless (fboundp 'jm_setStartStateHashtable_1) (defgeneric jm_setStartStateHashtable_1 (this p1)))
@@ -177,6 +183,9 @@
   (declare (ignorable this _command _displayable))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "AllBinaryMidlet" "MIDlet")
+(JR.inheritStatics "AllBinaryMidlet" "CommandListener")
 
 
+(JR.classPackage "AllBinaryMidlet" "org.allbinary.midlet")
 

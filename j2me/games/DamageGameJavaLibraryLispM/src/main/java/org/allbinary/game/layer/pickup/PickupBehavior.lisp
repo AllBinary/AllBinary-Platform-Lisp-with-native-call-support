@@ -42,6 +42,11 @@
 (defun PickupBehavior.jnew_2 (_ownerLayerInterface _countedIndex)
   (declare (ignorable _ownerLayerInterface _countedIndex))
   (let ((this (make-instance 'PickupBehavior)))
+    (PickupBehavior.jinit_2 this _ownerLayerInterface _countedIndex)
+    this))
+
+(defun PickupBehavior.jinit_2 (this _ownerLayerInterface _countedIndex)
+  (declare (ignorable this _ownerLayerInterface _countedIndex))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
     
@@ -49,7 +54,7 @@
     (block jreturn
         (setf (slot-value this 'f_ownerLayerInterface) _ownerLayerInterface)
         (setf (slot-value this 'f_countedIndex) _countedIndex)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_doPickup_1) (defgeneric jm_doPickup_1 (this p1)))
@@ -63,9 +68,9 @@
             (if (jm_isAlive_0 (jm_getHealthInterface_0 _healthInterfaceCompositeInterface))
                 (progn
                 (jm_process_1 _pickupProcessorInterface (slot-value this 'f_ownerLayerInterface)))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "doPickup" _e))))))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "doPickup" _e)))))))
 
     
 (unless (fboundp 'jm_doPickupLayer_1) (defgeneric jm_doPickupLayer_1 (this p1)))
@@ -92,9 +97,9 @@
                 (setf _pickupProcessorInterface _pickedUpLayerInterfaceFactoryInterface)
                 (jm_doPickup_1 this _pickupProcessorInterface)))))
             (jm_setPickedUp_0 _pickupLayerInterface))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (PreLogUtil.jm_putOE_4 (slot-value _commonStrings 'f_EXCEPTION) this "doPickup" _e))))))
+            (PreLogUtil.jm_putOE_4 (slot-value _commonStrings 'f_EXCEPTION) this "doPickup" _e)))))))
 
     
 (unless (fboundp 'jm_add_1) (defgeneric jm_add_1 (this p1)))
@@ -181,6 +186,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_countedIndex)))))
+(JR.inheritStatics "PickupBehavior" "PickupBehaviorInterface")
 
 
+(JR.classPackage "PickupBehavior" "org.allbinary.game.layer.pickup")
 

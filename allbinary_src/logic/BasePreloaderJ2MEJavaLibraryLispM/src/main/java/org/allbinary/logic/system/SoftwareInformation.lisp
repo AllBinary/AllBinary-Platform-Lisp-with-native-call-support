@@ -27,6 +27,11 @@
 (defun SoftwareInformation.jnew_3 (_name _version _shortName)
   (declare (ignorable _name _version _shortName))
   (let ((this (make-instance 'SoftwareInformation)))
+    (SoftwareInformation.jinit_3 this _name _version _shortName)
+    this))
+
+(defun SoftwareInformation.jinit_3 (this _name _version _shortName)
+  (declare (ignorable this _name _version _shortName))
     
     
     
@@ -35,7 +40,7 @@
         (setf (slot-value this 'f_name) _name)
         (setf (slot-value this 'f_version) _version)
         (setf (slot-value this 'f_shortName) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) _shortName) (KotlinUtil.jm_getShortName_0))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getName_0) (defgeneric jm_getName_0 (this)))
@@ -79,4 +84,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "SoftwareInformation" "org.allbinary.logic.system")
 

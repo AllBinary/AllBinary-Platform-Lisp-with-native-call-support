@@ -38,6 +38,11 @@
     
 (defun CommonButtons.jnew_0 ()
   (let ((this (make-instance 'CommonButtons)))
+    (CommonButtons.jinit_0 this)
+    this))
+
+(defun CommonButtons.jinit_0 (this)
+  (declare (ignorable this))
     
     
     
@@ -61,7 +66,8 @@
         (setf (slot-value this 'f_STANDARD_BUTTON_SIZE) _commonButtonSize)
         (setf (slot-value this 'f_NORMAL_BUTTON) (Rectangle.jnew_3 (slot-value (PointFactory.jm_getInstance_0) 'f_ZERO_ZERO) (slot-value this 'f_STANDARD_BUTTON_SIZE) (slot-value this 'f_STANDARD_BUTTON_SIZE)))
         (setf (slot-value this 'f_LARGE_BUTTON) (Rectangle.jnew_3 (slot-value (PointFactory.jm_getInstance_0) 'f_ZERO_ZERO) (JR.i32 (ash (slot-value this 'f_STANDARD_BUTTON_SIZE) (logand 1 31))) (JR.i32 (ash (slot-value this 'f_STANDARD_BUTTON_SIZE) (logand 1 31)))))))
-    this))
+  this)
 
 
+(JR.classPackage "CommonButtons" "org.allbinary.input.motion.button")
 

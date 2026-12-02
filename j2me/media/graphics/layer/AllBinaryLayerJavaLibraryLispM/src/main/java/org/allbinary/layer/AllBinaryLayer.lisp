@@ -41,15 +41,20 @@
 (defun AllBinaryLayer.jnew_3 (_name _rectangle _viewPosition)
   (declare (ignorable _name _rectangle _viewPosition))
   (let ((this (make-instance 'AllBinaryLayer)))
+    (AllBinaryLayer.jinit_3 this _name _rectangle _viewPosition)
+    this))
+
+(defun AllBinaryLayer.jinit_3 (this _name _rectangle _viewPosition)
+  (declare (ignorable this _name _rectangle _viewPosition))
+  (let (_localName _point)
+  (declare (ignorable _localName _point))
+    (block jreturn
+        (progn (JR.superInit "Layer" 2 this (jm_getWidth_0 _rectangle) (jm_getHeight_0 _rectangle))
     (setf (slot-value this 'f_viewPositionEvent) (ViewPositionEvent.jnew_1 this))
     
     
     
-    (setf (slot-value this 'f_viewPosition) (ViewPositionBase.jstatic_NULL_VIEW_POSITION))
-  (let (_localName _point)
-  (declare (ignorable _localName _point))
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_viewPosition) (ViewPositionBase.jstatic_NULL_VIEW_POSITION)) nil)
         (setf _localName nil)
         (setf _localName (jm_toString_0 (jm_append_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) _name) (slot-value (CommonSeps.jm_getInstance_0) 'f_COLON)) (Integer.jm_toHexString_1 (jm_hashCode_1 (TsUtil.jm_getInstance_0) this)))))
         (setf (slot-value this 'f_name) _localName)
@@ -59,7 +64,7 @@
         (jm_setHalfHeight_1 this (ash (jm_getHeight_0 this) (- (logand 1 31))))
         (setf (slot-value this 'f_viewPosition) _viewPosition)
         (jm_setAllbinaryLayer_1 (slot-value this 'f_viewPosition) this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setPosition_3) (defgeneric jm_setPosition_3 (this p1 p2 p3)))
@@ -177,7 +182,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (return-from jreturn (JR.i32 (+ (jm_getZP_0 this) (jm_getDepth_0 this)))))))
+        (return-from jreturn (JR.i32 (JR.i64 (+ (jm_getZP_0 this) (jm_getDepth_0 this))))))))
 
     
 (unless (fboundp 'jm_getName_0) (defgeneric jm_getName_0 (this)))
@@ -225,7 +230,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (return-from jreturn (JR.idiv (jm_getDepth_0 this) 2)))))
+        (return-from jreturn (JR.idiv (JR.i32 (jm_getDepth_0 this)) 2)))))
 
     
 (unless (fboundp 'jm_getViewPosition_0) (defgeneric jm_getViewPosition_0 (this)))
@@ -347,6 +352,9 @@
         (setf _stringBuffer (StringMaker.jnew_0))
         (jm_toStringAppend_1 this _stringBuffer)
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
+(JR.inheritStatics "AllBinaryLayer" "Layer")
+(JR.inheritStatics "AllBinaryLayer" "LayerInterface")
 
 
+(JR.classPackage "AllBinaryLayer" "org.allbinary.layer")
 

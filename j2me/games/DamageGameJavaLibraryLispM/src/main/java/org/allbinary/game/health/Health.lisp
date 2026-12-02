@@ -51,6 +51,11 @@
 (defun Health.jnew_1 (_maxHealth)
   (declare (ignorable _maxHealth))
   (let ((this (make-instance 'Health)))
+    (Health.jinit_1 this _maxHealth)
+    this))
+
+(defun Health.jinit_1 (this _maxHealth)
+  (declare (ignorable this _maxHealth))
     
     
     (setf (slot-value this 'f_healthListenerInterface) (NullHealthListener.jstatic_NULL_HEALTH_LISTENER))
@@ -58,7 +63,7 @@
     (block jreturn
         (jm_setMaxHealth_1 this _maxHealth)
         (jm_setHealth_1 this _maxHealth)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_heal_1) (defgeneric jm_heal_1 (this p1)))
@@ -188,6 +193,8 @@
         (jm_append_1 _stringBuffer (Health.jstatic_MAX_HEALTH_LABEL))
         (jm_appendint_1 _stringBuffer (slot-value this 'f_maxHealth))
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
+(JR.inheritStatics "Health" "HealthInterface")
 
 
+(JR.classPackage "Health" "org.allbinary.game.health")
 

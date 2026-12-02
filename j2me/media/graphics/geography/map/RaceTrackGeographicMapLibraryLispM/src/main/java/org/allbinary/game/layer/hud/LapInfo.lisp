@@ -1,86 +1,101 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.hud
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer.hud
 
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass LapInfo (JObject)
+  ((f_numberOfLaps :initform 0)
+   (f_totalLaps :initform 0)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar LapInfo.jcell_NULL_LAP_INFO :jnone)
+(defun LapInfo.jstatic_NULL_LAP_INFO ()
+  (when (eq LapInfo.jcell_NULL_LAP_INFO :jnone) (setf LapInfo.jcell_NULL_LAP_INFO (LapInfo.jnew_1 (JR.i32 (- 1)))))
+  LapInfo.jcell_NULL_LAP_INFO)
+(defun (setf LapInfo.jstatic_NULL_LAP_INFO) (value) (setf LapInfo.jcell_NULL_LAP_INFO value))
 
-local LapInfo = {}
-LapInfo.__index = LapInfo
-LapInfo.className = "LapInfo"
+    
+(defun LapInfo.jnew_1 (_totalLaps)
+  (declare (ignorable _totalLaps))
+  (let ((this (make-instance 'LapInfo)))
+    (LapInfo.jinit_1 this _totalLaps)
+    this))
 
-function LapInfo:_init_fields()
-    self.numberOfLaps = nil
-    self.totalLaps = nil
-end
+(defun LapInfo.jinit_1 (this _totalLaps)
+  (declare (ignorable this _totalLaps))
+    
+    
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_totalLaps) _totalLaps)
+        (setf (slot-value this 'f_numberOfLaps) 1)))
+  this)
+
+    
+(unless (fboundp 'jm_add_0) (defgeneric jm_add_0 (this)))
+(defmethod jm_add_0 ((this LapInfo))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_numberOfLaps) (JR.i32 (+ (slot-value this 'f_numberOfLaps) 1))))))
+
+    
+(unless (fboundp 'jm_getCurrentLap_0) (defgeneric jm_getCurrentLap_0 (this)))
+(defmethod jm_getCurrentLap_0 ((this LapInfo))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_numberOfLaps)))))
+
+    
+(unless (fboundp 'jm_getTotalLaps_0) (defgeneric jm_getTotalLaps_0 (this)))
+(defmethod jm_getTotalLaps_0 ((this LapInfo))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_totalLaps)))))
+
+    
+(unless (fboundp 'jm_isDone_0) (defgeneric jm_isDone_0 (this)))
+(defmethod jm_isDone_0 ((this LapInfo))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (if (>= (slot-value this 'f_numberOfLaps) (slot-value this 'f_totalLaps))
+            (progn
+            (return-from jreturn t)))
+        (return-from jreturn nil))))
+
+    
+(unless (fboundp 'jm_toString_0) (defgeneric jm_toString_0 (this)))
+(defmethod jm_toString_0 ((this LapInfo))
+  (declare (ignorable this))
+  (let (_stringBuffer)
+  (declare (ignorable _stringBuffer))
+    (block jreturn
+        (setf _stringBuffer (StringMaker.jnew_0))
+        (jm_append_1 _stringBuffer "isDone: ")
+        (jm_appendboolean_1 _stringBuffer (jm_isDone_0 this))
+        (jm_append_1 _stringBuffer " CurrentLap: ")
+        (jm_appendint_1 _stringBuffer (jm_getCurrentLap_0 this))
+        (jm_append_1 _stringBuffer " Total Laps: ")
+        (jm_appendint_1 _stringBuffer (jm_getTotalLaps_0 this))
+        (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
-function LapInfo.new(totalLaps)
-    local self = setmetatable({}, LapInfo)
-    self:_init_fields()
-        self.totalLaps = totalLaps
-        self.numberOfLaps = 1
-    return self
-end
-
-
-function LapInfo:add()
-        self.numberOfLaps = self.numberOfLaps + 1
-end
-
-
-function LapInfo:getCurrentLap()
-        return self.numberOfLaps
-end
-
-
-function LapInfo:getTotalLaps()
-        return self.totalLaps
-end
-
-
-function LapInfo:isDone()
-        if self.numberOfLaps >= self.totalLaps then
-            return true
-        end
-        return false
-end
-
-
-function LapInfo:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("isDone: ")
-        stringBuffer:appendboolean(self:isDone())
-        stringBuffer:append(" CurrentLap: ")
-        stringBuffer:appendint(self:getCurrentLap())
-        stringBuffer:append(" Total Laps: ")
-        stringBuffer:appendint(self:getTotalLaps())
-        return tostring(stringBuffer)
-end
-LapInfo.__tostring = function(self) return self:toString() end
-
-LapInfo.NULL_LAP_INFO = LapInfo.new(-1)
-
-return LapInfo
+(JR.classPackage "LapInfo" "org.allbinary.game.layer.hud")
 

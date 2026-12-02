@@ -24,10 +24,15 @@
     
 (defun NormalJ2MEDefaultGameInputMapping.jnew_0 ()
   (let ((this (make-instance 'NormalJ2MEDefaultGameInputMapping)))
+    (NormalJ2MEDefaultGameInputMapping.jinit_0 this)
+    this))
+
+(defun NormalJ2MEDefaultGameInputMapping.jinit_0 (this)
+  (declare (ignorable this))
   (let (_inputToGameKeyMapping _gameKeyFactory)
   (declare (ignorable _inputToGameKeyMapping _gameKeyFactory))
     (block jreturn
-        nil
+        (progn (JR.superInit "PersistentInputMapping" 1 this (slot-value (GamePersistanceStrings.jm_getInstance_0) 'f_DEFAULT_INPUT_MAPPING_RECORD_ID)) nil)
         (setf _inputToGameKeyMapping (jm_getInputMapping_0 this))
         (setf _gameKeyFactory (GameKeyFactory.jm_getInstance_0))
         (jm_add_2 _inputToGameKeyMapping (slot-value _gameKeyFactory 'f_UP) (slot-value _gameKeyFactory 'f_KEY_NUM2))
@@ -53,7 +58,9 @@
         (jm_add_2 _inputToGameKeyMapping (slot-value _gameKeyFactory 'f_KEY_NUM9) (slot-value _gameKeyFactory 'f_KEY_NUM9))
         (jm_add_2 _inputToGameKeyMapping (slot-value _gameKeyFactory 'f_KEY_NUM0) (slot-value _gameKeyFactory 'f_KEY_NUM0))
         (jm_add_2 _inputToGameKeyMapping (slot-value _gameKeyFactory 'f_KEY_NUM1) (slot-value _gameKeyFactory 'f_FIRE))))
-    this))
+  this)
+(JR.inheritStatics "NormalJ2MEDefaultGameInputMapping" "PersistentInputMapping")
 
 
+(JR.classPackage "NormalJ2MEDefaultGameInputMapping" "org.allbinary.game.input")
 

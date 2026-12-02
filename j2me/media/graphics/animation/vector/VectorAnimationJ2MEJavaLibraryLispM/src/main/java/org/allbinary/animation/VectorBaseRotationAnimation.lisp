@@ -25,13 +25,18 @@
 (defun VectorBaseRotationAnimation.jnew_4 (_angleInfo _currentPoints _basicColor _animationBehavior)
   (declare (ignorable _angleInfo _currentPoints _basicColor _animationBehavior))
   (let ((this (make-instance 'VectorBaseRotationAnimation)))
-    (setf (slot-value this 'f_currentPoints) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_INT_ARRAY_ARRAY_ARRAY))
+    (VectorBaseRotationAnimation.jinit_4 this _angleInfo _currentPoints _basicColor _animationBehavior)
+    this))
+
+(defun VectorBaseRotationAnimation.jinit_4 (this _angleInfo _currentPoints _basicColor _animationBehavior)
+  (declare (ignorable this _angleInfo _currentPoints _basicColor _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "RotationAnimation" 3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv 360 (jm_getAngleIncrement_0 (jm_getAngleIncrementInfo_0 _angleInfo)))) _animationBehavior)
+    (setf (slot-value this 'f_currentPoints) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_INT_ARRAY_ARRAY_ARRAY)) nil)
         (jm_setPoints_1 this _currentPoints)
         (jm_setBasicColorP_1 this _basicColor)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getAnimationSize_0) (defgeneric jm_getAnimationSize_0 (this)))
@@ -123,8 +128,8 @@
                     (jm_drawLine_4 _graphics (JR.i32 (+ (aref _point 0) _x)) (JR.i32 (+ (aref _point 1) _y)) (JR.i32 (+ _nextPointX _x)) (JR.i32 (+ _nextPointY _y))))
                     (progn
                     (setf _index (JR.i32 (- _index 1)))))))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "paintVectors" _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "paintVectors" _e)))))))
 
     
 (unless (fboundp 'jm_getPoints_1) (defgeneric jm_getPoints_1 (this p1)))
@@ -158,6 +163,9 @@
   (let ()
     (block jreturn
         (call-next-method this _basicColor))))
+(JR.inheritStatics "VectorBaseRotationAnimation" "RotationAnimation")
+(JR.inheritStatics "VectorBaseRotationAnimation" "VectorAnimationInterface")
 
 
+(JR.classPackage "VectorBaseRotationAnimation" "org.allbinary.animation")
 

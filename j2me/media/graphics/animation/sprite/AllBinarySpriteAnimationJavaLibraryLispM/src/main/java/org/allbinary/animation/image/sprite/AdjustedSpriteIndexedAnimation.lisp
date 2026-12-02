@@ -26,14 +26,19 @@
 (defun AdjustedSpriteIndexedAnimation.jnew_6 (_sprite _image _basicColorArray _dx _dy _animationBehavior)
   (declare (ignorable _sprite _image _basicColorArray _dx _dy _animationBehavior))
   (let ((this (make-instance 'AdjustedSpriteIndexedAnimation)))
-    
-    
+    (AdjustedSpriteIndexedAnimation.jinit_6 this _sprite _image _basicColorArray _dx _dy _animationBehavior)
+    this))
+
+(defun AdjustedSpriteIndexedAnimation.jinit_6 (this _sprite _image _basicColorArray _dx _dy _animationBehavior)
+  (declare (ignorable this _sprite _image _basicColorArray _dx _dy _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "SpriteIndexedAnimation" 4 this _sprite _image _basicColorArray _animationBehavior)
+    
+     nil)
         (setf (slot-value this 'f_dx) _dx)
         (setf (slot-value this 'f_dy) _dy)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paintFrame_4) (defgeneric jm_paintFrame_4 (this p1 p2 p3 p4)))
@@ -62,6 +67,8 @@
     (block jreturn
         (jm_setPosition_2 (slot-value this 'f_sprite) (slot-value this 'f_dx) (slot-value this 'f_dy))
         (call-next-method this _g))))
+(JR.inheritStatics "AdjustedSpriteIndexedAnimation" "SpriteIndexedAnimation")
 
 
+(JR.classPackage "AdjustedSpriteIndexedAnimation" "org.allbinary.animation.image.sprite")
 

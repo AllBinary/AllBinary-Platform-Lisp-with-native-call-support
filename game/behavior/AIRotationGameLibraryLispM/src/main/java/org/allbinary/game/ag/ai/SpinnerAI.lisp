@@ -26,13 +26,18 @@
 (defun SpinnerAI.jnew_3 (_direction _ownerLayerInterface _gameInput)
   (declare (ignorable _direction _ownerLayerInterface _gameInput))
   (let ((this (make-instance 'SpinnerAI)))
-    
-    
+    (SpinnerAI.jinit_3 this _direction _ownerLayerInterface _gameInput)
+    this))
+
+(defun SpinnerAI.jinit_3 (this _direction _ownerLayerInterface _gameInput)
+  (declare (ignorable this _direction _ownerLayerInterface _gameInput))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "BasicAI" 2 this _ownerLayerInterface _gameInput)
+    
+     nil)
         (setf (slot-value this 'f_direction) _direction)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
@@ -47,6 +52,8 @@
             (progn
             (jm_processKeyAI_1 this (Canvas.jstatic_KEY_NUM1))
             (setf (slot-value this 'f_isEven) t))))))
+(JR.inheritStatics "SpinnerAI" "BasicAI")
 
 
+(JR.classPackage "SpinnerAI" "org.allbinary.game.ag.ai")
 

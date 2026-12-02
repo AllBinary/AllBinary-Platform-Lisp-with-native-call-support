@@ -25,11 +25,16 @@
     
 (defun BaseTouchInput.jnew_0 ()
   (let ((this (make-instance 'BaseTouchInput)))
+    (BaseTouchInput.jinit_0 this)
+    this))
+
+(defun BaseTouchInput.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_basicArrayListUtil) (BasicArrayListUtil.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getList_0) (defgeneric jm_getList_0 (this)))
@@ -48,4 +53,5 @@
         (return-from jreturn (JR.className this)))))
 
 
+(JR.classPackage "BaseTouchInput" "org.allbinary.input.motion.button")
 

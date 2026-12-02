@@ -25,10 +25,17 @@
 (defun InputFeature.jnew_1 (_name)
   (declare (ignorable _name))
   (let ((this (make-instance 'InputFeature)))
-  (let ()
-    (block jreturn
-        nil))
+    (InputFeature.jinit_1 this _name)
     this))
 
+(defun InputFeature.jinit_1 (this _name)
+  (declare (ignorable this _name))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "Feature" 1 this _name) nil)))
+  this)
+(JR.inheritStatics "InputFeature" "Feature")
 
+
+(JR.classPackage "InputFeature" "org.allbinary.game.configuration.feature")
 

@@ -29,17 +29,22 @@
 (defun BasicRandomAI.jnew_4 (_ownerLayerInterface _gameInput _inputProbability _visitor)
   (declare (ignorable _ownerLayerInterface _gameInput _inputProbability _visitor))
   (let ((this (make-instance 'BasicRandomAI)))
+    (BasicRandomAI.jinit_4 this _ownerLayerInterface _gameInput _inputProbability _visitor)
+    this))
+
+(defun BasicRandomAI.jinit_4 (this _ownerLayerInterface _gameInput _inputProbability _visitor)
+  (declare (ignorable this _ownerLayerInterface _gameInput _inputProbability _visitor))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "BasicAI" 2 this _ownerLayerInterface _gameInput)
     (setf (slot-value this 'f_i_random) 0)
     
     
     (setf (slot-value this 'f_keyArray) (vector (Canvas.jstatic_UP) (Canvas.jstatic_DOWN) (Canvas.jstatic_LEFT) (Canvas.jstatic_RIGHT) (Canvas.jstatic_KEY_NUM1) (Canvas.jstatic_KEY_NUM7) (Canvas.jstatic_KEY_NUM9)))
-    (setf (slot-value this 'f_myRandomFactory) (MyRandomFactory.jm_getInstance_0))
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_myRandomFactory) (MyRandomFactory.jm_getInstance_0)) nil)
         (setf (slot-value this 'f_inputProbability) _inputProbability)
         (setf (slot-value this 'f_visitor) _visitor)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
@@ -53,7 +58,7 @@
             (setf (slot-value this 'f_i_random) (jm_getAbsoluteNextInt_1 (slot-value this 'f_myRandomFactory) (jm_getMax_0 (slot-value this 'f_inputProbability))))
             (setf _repeat nil)
             (setf _repeatLikelyhoodIntegerArray (jm_getRepeatLikelyhoodIntegerArray_0 (slot-value this 'f_inputProbability)))
-            (if (and (not (eq (jm_getLastKey_0 this) (JR.i32 (- 1)))) (>= (jm_intValue_0 (aref _repeatLikelyhoodIntegerArray (jm_getLastKey_0 this))) (slot-value this 'f_i_random)))
+            (if (and (/= (jm_getLastKey_0 this) (JR.i32 (- 1))) (>= (jm_intValue_0 (aref _repeatLikelyhoodIntegerArray (jm_getLastKey_0 this))) (slot-value this 'f_i_random)))
                 (progn
                 (setf _repeat t)))
             (if (not _repeat)
@@ -76,6 +81,8 @@
                             (return-from jbreak))))))
                         (setf _index (JR.i32 (+ _index 1))))))))
             (jm_visit_1 (slot-value this 'f_visitor) this))))))
+(JR.inheritStatics "BasicRandomAI" "BasicAI")
 
 
+(JR.classPackage "BasicRandomAI" "org.allbinary.game.ag.ai.tactical")
 

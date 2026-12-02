@@ -26,13 +26,18 @@
 (defun Input.jnew_2 (_id _name)
   (declare (ignorable _id _name))
   (let ((this (make-instance 'Input)))
+    (Input.jinit_2 this _id _name)
+    this))
+
+(defun Input.jinit_2 (this _id _name)
+  (declare (ignorable this _id _name))
     
     (setf (slot-value this 'f_name) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
   (let ()
     (block jreturn
         (jm_setId_1 this _id)
         (jm_setName_1 this _name)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getId_0) (defgeneric jm_getId_0 (this)))
@@ -81,4 +86,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "Input" "org.allbinary.game.input")
 

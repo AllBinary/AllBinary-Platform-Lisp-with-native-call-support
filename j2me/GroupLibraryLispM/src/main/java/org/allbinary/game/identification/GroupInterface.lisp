@@ -23,7 +23,11 @@
 
 (defun GroupInterface.jnew_0 ()
   (let ((this (make-instance 'GroupInterface)))
+    (GroupInterface.jinit_0 this)
     this))
+
+(defun GroupInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getGroupName_0) (defgeneric jm_getGroupName_0 (this)))
@@ -38,4 +42,5 @@
   (error (JR.newException "AbstractMethodError" "getGroupId")))
 
 
+(JR.classPackage "GroupInterface" "org.allbinary.game.identification")
 

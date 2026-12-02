@@ -27,15 +27,20 @@
 (defun ArcedMultiBeamWeaponPart.jnew_7 (_animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship)
   (declare (ignorable _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship))
   (let ((this (make-instance 'ArcedMultiBeamWeaponPart)))
-    
-    
-    (setf (slot-value this 'f_TOTAL_ANGLE) (slot-value (AngleFactory.jm_getInstance_0) 'f_TOTAL_ANGLE))
+    (ArcedMultiBeamWeaponPart.jinit_7 this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship)
+    this))
+
+(defun ArcedMultiBeamWeaponPart.jinit_7 (this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship)
+  (declare (ignorable this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "BasicWeaponPart" 5 this _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
+    
+    
+    (setf (slot-value this 'f_TOTAL_ANGLE) (slot-value (AngleFactory.jm_getInstance_0) 'f_TOTAL_ANGLE)) nil)
         (setf (slot-value this 'f_total) _total)
         (setf (slot-value this 'f_weaponLayerCircularStaticPool) _weaponLayerCircularStaticPool)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processScore_5) (defgeneric jm_processScore_5 (this p1 p2 p3 p4 p5)))
@@ -56,6 +61,8 @@
             (jm_append_1 _allbinaryLayerManager _weaponLayer)
             (setf _next (JR.i32 (+ _next _increment))))
                 (setf _index (JR.i32 (+ _index 1)))))))))
+(JR.inheritStatics "ArcedMultiBeamWeaponPart" "BasicWeaponPart")
 
 
+(JR.classPackage "ArcedMultiBeamWeaponPart" "org.allbinary.game.part.weapon")
 

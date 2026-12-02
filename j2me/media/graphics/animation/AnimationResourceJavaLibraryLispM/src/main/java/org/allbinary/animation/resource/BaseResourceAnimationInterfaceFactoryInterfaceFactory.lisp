@@ -31,6 +31,11 @@
 (defun BaseResourceAnimationInterfaceFactoryInterfaceFactory.jnew_4 (_name _hashtable _rectangleHashtable _rectangleArrayHashtable)
   (declare (ignorable _name _hashtable _rectangleHashtable _rectangleArrayHashtable))
   (let ((this (make-instance 'BaseResourceAnimationInterfaceFactoryInterfaceFactory)))
+    (BaseResourceAnimationInterfaceFactoryInterfaceFactory.jinit_4 this _name _hashtable _rectangleHashtable _rectangleArrayHashtable)
+    this))
+
+(defun BaseResourceAnimationInterfaceFactoryInterfaceFactory.jinit_4 (this _name _hashtable _rectangleHashtable _rectangleArrayHashtable)
+  (declare (ignorable this _name _hashtable _rectangleHashtable _rectangleArrayHashtable))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     
@@ -44,7 +49,7 @@
         (setf (slot-value this 'f_rectangleHashtable) _rectangleHashtable)
         (setf (slot-value this 'f_rectangleArrayOfArraysHashtable) _rectangleArrayHashtable)
         (setf (slot-value this 'f_name) _name)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getName_0) (defgeneric jm_getName_0 (this)))
@@ -80,7 +85,7 @@
     (block jreturn
         (if (jm_containsKey_1 (slot-value this 'f_hashtable) _resource)
             (progn
-            (error (JR.newException "Exception" (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "Resource Already Created: ") _resource))))))
+            (JR.throw (JR.newException "Exception" (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "Resource Already Created: ") _resource))))))
         (jm_put_2 (slot-value this 'f_hashtable) _resource _animationInterfaceFactoryInterface))))
 
     
@@ -209,6 +214,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_initialized)))))
+(JR.inheritStatics "BaseResourceAnimationInterfaceFactoryInterfaceFactory" "FeatureResourceAnimationInterfaceFactoryInterface")
 
 
+(JR.classPackage "BaseResourceAnimationInterfaceFactoryInterfaceFactory" "org.allbinary.animation.resource")
 

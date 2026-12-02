@@ -24,10 +24,15 @@
     
 (defun MotionLaptopDefaultGameInputMapping.jnew_0 ()
   (let ((this (make-instance 'MotionLaptopDefaultGameInputMapping)))
+    (MotionLaptopDefaultGameInputMapping.jinit_0 this)
+    this))
+
+(defun MotionLaptopDefaultGameInputMapping.jinit_0 (this)
+  (declare (ignorable this))
   (let (_pcKeyFactory _inputToGameKeyMapping _gameKeyFactory _touchMotionGestureFactory _basicTouchInputFactory)
   (declare (ignorable _pcKeyFactory _inputToGameKeyMapping _gameKeyFactory _touchMotionGestureFactory _basicTouchInputFactory))
     (block jreturn
-        nil
+        (progn (JR.superInit "PersistentInputMapping" 1 this (slot-value (GamePersistanceStrings.jm_getInstance_0) 'f_DEFAULT_INPUT_MAPPING_RECORD_ID)) nil)
         (setf _pcKeyFactory (PCKeyFactory.jm_getInstance_0))
         (setf _inputToGameKeyMapping (jm_getInputMapping_0 this))
         (setf _gameKeyFactory (GameKeyFactory.jm_getInstance_0))
@@ -93,7 +98,9 @@
         (jm_add_2 _inputToGameKeyMapping (slot-value _gameKeyFactory 'f_KEY_STAR) (slot-value _pcKeyFactory 'f_STAR))
         (jm_add_2 _inputToGameKeyMapping (slot-value _gameKeyFactory 'f_LEVEL_DOWN) (slot-value _pcKeyFactory 'f_COMMA))
         (jm_add_2 _inputToGameKeyMapping (slot-value _gameKeyFactory 'f_LEVEL_UP) (slot-value _pcKeyFactory 'f_PERIOD))))
-    this))
+  this)
+(JR.inheritStatics "MotionLaptopDefaultGameInputMapping" "PersistentInputMapping")
 
 
+(JR.classPackage "MotionLaptopDefaultGameInputMapping" "org.allbinary.game.input")
 

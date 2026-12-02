@@ -31,6 +31,11 @@
     
 (defun ApplicationConfiguration.jnew_0 ()
   (let ((this (make-instance 'ApplicationConfiguration)))
+    (ApplicationConfiguration.jinit_0 this)
+    this))
+
+(defun ApplicationConfiguration.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_fullscreen) t)
     (setf (slot-value this 'f_showTitleBar) nil)
@@ -45,10 +50,10 @@
                 (jm_read_0 this))
                 (progn
                 (jm_write_0 this))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_CONSTRUCTOR) _e)))))
-    this))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_CONSTRUCTOR) _e))))))
+  this)
 
     
 (unless (fboundp 'jm_read_0) (defgeneric jm_read_0 (this)))
@@ -68,7 +73,7 @@
             (progn
             (jm_setFullscreen_1 this t))
             (progn
-            (error (JR.newException "Exception" "Invalid FullScreen ActivityConfiguration")))))
+            (JR.throw (JR.newException "Exception" "Invalid FullScreen ActivityConfiguration")))))
         (setf _progressBarView (jm_readInt_0 _dataInputStream))
         (if (= _progressBarView 0)
             (progn
@@ -77,7 +82,7 @@
             (progn
             (jm_setProgressBarView_1 this t))
             (progn
-            (error (JR.newException "Exception" "Invalid ProgressBarView ActivityConfiguration")))))
+            (JR.throw (JR.newException "Exception" "Invalid ProgressBarView ActivityConfiguration")))))
         (setf _showTitleBar (jm_readInt_0 _dataInputStream))
         (if (= _showTitleBar 0)
             (progn
@@ -86,7 +91,7 @@
             (progn
             (jm_setShowTitleBar_1 this t))
             (progn
-            (error (JR.newException "Exception" "Invalid ShowTitleBar ActivityConfiguration")))))
+            (JR.throw (JR.newException "Exception" "Invalid ShowTitleBar ActivityConfiguration")))))
         (jm_putF_3 (slot-value this 'f_logUtil) (JR.concat "Read Configuration: " (jm_toString_0 this)) this "read"))))
 
     
@@ -119,8 +124,8 @@
                 (progn
                 (jm_writeInt_1 _dataOutputStream 0)))
             (jm_flush_0 _dataOutputStream))
-            (error (_e) (declare (ignorable _e))
-            (error _e)))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (JR.throw _e))))
             (progn
             (jm_close_1 (StreamUtil.jm_getInstance_0) _closeable))))))
 
@@ -211,4 +216,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "ApplicationConfiguration" "org.allbinary.configuration")
 

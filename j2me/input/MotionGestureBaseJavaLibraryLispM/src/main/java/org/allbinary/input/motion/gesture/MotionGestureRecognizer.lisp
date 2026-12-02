@@ -34,6 +34,11 @@
 (defun MotionGestureRecognizer.jnew_1 (_id)
   (declare (ignorable _id))
   (let ((this (make-instance 'MotionGestureRecognizer)))
+    (MotionGestureRecognizer.jinit_1 this _id)
+    this))
+
+(defun MotionGestureRecognizer.jinit_1 (this _id)
+  (declare (ignorable this _id))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_j2seMath) (J2SEMath.jm_getInstance_0))
     (setf (slot-value this 'f_origin) (slot-value (PointFactory.jm_getInstance_0) 'f_ZERO_ZERO))
@@ -55,13 +60,13 @@
             (setf _motionGesturesHandler (BasicMotionGesturesHandler.jm_getInstance_0))
             (setf _movedMotionGesturesHandler (MovedMotionGesturesHandler.jm_getInstance_0))
             (setf _scrolledMotionGesturesHandler (ScrolledMotionGesturesHandler.jm_getInstance_0)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_CONSTRUCTOR) _e)))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_CONSTRUCTOR) _e))))
         (setf (slot-value this 'f_motionGesturesHandler) _motionGesturesHandler)
         (setf (slot-value this 'f_movedMotionGesturesHandler) _movedMotionGesturesHandler)
         (setf (slot-value this 'f_scrolledMotionGesturesHandler) _scrolledMotionGesturesHandler)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processPressedMotionEvent_3) (defgeneric jm_processPressedMotionEvent_3 (this p1 p2 p3)))
@@ -106,7 +111,7 @@
         (jm_setP1_1 (slot-value this 'f_line) (slot-value this 'f_previous))
         (jm_setP2_1 (slot-value this 'f_line) _current)
         (setf _minimumMotionGesture (jm_getMinimumMotionGesture_0 (MotionGestureConfigurationFactory.jm_getInstance_0)))
-        (if (and (< (jm_abs_1 (slot-value this 'f_j2seMath) (coerce (jm_getDeltaX_0 (slot-value this 'f_line)) 'single-float)) _minimumMotionGesture) (< (jm_abs_1 (slot-value this 'f_j2seMath) (coerce (jm_getDeltaY_0 (slot-value this 'f_line)) 'single-float)) _minimumMotionGesture))
+        (if (and (< (jm_abs_1 (slot-value this 'f_j2seMath) (coerce (jm_getDeltaX_0 (slot-value this 'f_line)) 'single-float)) (coerce _minimumMotionGesture 'single-float)) (< (jm_abs_1 (slot-value this 'f_j2seMath) (coerce (jm_getDeltaY_0 (slot-value this 'f_line)) 'single-float)) (coerce _minimumMotionGesture 'single-float)))
             (progn
             (setf (slot-value this 'f_intermediate) _current)
             (return-from jreturn)))
@@ -123,7 +128,7 @@
             (setf _diagonalToleranceLower (coerce (jm_getDiagonalTolerance_0 _conf) 'double-float))))
         (if (> _absGradient (tan (JR.toRadians _diagonalToleranceHigher)))
             (progn
-            (if (> (jm_getDeltaY_0 (slot-value this 'f_line)) 0)
+            (if (> (jm_getDeltaY_0 (slot-value this 'f_line)) 0.0d0)
                 (progn
                 (setf _newMotionGesture (slot-value _touchMotionGestureFactory 'f_UP)))
                 (progn
@@ -131,7 +136,7 @@
             (progn
             (if (< _absGradient (tan (JR.toRadians _diagonalToleranceLower)))
                 (progn
-                (if (> (jm_getDeltaX_0 (slot-value this 'f_line)) 0)
+                (if (> (jm_getDeltaX_0 (slot-value this 'f_line)) 0.0d0)
                     (progn
                     (setf _newMotionGesture (slot-value _touchMotionGestureFactory 'f_LEFT)))
                     (progn
@@ -139,13 +144,13 @@
                 (progn
                 (if (> _gradient 0.0d0)
                     (progn
-                    (if (> (jm_getDeltaX_0 (slot-value this 'f_line)) 0)
+                    (if (> (jm_getDeltaX_0 (slot-value this 'f_line)) 0.0d0)
                         (progn
                         (setf _newMotionGesture (slot-value _touchMotionGestureFactory 'f_DIAGONAL_UP_LEFT)))
                         (progn
                         (setf _newMotionGesture (slot-value _touchMotionGestureFactory 'f_DIAGONAL_DOWN_RIGHT)))))
                     (progn
-                    (if (> (jm_getDeltaX_0 (slot-value this 'f_line)) 0)
+                    (if (> (jm_getDeltaX_0 (slot-value this 'f_line)) 0.0d0)
                         (progn
                         (setf _newMotionGesture (slot-value _touchMotionGestureFactory 'f_DIAGONAL_DOWN_LEFT)))
                         (progn
@@ -201,4 +206,5 @@
         (return-from jreturn (slot-value this 'f_motionGesturesHandler)))))
 
 
+(JR.classPackage "MotionGestureRecognizer" "org.allbinary.input.motion.gesture")
 

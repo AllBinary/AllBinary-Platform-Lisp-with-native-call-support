@@ -36,10 +36,17 @@
     
 (defun TouchButtonReverseResource.jnew_0 ()
   (let ((this (make-instance 'TouchButtonReverseResource)))
-  (let ()
-    (block jreturn
-        nil))
+    (TouchButtonReverseResource.jinit_0 this)
     this))
 
+(defun TouchButtonReverseResource.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "TouchButtonResource" 2 this "/touch_button_reverse_64_by_64.png" "/touch_button_reverse_hint_64_by_64.png") nil)))
+  this)
+(JR.inheritStatics "TouchButtonReverseResource" "TouchButtonResource")
 
+
+(JR.classPackage "TouchButtonReverseResource" "org.allbinary.input.motion.button")
 

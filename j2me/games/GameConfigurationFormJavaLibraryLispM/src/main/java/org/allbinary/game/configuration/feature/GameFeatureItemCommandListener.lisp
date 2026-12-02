@@ -26,12 +26,17 @@
 (defun GameFeatureItemCommandListener.jnew_1 (_gameOptionsForm)
   (declare (ignorable _gameOptionsForm))
   (let ((this (make-instance 'GameFeatureItemCommandListener)))
+    (GameFeatureItemCommandListener.jinit_1 this _gameOptionsForm)
+    this))
+
+(defun GameFeatureItemCommandListener.jinit_1 (this _gameOptionsForm)
+  (declare (ignorable this _gameOptionsForm))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_gameOptionsForm) _gameOptionsForm)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_commandAction_2) (defgeneric jm_commandAction_2 (this p1 p2)))
@@ -46,9 +51,11 @@
             (if (typep _item 'GameConfigurationGauge)
                 (progn
                 (jm_change_2 (GameConfigurationUtil.jm_getInstance_0) (slot-value this 'f_gameOptionsForm) _item))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value (MidletStrings.jm_getInstance_0) 'f_COMMAND_ACTION) _e))))))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value (MidletStrings.jm_getInstance_0) 'f_COMMAND_ACTION) _e)))))))
+(JR.inheritStatics "GameFeatureItemCommandListener" "ItemCommandListener")
 
 
+(JR.classPackage "GameFeatureItemCommandListener" "org.allbinary.game.configuration.feature")
 

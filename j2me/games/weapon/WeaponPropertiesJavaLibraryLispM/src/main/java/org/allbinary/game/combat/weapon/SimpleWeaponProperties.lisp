@@ -25,10 +25,14 @@
 
 (defun SimpleWeaponProperties.jnew_0 ()
   (let ((this (make-instance 'SimpleWeaponProperties)))
-    
-    
-    
+    (SimpleWeaponProperties.jinit_0 this)
     this))
+
+(defun SimpleWeaponProperties.jinit_0 (this)
+    
+    
+    
+  this)
 
     
 (unless (fboundp 'jm_set_1) (defgeneric jm_set_1 (this p1)))
@@ -89,4 +93,5 @@
         (setf (slot-value this 'f_range) _range))))
 
 
+(JR.classPackage "SimpleWeaponProperties" "org.allbinary.game.combat.weapon")
 

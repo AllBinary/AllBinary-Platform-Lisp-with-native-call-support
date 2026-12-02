@@ -31,15 +31,20 @@
 (defun CountedPickedUpLayerInterfaceFactory.jnew_3 (_pickeUpLayerType _iconLayer _animationInterface)
   (declare (ignorable _pickeUpLayerType _iconLayer _animationInterface))
   (let ((this (make-instance 'CountedPickedUpLayerInterfaceFactory)))
-    
+    (CountedPickedUpLayerInterfaceFactory.jinit_3 this _pickeUpLayerType _iconLayer _animationInterface)
+    this))
+
+(defun CountedPickedUpLayerInterfaceFactory.jinit_3 (this _pickeUpLayerType _iconLayer _animationInterface)
+  (declare (ignorable this _pickeUpLayerType _iconLayer _animationInterface))
   (let (_list)
   (declare (ignorable _list))
     (block jreturn
-        nil
+        (progn (JR.superInit "PickedUpLayerInterfaceFactory" 3 this _pickeUpLayerType _iconLayer _animationInterface)
+     nil)
         (setf _list (jm_getList_0 (CountedPickedUpLayerInterfaceFactoryPool.jm_getInstance_0)))
         (setf (slot-value this 'f_id) (jm_size_0 _list))
         (jm_add_1 _list this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getNextInstance_4) (defgeneric jm_getNextInstance_4 (this p1 p2 p3 p4)))
@@ -47,7 +52,7 @@
   (declare (ignorable this _hashtable _x _y _z))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (CommonStrings.jm_getInstance_0) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (CommonStrings.jm_getInstance_0) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_getTotal_0) (defgeneric jm_getTotal_0 (this)))
@@ -64,6 +69,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_id)))))
+(JR.inheritStatics "CountedPickedUpLayerInterfaceFactory" "PickedUpLayerInterfaceFactory")
+(JR.inheritStatics "CountedPickedUpLayerInterfaceFactory" "CountedPickedUpLayerInterfaceFactoryInterface")
 
 
+(JR.classPackage "CountedPickedUpLayerInterfaceFactory" "org.allbinary.game.layer.pickup")
 

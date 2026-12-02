@@ -30,9 +30,13 @@
 
 (defun DrawStringUtil.jnew_0 ()
   (let ((this (make-instance 'DrawStringUtil)))
+    (DrawStringUtil.jinit_0 this)
+    this))
+
+(defun DrawStringUtil.jinit_0 (this)
     (setf (slot-value this 'f_EMPTY_STRING) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
     (setf (slot-value this 'f_anchor) (Anchor.jstatic_TOP_LEFT))
-    this))
+  this)
 
     
 (defun DrawStringUtil.jm_getInstance_0 ()
@@ -50,8 +54,8 @@
         (setf _width (ash (jm_substringWidth_3 (jm_getFont_0 _graphics) _string _offset _length) (- (logand 1 31))))
         (handler-case (progn
             (jm_drawSubstring_6 _graphics _string _offset _length (JR.i32 (- _x _width)) _y (slot-value this 'f_anchor)))
-            (error (_e) (declare (ignorable _e))
-            (PreLogUtil.jm_put_3 (jm_toString_0 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) "Exception: stringLength: ") (length _string)) " offset: ") _offset) " currentLength: ") _length)) this "drawCenterString"))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (PreLogUtil.jm_put_3 (jm_toString_0 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) "Exception: stringLength: ") (length _string)) " offset: ") _offset) " currentLength: ") _length)) this "drawCenterString")))))))
 
     
 (unless (fboundp 'jm_drawCenterStrings_6) (defgeneric jm_drawCenterStrings_6 (this p1 p2 p3 p4 p5 p6)))
@@ -97,4 +101,5 @@
                 (setf _index (JR.i32 (+ _index 1)))))))))
 
 
+(JR.classPackage "DrawStringUtil" "org.allbinary.graphics.draw")
 

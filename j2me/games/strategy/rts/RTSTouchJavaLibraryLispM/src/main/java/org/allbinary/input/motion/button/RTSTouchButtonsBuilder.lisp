@@ -1,66 +1,55 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2007 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.input.motion.button
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2007 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.input.motion.button
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local BasicArrayListUtil = require("org.allbinary.util.BasicArrayListUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local BaseTouchInput = require("org.allbinary.input.motion.button.BaseTouchInput")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass RTSTouchButtonsBuilder (BaseTouchInput)
+  ((f_logUtil :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun RTSTouchButtonsBuilder.jnew_0 ()
+  (let ((this (make-instance 'RTSTouchButtonsBuilder)))
+    (RTSTouchButtonsBuilder.jinit_0 this)
+    this))
 
-local RTSTouchButtonsBuilder = {}
-RTSTouchButtonsBuilder.__index = RTSTouchButtonsBuilder
-RTSTouchButtonsBuilder.className = "RTSTouchButtonsBuilder"
-setmetatable(RTSTouchButtonsBuilder, {__index = BaseTouchInput})
+(defun RTSTouchButtonsBuilder.jinit_0 (this)
+  (JR.superInit "BaseTouchInput" 0 this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+  this)
 
-function RTSTouchButtonsBuilder:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
+    
+(unless (fboundp 'jm_getList_0) (defgeneric jm_getList_0 (this)))
+(defmethod jm_getList_0 ((this RTSTouchButtonsBuilder))
+  (declare (ignorable this))
+  (let (_list)
+  (declare (ignorable _list))
+    (block jreturn
+        (handler-case (progn
+            (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))
+            (setf _list (BasicArrayListD.jnew_0))
+            (jm_addAllList_1 _list (jm_getList_0 (BasicTouchButtonsBuilder.jnew_0)))
+            (jm_addAllList_1 _list (jm_getList_0 (BuildingScrollTouchButtonsBuilder.jnew_0)))
+            (jm_addAllList_1 _list (jm_getList_0 (UpgradeDowngradeTouchButtonsBuilder.jnew_0)))
+            (return-from jreturn _list))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR) _e)
+            (return-from jreturn (jm_getImmutableInstance_0 (BasicArrayListUtil.jm_getInstance_0)))))))))
+(JR.inheritStatics "RTSTouchButtonsBuilder" "BaseTouchInput")
 
-function RTSTouchButtonsBuilder.new()
-    local self = setmetatable(BaseTouchInput.new(), RTSTouchButtonsBuilder)
-    self:_init_fields()
-    return self
-end
 
-
-function RTSTouchButtonsBuilder:getList()
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-            local list = BasicArrayListD.new()
-            list:addAllList(BasicTouchButtonsBuilder.new():getList())
-            list:addAllList(BuildingScrollTouchButtonsBuilder.new():getList())
-            list:addAllList(UpgradeDowngradeTouchButtonsBuilder.new():getList())
-            return list
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-            return BasicArrayListUtil.getInstance():getImmutableInstance()
-        end
-end
-
-return RTSTouchButtonsBuilder
+(JR.classPackage "RTSTouchButtonsBuilder" "org.allbinary.input.motion.button")
 

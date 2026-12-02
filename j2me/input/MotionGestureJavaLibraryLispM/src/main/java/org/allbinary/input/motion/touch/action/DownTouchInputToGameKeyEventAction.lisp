@@ -39,10 +39,17 @@
     
 (defun DownTouchInputToGameKeyEventAction.jnew_0 ()
   (let ((this (make-instance 'DownTouchInputToGameKeyEventAction)))
-  (let ()
-    (block jreturn
-        nil))
+    (DownTouchInputToGameKeyEventAction.jinit_0 this)
     this))
 
+(defun DownTouchInputToGameKeyEventAction.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "GameKeyCompleteMotionGestureInputEvent" 3 this "Down Action" (slot-value (TouchMotionGestureFactory.jm_getInstance_0) 'f_DOWN) (jm_getInputMapping_0 (jm_getPersistentInputMappingInstance_0 (PlatformInputMappingFactory.jm_getInstance_0)))) nil)))
+  this)
+(JR.inheritStatics "DownTouchInputToGameKeyEventAction" "GameKeyCompleteMotionGestureInputEvent")
 
+
+(JR.classPackage "DownTouchInputToGameKeyEventAction" "org.allbinary.input.motion.touch.action")
 

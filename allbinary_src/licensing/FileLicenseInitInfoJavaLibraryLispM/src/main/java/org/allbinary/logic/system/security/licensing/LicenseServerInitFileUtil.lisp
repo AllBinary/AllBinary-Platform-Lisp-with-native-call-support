@@ -25,10 +25,14 @@
 
 (defun LicenseServerInitFileUtil.jnew_0 ()
   (let ((this (make-instance 'LicenseServerInitFileUtil)))
+    (LicenseServerInitFileUtil.jinit_0 this)
+    this))
+
+(defun LicenseServerInitFileUtil.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_NULL_OUTPUT_STREAM) (SimpleFileUtil.jm_nullOutputStream_0))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -45,8 +49,8 @@
                 (jm_putF_3 (slot-value this 'f_logUtil) "Using Existing License File" this (slot-value (slot-value this 'f_commonStrings) 'f_INIT)))
                 (progn
                 (jm_write_0 this))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_INIT) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_INIT) _e)))))))
 
     
 (unless (fboundp 'jm_write_0) (defgeneric jm_write_0 (this)))
@@ -75,10 +79,11 @@
                 (setf _index (JR.i32 (+ _index 1))))))
             (jm_putF_3 (slot-value this 'f_logUtil) (JR.concat "Wrote Bytes: " (JR.str _index)) this (slot-value (slot-value this 'f_commonStrings) 'f_INIT))
             (jm_flush_0 _fileOutputStream))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_INIT) _e)))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_INIT) _e))))
             (progn
             (jm_close_1 (StreamUtil.jm_getInstance_0) _fileOutputStream))))))
 
 
+(JR.classPackage "LicenseServerInitFileUtil" "org.allbinary.logic.system.security.licensing")
 

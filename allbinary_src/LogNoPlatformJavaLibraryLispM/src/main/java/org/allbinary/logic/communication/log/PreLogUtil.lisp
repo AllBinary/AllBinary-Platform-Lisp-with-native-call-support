@@ -25,9 +25,14 @@
     
 (defun PreLogUtil.jnew_0 ()
   (let ((this (make-instance 'PreLogUtil)))
+    (PreLogUtil.jinit_0 this)
+    this))
+
+(defun PreLogUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun PreLogUtil.jm_put_3 (_specialMessage _anyType _functionName)
@@ -41,14 +46,15 @@
   (declare (ignorable _specialMessage _anyType _functionName _exception))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (defun PreLogUtil.jm_putSE_4 (_specialMessage _className _functionName _exception)
   (declare (ignorable _specialMessage _className _functionName _exception))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
 
+(JR.classPackage "PreLogUtil" "org.allbinary.logic.communication.log")
 

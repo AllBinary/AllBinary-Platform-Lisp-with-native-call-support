@@ -23,7 +23,11 @@
 
 (defun RandomTranslation.jnew_0 ()
   (let ((this (make-instance 'RandomTranslation)))
+    (RandomTranslation.jinit_0 this)
     this))
+
+(defun RandomTranslation.jinit_0 (this)
+  this)
 
     
 (defun RandomTranslation.jm_getInstance_2 (_vector _howMuch)
@@ -40,4 +44,5 @@
         (return-from jreturn (jm_getMatrix_0 _graphicsPipe)))))
 
 
+(JR.classPackage "RandomTranslation" "org.allbinary.graphics.pipeline")
 

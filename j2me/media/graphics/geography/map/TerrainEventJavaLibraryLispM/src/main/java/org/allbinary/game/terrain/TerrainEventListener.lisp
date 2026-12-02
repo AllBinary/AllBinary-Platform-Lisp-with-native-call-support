@@ -11,8 +11,12 @@
 
 (defun TerrainEventListener.jnew_0 ()
   (let ((this (make-instance 'TerrainEventListener)))
-    (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
+    (TerrainEventListener.jinit_0 this)
     this))
+
+(defun TerrainEventListener.jinit_0 (this)
+    (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
+  this)
 
     
 (unless (fboundp 'jm_onEvent_1) (defgeneric jm_onEvent_1 (this p1)))
@@ -38,6 +42,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_list)))))
+(JR.inheritStatics "TerrainEventListener" "TerrainEventListenerInterface")
 
 
+(JR.classPackage "TerrainEventListener" "org.allbinary.game.terrain")
 

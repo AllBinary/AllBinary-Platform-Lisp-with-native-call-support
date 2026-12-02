@@ -24,9 +24,14 @@
     
 (defun Movement.jnew_0 ()
   (let ((this (make-instance 'Movement)))
+    (Movement.jinit_0 this)
+    this))
+
+(defun Movement.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_3) (defgeneric jm_init_3 (this p1 p2 p3)))
@@ -48,6 +53,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "Movement" "MovementInterface")
 
 
+(JR.classPackage "Movement" "org.allbinary.physics.movement")
 

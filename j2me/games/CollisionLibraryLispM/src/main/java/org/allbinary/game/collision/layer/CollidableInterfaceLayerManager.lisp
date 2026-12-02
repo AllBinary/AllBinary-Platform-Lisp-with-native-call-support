@@ -24,10 +24,17 @@
     
 (defun CollidableInterfaceLayerManager.jnew_0 ()
   (let ((this (make-instance 'CollidableInterfaceLayerManager)))
-  (let ()
-    (block jreturn
-        nil))
+    (CollidableInterfaceLayerManager.jinit_0 this)
     this))
 
+(defun CollidableInterfaceLayerManager.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "LayerManager" 1 this (LayerManagerNoDebug.jm_getInstance_0)) nil)))
+  this)
+(JR.inheritStatics "CollidableInterfaceLayerManager" "LayerManager")
 
+
+(JR.classPackage "CollidableInterfaceLayerManager" "org.allbinary.game.collision.layer")
 

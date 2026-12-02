@@ -37,9 +37,14 @@
     
 (defun LogFormatUtil.jnew_0 ()
   (let ((this (make-instance 'LogFormatUtil)))
+    (LogFormatUtil.jinit_0 this)
+    this))
+
+(defun LogFormatUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_get_4) (defgeneric jm_get_4 (this p1 p2 p3 p4)))
@@ -47,7 +52,7 @@
   (declare (ignorable this _className _functionName _specialMessage _exception))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getS_3) (defgeneric jm_getS_3 (this p1 p2 p3)))
@@ -55,7 +60,7 @@
   (declare (ignorable this _className _functionName _specialMessage))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getO_1) (defgeneric jm_getO_1 (this p1)))
@@ -63,7 +68,8 @@
   (declare (ignorable this _exception))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
 
+(JR.classPackage "LogFormatUtil" "org.allbinary.logic.communication.log")
 

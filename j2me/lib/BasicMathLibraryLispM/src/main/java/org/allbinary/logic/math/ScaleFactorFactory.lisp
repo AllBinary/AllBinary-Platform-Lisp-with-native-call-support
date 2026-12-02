@@ -30,9 +30,13 @@
 
 (defun ScaleFactorFactory.jnew_0 ()
   (let ((this (make-instance 'ScaleFactorFactory)))
+    (ScaleFactorFactory.jinit_0 this)
+    this))
+
+(defun ScaleFactorFactory.jinit_0 (this)
     (setf (slot-value this 'f_DEFAULT_SCALE_FACTOR) 10)
     (setf (slot-value this 'f_DEFAULT_SCALE_VALUE) 1024)
-    this))
+  this)
 
     
 (defun ScaleFactorFactory.jm_getInstance_0 ()
@@ -41,4 +45,5 @@
         (return-from jreturn (ScaleFactorFactory.jstatic_instance)))))
 
 
+(JR.classPackage "ScaleFactorFactory" "org.allbinary.logic.math")
 

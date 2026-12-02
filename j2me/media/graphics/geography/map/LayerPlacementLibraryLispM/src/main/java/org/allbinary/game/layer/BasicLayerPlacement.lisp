@@ -27,6 +27,11 @@
 (defun BasicLayerPlacement.jnew_3 (_layerType _width _height)
   (declare (ignorable _layerType _width _height))
   (let ((this (make-instance 'BasicLayerPlacement)))
+    (BasicLayerPlacement.jinit_3 this _layerType _width _height)
+    this))
+
+(defun BasicLayerPlacement.jinit_3 (this _layerType _width _height)
+  (declare (ignorable this _layerType _width _height))
     
     
     
@@ -35,7 +40,7 @@
         (setf (slot-value this 'f_layerType) _layerType)
         (setf (slot-value this 'f_width) _width)
         (setf (slot-value this 'f_height) _height)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getWidth_0) (defgeneric jm_getWidth_0 (this)))
@@ -70,4 +75,5 @@
         (setf (slot-value this 'f_layerType) _layerType))))
 
 
+(JR.classPackage "BasicLayerPlacement" "org.allbinary.game.layer")
 

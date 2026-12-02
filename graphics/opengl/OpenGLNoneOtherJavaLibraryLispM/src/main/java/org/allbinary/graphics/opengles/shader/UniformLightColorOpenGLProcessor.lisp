@@ -25,9 +25,15 @@
 (defun UniformLightColorOpenGLProcessor.jnew_2 (_shaderComposite _handleIndex)
   (declare (ignorable _shaderComposite _handleIndex))
   (let ((this (make-instance 'UniformLightColorOpenGLProcessor)))
+    (UniformLightColorOpenGLProcessor.jinit_2 this _shaderComposite _handleIndex)
+    this))
+
+(defun UniformLightColorOpenGLProcessor.jinit_2 (this _shaderComposite _handleIndex)
+  (declare (ignorable this _shaderComposite _handleIndex))
+  (JR.superInit "OpenGLObject3dProcessor" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_2) (defgeneric jm_process_2 (this p1 p2)))
@@ -35,6 +41,8 @@
   (declare (ignorable this _gl _unused))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "UniformLightColorOpenGLProcessor" "OpenGLObject3dProcessor")
 
 
+(JR.classPackage "UniformLightColorOpenGLProcessor" "org.allbinary.graphics.opengles.shader")
 

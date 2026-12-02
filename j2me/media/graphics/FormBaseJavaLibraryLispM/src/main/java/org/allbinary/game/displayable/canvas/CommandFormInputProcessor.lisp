@@ -35,6 +35,14 @@
 (defun CommandFormInputProcessor.jnew_4 (_gameKeyEventList _playerInputId _gameCanvas _form)
   (declare (ignorable _gameKeyEventList _playerInputId _gameCanvas _form))
   (let ((this (make-instance 'CommandFormInputProcessor)))
+    (CommandFormInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCanvas _form)
+    this))
+
+(defun CommandFormInputProcessor.jinit_4 (this _gameKeyEventList _playerInputId _gameCanvas _form)
+  (declare (ignorable this _gameKeyEventList _playerInputId _gameCanvas _form))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "BasicMenuInputProcessor" 3 this _gameKeyEventList _playerInputId _gameCanvas)
     (setf (slot-value this 'f_MOTION_GESTURE_SOURCE_ID) (slot-value (GameKeyEventFactory.jm_getInstance_0) 'f_MOTION_GESTURE_SOURCE_ID))
     (setf (slot-value this 'f_CLICK_DELAY) 150)
     (setf (slot-value this 'f_clickTimeHelper) (TimeDelayHelper.jnew_1 (slot-value this 'f_CLICK_DELAY)))
@@ -44,12 +52,9 @@
     
     (setf (slot-value this 'f_hasPressed) nil)
     (setf (slot-value this 'f_PROCESS_COMMAND) "processCommand")
-    (setf (slot-value this 'f_NAME_LABEL) " ScrollSelectionForm: ")
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_NAME_LABEL) " ScrollSelectionForm: ") nil)
         (setf (slot-value this 'f_form) _form)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processInput_1) (defgeneric jm_processInput_1 (this p1)))
@@ -110,7 +115,7 @@
                     (block jcontinue
                 (setf _gameKeyEvent (aref (slot-value _list 'f_objectArray) _index))
                 (setf _key (jm_getKey_0 _gameKeyEvent))
-                (if (not (eq (jm_getSourceId_0 _gameKeyEvent) (slot-value this 'f_MOTION_GESTURE_SOURCE_ID)))
+                (if (/= (jm_getSourceId_0 _gameKeyEvent) (slot-value this 'f_MOTION_GESTURE_SOURCE_ID))
                     (progn
                     (if (= (jm_processInput_1 this _key) 1)
                         (progn
@@ -122,9 +127,9 @@
                 (return-from jreturn 1))
                 (progn
                 (return-from jreturn (JR.i32 (- 1))))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_gameInputStrings) 'f_PROCESS_INPUT) _e)
-            (return-from jreturn (JR.i32 (- 1))))))))
+            (return-from jreturn (JR.i32 (- 1)))))))))
 
     
 (unless (fboundp 'jm_processMotionInputs_0) (defgeneric jm_processMotionInputs_0 (this)))
@@ -189,6 +194,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_toString_0 (jm_append_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (call-next-method this)) (slot-value this 'f_NAME_LABEL)) (jm_toString_0 (slot-value this 'f_form))))))))
+(JR.inheritStatics "CommandFormInputProcessor" "BasicMenuInputProcessor")
 
 
+(JR.classPackage "CommandFormInputProcessor" "org.allbinary.game.displayable.canvas")
 

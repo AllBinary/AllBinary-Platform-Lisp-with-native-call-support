@@ -30,7 +30,11 @@
 
 (defun J2SEUtil.jnew_0 ()
   (let ((this (make-instance 'J2SEUtil)))
+    (J2SEUtil.jinit_0 this)
     this))
+
+(defun J2SEUtil.jinit_0 (this)
+  this)
 
     
 (defun J2SEUtil.jm_getInstance_0 ()
@@ -69,4 +73,5 @@
         (return-from jreturn _objectArray))))
 
 
+(JR.classPackage "J2SEUtil" "org.allbinary")
 

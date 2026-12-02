@@ -42,6 +42,11 @@
     
 (defun Features.jnew_0 ()
   (let ((this (make-instance 'Features)))
+    (Features.jinit_0 this)
+    this))
+
+(defun Features.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     
@@ -51,7 +56,7 @@
         (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
         (setf (slot-value this 'f_defaultList) (BasicArrayListD.jnew_0))
         (jm_init_0 this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_addDefault_1) (defgeneric jm_addDefault_1 (this p1)))
@@ -129,8 +134,8 @@
             (jm_addDefault_1 this (slot-value _touchFeatureFactory 'f_TOUCH_ENABLED))
             (jm_addDefault_1 this (slot-value (MainFeatureFactory.jm_getInstance_0) 'f_FULL_SCREEN))
             (jm_addDefault_1 this (slot-value (MainFeatureFactory.jm_getInstance_0) 'f_LOAD_ONDEMAND)))
-            (error (_e) (declare (ignorable _e))
-            (PreLogUtil.jm_putOE_4 (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_INIT) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (PreLogUtil.jm_putOE_4 (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_INIT) _e)))))))
 
     
 (unless (fboundp 'jm_isDefault_1) (defgeneric jm_isDefault_1 (this p1)))
@@ -161,4 +166,5 @@
             (jm_add_1 this _gameFeature))))))
 
 
+(JR.classPackage "Features" "org.allbinary.game.configuration.feature")
 

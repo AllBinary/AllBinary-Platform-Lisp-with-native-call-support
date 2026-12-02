@@ -29,7 +29,11 @@
 
 (defun ItemIndexDx.jnew_0 ()
   (let ((this (make-instance 'ItemIndexDx)))
+    (ItemIndexDx.jinit_0 this)
     this))
+
+(defun ItemIndexDx.jinit_0 (this)
+  this)
 
     
 (defun ItemIndexDx.jm_getInstance_0 ()
@@ -46,4 +50,5 @@
         (return-from jreturn 0))))
 
 
+(JR.classPackage "ItemIndexDx" "org.allbinary.graphics.form")
 

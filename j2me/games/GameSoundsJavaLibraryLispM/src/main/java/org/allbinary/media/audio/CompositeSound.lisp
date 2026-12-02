@@ -25,10 +25,15 @@
 (defun CompositeSound.jnew_1 (_resource)
   (declare (ignorable _resource))
   (let ((this (make-instance 'CompositeSound)))
+    (CompositeSound.jinit_1 this _resource)
+    this))
+
+(defun CompositeSound.jinit_1 (this _resource)
+  (declare (ignorable this _resource))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "Sound" 1 this _resource) nil)))
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -37,6 +42,8 @@
   (let ()
     (block jreturn
         (jm_setPlayerP_1 this (PlayerComposite.jnew_2 (AllBinaryMediaManager.jm_createPlayer_1 (jm_getResource_0 this)) 570)))))
+(JR.inheritStatics "CompositeSound" "Sound")
 
 
+(JR.classPackage "CompositeSound" "org.allbinary.media.audio")
 

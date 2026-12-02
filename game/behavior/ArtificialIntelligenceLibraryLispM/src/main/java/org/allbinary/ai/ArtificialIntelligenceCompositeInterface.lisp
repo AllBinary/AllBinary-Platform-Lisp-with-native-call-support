@@ -23,7 +23,11 @@
 
 (defun ArtificialIntelligenceCompositeInterface.jnew_0 ()
   (let ((this (make-instance 'ArtificialIntelligenceCompositeInterface)))
+    (ArtificialIntelligenceCompositeInterface.jinit_0 this)
     this))
+
+(defun ArtificialIntelligenceCompositeInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getArtificialIntelligenceInterface_0) (defgeneric jm_getArtificialIntelligenceInterface_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getArtificialIntelligenceInterface")))
 
 
+(JR.classPackage "ArtificialIntelligenceCompositeInterface" "org.allbinary.ai")
 

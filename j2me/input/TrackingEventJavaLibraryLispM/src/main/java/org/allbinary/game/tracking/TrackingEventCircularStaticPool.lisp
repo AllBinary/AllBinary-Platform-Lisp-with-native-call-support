@@ -29,8 +29,12 @@
 
 (defun TrackingEventCircularStaticPool.jnew_0 ()
   (let ((this (make-instance 'TrackingEventCircularStaticPool)))
-    (setf (slot-value this 'f_EVENT_POOL) (AllBinaryEventCircularPool.jnew_1 20))
+    (TrackingEventCircularStaticPool.jinit_0 this)
     this))
+
+(defun TrackingEventCircularStaticPool.jinit_0 (this)
+    (setf (slot-value this 'f_EVENT_POOL) (AllBinaryEventCircularPool.jnew_1 20))
+  this)
 
     
 (defun TrackingEventCircularStaticPool.jm_getInstance_0 ()
@@ -58,4 +62,5 @@
         (return-from jreturn _trackingEvent))))
 
 
+(JR.classPackage "TrackingEventCircularStaticPool" "org.allbinary.game.tracking")
 

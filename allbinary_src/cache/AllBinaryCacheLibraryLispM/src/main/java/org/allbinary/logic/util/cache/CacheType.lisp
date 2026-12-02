@@ -26,13 +26,18 @@
 (defun CacheType.jnew_2 (_vendor _type)
   (declare (ignorable _vendor _type))
   (let ((this (make-instance 'CacheType)))
+    (CacheType.jinit_2 this _vendor _type)
+    this))
+
+(defun CacheType.jinit_2 (this _vendor _type)
+  (declare (ignorable this _vendor _type))
     
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_vendor) _vendor)
         (setf (slot-value this 'f_type) _type)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getVendor_0) (defgeneric jm_getVendor_0 (this)))
@@ -65,4 +70,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "CacheType" "org.allbinary.logic.util.cache")
 

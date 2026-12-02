@@ -32,13 +32,18 @@
 (defun HudGraphicsPosition.jnew_2 (_point _anchor)
   (declare (ignorable _point _anchor))
   (let ((this (make-instance 'HudGraphicsPosition)))
+    (HudGraphicsPosition.jinit_2 this _point _anchor)
+    this))
+
+(defun HudGraphicsPosition.jinit_2 (this _point _anchor)
+  (declare (ignorable this _point _anchor))
     
     (setf (slot-value this 'f_point) (slot-value (PointFactory.jm_getInstance_0) 'f_ZERO_ZERO))
   (let ()
     (block jreturn
         (jm_setAnchor_1 this _anchor)
         (jm_setPoint_1 this _point)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getAnchor_0) (defgeneric jm_getAnchor_0 (this)))
@@ -73,4 +78,5 @@
         (setf (slot-value this 'f_point) _point))))
 
 
+(JR.classPackage "HudGraphicsPosition" "org.allbinary.game.graphics.hud")
 

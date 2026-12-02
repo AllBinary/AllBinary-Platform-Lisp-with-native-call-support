@@ -31,11 +31,16 @@
 (defun Scoreable.jnew_1 (_points)
   (declare (ignorable _points))
   (let ((this (make-instance 'Scoreable)))
+    (Scoreable.jinit_1 this _points)
+    this))
+
+(defun Scoreable.jinit_1 (this _points)
+  (declare (ignorable this _points))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_points) _points)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_addPoints_1) (defgeneric jm_addPoints_1 (this p1)))
@@ -68,6 +73,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_points)))))
+(JR.inheritStatics "Scoreable" "ScoreableInterface")
 
 
+(JR.classPackage "Scoreable" "org.allbinary.game.score")
 

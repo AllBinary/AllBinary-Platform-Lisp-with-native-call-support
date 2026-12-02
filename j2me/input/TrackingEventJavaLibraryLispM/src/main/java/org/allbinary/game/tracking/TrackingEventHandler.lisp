@@ -36,9 +36,15 @@
     
 (defun TrackingEventHandler.jnew_0 ()
   (let ((this (make-instance 'TrackingEventHandler)))
+    (TrackingEventHandler.jinit_0 this)
+    this))
+
+(defun TrackingEventHandler.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicEventHandler" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_2) (defgeneric jm_process_2 (this p1 p2)))
@@ -49,6 +55,8 @@
     (block jreturn
         (setf _trackingEventListenerInterface _eventListenerInterface)
         (jm_onMovement_1 _trackingEventListenerInterface _eventObject))))
+(JR.inheritStatics "TrackingEventHandler" "BasicEventHandler")
 
 
+(JR.classPackage "TrackingEventHandler" "org.allbinary.game.tracking")
 

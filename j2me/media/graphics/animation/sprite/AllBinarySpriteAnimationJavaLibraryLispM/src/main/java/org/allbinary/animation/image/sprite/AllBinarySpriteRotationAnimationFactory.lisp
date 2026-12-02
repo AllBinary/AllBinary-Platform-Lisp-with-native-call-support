@@ -76,14 +76,19 @@
 (defun AllBinarySpriteRotationAnimationFactory.jnew_7 (_image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
   (declare (ignorable _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory))
   (let ((this (make-instance 'AllBinarySpriteRotationAnimationFactory)))
-    (setf (slot-value this 'f_animationFactorySpriteScaleUtil) (AnimationFactorySpriteScaleUtil.jm_getInstance_0))
+    (AllBinarySpriteRotationAnimationFactory.jinit_7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
+    this))
+
+(defun AllBinarySpriteRotationAnimationFactory.jinit_7 (this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
+  (declare (ignorable this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "BaseImageAnimationFactory" 7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
+    (setf (slot-value this 'f_animationFactorySpriteScaleUtil) (AnimationFactorySpriteScaleUtil.jm_getInstance_0)) nil)
         (if (eq _animationBehaviorFactory (AnimationBehaviorFactory.jm_getInstance_0))
             (progn
             (ForcedLogUtil.jm_log_2 "Using default AnimationBehaviorFactory with IndexedAnimationFactory" this)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_2) (defgeneric jm_init_2 (this p1 p2)))
@@ -112,7 +117,7 @@
   (declare (ignorable _sprite))
     (block jreturn
         (setf _sprite (jm_createImage_5 (slot-value this 'f_animationFactorySpriteScaleUtil) (jm_getImage_0 this) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_width) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_height) (slot-value (slot-value this 'f_scaleProperties) 'f_scaleWidth) (slot-value (slot-value this 'f_scaleProperties) 'f_scaleHeight)))
-        (if (or (not (eq (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dx) 0)) (not (eq (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dy) 0)))
+        (if (or (/= (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dx) 0) (/= (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dy) 0))
             (progn
             (return-from jreturn (AllBinaryAdjustedSpriteRotationAnimation.jnew_5 _sprite (jm_getImage_0 this) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dx) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dy) (jm_getOrCreateInstance_0 (slot-value this 'f_animationBehaviorFactory)))))
             (progn
@@ -125,6 +130,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_getInstance_1 this 0)))))
+(JR.inheritStatics "AllBinarySpriteRotationAnimationFactory" "BaseImageAnimationFactory")
+(JR.inheritStatics "AllBinarySpriteRotationAnimationFactory" "ProceduralAnimationInterfaceFactoryInterface")
 
 
+(JR.classPackage "AllBinarySpriteRotationAnimationFactory" "org.allbinary.animation.image.sprite")
 

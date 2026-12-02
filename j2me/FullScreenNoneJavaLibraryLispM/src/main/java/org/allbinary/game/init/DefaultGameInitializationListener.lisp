@@ -26,6 +26,11 @@
     
 (defun DefaultGameInitializationListener.jnew_0 ()
   (let ((this (make-instance 'DefaultGameInitializationListener)))
+    (DefaultGameInitializationListener.jinit_0 this)
+    this))
+
+(defun DefaultGameInitializationListener.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_swtJOGLProcessor) (SWTJOGLProcessor.jm_getInstance_0))
     (setf (slot-value this 'f_firstTime) t)
@@ -35,7 +40,7 @@
         (setf _gameInitializedEventHandler (GameInitializedEventHandler.jm_getInstance_0))
         (jm_removeAllListeners_0 _gameInitializedEventHandler)
         (jm_addListenerInterface_1 _gameInitializedEventHandler this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_onEvent_1) (defgeneric jm_onEvent_1 (this p1)))
@@ -66,8 +71,10 @@
                 (setf (slot-value this 'f_firstTime) nil))
                 (progn
                 (jm_onSurfaceChanged_0 (slot-value this 'f_swtJOGLProcessor)))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this _ON_GAME_INITIALIZED _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this _ON_GAME_INITIALIZED _e)))))))
+(JR.inheritStatics "DefaultGameInitializationListener" "GameInitializedListenerInterface")
 
 
+(JR.classPackage "DefaultGameInitializationListener" "org.allbinary.game.init")
 

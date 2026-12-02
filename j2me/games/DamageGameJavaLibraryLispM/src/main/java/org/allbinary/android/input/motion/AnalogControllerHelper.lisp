@@ -30,6 +30,11 @@
 (defun AnalogControllerHelper.jnew_1 (_reduceTimeFactor)
   (declare (ignorable _reduceTimeFactor))
   (let ((this (make-instance 'AnalogControllerHelper)))
+    (AnalogControllerHelper.jinit_1 this _reduceTimeFactor)
+    this))
+
+(defun AnalogControllerHelper.jinit_1 (this _reduceTimeFactor)
+  (declare (ignorable this _reduceTimeFactor))
     
     (setf (slot-value this 'f_SCALE_VALUE) (slot-value (AnalogControllerConfigurationFactory.jm_getInstance_0) 'f_SCALE_VALUE))
     (setf (slot-value this 'f_rightTimeElapsedHelper) (TimeDelayHelper.jnew_1 0))
@@ -39,7 +44,7 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_reduceTimeFactor) _reduceTimeFactor)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_right_2) (defgeneric jm_right_2 (this p1 p2)))
@@ -86,4 +91,5 @@
             (jm_down_0 _collidableDestroyableDamageableLayer))))))
 
 
+(JR.classPackage "AnalogControllerHelper" "org.allbinary.android.input.motion")
 

@@ -23,13 +23,19 @@
 
 (defun AnimationListener.jnew_0 ()
   (let ((this (make-instance 'AnimationListener)))
+    (AnimationListener.jinit_0 this)
     this))
+
+(defun AnimationListener.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onEnd_0) (defgeneric jm_onEnd_0 (this)))
 (defmethod jm_onEnd_0 ((this AnimationListener))
   (declare (ignorable this))
   (error (JR.newException "AbstractMethodError" "onEnd")))
+(JR.inheritStatics "AnimationListener" "EventListenerInterface")
 
 
+(JR.classPackage "AnimationListener" "org.allbinary.animation")
 

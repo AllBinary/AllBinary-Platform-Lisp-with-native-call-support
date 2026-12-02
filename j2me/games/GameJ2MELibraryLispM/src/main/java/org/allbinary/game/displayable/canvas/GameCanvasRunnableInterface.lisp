@@ -23,7 +23,11 @@
 
 (defun GameCanvasRunnableInterface.jnew_0 ()
   (let ((this (make-instance 'GameCanvasRunnableInterface)))
+    (GameCanvasRunnableInterface.jinit_0 this)
     this))
+
+(defun GameCanvasRunnableInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getTitle_0) (defgeneric jm_getTitle_0 (this)))
@@ -108,6 +112,11 @@
 (defmethod jm_getType_0 ((this GameCanvasRunnableInterface))
   (declare (ignorable this))
   (error (JR.newException "AbstractMethodError" "getType")))
+(JR.inheritStatics "GameCanvasRunnableInterface" "RunnableInterface")
+(JR.inheritStatics "GameCanvasRunnableInterface" "PaintableInterface")
+(JR.inheritStatics "GameCanvasRunnableInterface" "ItemStateListener")
+(JR.inheritStatics "GameCanvasRunnableInterface" "GameStateCompositeInterface")
 
 
+(JR.classPackage "GameCanvasRunnableInterface" "org.allbinary.game.displayable.canvas")
 

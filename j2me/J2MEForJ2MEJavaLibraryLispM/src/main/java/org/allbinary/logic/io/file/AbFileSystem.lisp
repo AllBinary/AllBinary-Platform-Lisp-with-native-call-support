@@ -31,9 +31,13 @@
 
 (defun AbFileSystem.jnew_0 ()
   (let ((this (make-instance 'AbFileSystem)))
+    (AbFileSystem.jinit_0 this)
+    this))
+
+(defun AbFileSystem.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
-    this))
+  this)
 
     
 (defun AbFileSystem.jm_getInstance_0 ()
@@ -72,7 +76,7 @@
   (let (_bytes)
   (declare (ignorable _bytes))
     (block jreturn
-        (setf _bytes (JR.newArray 0 1000000))
+        (setf _bytes (JR.tagArray "B" (JR.newArray 0 1000000)))
         (return-from jreturn (jm_readAsString_2 this _fileName _bytes)))))
 
     
@@ -96,9 +100,10 @@
                 (setf _inputStream _closeable)
                 (jm_close_0 _inputStream)))
             (return-from jreturn t))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_CLOSE) _e)
-            (return-from jreturn nil))))))
+            (return-from jreturn nil)))))))
 
 
+(JR.classPackage "AbFileSystem" "org.allbinary.logic.io.file")
 

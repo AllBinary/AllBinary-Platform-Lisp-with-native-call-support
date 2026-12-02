@@ -1,51 +1,54 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.map.racetrack
 
--- local TiledLayer = require("javax.microedition.lcdui.game.TiledLayer")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass TiledLayerFactory (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun TiledLayerFactory.jnew_0 ()
+  (let ((this (make-instance 'TiledLayerFactory)))
+    (TiledLayerFactory.jinit_0 this)
+    this))
 
-local TiledLayerFactory = {}
-TiledLayerFactory.__index = TiledLayerFactory
-TiledLayerFactory.className = "TiledLayerFactory"
+(defun TiledLayerFactory.jinit_0 (this)
+  this)
 
-function TiledLayerFactory.new()
-    local self = setmetatable({}, TiledLayerFactory)
-    return self
-end
+    
+(unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
+(defmethod jm_getInstance_1 ((this TiledLayerFactory) _raceTrackData)
+  (declare (ignorable this _raceTrackData))
+  (let (_mapArray)
+  (declare (ignorable _mapArray))
+    (block jreturn
+        (setf _mapArray (jm_getMapArray_0 _raceTrackData))
+        (return-from jreturn (TiledLayer.jnew_5 (length (aref _mapArray 0)) (length _mapArray) (jm_getTileSetImage_0 _raceTrackData) (jm_getCellWidth_0 _raceTrackData) (jm_getCellHeight_0 _raceTrackData))))))
+
+    
+(unless (fboundp 'jm_getMiniInstance_1) (defgeneric jm_getMiniInstance_1 (this p1)))
+(defmethod jm_getMiniInstance_1 ((this TiledLayerFactory) _raceTrackData)
+  (declare (ignorable this _raceTrackData))
+  (let (_mapArray)
+  (declare (ignorable _mapArray))
+    (block jreturn
+        (setf _mapArray (jm_getMapArray_0 _raceTrackData))
+        (return-from jreturn (TiledLayer.jnew_5 (length (aref _mapArray 0)) (length _mapArray) (jm_getMiniTileSetImage_0 _raceTrackData) (jm_getMiniCellWidth_0 _raceTrackData) (jm_getMiniCellHeight_0 _raceTrackData))))))
 
 
-function TiledLayerFactory:getInstance(raceTrackData)
-        local mapArray = raceTrackData:getMapArray()
-        return TiledLayer.new((mapArray[1].n or #mapArray[1]), (mapArray.n or #mapArray), raceTrackData:getTileSetImage(), raceTrackData:getCellWidth(), raceTrackData:getCellHeight())
-end
-
-
-function TiledLayerFactory:getMiniInstance(raceTrackData)
-        local mapArray = raceTrackData:getMapArray()
-        return TiledLayer.new((mapArray[1].n or #mapArray[1]), (mapArray.n or #mapArray), raceTrackData:getMiniTileSetImage(), raceTrackData:getMiniCellWidth(), raceTrackData:getMiniCellHeight())
-end
-
-return TiledLayerFactory
+(JR.classPackage "TiledLayerFactory" "org.allbinary.media.graphics.geography.map.racetrack")
 

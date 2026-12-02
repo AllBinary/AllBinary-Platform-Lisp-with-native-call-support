@@ -29,7 +29,11 @@
 
 (defun RendererInitializedStupidTimerFactory.jnew_0 ()
   (let ((this (make-instance 'RendererInitializedStupidTimerFactory)))
+    (RendererInitializedStupidTimerFactory.jinit_0 this)
     this))
+
+(defun RendererInitializedStupidTimerFactory.jinit_0 (this)
+  this)
 
     
 (defun RendererInitializedStupidTimerFactory.jm_getInstance_0 ()
@@ -38,4 +42,5 @@
         (return-from jreturn (RendererInitializedStupidTimerFactory.jstatic_instance)))))
 
 
+(JR.classPackage "RendererInitializedStupidTimerFactory" "org.allbinary.time")
 

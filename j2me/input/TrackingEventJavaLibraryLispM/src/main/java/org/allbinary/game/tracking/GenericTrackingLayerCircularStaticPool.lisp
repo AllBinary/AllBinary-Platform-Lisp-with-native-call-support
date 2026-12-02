@@ -30,15 +30,23 @@
     
 (defun GenericTrackingLayerCircularStaticPool.jnew_0 ()
   (let ((this (make-instance 'GenericTrackingLayerCircularStaticPool)))
+    (GenericTrackingLayerCircularStaticPool.jinit_0 this)
+    this))
+
+(defun GenericTrackingLayerCircularStaticPool.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "AllBinaryLayerCircularPool" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun GenericTrackingLayerCircularStaticPool.jm_getInstance_0 ()
   (let ()
     (block jreturn
         (return-from jreturn (GenericTrackingLayerCircularStaticPool.jstatic_SINGLETON)))))
+(JR.inheritStatics "GenericTrackingLayerCircularStaticPool" "AllBinaryLayerCircularPool")
 
 
+(JR.classPackage "GenericTrackingLayerCircularStaticPool" "org.allbinary.game.tracking")
 

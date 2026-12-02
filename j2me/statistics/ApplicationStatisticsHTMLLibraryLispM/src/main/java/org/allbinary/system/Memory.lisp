@@ -24,7 +24,11 @@
 
 (defun Memory.jnew_0 ()
   (let ((this (make-instance 'Memory)))
+    (Memory.jinit_0 this)
     this))
+
+(defun Memory.jinit_0 (this)
+  this)
 
     
 (defun Memory.jm_getInfo_0 ()
@@ -33,4 +37,5 @@
         (return-from jreturn (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING)))))
 
 
+(JR.classPackage "Memory" "org.allbinary.system")
 

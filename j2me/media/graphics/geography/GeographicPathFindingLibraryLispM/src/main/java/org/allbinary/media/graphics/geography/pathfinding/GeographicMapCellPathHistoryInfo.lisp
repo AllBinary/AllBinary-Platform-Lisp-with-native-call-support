@@ -1,99 +1,123 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.pathfinding
 
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local SimpleGeographicMapCellPositionFactory = require("org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass GeographicMapCellPathHistoryInfo (JObject)
+  ((f_previousGeographicMapCellPosition :initform nil)
+   (f_previousOnPathGeographicMapCellPosition :initform nil)
+   (f_nextUnvisitedOnPathGeographicMapCellPosition :initform nil)
+   (f_nextOnPathGeographicMapCellPosition :initform nil)
+   (f_nextChosenOnPathGeographicMapCellPosition :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun GeographicMapCellPathHistoryInfo.jnew_0 ()
+  (let ((this (make-instance 'GeographicMapCellPathHistoryInfo)))
+    (GeographicMapCellPathHistoryInfo.jinit_0 this)
+    this))
 
-local GeographicMapCellPathHistoryInfo = {}
-GeographicMapCellPathHistoryInfo.__index = GeographicMapCellPathHistoryInfo
-GeographicMapCellPathHistoryInfo.className = "GeographicMapCellPathHistoryInfo"
+(defun GeographicMapCellPathHistoryInfo.jinit_0 (this)
+    (setf (slot-value this 'f_previousGeographicMapCellPosition) (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+    (setf (slot-value this 'f_previousOnPathGeographicMapCellPosition) (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+    (setf (slot-value this 'f_nextUnvisitedOnPathGeographicMapCellPosition) (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+    (setf (slot-value this 'f_nextOnPathGeographicMapCellPosition) (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+    (setf (slot-value this 'f_nextChosenOnPathGeographicMapCellPosition) (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+  this)
 
-function GeographicMapCellPathHistoryInfo:_init_fields()
-    self.previousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    self.previousOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    self.nextUnvisitedOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    self.nextOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    self.nextChosenOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-end
+    
+(unless (fboundp 'jm_getPreviousGeographicMapCellPosition_0) (defgeneric jm_getPreviousGeographicMapCellPosition_0 (this)))
+(defmethod jm_getPreviousGeographicMapCellPosition_0 ((this GeographicMapCellPathHistoryInfo))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_previousGeographicMapCellPosition)))))
 
-function GeographicMapCellPathHistoryInfo.new()
-    local self = setmetatable({}, GeographicMapCellPathHistoryInfo)
-    self:_init_fields()
-    return self
-end
+    
+(unless (fboundp 'jm_setPreviousGeographicMapCellPosition_1) (defgeneric jm_setPreviousGeographicMapCellPosition_1 (this p1)))
+(defmethod jm_setPreviousGeographicMapCellPosition_1 ((this GeographicMapCellPathHistoryInfo) _previousGeographicMapCellPosition)
+  (declare (ignorable this _previousGeographicMapCellPosition))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_previousGeographicMapCellPosition) _previousGeographicMapCellPosition))))
+
+    
+(unless (fboundp 'jm_getPreviousOnPathGeographicMapCellPosition_0) (defgeneric jm_getPreviousOnPathGeographicMapCellPosition_0 (this)))
+(defmethod jm_getPreviousOnPathGeographicMapCellPosition_0 ((this GeographicMapCellPathHistoryInfo))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_previousOnPathGeographicMapCellPosition)))))
+
+    
+(unless (fboundp 'jm_setPreviousOnPathGeographicMapCellPosition_1) (defgeneric jm_setPreviousOnPathGeographicMapCellPosition_1 (this p1)))
+(defmethod jm_setPreviousOnPathGeographicMapCellPosition_1 ((this GeographicMapCellPathHistoryInfo) _previousOnPathGeographicMapCellPosition)
+  (declare (ignorable this _previousOnPathGeographicMapCellPosition))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_previousOnPathGeographicMapCellPosition) _previousOnPathGeographicMapCellPosition))))
+
+    
+(unless (fboundp 'jm_getNextUnvisitedOnPathGeographicMapCellPosition_0) (defgeneric jm_getNextUnvisitedOnPathGeographicMapCellPosition_0 (this)))
+(defmethod jm_getNextUnvisitedOnPathGeographicMapCellPosition_0 ((this GeographicMapCellPathHistoryInfo))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_nextUnvisitedOnPathGeographicMapCellPosition)))))
+
+    
+(unless (fboundp 'jm_setNextUnvisitedOnPathGeographicMapCellPosition_1) (defgeneric jm_setNextUnvisitedOnPathGeographicMapCellPosition_1 (this p1)))
+(defmethod jm_setNextUnvisitedOnPathGeographicMapCellPosition_1 ((this GeographicMapCellPathHistoryInfo) _nextUnvisitedOnPathGeographicMapCellPosition)
+  (declare (ignorable this _nextUnvisitedOnPathGeographicMapCellPosition))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_nextUnvisitedOnPathGeographicMapCellPosition) _nextUnvisitedOnPathGeographicMapCellPosition))))
+
+    
+(unless (fboundp 'jm_getNextOnPathGeographicMapCellPosition_0) (defgeneric jm_getNextOnPathGeographicMapCellPosition_0 (this)))
+(defmethod jm_getNextOnPathGeographicMapCellPosition_0 ((this GeographicMapCellPathHistoryInfo))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_nextOnPathGeographicMapCellPosition)))))
+
+    
+(unless (fboundp 'jm_setNextOnPathGeographicMapCellPosition_1) (defgeneric jm_setNextOnPathGeographicMapCellPosition_1 (this p1)))
+(defmethod jm_setNextOnPathGeographicMapCellPosition_1 ((this GeographicMapCellPathHistoryInfo) _nextOnPathGeographicMapCellPosition)
+  (declare (ignorable this _nextOnPathGeographicMapCellPosition))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_nextOnPathGeographicMapCellPosition) _nextOnPathGeographicMapCellPosition))))
+
+    
+(unless (fboundp 'jm_getNextChosenOnPathGeographicMapCellPosition_0) (defgeneric jm_getNextChosenOnPathGeographicMapCellPosition_0 (this)))
+(defmethod jm_getNextChosenOnPathGeographicMapCellPosition_0 ((this GeographicMapCellPathHistoryInfo))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_nextChosenOnPathGeographicMapCellPosition)))))
+
+    
+(unless (fboundp 'jm_setNextChosenOnPathGeographicMapCellPosition_1) (defgeneric jm_setNextChosenOnPathGeographicMapCellPosition_1 (this p1)))
+(defmethod jm_setNextChosenOnPathGeographicMapCellPosition_1 ((this GeographicMapCellPathHistoryInfo) _nextChosenOnPathGeographicMapCellPosition)
+  (declare (ignorable this _nextChosenOnPathGeographicMapCellPosition))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_nextChosenOnPathGeographicMapCellPosition) _nextChosenOnPathGeographicMapCellPosition))))
 
 
-function GeographicMapCellPathHistoryInfo:getPreviousGeographicMapCellPosition()
-        return self.previousGeographicMapCellPosition
-end
-
-
-function GeographicMapCellPathHistoryInfo:setPreviousGeographicMapCellPosition(previousGeographicMapCellPosition)
-        self.previousGeographicMapCellPosition = previousGeographicMapCellPosition
-end
-
-
-function GeographicMapCellPathHistoryInfo:getPreviousOnPathGeographicMapCellPosition()
-        return self.previousOnPathGeographicMapCellPosition
-end
-
-
-function GeographicMapCellPathHistoryInfo:setPreviousOnPathGeographicMapCellPosition(previousOnPathGeographicMapCellPosition)
-        self.previousOnPathGeographicMapCellPosition = previousOnPathGeographicMapCellPosition
-end
-
-
-function GeographicMapCellPathHistoryInfo:getNextUnvisitedOnPathGeographicMapCellPosition()
-        return self.nextUnvisitedOnPathGeographicMapCellPosition
-end
-
-
-function GeographicMapCellPathHistoryInfo:setNextUnvisitedOnPathGeographicMapCellPosition(nextUnvisitedOnPathGeographicMapCellPosition)
-        self.nextUnvisitedOnPathGeographicMapCellPosition = nextUnvisitedOnPathGeographicMapCellPosition
-end
-
-
-function GeographicMapCellPathHistoryInfo:getNextOnPathGeographicMapCellPosition()
-        return self.nextOnPathGeographicMapCellPosition
-end
-
-
-function GeographicMapCellPathHistoryInfo:setNextOnPathGeographicMapCellPosition(nextOnPathGeographicMapCellPosition)
-        self.nextOnPathGeographicMapCellPosition = nextOnPathGeographicMapCellPosition
-end
-
-
-function GeographicMapCellPathHistoryInfo:getNextChosenOnPathGeographicMapCellPosition()
-        return self.nextChosenOnPathGeographicMapCellPosition
-end
-
-
-function GeographicMapCellPathHistoryInfo:setNextChosenOnPathGeographicMapCellPosition(nextChosenOnPathGeographicMapCellPosition)
-        self.nextChosenOnPathGeographicMapCellPosition = nextChosenOnPathGeographicMapCellPosition
-end
-
-return GeographicMapCellPathHistoryInfo
+(JR.classPackage "GeographicMapCellPathHistoryInfo" "org.allbinary.media.graphics.geography.pathfinding")
 

@@ -1,145 +1,140 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.map.racetrack
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCellTypeFactory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory")
-local PathFindingInfo = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo")
-local PathFindingNode = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingNode")
-local GeographicMapCellPositionFactoryInitVisitorInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInitVisitorInterface")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(defclass BasePathFindingInfoFactory (JObject)
+  ((f_logUtil :initform nil)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor (JObject)
+  ((f_startLineId :initform 0)
+   (f_finishLineId :initform 0)
+   (f_pathFindingInfoFactory :initform nil)
+   (f_geographicMapInterface :initform nil)
+   (f_pathFindingInfo :initform nil)
+   (f_mapArray :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+            
+(defun BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor.jnew_4 (_pathFindingInfoFactory _geographicMapInterface _pathFindingInfo _mapArray)
+  (declare (ignorable _pathFindingInfoFactory _geographicMapInterface _pathFindingInfo _mapArray))
+  (let ((this (make-instance 'BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor)))
+    (BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor.jinit_4 this _pathFindingInfoFactory _geographicMapInterface _pathFindingInfo _mapArray)
+    this))
 
-local BasePathFindingInfoFactory = {}
-BasePathFindingInfoFactory.__index = BasePathFindingInfoFactory
-BasePathFindingInfoFactory.className = "BasePathFindingInfoFactory"
+(defun BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor.jinit_4 (this _pathFindingInfoFactory _geographicMapInterface _pathFindingInfo _mapArray)
+  (declare (ignorable this _pathFindingInfoFactory _geographicMapInterface _pathFindingInfo _mapArray))
+            
+            
+            
+            
+            
+            
+  (let (_raceTrackGeographicMapCellTypeFactory)
+  (declare (ignorable _raceTrackGeographicMapCellTypeFactory))
+    (block jreturn
+                (setf (slot-value this 'f_pathFindingInfoFactory) _pathFindingInfoFactory)
+                (setf (slot-value this 'f_geographicMapInterface) _geographicMapInterface)
+                (setf (slot-value this 'f_pathFindingInfo) _pathFindingInfo)
+                (setf (slot-value this 'f_mapArray) _mapArray)
+                (setf _raceTrackGeographicMapCellTypeFactory (jm_getGeographicMapCellTypeFactory_0 _geographicMapInterface))
+                (setf (slot-value this 'f_startLineId) (jm_getStartType_0 _raceTrackGeographicMapCellTypeFactory))
+                (setf (slot-value this 'f_finishLineId) (jm_getEndType_0 _raceTrackGeographicMapCellTypeFactory))))
+  this)
 
-function BasePathFindingInfoFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-function BasePathFindingInfoFactory.new()
-    local self = setmetatable({}, BasePathFindingInfoFactory)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function BasePathFindingInfoFactory:init(geographicMapInterface, pathFindingInfo, mapArray)
-        local RaceTrackGeographicMapCellPositionFactoryInitVisitor = {}
-        RaceTrackGeographicMapCellPositionFactoryInitVisitor.__index = RaceTrackGeographicMapCellPositionFactoryInitVisitor
-        RaceTrackGeographicMapCellPositionFactoryInitVisitor.className = "RaceTrackGeographicMapCellPositionFactoryInitVisitor"
-
-        function RaceTrackGeographicMapCellPositionFactoryInitVisitor:_init_fields()
-            self.startLineId = nil
-            self.finishLineId = nil
-            self.pathFindingInfoFactory = nil
-        end
-        
-
-        function BasePathFindingInfoFactory.new(pathFindingInfoFactory)
-            local self = setmetatable({}, BasePathFindingInfoFactory)
-            self:_init_fields()
-                self.pathFindingInfoFactory = pathFindingInfoFactory
-                local raceTrackGeographicMapCellTypeFactory = self.geographicMapInterface:getGeographicMapCellTypeFactory()
-                self.startLineId = raceTrackGeographicMapCellTypeFactory:getStartType()
-                self.finishLineId = raceTrackGeographicMapCellTypeFactory:getEndType()
-            return self
-        end
-        
-
-        -- throws Exception
-        function BasePathFindingInfoFactory:visit(tiledLayer, cellPosition)
-                local row = cellPosition:getRow()
-                local column = cellPosition:getColumn()
-                local try_ok, try_error = pcall(function()
-                    local cellTypeId = self.mapArray[row + 1][column + 1]
-                    local geographicCellType = self.geographicMapInterface:getCellTypeFromMapCellTypeInt(cellTypeId)
-                    if geographicCellType == self.startLineId then
-                        self.pathFindingInfoFactory:addStartPathFindingNode(self.pathFindingInfo, cellPosition)
-                    end
-                    if geographicCellType == self.finishLineId then
-                        if geographicCellType == self.startLineId then
-                            self.pathFindingInfoFactory:addEndPathFindingNode(self.pathFindingInfo, self.geographicMapInterface:getGeographicMapCellPositionFactoryInterface():getInstance(self.geographicMapInterface, cellPosition:getColumn(), cellPosition:getRow(), tiledLayer:getColumns(), tiledLayer:getRows(), tiledLayer:getCellWidth(), tiledLayer:getCellHeight()))
-                        else
-                            self.pathFindingInfoFactory:addEndPathFindingNode(self.pathFindingInfo, cellPosition)
-                        end
-                    end
-                    local raceTrackGeographicMapCellTypeFactory = self.geographicMapInterface:getGeographicMapCellTypeFactory()
-                    local geographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
-                    if raceTrackGeographicMapCellTypeFactory:isPath(geographicMapCellTypeFactory:get(geographicCellType)) then
-                        RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance():track(cellPosition)
-                    else
-                    end
-                end)
-                if not try_ok then
-                    local e = try_error
-                    local commonSeps = CommonSeps.getInstance()
-                    self.pathFindingInfoFactory.logUtil:put(tostring(StringMaker.new():append(commonSeps.BRACKET_OPEN):appendint(row):append(commonSeps.BRACKET_CLOSE):append(commonSeps.BRACKET_OPEN):appendint(column):append("] in ["):appendint((self.mapArray.n or #self.mapArray)):append(commonSeps.BRACKET_CLOSE):append(commonSeps.BRACKET_OPEN):appendint((self.mapArray[1].n or #self.mapArray[1])):append(commonSeps.BRACKET_CLOSE)), self, "visit", e)
-                    error(e, 0)
-                end
-        end
-
-        geographicMapInterface:getGeographicMapCellPositionFactory():visit(RaceTrackGeographicMapCellPositionFactoryInitVisitor.new(self))
-end
+            
+(unless (fboundp 'jm_visit_2) (defgeneric jm_visit_2 (this p1 p2)))
+(defmethod jm_visit_2 ((this BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor) _tiledLayer _cellPosition)
+  (declare (ignorable this _tiledLayer _cellPosition))
+  (let (_row _column _cellTypeId _geographicCellType _raceTrackGeographicMapCellTypeFactory _geographicMapCellTypeFactory _commonSeps)
+  (declare (ignorable _row _column _cellTypeId _geographicCellType _raceTrackGeographicMapCellTypeFactory _geographicMapCellTypeFactory _commonSeps))
+    (block jreturn
+                (setf _row (jm_getRow_0 _cellPosition))
+                (setf _column (jm_getColumn_0 _cellPosition))
+                (handler-case (progn
+                    (setf _cellTypeId (aref (aref (slot-value this 'f_mapArray) _row) _column))
+                    (setf _geographicCellType (jm_getCellTypeFromMapCellTypeInt_1 (slot-value this 'f_geographicMapInterface) _cellTypeId))
+                    (if (= _geographicCellType (slot-value this 'f_startLineId))
+                        (progn
+                        (jm_addStartPathFindingNode_2 (slot-value this 'f_pathFindingInfoFactory) (slot-value this 'f_pathFindingInfo) _cellPosition)))
+                    (if (= _geographicCellType (slot-value this 'f_finishLineId))
+                        (progn
+                        (if (= _geographicCellType (slot-value this 'f_startLineId))
+                            (progn
+                            (jm_addEndPathFindingNode_2 (slot-value this 'f_pathFindingInfoFactory) (slot-value this 'f_pathFindingInfo) (jm_getInstance_7 (jm_getGeographicMapCellPositionFactoryInterface_0 (slot-value this 'f_geographicMapInterface)) (slot-value this 'f_geographicMapInterface) (jm_getColumn_0 _cellPosition) (jm_getRow_0 _cellPosition) (jm_getColumns_0 _tiledLayer) (jm_getRows_0 _tiledLayer) (jm_getCellWidth_0 _tiledLayer) (jm_getCellHeight_0 _tiledLayer))))
+                            (progn
+                            (jm_addEndPathFindingNode_2 (slot-value this 'f_pathFindingInfoFactory) (slot-value this 'f_pathFindingInfo) _cellPosition)))))
+                    (setf _raceTrackGeographicMapCellTypeFactory (jm_getGeographicMapCellTypeFactory_0 (slot-value this 'f_geographicMapInterface)))
+                    (setf _geographicMapCellTypeFactory (GeographicMapCellTypeFactory.jm_getInstance_0))
+                    (if (jm_isPath_1 _raceTrackGeographicMapCellTypeFactory (jm_get_1 _geographicMapCellTypeFactory _geographicCellType))
+                        (progn
+                        (jm_track_1 (RaceTrackRoadsGeographicMapCellHistoryFactory.jm_getInstance_0) _cellPosition))
+                        (progn
+                        nil)))
+                    (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                    (setf _commonSeps (CommonSeps.jm_getInstance_0))
+                    (jm_put_4 (slot-value (slot-value this 'f_pathFindingInfoFactory) 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) (slot-value _commonSeps 'f_BRACKET_OPEN)) _row) (slot-value _commonSeps 'f_BRACKET_CLOSE)) (slot-value _commonSeps 'f_BRACKET_OPEN)) _column) "] in [") (length (slot-value this 'f_mapArray))) (slot-value _commonSeps 'f_BRACKET_CLOSE)) (slot-value _commonSeps 'f_BRACKET_OPEN)) (length (aref (slot-value this 'f_mapArray) 0))) (slot-value _commonSeps 'f_BRACKET_CLOSE))) this "visit" _e)
+                    (JR.throw _e)))))))
+(JR.inheritStatics "BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor" "GeographicMapCellPositionFactoryInitVisitorInterface")
 
 
--- throws Exception
-function BasePathFindingInfoFactory:addStartPathFindingNode(pathFindingInfo, startGeographicMapCellPosition)
-        pathFindingInfo:addStartPathFindingNode(PathFindingNode.new(NullUtil.getInstance().NULL_OBJECT, startGeographicMapCellPosition))
-end
+(defun BasePathFindingInfoFactory.jnew_0 ()
+  (let ((this (make-instance 'BasePathFindingInfoFactory)))
+    (BasePathFindingInfoFactory.jinit_0 this)
+    this))
+
+(defun BasePathFindingInfoFactory.jinit_0 (this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+  this)
+
+    
+(unless (fboundp 'jm_init_3) (defgeneric jm_init_3 (this p1 p2 p3)))
+(defmethod jm_init_3 ((this BasePathFindingInfoFactory) _geographicMapInterface _pathFindingInfo _mapArray)
+  (declare (ignorable this _geographicMapInterface _pathFindingInfo _mapArray))
+  (let (_raceTrackGeographicMapCellTypeFactory _row _column _cellTypeId _geographicCellType _geographicMapCellTypeFactory _commonSeps)
+  (declare (ignorable _raceTrackGeographicMapCellTypeFactory _row _column _cellTypeId _geographicCellType _geographicMapCellTypeFactory _commonSeps))
+    (block jreturn
+        nil
+        (jm_visit_1 (jm_getGeographicMapCellPositionFactory_0 _geographicMapInterface) (BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor.jnew_4 this _geographicMapInterface _pathFindingInfo _mapArray)))))
+
+    
+(unless (fboundp 'jm_addStartPathFindingNode_2) (defgeneric jm_addStartPathFindingNode_2 (this p1 p2)))
+(defmethod jm_addStartPathFindingNode_2 ((this BasePathFindingInfoFactory) _pathFindingInfo _startGeographicMapCellPosition)
+  (declare (ignorable this _pathFindingInfo _startGeographicMapCellPosition))
+  (let ()
+    (block jreturn
+        (jm_addStartPathFindingNode_1 _pathFindingInfo (PathFindingNode.jnew_2 (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_OBJECT) _startGeographicMapCellPosition)))))
+
+    
+(unless (fboundp 'jm_addEndPathFindingNode_2) (defgeneric jm_addEndPathFindingNode_2 (this p1 p2)))
+(defmethod jm_addEndPathFindingNode_2 ((this BasePathFindingInfoFactory) _pathFindingInfo _endGeographicMapCellPosition)
+  (declare (ignorable this _pathFindingInfo _endGeographicMapCellPosition))
+  (let ()
+    (block jreturn
+        (jm_addEndPathFindingNode_1 _pathFindingInfo (PathFindingNode.jnew_2 (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_OBJECT) _endGeographicMapCellPosition)))))
+
+    
+(unless (fboundp 'jm_getInstancePathFindingInfo_2) (defgeneric jm_getInstancePathFindingInfo_2 (this p1 p2)))
+(defmethod jm_getInstancePathFindingInfo_2 ((this BasePathFindingInfoFactory) _geographicMapInterface _graphArray)
+  (declare (ignorable this _geographicMapInterface _graphArray))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
 
 
--- throws Exception
-function BasePathFindingInfoFactory:addEndPathFindingNode(pathFindingInfo, endGeographicMapCellPosition)
-        pathFindingInfo:addEndPathFindingNode(PathFindingNode.new(NullUtil.getInstance().NULL_OBJECT, endGeographicMapCellPosition))
-end
-
-
--- throws Exception
-function BasePathFindingInfoFactory:getInstancePathFindingInfo(geographicMapInterface, graphArray)
-        error(java_exception("RuntimeException"), 0)
-end
-
-return BasePathFindingInfoFactory
+(JR.classPackage "BasePathFindingInfoFactory" "org.allbinary.media.graphics.geography.map.racetrack")
 

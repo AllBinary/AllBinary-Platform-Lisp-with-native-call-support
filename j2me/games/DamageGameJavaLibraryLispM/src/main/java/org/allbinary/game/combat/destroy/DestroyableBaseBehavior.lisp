@@ -29,7 +29,11 @@
 
 (defun DestroyableBaseBehavior.jnew_0 ()
   (let ((this (make-instance 'DestroyableBaseBehavior)))
+    (DestroyableBaseBehavior.jinit_0 this)
     this))
+
+(defun DestroyableBaseBehavior.jinit_0 (this)
+  this)
 
     
 (defun DestroyableBaseBehavior.jm_getInstance_0 ()
@@ -51,7 +55,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (CommonStrings.jm_getInstance_0) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (CommonStrings.jm_getInstance_0) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_setDestroyed_1) (defgeneric jm_setDestroyed_1 (this p1)))
@@ -59,6 +63,8 @@
   (declare (ignorable this _destroyed))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "DestroyableBaseBehavior" "DestroyableInterface")
 
 
+(JR.classPackage "DestroyableBaseBehavior" "org.allbinary.game.combat.destroy")
 

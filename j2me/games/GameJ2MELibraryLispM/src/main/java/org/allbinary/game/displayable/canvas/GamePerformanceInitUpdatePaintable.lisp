@@ -28,13 +28,18 @@
 
 (defun GamePerformanceInitUpdatePaintable.jnew_0 ()
   (let ((this (make-instance 'GamePerformanceInitUpdatePaintable)))
+    (GamePerformanceInitUpdatePaintable.jinit_0 this)
+    this))
+
+(defun GamePerformanceInitUpdatePaintable.jinit_0 (this)
+  (JR.superInit "InitUpdatePaintable" 0 this)
     (setf (slot-value this 'f_halfHeight) (jm_getLastHalfHeight_0 (DisplayInfoSingleton.jm_getInstance_0)))
     (setf (slot-value this 'f_yArray) (vector (JR.i32 (+ (slot-value this 'f_halfHeight) 30)) (JR.i32 (+ (slot-value this 'f_halfHeight) 30)) (JR.i32 (+ (JR.i32 (+ (slot-value this 'f_halfHeight) 30)) 15)) (JR.i32 (+ (JR.i32 (+ (slot-value this 'f_halfHeight) 30)) 15)) (JR.i32 (+ (JR.i32 (+ (slot-value this 'f_halfHeight) 30)) 30)) (JR.i32 (+ (JR.i32 (+ (slot-value this 'f_halfHeight) 30)) 30)) (JR.i32 (+ (JR.i32 (+ (slot-value this 'f_halfHeight) 30)) 45)) (JR.i32 (+ (JR.i32 (+ (slot-value this 'f_halfHeight) 30)) 45))))
     (setf (slot-value this 'f_myFontProcessor) (UpdateMyFontProcessor.jnew_1 this))
     (setf (slot-value this 'f_baseRefreshHelperCharArray) (JR.newArray 0 0 0))
     
     (setf (slot-value this 'f_RED) (jm_intValue_0 (slot-value (BasicColorFactory.jm_getInstance_0) 'f_RED)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -87,6 +92,9 @@
             (jm_drawChars_6 _graphics _charArray 0 _size2 0 (aref (slot-value this 'f_yArray) _index) 0)
             (jm_drawChars_6 _graphics _charArray2 0 _size3 (JR.i32 (* _size2 (slot-value this 'f_defaultStringWidth))) (aref (slot-value this 'f_yArray) (JR.i32 (+ _index 1))) 0))
                 (setf _index (JR.i32 (- _index 2)))))))))
+(JR.inheritStatics "GamePerformanceInitUpdatePaintable" "InitUpdatePaintable")
+(JR.inheritStatics "GamePerformanceInitUpdatePaintable" "UpdateMyFontInterface")
 
 
+(JR.classPackage "GamePerformanceInitUpdatePaintable" "org.allbinary.game.displayable.canvas")
 

@@ -29,7 +29,11 @@
 
 (defun NullPlayerGameInputComposite.jnew_0 ()
   (let ((this (make-instance 'NullPlayerGameInputComposite)))
+    (NullPlayerGameInputComposite.jinit_0 this)
     this))
+
+(defun NullPlayerGameInputComposite.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getName_0) (defgeneric jm_getName_0 (this)))
@@ -60,6 +64,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (NoPlayerGameInput.jm_getInstance_0)))))
+(JR.inheritStatics "NullPlayerGameInputComposite" "PlayerGameInputCompositeInterface")
 
 
+(JR.classPackage "NullPlayerGameInputComposite" "org.allbinary.game.input")
 

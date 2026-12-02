@@ -23,7 +23,11 @@
 
 (defun GameNotificationHudCompositeInterface.jnew_0 ()
   (let ((this (make-instance 'GameNotificationHudCompositeInterface)))
+    (GameNotificationHudCompositeInterface.jinit_0 this)
     this))
+
+(defun GameNotificationHudCompositeInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getGameNotificationHud_0) (defgeneric jm_getGameNotificationHud_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getGameNotificationHud")))
 
 
+(JR.classPackage "GameNotificationHudCompositeInterface" "org.allbinary.game.ag.layer.hud.basic.notification")
 

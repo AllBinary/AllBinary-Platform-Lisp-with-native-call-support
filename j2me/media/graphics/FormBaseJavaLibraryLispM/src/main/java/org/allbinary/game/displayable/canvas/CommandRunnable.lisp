@@ -28,6 +28,11 @@
 (defun CommandRunnable.jnew_2 (_commandFormInputProcessor _command)
   (declare (ignorable _commandFormInputProcessor _command))
   (let ((this (make-instance 'CommandRunnable)))
+    (CommandRunnable.jinit_2 this _commandFormInputProcessor _command)
+    this))
+
+(defun CommandRunnable.jinit_2 (this _commandFormInputProcessor _command)
+  (declare (ignorable this _commandFormInputProcessor _command))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     
@@ -36,7 +41,7 @@
     (block jreturn
         (setf (slot-value this 'f_commandFormInputProcessor) _commandFormInputProcessor)
         (setf (slot-value this 'f_command) _command)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_run_0) (defgeneric jm_run_0 (this)))
@@ -51,8 +56,10 @@
             (setf _commandListener (jm_getCustomCommandListener_0 _canvas))
             (jm_commandAction_2 _commandListener (slot-value this 'f_command) _canvas)
             (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_END_RUNNABLE) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN)))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN) _e)))))))
+(JR.inheritStatics "CommandRunnable" "Runnable")
 
 
+(JR.classPackage "CommandRunnable" "org.allbinary.game.displayable.canvas")
 

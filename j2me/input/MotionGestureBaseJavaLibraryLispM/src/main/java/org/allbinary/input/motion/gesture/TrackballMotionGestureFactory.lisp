@@ -42,6 +42,11 @@
     
 (defun TrackballMotionGestureFactory.jnew_0 ()
   (let ((this (make-instance 'TrackballMotionGestureFactory)))
+    (TrackballMotionGestureFactory.jinit_0 this)
+    this))
+
+(defun TrackballMotionGestureFactory.jinit_0 (this)
+  (declare (ignorable this))
     
     
     
@@ -54,7 +59,8 @@
         (setf (slot-value this 'f_RIGHT) (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 27)) "R Trackball"))
         (setf (slot-value this 'f_UP) (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 28)) "Up Trackball"))
         (setf (slot-value this 'f_DOWN) (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 29)) "D Trackball"))))
-    this))
+  this)
 
 
+(JR.classPackage "TrackballMotionGestureFactory" "org.allbinary.input.motion.gesture")
 

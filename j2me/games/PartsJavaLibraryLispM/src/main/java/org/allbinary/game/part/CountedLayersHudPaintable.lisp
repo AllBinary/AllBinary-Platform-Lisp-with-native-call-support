@@ -38,6 +38,11 @@
 (defun CountedLayersHudPaintable.jnew_5 (_partInterfaceArray _dropSize _startIndex _countedTotalStringColor _countedPartsBorder)
   (declare (ignorable _partInterfaceArray _dropSize _startIndex _countedTotalStringColor _countedPartsBorder))
   (let ((this (make-instance 'CountedLayersHudPaintable)))
+    (CountedLayersHudPaintable.jinit_5 this _partInterfaceArray _dropSize _startIndex _countedTotalStringColor _countedPartsBorder)
+    this))
+
+(defun CountedLayersHudPaintable.jinit_5 (this _partInterfaceArray _dropSize _startIndex _countedTotalStringColor _countedPartsBorder)
+  (declare (ignorable this _partInterfaceArray _dropSize _startIndex _countedTotalStringColor _countedPartsBorder))
     (setf (slot-value this 'f_displayInfoSingleton) (DisplayInfoSingleton.jm_getInstance_0))
     
     
@@ -53,7 +58,7 @@
         (setf (slot-value this 'f_countedTotalStringColor) _countedTotalStringColor)
         (setf (slot-value this 'f_countedPartsBorder) _countedPartsBorder)
         (setf (slot-value this 'f_dropSize) _dropSize)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -119,6 +124,9 @@
   (declare (ignorable this _graphics))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "CountedLayersHudPaintable" "PaintableInterface")
+(JR.inheritStatics "CountedLayersHudPaintable" "UpdateMyFontInterface")
 
 
+(JR.classPackage "CountedLayersHudPaintable" "org.allbinary.game.part")
 

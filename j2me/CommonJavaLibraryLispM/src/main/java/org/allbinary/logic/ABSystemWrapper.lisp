@@ -29,7 +29,11 @@
 
 (defun ABSystemWrapper.jnew_0 ()
   (let ((this (make-instance 'ABSystemWrapper)))
+    (ABSystemWrapper.jinit_0 this)
     this))
+
+(defun ABSystemWrapper.jinit_0 (this)
+  this)
 
     
 (defun ABSystemWrapper.jm_getInstance_0 ()
@@ -54,4 +58,5 @@
         (return-from jreturn (JR.currentTimeMillis)))))
 
 
+(JR.classPackage "ABSystemWrapper" "org.allbinary.logic")
 

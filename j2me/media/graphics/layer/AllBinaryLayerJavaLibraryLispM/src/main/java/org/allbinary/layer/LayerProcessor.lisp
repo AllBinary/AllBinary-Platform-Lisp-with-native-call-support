@@ -26,12 +26,17 @@
 (defun LayerProcessor.jnew_1 (_layerManager)
   (declare (ignorable _layerManager))
   (let ((this (make-instance 'LayerProcessor)))
+    (LayerProcessor.jinit_1 this _layerManager)
+    this))
+
+(defun LayerProcessor.jinit_1 (this _layerManager)
+  (declare (ignorable this _layerManager))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_layerManager) _layerManager)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processAt_3) (defgeneric jm_processAt_3 (this p1 p2 p3)))
@@ -39,7 +44,7 @@
   (declare (ignorable this _allBinaryLayerManager _layerInterface _index))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_isProcessorLayer_1) (defgeneric jm_isProcessorLayer_1 (this p1)))
@@ -47,7 +52,7 @@
   (declare (ignorable this _layerInterface))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_getLayerManager_0) (defgeneric jm_getLayerManager_0 (this)))
@@ -72,6 +77,8 @@
                 (block jcontinue
             (jm_processAt_3 this _allBinaryLayerManager (jm_getLayerAt_1 _layerManager _index) _index))
                 (setf _index (JR.i32 (+ _index 1)))))))))
+(JR.inheritStatics "LayerProcessor" "LayerProcessorInterface")
 
 
+(JR.classPackage "LayerProcessor" "org.allbinary.layer")
 

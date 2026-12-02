@@ -35,6 +35,10 @@
 
 (defun CachePolicyFactory.jnew_0 ()
   (let ((this (make-instance 'CachePolicyFactory)))
+    (CachePolicyFactory.jinit_0 this)
+    this))
+
+(defun CachePolicyFactory.jinit_0 (this)
     (setf (slot-value this 'f_NAME) "lru")
     (setf (slot-value this 'f_MAX_TIME_THOUSAND_MAX) (CachePolicy.jnew_3 (slot-value this 'f_NAME) (Long.jstatic_MAX_VALUE) 1000))
     (setf (slot-value this 'f_THIRTY_MINUTES_TEN_THOUSAND_MAX) (CachePolicy.jnew_3 (slot-value this 'f_NAME) (JR.i32 (* (JR.i32 (* 1000 60)) 30)) 10000))
@@ -42,7 +46,7 @@
     (setf (slot-value this 'f_ONE_MINUTE_FIVE_MAX) (CachePolicy.jnew_3 (slot-value this 'f_NAME) (JR.i32 (* (JR.i32 (* 1000 60)) 1)) 5))
     (setf (slot-value this 'f_ONE_MINUTE_TEN_MAX) (CachePolicy.jnew_3 (slot-value this 'f_NAME) (JR.i32 (* (JR.i32 (* 1000 60)) 1)) 10))
     (setf (slot-value this 'f_ONE_MINUTE_ONE_HUNDRED_MAX) (CachePolicy.jnew_3 (slot-value this 'f_NAME) (JR.i32 (* (JR.i32 (* 1000 60)) 1)) 100))
-    this))
+  this)
 
     
 (defun CachePolicyFactory.jm_getInstance_0 ()
@@ -51,4 +55,5 @@
         (return-from jreturn (CachePolicyFactory.jstatic_instance)))))
 
 
+(JR.classPackage "CachePolicyFactory" "org.allbinary.logic.util.cache")
 

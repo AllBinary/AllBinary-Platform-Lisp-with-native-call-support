@@ -45,6 +45,14 @@
 (defun ProgressCanvas.jnew_3 (_title _backgroundBasicColor _foregroundBasicColor)
   (declare (ignorable _title _backgroundBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'ProgressCanvas)))
+    (ProgressCanvas.jinit_3 this _title _backgroundBasicColor _foregroundBasicColor)
+    this))
+
+(defun ProgressCanvas.jinit_3 (this _title _backgroundBasicColor _foregroundBasicColor)
+  (declare (ignorable this _title _backgroundBasicColor _foregroundBasicColor))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "RunnableCanvas" 3 this (NullCommandListener.jstatic_NULL_COMMAND_LISTENER) (slot-value (CanvasStrings.jm_getInstance_0) 'f_EMPTY_CHILD_NAME_LIST) nil)
     
     
     (setf (slot-value this 'f_GAUGE_PAINTABLE) (ProgressPaintable.jnew_1 this))
@@ -65,13 +73,10 @@
     (setf (slot-value this 'f_backgroundLabel) "Background AI Game Loading...")
     (setf (slot-value this 'f_START_BACKGROUND) "startBackground")
     (setf (slot-value this 'f_ADD_PORTION) "addPortion")
-    (setf (slot-value this 'f_ADD_EARLY_PORTION) "addEarlyPortion")
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_ADD_EARLY_PORTION) "addEarlyPortion") nil)
         (setf (slot-value this 'f_backgroundBasicColor) _backgroundBasicColor)
         (setf (slot-value this 'f_gauge) (ABCustomGaugeItem.jnew_5 (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (JR.d2i (slot-value this 'f_maxValue)) 0 _backgroundBasicColor _foregroundBasicColor))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -309,6 +314,10 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_background)))))
+(JR.inheritStatics "ProgressCanvas" "RunnableCanvas")
+(JR.inheritStatics "ProgressCanvas" "PaintableInterface")
+(JR.inheritStatics "ProgressCanvas" "UpdateMyFontInterface")
 
 
+(JR.classPackage "ProgressCanvas" "org.allbinary.graphics.canvas.transition.progress")
 

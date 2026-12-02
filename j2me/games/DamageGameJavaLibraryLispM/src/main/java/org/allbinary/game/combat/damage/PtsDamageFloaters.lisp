@@ -38,11 +38,17 @@
 (defun PtsDamageFloaters.jnew_1 (_layerInterface)
   (declare (ignorable _layerInterface))
   (let ((this (make-instance 'PtsDamageFloaters)))
+    (PtsDamageFloaters.jinit_1 this _layerInterface)
+    this))
+
+(defun PtsDamageFloaters.jinit_1 (this _layerInterface)
+  (declare (ignorable this _layerInterface))
+  (JR.superInit "DamageFloaters" 0 this)
     (setf (slot-value this 'f_basicSetColorUtil) (BasicColorSetUtil.jm_getInstance_0))
     
-    (setf (slot-value this 'f_lastDamage) (JR.newArray 0 5))
+    (setf (slot-value this 'f_lastDamage) (JR.tagArray "I" (JR.newArray 0 5)))
     (setf (slot-value this 'f_lastDamageString) (JR.newArray 0 5 0))
-    (setf (slot-value this 'f_lastDamageStringSizeArray) (JR.newArray 0 5))
+    (setf (slot-value this 'f_lastDamageStringSizeArray) (JR.tagArray "I" (JR.newArray 0 5)))
     (setf (slot-value this 'f_circularIndexUtil) (CircularIndexUtil.jm_createInstance_1 5))
     
     (setf (slot-value this 'f_myRandomFactory) (MyRandomFactory.jm_getInstance_0))
@@ -58,7 +64,7 @@
                 (block jcontinue
             (setf (aref (slot-value this 'f_lastDamageString) _index) _CHAR_ARRAY))
                 (setf _index (JR.i32 (- _index 1))))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_add_1) (defgeneric jm_add_1 (this p1)))
@@ -95,6 +101,8 @@
                 (jm_next_0 (PtsDamageFloaters.jstatic_basicColorArrayIndexer))))
             (setf (aref (slot-value this 'f_lastDamage) _index) 0))
                 (setf _index (JR.i32 (- _index 1)))))))))
+(JR.inheritStatics "PtsDamageFloaters" "DamageFloaters")
 
 
+(JR.classPackage "PtsDamageFloaters" "org.allbinary.game.combat.damage")
 

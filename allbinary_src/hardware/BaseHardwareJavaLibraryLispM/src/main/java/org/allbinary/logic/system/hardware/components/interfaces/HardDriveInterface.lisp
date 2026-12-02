@@ -23,7 +23,12 @@
 
 (defun HardDriveInterface.jnew_0 ()
   (let ((this (make-instance 'HardDriveInterface)))
+    (HardDriveInterface.jinit_0 this)
     this))
 
+(defun HardDriveInterface.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "HardDriveInterface" "org.allbinary.logic.system.hardware.components.interfaces")
 

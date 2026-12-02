@@ -29,8 +29,12 @@
 
 (defun BasicUserRoles.jnew_0 ()
   (let ((this (make-instance 'BasicUserRoles)))
-    (setf (slot-value this 'f_roleVector) (BasicArrayListD.jnew_0))
+    (BasicUserRoles.jinit_0 this)
     this))
+
+(defun BasicUserRoles.jinit_0 (this)
+    (setf (slot-value this 'f_roleVector) (BasicArrayListD.jnew_0))
+  this)
 
     
 (defun BasicUserRoles.jm_getInstance_0 ()
@@ -56,7 +60,7 @@
                 (progn
                 (return-from jreturn _userRole))))
                 (setf _index (JR.i32 (+ _index 1))))))
-        (error (JR.newException "Exception" "Unable to get role - Unknown Role")))))
+        (JR.throw (JR.newException "Exception" "Unable to get role - Unknown Role")))))
 
     
 (unless (fboundp 'jm_getAll_0) (defgeneric jm_getAll_0 (this)))
@@ -67,4 +71,5 @@
         (return-from jreturn (slot-value this 'f_roleVector)))))
 
 
+(JR.classPackage "BasicUserRoles" "org.allbinary.business.user.role")
 

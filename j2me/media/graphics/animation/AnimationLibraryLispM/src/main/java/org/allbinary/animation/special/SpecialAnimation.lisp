@@ -37,10 +37,15 @@
 (defun SpecialAnimation.jnew_1 (_animationBehavior)
   (declare (ignorable _animationBehavior))
   (let ((this (make-instance 'SpecialAnimation)))
+    (SpecialAnimation.jinit_1 this _animationBehavior)
+    this))
+
+(defun SpecialAnimation.jinit_1 (this _animationBehavior)
+  (declare (ignorable this _animationBehavior))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "IndexedAnimation" 1 this _animationBehavior) nil)))
+  this)
 
     
 (unless (fboundp 'jm_nextFrame_0) (defgeneric jm_nextFrame_0 (this)))
@@ -87,6 +92,9 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "SpecialAnimation" "IndexedAnimation")
+(JR.inheritStatics "SpecialAnimation" "SpecialAnimationInterface")
 
 
+(JR.classPackage "SpecialAnimation" "org.allbinary.animation.special")
 

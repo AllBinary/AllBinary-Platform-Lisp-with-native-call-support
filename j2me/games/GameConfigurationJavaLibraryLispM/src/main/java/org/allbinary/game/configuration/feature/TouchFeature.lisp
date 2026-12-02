@@ -25,10 +25,17 @@
 (defun TouchFeature.jnew_1 (_name)
   (declare (ignorable _name))
   (let ((this (make-instance 'TouchFeature)))
-  (let ()
-    (block jreturn
-        nil))
+    (TouchFeature.jinit_1 this _name)
     this))
 
+(defun TouchFeature.jinit_1 (this _name)
+  (declare (ignorable this _name))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "Feature" 1 this _name) nil)))
+  this)
+(JR.inheritStatics "TouchFeature" "Feature")
 
+
+(JR.classPackage "TouchFeature" "org.allbinary.game.configuration.feature")
 

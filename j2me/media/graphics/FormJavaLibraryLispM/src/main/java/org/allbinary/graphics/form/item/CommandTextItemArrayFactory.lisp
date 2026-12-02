@@ -26,12 +26,17 @@
 (defun CommandTextItemArrayFactory.jnew_1 (_visitorInterface)
   (declare (ignorable _visitorInterface))
   (let ((this (make-instance 'CommandTextItemArrayFactory)))
+    (CommandTextItemArrayFactory.jinit_1 this _visitorInterface)
+    this))
+
+(defun CommandTextItemArrayFactory.jinit_1 (this _visitorInterface)
+  (declare (ignorable this _visitorInterface))
     (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_visitorInterface) _visitorInterface)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_3) (defgeneric jm_getInstance_3 (this p1 p2 p3)))
@@ -75,4 +80,5 @@
         (return-from jreturn _textItemArray))))
 
 
+(JR.classPackage "CommandTextItemArrayFactory" "org.allbinary.graphics.form.item")
 

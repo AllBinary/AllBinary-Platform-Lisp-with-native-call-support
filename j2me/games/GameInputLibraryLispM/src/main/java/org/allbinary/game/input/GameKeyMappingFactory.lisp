@@ -39,6 +39,11 @@
     
 (defun GameKeyMappingFactory.jnew_0 ()
   (let ((this (make-instance 'GameKeyMappingFactory)))
+    (GameKeyMappingFactory.jinit_0 this)
+    this))
+
+(defun GameKeyMappingFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_intKeyToGameKey) (JR.newArray nil (slot-value (InputFactory.jm_getInstance_0) 'f_MAX)))
   (let (_gameKeyFactory)
   (declare (ignorable _gameKeyFactory))
@@ -68,7 +73,7 @@
         (jm_setGameKey_1 this (slot-value _gameKeyFactory 'f_FIRE))
         (jm_setGameKey_1 this (slot-value _gameKeyFactory 'f_LEVEL_DOWN))
         (jm_setGameKey_1 this (slot-value _gameKeyFactory 'f_LEVEL_UP))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getGameKey_1) (defgeneric jm_getGameKey_1 (this p1)))
@@ -87,4 +92,5 @@
         (setf (aref (slot-value this 'f_intKeyToGameKey) (jm_getId_0 _gameKey)) _gameKey))))
 
 
+(JR.classPackage "GameKeyMappingFactory" "org.allbinary.game.input")
 

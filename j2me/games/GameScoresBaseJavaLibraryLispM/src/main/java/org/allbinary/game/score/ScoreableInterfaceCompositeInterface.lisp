@@ -23,7 +23,11 @@
 
 (defun ScoreableInterfaceCompositeInterface.jnew_0 ()
   (let ((this (make-instance 'ScoreableInterfaceCompositeInterface)))
+    (ScoreableInterfaceCompositeInterface.jinit_0 this)
     this))
+
+(defun ScoreableInterfaceCompositeInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getScoreableInterface_0) (defgeneric jm_getScoreableInterface_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getScoreableInterface")))
 
 
+(JR.classPackage "ScoreableInterfaceCompositeInterface" "org.allbinary.game.score")
 

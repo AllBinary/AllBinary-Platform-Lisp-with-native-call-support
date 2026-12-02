@@ -23,7 +23,11 @@
 
 (defun ScreenEmptyListener.jnew_0 ()
   (let ((this (make-instance 'ScreenEmptyListener)))
+    (ScreenEmptyListener.jinit_0 this)
     this))
+
+(defun ScreenEmptyListener.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onFullScreen_1) (defgeneric jm_onFullScreen_1 (this p1)))
@@ -38,6 +42,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "ScreenEmptyListener" "ScreenListenerInterface")
 
 
+(JR.classPackage "ScreenEmptyListener" "org.allbinary.graphics")
 

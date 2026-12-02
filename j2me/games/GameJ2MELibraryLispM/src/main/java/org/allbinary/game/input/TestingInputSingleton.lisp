@@ -37,13 +37,18 @@
     
 (defun TestingInputSingleton.jnew_0 ()
   (let ((this (make-instance 'TestingInputSingleton)))
-    (setf (slot-value this 'f_inputProcessorArray) (JR.newArray nil (slot-value (InputFactory.jm_getInstance_0) 'f_MAX)))
-    (setf (slot-value this 'f_testInputPaintable) (NullPaintable.jm_getInstance_0))
+    (TestingInputSingleton.jinit_0 this)
+    this))
+
+(defun TestingInputSingleton.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "AllBinaryGameLayer" 3 this (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (RectangleFactory.jstatic_SINGLETON) (ViewPosition.jm_getInstanceD_0))
+    (setf (slot-value this 'f_inputProcessorArray) (JR.newArray nil (slot-value (InputFactory.jm_getInstance_0) 'f_MAX)))
+    (setf (slot-value this 'f_testInputPaintable) (NullPaintable.jm_getInstance_0)) nil)
         (GameInputProcessorUtil.jm_init_1 (slot-value this 'f_inputProcessorArray))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_initInputProcessors_0) (defgeneric jm_initInputProcessors_0 (this)))
@@ -112,6 +117,9 @@
   (let ()
     (block jreturn
         (return-from jreturn t))))
+(JR.inheritStatics "TestingInputSingleton" "AllBinaryGameLayer")
+(JR.inheritStatics "TestingInputSingleton" "GameInputInterface")
 
 
+(JR.classPackage "TestingInputSingleton" "org.allbinary.game.input")
 

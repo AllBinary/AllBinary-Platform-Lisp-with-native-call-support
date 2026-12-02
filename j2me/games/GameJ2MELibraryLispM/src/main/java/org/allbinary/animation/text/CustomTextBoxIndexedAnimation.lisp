@@ -28,15 +28,20 @@
 (defun CustomTextBoxIndexedAnimation.jnew_1 (_customTextBox)
   (declare (ignorable _customTextBox))
   (let ((this (make-instance 'CustomTextBoxIndexedAnimation)))
+    (CustomTextBoxIndexedAnimation.jinit_1 this _customTextBox)
+    this))
+
+(defun CustomTextBoxIndexedAnimation.jinit_1 (this _customTextBox)
+  (declare (ignorable this _customTextBox))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "IndexedAnimation" 1 this (AnimationBehavior.jm_getInstance_0))
     
     (setf (slot-value this 'f_lastText) (slot-value (StringUtil.jm_getInstance_0) 'f_INIT_STRING))
     (setf (slot-value this 'f_hasChanged) t)
-    (setf (slot-value this 'f_textChangeListener) (TextChangeListener.jm_getInstance_0))
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_textChangeListener) (TextChangeListener.jm_getInstance_0)) nil)
         (setf (slot-value this 'f_customTextBox) _customTextBox)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setBasicColorP_1) (defgeneric jm_setBasicColorP_1 (this p1)))
@@ -132,6 +137,11 @@
   (let ()
     (block jreturn
         (return-from jreturn (call-next-method this)))))
+(JR.inheritStatics "CustomTextBoxIndexedAnimation" "IndexedAnimation")
+(JR.inheritStatics "CustomTextBoxIndexedAnimation" "RawKeyEventListener")
+(JR.inheritStatics "CustomTextBoxIndexedAnimation" "UpdateMyFontInterface")
+(JR.inheritStatics "CustomTextBoxIndexedAnimation" "TextInterface")
 
 
+(JR.classPackage "CustomTextBoxIndexedAnimation" "org.allbinary.animation.text")
 

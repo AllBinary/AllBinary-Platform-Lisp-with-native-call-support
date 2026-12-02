@@ -36,9 +36,14 @@
     
 (defun ValidatorBase.jnew_0 ()
   (let ((this (make-instance 'ValidatorBase)))
+    (ValidatorBase.jinit_0 this)
+    this))
+
+(defun ValidatorBase.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_isValid_0) (defgeneric jm_isValid_0 (this)))
@@ -71,6 +76,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_getImmutableInstance_0 (BasicArrayListUtil.jm_getInstance_0))))))
+(JR.inheritStatics "ValidatorBase" "ValidatorBaseInterface")
 
 
+(JR.classPackage "ValidatorBase" "org.allbinary.logic.control.validate")
 

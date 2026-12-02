@@ -30,15 +30,23 @@
     
 (defun NullPaintable.jnew_0 ()
   (let ((this (make-instance 'NullPaintable)))
+    (NullPaintable.jinit_0 this)
+    this))
+
+(defun NullPaintable.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "Paintable" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun NullPaintable.jm_getInstance_0 ()
   (let ()
     (block jreturn
         (return-from jreturn (NullPaintable.jstatic_SINGLETON)))))
+(JR.inheritStatics "NullPaintable" "Paintable")
 
 
+(JR.classPackage "NullPaintable" "org.allbinary.graphics.paint")
 

@@ -26,13 +26,18 @@
 (defun ImageBaseRotationAnimation.jnew_4 (_image _angleInfo _totalAngle _animationBehavior)
   (declare (ignorable _image _angleInfo _totalAngle _animationBehavior))
   (let ((this (make-instance 'ImageBaseRotationAnimation)))
-    
-    (setf (slot-value this 'f_anchor) (Anchor.jstatic_TOP_LEFT))
+    (ImageBaseRotationAnimation.jinit_4 this _image _angleInfo _totalAngle _animationBehavior)
+    this))
+
+(defun ImageBaseRotationAnimation.jinit_4 (this _image _angleInfo _totalAngle _animationBehavior)
+  (declare (ignorable this _image _angleInfo _totalAngle _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "RotationAnimation" 3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv _totalAngle (jm_getAngleIncrement_0 (jm_getAngleIncrementInfo_0 _angleInfo)))) _animationBehavior)
+    
+    (setf (slot-value this 'f_anchor) (Anchor.jstatic_TOP_LEFT)) nil)
         (setf (slot-value this 'f_image) _image)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getAnimationSize_0) (defgeneric jm_getAnimationSize_0 (this)))
@@ -104,6 +109,8 @@
   (let ()
     (block jreturn
         (jm_disposeImage_1 (DisposalUtil.jm_getInstance_0) (slot-value this 'f_image)))))
+(JR.inheritStatics "ImageBaseRotationAnimation" "RotationAnimation")
 
 
+(JR.classPackage "ImageBaseRotationAnimation" "org.allbinary.animation.image")
 

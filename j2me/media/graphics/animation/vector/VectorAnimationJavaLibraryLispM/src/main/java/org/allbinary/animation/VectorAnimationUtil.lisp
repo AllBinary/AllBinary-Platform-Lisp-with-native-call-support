@@ -36,9 +36,14 @@
     
 (defun VectorAnimationUtil.jnew_0 ()
   (let ((this (make-instance 'VectorAnimationUtil)))
+    (VectorAnimationUtil.jinit_0 this)
+    this))
+
+(defun VectorAnimationUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2) (defgeneric jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2 (this p1 p2)))
@@ -115,4 +120,5 @@
         (return-from jreturn _points))))
 
 
+(JR.classPackage "VectorAnimationUtil" "org.allbinary.animation")
 

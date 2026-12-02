@@ -23,7 +23,12 @@
 
 (defun AllAnalogControllerVisitor.jnew_0 ()
   (let ((this (make-instance 'AllAnalogControllerVisitor)))
+    (AllAnalogControllerVisitor.jinit_0 this)
     this))
+
+(defun AllAnalogControllerVisitor.jinit_0 (this)
+  (JR.superInit "AnalogControllerVisitor" 0 this)
+  this)
 
     
 (unless (fboundp 'jm_process_2) (defgeneric jm_process_2 (this p1 p2)))
@@ -41,6 +46,8 @@
             (setf _analogLocationInput (jm_get_1 _analogLocationInputList _index))
             (jm_process_2 _analogLocationInputProcessor _allbinaryLayerManager _analogLocationInput))
                 (setf _index (JR.i32 (- _index 1)))))))))
+(JR.inheritStatics "AllAnalogControllerVisitor" "AnalogControllerVisitor")
 
 
+(JR.classPackage "AllAnalogControllerVisitor" "org.allbinary.android.input.motion")
 

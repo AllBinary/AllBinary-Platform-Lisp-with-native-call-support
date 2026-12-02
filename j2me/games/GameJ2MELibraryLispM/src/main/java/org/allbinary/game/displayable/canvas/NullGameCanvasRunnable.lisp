@@ -29,8 +29,12 @@
 
 (defun NullGameCanvasRunnable.jnew_0 ()
   (let ((this (make-instance 'NullGameCanvasRunnable)))
-    (setf (slot-value this 'f_gameStateFactory) (GameStateFactory.jm_getInstance_0))
+    (NullGameCanvasRunnable.jinit_0 this)
     this))
+
+(defun NullGameCanvasRunnable.jinit_0 (this)
+    (setf (slot-value this 'f_gameStateFactory) (GameStateFactory.jm_getInstance_0))
+  this)
 
     
 (unless (fboundp 'jm_getTitle_0) (defgeneric jm_getTitle_0 (this)))
@@ -202,6 +206,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NullGameCanvasRunnable" "GameCanvasRunnableInterface")
 
 
+(JR.classPackage "NullGameCanvasRunnable" "org.allbinary.game.displayable.canvas")
 

@@ -23,13 +23,19 @@
 
 (defun GameFeatureListenerInterface.jnew_0 ()
   (let ((this (make-instance 'GameFeatureListenerInterface)))
+    (GameFeatureListenerInterface.jinit_0 this)
     this))
+
+(defun GameFeatureListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onGameFeatureChange_1) (defgeneric jm_onGameFeatureChange_1 (this p1)))
 (defmethod jm_onGameFeatureChange_1 ((this GameFeatureListenerInterface) _gameFeatureEvent)
   (declare (ignorable this _gameFeatureEvent))
   (error (JR.newException "AbstractMethodError" "onGameFeatureChange")))
+(JR.inheritStatics "GameFeatureListenerInterface" "EventListenerInterface")
 
 
+(JR.classPackage "GameFeatureListenerInterface" "org.allbinary.game.configuration.event")
 

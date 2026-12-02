@@ -25,10 +25,17 @@
 (defun GameFeature.jnew_1 (_name)
   (declare (ignorable _name))
   (let ((this (make-instance 'GameFeature)))
-  (let ()
-    (block jreturn
-        nil))
+    (GameFeature.jinit_1 this _name)
     this))
 
+(defun GameFeature.jinit_1 (this _name)
+  (declare (ignorable this _name))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "Feature" 1 this _name) nil)))
+  this)
+(JR.inheritStatics "GameFeature" "Feature")
 
+
+(JR.classPackage "GameFeature" "org.allbinary.game.configuration.feature")
 

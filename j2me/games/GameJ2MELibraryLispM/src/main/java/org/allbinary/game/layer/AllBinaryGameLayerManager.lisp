@@ -49,6 +49,12 @@
 (defun AllBinaryGameLayerManager.jnew_3 (_backgroundBasicColor _foregroundBasicColor _gameInfo)
   (declare (ignorable _backgroundBasicColor _foregroundBasicColor _gameInfo))
   (let ((this (make-instance 'AllBinaryGameLayerManager)))
+    (AllBinaryGameLayerManager.jinit_3 this _backgroundBasicColor _foregroundBasicColor _gameInfo)
+    this))
+
+(defun AllBinaryGameLayerManager.jinit_3 (this _backgroundBasicColor _foregroundBasicColor _gameInfo)
+  (declare (ignorable this _backgroundBasicColor _foregroundBasicColor _gameInfo))
+  (JR.superInit "AllBinaryLayerManager" 0 this)
     
     
     
@@ -62,7 +68,7 @@
         (setf (slot-value _itemColorFactory 'f_INVERT_PAINT) (jm_intValue_0 (slot-value this 'f_backgroundBasicColor)))
         (setf (slot-value _itemColorFactory 'f_PAINT) (jm_intValue_0 (slot-value this 'f_foregroundBasicColor)))
         (setf (slot-value this 'f_gameInfo) _gameInfo)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getLayerManager_0) (defgeneric jm_getLayerManager_0 (this)))
@@ -161,6 +167,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_playerGameInputCompositeInterface)))))
+(JR.inheritStatics "AllBinaryGameLayerManager" "AllBinaryLayerManager")
 
 
+(JR.classPackage "AllBinaryGameLayerManager" "org.allbinary.game.layer")
 

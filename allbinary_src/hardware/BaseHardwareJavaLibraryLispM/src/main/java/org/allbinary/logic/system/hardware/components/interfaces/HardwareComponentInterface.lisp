@@ -23,7 +23,11 @@
 
 (defun HardwareComponentInterface.jnew_0 ()
   (let ((this (make-instance 'HardwareComponentInterface)))
+    (HardwareComponentInterface.jinit_0 this)
     this))
+
+(defun HardwareComponentInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_compareTo_1) (defgeneric jm_compareTo_1 (this p1)))
@@ -38,4 +42,5 @@
   (error (JR.newException "AbstractMethodError" "toString")))
 
 
+(JR.classPackage "HardwareComponentInterface" "org.allbinary.logic.system.hardware.components.interfaces")
 

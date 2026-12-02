@@ -24,9 +24,14 @@
     
 (defun WindowsHardware.jnew_0 ()
   (let ((this (make-instance 'WindowsHardware)))
+    (WindowsHardware.jinit_0 this)
+    this))
+
+(defun WindowsHardware.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getMultimedia_1) (defgeneric jm_getMultimedia_1 (this p1)))
@@ -34,7 +39,7 @@
   (declare (ignorable this _index))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getBridge_1) (defgeneric jm_getBridge_1 (this p1)))
@@ -42,7 +47,7 @@
   (declare (ignorable this _index))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getCpu_1) (defgeneric jm_getCpu_1 (this p1)))
@@ -50,7 +55,7 @@
   (declare (ignorable this _index))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getEthernet_1) (defgeneric jm_getEthernet_1 (this p1)))
@@ -58,7 +63,7 @@
   (declare (ignorable this _index))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getFireWire_1) (defgeneric jm_getFireWire_1 (this p1)))
@@ -66,7 +71,7 @@
   (declare (ignorable this _index))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getHardDriveController_1) (defgeneric jm_getHardDriveController_1 (this p1)))
@@ -74,7 +79,7 @@
   (declare (ignorable this _index))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getHardDrive_1) (defgeneric jm_getHardDrive_1 (this p1)))
@@ -82,7 +87,7 @@
   (declare (ignorable this _index))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getMachineAccessControlAddress_1) (defgeneric jm_getMachineAccessControlAddress_1 (this p1)))
@@ -90,7 +95,7 @@
   (declare (ignorable this _index))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getMonitor_1) (defgeneric jm_getMonitor_1 (this p1)))
@@ -98,7 +103,7 @@
   (declare (ignorable this _index))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getUsb_1) (defgeneric jm_getUsb_1 (this p1)))
@@ -106,7 +111,7 @@
   (declare (ignorable this _index))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getVideo_1) (defgeneric jm_getVideo_1 (this p1)))
@@ -114,7 +119,7 @@
   (declare (ignorable this _index))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getComponent_1) (defgeneric jm_getComponent_1 (this p1)))
@@ -122,7 +127,7 @@
   (declare (ignorable this _index))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_toString_0) (defgeneric jm_toString_0 (this)))
@@ -147,6 +152,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value (StdUtil.jm_getInstance_0) 'f_NULL_TABLE)))))
+(JR.inheritStatics "WindowsHardware" "HardwareInterface")
 
 
+(JR.classPackage "WindowsHardware" "org.allbinary.logic.system.hardware.windows")
 

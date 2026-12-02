@@ -31,10 +31,14 @@
 
 (defun GameGlobalsFactory.jnew_0 ()
   (let ((this (make-instance 'GameGlobalsFactory)))
+    (GameGlobalsFactory.jinit_0 this)
+    this))
+
+(defun GameGlobalsFactory.jinit_0 (this)
     (setf (slot-value this 'f_newCanvas) t)
     (setf (slot-value this 'f_newDisplaybleTime) (Integer.jstatic_MIN_VALUE))
     (setf (slot-value this 'f_point) (slot-value (PointFactory.jm_getInstance_0) 'f_ZERO_ZERO))
-    this))
+  this)
 
     
 (defun GameGlobalsFactory.jm_getInstance_0 ()
@@ -43,4 +47,5 @@
         (return-from jreturn (GameGlobalsFactory.jstatic_instance)))))
 
 
+(JR.classPackage "GameGlobalsFactory" "org.allbinary.canvas")
 

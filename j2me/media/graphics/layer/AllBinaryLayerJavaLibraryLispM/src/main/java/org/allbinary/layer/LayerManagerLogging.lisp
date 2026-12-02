@@ -44,6 +44,11 @@
 
 (defun LayerManagerLogging.jnew_0 ()
   (let ((this (make-instance 'LayerManagerLogging)))
+    (LayerManagerLogging.jinit_0 this)
+    this))
+
+(defun LayerManagerLogging.jinit_0 (this)
+  (JR.superInit "LayerManagerLoggingBase" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_stringBuilder) (StringMaker.jnew_0))
     (setf (slot-value this 'f_APPEND) "append")
@@ -54,7 +59,7 @@
     (setf (slot-value this 'f_REMOVE) "remove")
     (setf (slot-value this 'f_DID_NOT_REMOVE) " Did not remove: ")
     (setf (slot-value this 'f_CLEAR) " Clear List")
-    this))
+  this)
 
     
 (defun LayerManagerLogging.jm_getInstance_0 ()
@@ -145,6 +150,8 @@
     (block jreturn
         (jm_delete_2 (slot-value this 'f_stringBuilder) 0 (jm_length_0 (slot-value this 'f_stringBuilder)))
         (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_appendint_1 (slot-value this 'f_stringBuilder) (jm_hashCode_1 (TsUtil.jm_getInstance_0) this)) (slot-value this 'f_CLEAR))) this (slot-value this 'f_CLEAR)))))
+(JR.inheritStatics "LayerManagerLogging" "LayerManagerLoggingBase")
 
 
+(JR.classPackage "LayerManagerLogging" "org.allbinary.layer")
 

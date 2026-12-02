@@ -25,10 +25,15 @@
 (defun ScrollOverImmediateAI.jnew_2 (_ownerLayerInterface _gameInput)
   (declare (ignorable _ownerLayerInterface _gameInput))
   (let ((this (make-instance 'ScrollOverImmediateAI)))
+    (ScrollOverImmediateAI.jinit_2 this _ownerLayerInterface _gameInput)
+    this))
+
+(defun ScrollOverImmediateAI.jinit_2 (this _ownerLayerInterface _gameInput)
+  (declare (ignorable this _ownerLayerInterface _gameInput))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "BasicAI" 2 this _ownerLayerInterface _gameInput) nil)))
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
@@ -57,6 +62,8 @@
         (if (< _y 0)
             (progn
             (jm_setPosition_3 _ownerLayerInterface _x (JR.i32 (- (jm_getLastHeight_0 _displayInfo) _height)) (jm_getZP_0 _ownerLayerInterface)))))))
+(JR.inheritStatics "ScrollOverImmediateAI" "BasicAI")
 
 
+(JR.classPackage "ScrollOverImmediateAI" "org.allbinary.game.ag.ai")
 

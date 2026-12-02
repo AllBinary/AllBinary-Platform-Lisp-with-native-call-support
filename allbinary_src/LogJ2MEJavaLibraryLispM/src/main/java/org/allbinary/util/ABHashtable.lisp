@@ -25,18 +25,30 @@
 (defun ABHashtable.jnew_1 (_initialCapacity)
   (declare (ignorable _initialCapacity))
   (let ((this (make-instance 'ABHashtable)))
+    (ABHashtable.jinit_1 this _initialCapacity)
+    this))
+
+(defun ABHashtable.jinit_1 (this _initialCapacity)
+  (declare (ignorable this _initialCapacity))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "Hashtable" 1 this _initialCapacity) nil)))
+  this)
 
     
 (defun ABHashtable.jnew_0 ()
   (let ((this (make-instance 'ABHashtable)))
-  (let ()
-    (block jreturn
-        nil))
+    (ABHashtable.jinit_0 this)
     this))
 
+(defun ABHashtable.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "Hashtable" 0 this) nil)))
+  this)
+(JR.inheritStatics "ABHashtable" "Hashtable")
 
+
+(JR.classPackage "ABHashtable" "org.allbinary.util")
 

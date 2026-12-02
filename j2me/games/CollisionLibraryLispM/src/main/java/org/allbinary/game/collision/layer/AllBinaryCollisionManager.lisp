@@ -30,9 +30,14 @@
     
 (defun AllBinaryCollisionManager.jnew_0 ()
   (let ((this (make-instance 'AllBinaryCollisionManager)))
+    (AllBinaryCollisionManager.jinit_0 this)
+    this))
+
+(defun AllBinaryCollisionManager.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun AllBinaryCollisionManager.jm_getInstance_0 ()
@@ -73,4 +78,5 @@
                 (jm_collideInterface_2 _collidableBase2 _collidableInterfaceCompositeInterface _collidableInterfaceCompositeInterface))))))))
 
 
+(JR.classPackage "AllBinaryCollisionManager" "org.allbinary.game.collision.layer")
 

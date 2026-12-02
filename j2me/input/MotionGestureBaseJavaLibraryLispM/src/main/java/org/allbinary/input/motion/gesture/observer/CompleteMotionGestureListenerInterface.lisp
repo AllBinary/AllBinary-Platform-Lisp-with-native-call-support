@@ -23,7 +23,11 @@
 
 (defun CompleteMotionGestureListenerInterface.jnew_0 ()
   (let ((this (make-instance 'CompleteMotionGestureListenerInterface)))
+    (CompleteMotionGestureListenerInterface.jinit_0 this)
     this))
+
+(defun CompleteMotionGestureListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onMotionGestureCompleted_1) (defgeneric jm_onMotionGestureCompleted_1 (this p1)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "onMotionGestureCompleted")))
 
 
+(JR.classPackage "CompleteMotionGestureListenerInterface" "org.allbinary.input.motion.gesture.observer")
 

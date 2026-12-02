@@ -36,6 +36,10 @@
 
 (defun PositionStrings.jnew_0 ()
   (let ((this (make-instance 'PositionStrings)))
+    (PositionStrings.jinit_0 this)
+    this))
+
+(defun PositionStrings.jinit_0 (this)
     (setf (slot-value this 'f_X) "x")
     (setf (slot-value this 'f_Y) "y")
     (setf (slot-value this 'f_X_LABEL) "x: ")
@@ -44,7 +48,7 @@
     (setf (slot-value this 'f_DX_LABEL) "dx: ")
     (setf (slot-value this 'f_DY_LABEL) "dy: ")
     (setf (slot-value this 'f_DZ_LABEL) "dz: ")
-    this))
+  this)
 
     
 (defun PositionStrings.jm_getInstance_0 ()
@@ -53,4 +57,5 @@
         (return-from jreturn (PositionStrings.jstatic_instance)))))
 
 
+(JR.classPackage "PositionStrings" "org.allbinary.math")
 

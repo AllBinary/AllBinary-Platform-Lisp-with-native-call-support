@@ -25,12 +25,17 @@
 (defun TerrainEvent.jnew_1 (_basicTerrainInfo)
   (declare (ignorable _basicTerrainInfo))
   (let ((this (make-instance 'TerrainEvent)))
-    (setf (slot-value this 'f_basicTerrainInfo) (BasicTerrainInfo.jstatic_NULL_BASIC_TERRAIN_INFO))
+    (TerrainEvent.jinit_1 this _basicTerrainInfo)
+    this))
+
+(defun TerrainEvent.jinit_1 (this _basicTerrainInfo)
+  (declare (ignorable this _basicTerrainInfo))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "AllBinaryEventObject" 1 this _basicTerrainInfo)
+    (setf (slot-value this 'f_basicTerrainInfo) (BasicTerrainInfo.jstatic_NULL_BASIC_TERRAIN_INFO)) nil)
         (jm_setBasicTerrainInfo_1 this (slot-value this 'f_basicTerrainInfo))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_toString_0) (defgeneric jm_toString_0 (this)))
@@ -68,6 +73,8 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_basicTerrainInfo) _basicTerrainInfo))))
+(JR.inheritStatics "TerrainEvent" "AllBinaryEventObject")
 
 
+(JR.classPackage "TerrainEvent" "org.allbinary.game.terrain")
 

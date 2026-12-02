@@ -1,106 +1,133 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2022 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local RTSLayer2LogHelper = require("org.allbinary.game.layer.RTSLayer2LogHelper")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass RTSLayer2SelectedLogHelper (RTSLayer2LogHelper)
+  ((f_logUtil :initform nil)
+   (f_TRACK_TO_FIRE_OR_MOVE :initform nil)
+   (f_BUILDING_CHASE :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar RTSLayer2SelectedLogHelper.jcell_instanceC :jnone)
+(defun RTSLayer2SelectedLogHelper.jstatic_instanceC ()
+  (when (eq RTSLayer2SelectedLogHelper.jcell_instanceC :jnone) (setf RTSLayer2SelectedLogHelper.jcell_instanceC (RTSLayer2SelectedLogHelper.jnew_0)))
+  RTSLayer2SelectedLogHelper.jcell_instanceC)
+(defun (setf RTSLayer2SelectedLogHelper.jstatic_instanceC) (value) (setf RTSLayer2SelectedLogHelper.jcell_instanceC value))
 
-local RTSLayer2SelectedLogHelper = {}
-RTSLayer2SelectedLogHelper.__index = RTSLayer2SelectedLogHelper
-RTSLayer2SelectedLogHelper.className = "RTSLayer2SelectedLogHelper"
-setmetatable(RTSLayer2SelectedLogHelper, {__index = RTSLayer2LogHelper})
+(defun RTSLayer2SelectedLogHelper.jnew_0 ()
+  (let ((this (make-instance 'RTSLayer2SelectedLogHelper)))
+    (RTSLayer2SelectedLogHelper.jinit_0 this)
+    this))
 
-function RTSLayer2SelectedLogHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.TRACK_TO_FIRE_OR_MOVE = "trackTo:fireOrMove"
-    self.BUILDING_CHASE = "buildingChase"
-end
+(defun RTSLayer2SelectedLogHelper.jinit_0 (this)
+  (JR.superInit "RTSLayer2LogHelper" 0 this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (setf (slot-value this 'f_TRACK_TO_FIRE_OR_MOVE) "trackTo:fireOrMove")
+    (setf (slot-value this 'f_BUILDING_CHASE) "buildingChase")
+  this)
 
-function RTSLayer2SelectedLogHelper.new()
-    local self = setmetatable(RTSLayer2LogHelper.new(), RTSLayer2SelectedLogHelper)
-    self:_init_fields()
-    return self
-end
+    
+(defun RTSLayer2SelectedLogHelper.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (RTSLayer2SelectedLogHelper.jstatic_instanceC)))))
+
+    
+(unless (fboundp 'jm_steeringUp_1) (defgeneric jm_steeringUp_1 (this p1)))
+(defmethod jm_steeringUp_1 ((this RTSLayer2SelectedLogHelper) _pathFindingLayerInterface)
+  (declare (ignorable this _pathFindingLayerInterface))
+  (let ()
+    (block jreturn
+        (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (jm_getName_0 _pathFindingLayerInterface)) " steering - Up")) this (slot-value this 'f_TRACK_TO_FIRE_OR_MOVE)))))
+
+    
+(unless (fboundp 'jm_steeringFireOrStop_1) (defgeneric jm_steeringFireOrStop_1 (this p1)))
+(defmethod jm_steeringFireOrStop_1 ((this RTSLayer2SelectedLogHelper) _pathFindingLayerInterface)
+  (declare (ignorable this _pathFindingLayerInterface))
+  (let ()
+    (block jreturn
+        (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (jm_getName_0 _pathFindingLayerInterface)) " steering - Fire/All Stop")) this (slot-value this 'f_TRACK_TO_FIRE_OR_MOVE)))))
+
+    
+(unless (fboundp 'jm_buildingAbove_1) (defgeneric jm_buildingAbove_1 (this p1)))
+(defmethod jm_buildingAbove_1 ((this RTSLayer2SelectedLogHelper) _pathFindingLayerInterface)
+  (declare (ignorable this _pathFindingLayerInterface))
+  (let ()
+    (block jreturn
+        (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (jm_getName_0 _pathFindingLayerInterface)) " Building Above")) this (slot-value this 'f_BUILDING_CHASE)))))
+
+    
+(unless (fboundp 'jm_buildingChaseLeft_2) (defgeneric jm_buildingChaseLeft_2 (this p1 p2)))
+(defmethod jm_buildingChaseLeft_2 ((this RTSLayer2SelectedLogHelper) _pathFindingLayerInterface _angle)
+  (declare (ignorable this _pathFindingLayerInterface _angle))
+  (let ()
+    (block jreturn
+        (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_appendint_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (jm_getName_0 _pathFindingLayerInterface)) " steering - Going Left: ") _angle)) this (slot-value this 'f_BUILDING_CHASE)))))
+
+    
+(unless (fboundp 'jm_buildingChaseRight_2) (defgeneric jm_buildingChaseRight_2 (this p1 p2)))
+(defmethod jm_buildingChaseRight_2 ((this RTSLayer2SelectedLogHelper) _pathFindingLayerInterface _angle)
+  (declare (ignorable this _pathFindingLayerInterface _angle))
+  (let ()
+    (block jreturn
+        (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_appendint_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (jm_getName_0 _pathFindingLayerInterface)) " steering - Going Right: ") _angle)) this (slot-value this 'f_BUILDING_CHASE)))))
+
+    
+(unless (fboundp 'jm_buildingDown_1) (defgeneric jm_buildingDown_1 (this p1)))
+(defmethod jm_buildingDown_1 ((this RTSLayer2SelectedLogHelper) _pathFindingLayerInterface)
+  (declare (ignorable this _pathFindingLayerInterface))
+  (let ()
+    (block jreturn
+        (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (jm_getName_0 _pathFindingLayerInterface)) " Building Below")) this (slot-value this 'f_BUILDING_CHASE)))))
+
+    
+(unless (fboundp 'jm_buildingChaseDown_2) (defgeneric jm_buildingChaseDown_2 (this p1 p2)))
+(defmethod jm_buildingChaseDown_2 ((this RTSLayer2SelectedLogHelper) _pathFindingLayerInterface _angle)
+  (declare (ignorable this _pathFindingLayerInterface _angle))
+  (let ()
+    (block jreturn
+        (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_appendint_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (jm_getName_0 _pathFindingLayerInterface)) " steering - Going Down: ") _angle)) this (slot-value this 'f_BUILDING_CHASE)))))
+
+    
+(unless (fboundp 'jm_buildingChaseUp_2) (defgeneric jm_buildingChaseUp_2 (this p1 p2)))
+(defmethod jm_buildingChaseUp_2 ((this RTSLayer2SelectedLogHelper) _pathFindingLayerInterface _angle)
+  (declare (ignorable this _pathFindingLayerInterface _angle))
+  (let ()
+    (block jreturn
+        (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_appendint_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (jm_getName_0 _pathFindingLayerInterface)) " steering - Going Up: ") _angle)) this (slot-value this 'f_BUILDING_CHASE)))))
+
+    
+(unless (fboundp 'jm_buildingLeft_1) (defgeneric jm_buildingLeft_1 (this p1)))
+(defmethod jm_buildingLeft_1 ((this RTSLayer2SelectedLogHelper) _pathFindingLayerInterface)
+  (declare (ignorable this _pathFindingLayerInterface))
+  (let ()
+    (block jreturn
+        (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (jm_getName_0 _pathFindingLayerInterface)) " Building Left")) this (slot-value this 'f_BUILDING_CHASE)))))
+
+    
+(unless (fboundp 'jm_buildingRight_1) (defgeneric jm_buildingRight_1 (this p1)))
+(defmethod jm_buildingRight_1 ((this RTSLayer2SelectedLogHelper) _pathFindingLayerInterface)
+  (declare (ignorable this _pathFindingLayerInterface))
+  (let ()
+    (block jreturn
+        (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (jm_getName_0 _pathFindingLayerInterface)) " Building Right")) this (slot-value this 'f_BUILDING_CHASE)))))
+(JR.inheritStatics "RTSLayer2SelectedLogHelper" "RTSLayer2LogHelper")
 
 
-function RTSLayer2SelectedLogHelper.getInstance()
-        return RTSLayer2SelectedLogHelper.instanceC
-end
-
-
-function RTSLayer2SelectedLogHelper:steeringUp(pathFindingLayerInterface)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(" steering - Up")), self, self.TRACK_TO_FIRE_OR_MOVE)
-end
-
-
-function RTSLayer2SelectedLogHelper:steeringFireOrStop(pathFindingLayerInterface)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(" steering - Fire/All Stop")), self, self.TRACK_TO_FIRE_OR_MOVE)
-end
-
-
-function RTSLayer2SelectedLogHelper:buildingAbove(pathFindingLayerInterface)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(" Building Above")), self, self.BUILDING_CHASE)
-end
-
-
-function RTSLayer2SelectedLogHelper:buildingChaseLeft(pathFindingLayerInterface, angle)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(" steering - Going Left: "):appendint(angle)), self, self.BUILDING_CHASE)
-end
-
-
-function RTSLayer2SelectedLogHelper:buildingChaseRight(pathFindingLayerInterface, angle)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(" steering - Going Right: "):appendint(angle)), self, self.BUILDING_CHASE)
-end
-
-
-function RTSLayer2SelectedLogHelper:buildingDown(pathFindingLayerInterface)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(" Building Below")), self, self.BUILDING_CHASE)
-end
-
-
-function RTSLayer2SelectedLogHelper:buildingChaseDown(pathFindingLayerInterface, angle)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(" steering - Going Down: "):appendint(angle)), self, self.BUILDING_CHASE)
-end
-
-
-function RTSLayer2SelectedLogHelper:buildingChaseUp(pathFindingLayerInterface, angle)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(" steering - Going Up: "):appendint(angle)), self, self.BUILDING_CHASE)
-end
-
-
-function RTSLayer2SelectedLogHelper:buildingLeft(pathFindingLayerInterface)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(" Building Left")), self, self.BUILDING_CHASE)
-end
-
-
-function RTSLayer2SelectedLogHelper:buildingRight(pathFindingLayerInterface)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(" Building Right")), self, self.BUILDING_CHASE)
-end
-
-RTSLayer2SelectedLogHelper.instanceC = RTSLayer2SelectedLogHelper.new()
-
-return RTSLayer2SelectedLogHelper
+(JR.classPackage "RTSLayer2SelectedLogHelper" "org.allbinary.game.layer")
 

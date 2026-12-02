@@ -23,7 +23,11 @@
 
 (defun SpecialGameInput.jnew_0 ()
   (let ((this (make-instance 'SpecialGameInput)))
+    (SpecialGameInput.jinit_0 this)
     this))
+
+(defun SpecialGameInput.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_up_0) (defgeneric jm_up_0 (this)))
@@ -122,6 +126,8 @@
   (declare (ignorable this _graphics))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "SpecialGameInput" "SpecialGameInputInterface")
 
 
+(JR.classPackage "SpecialGameInput" "org.allbinary.game.layer.special")
 

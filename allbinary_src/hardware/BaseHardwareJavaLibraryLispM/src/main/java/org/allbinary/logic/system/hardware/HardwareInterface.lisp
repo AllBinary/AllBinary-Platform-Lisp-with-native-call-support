@@ -23,7 +23,11 @@
 
 (defun HardwareInterface.jnew_0 ()
   (let ((this (make-instance 'HardwareInterface)))
+    (HardwareInterface.jinit_0 this)
     this))
+
+(defun HardwareInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getComponent_1) (defgeneric jm_getComponent_1 (this p1)))
@@ -50,4 +54,5 @@
   (error (JR.newException "AbstractMethodError" "difference")))
 
 
+(JR.classPackage "HardwareInterface" "org.allbinary.logic.system.hardware")
 

@@ -30,9 +30,13 @@
 
 (defun InGameOptionsFormFactory.jnew_0 ()
   (let ((this (make-instance 'InGameOptionsFormFactory)))
+    (InGameOptionsFormFactory.jinit_0 this)
+    this))
+
+(defun InGameOptionsFormFactory.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_SINGLETON) (CommandForm.jm_getNullCommandForm_0))
-    this))
+  this)
 
     
 (defun InGameOptionsFormFactory.jm_getInstance_0 ()
@@ -55,9 +59,9 @@
                 (progn
                 (jm_init_0 _initInterface)
                 (setf (slot-value this 'f_SINGLETON) (InGameOptionsForm.jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_INIT) _e))))))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_INIT) _e)))))))
 
     
 (unless (fboundp 'jm_get_0) (defgeneric jm_get_0 (this)))
@@ -68,4 +72,5 @@
         (return-from jreturn (slot-value this 'f_SINGLETON)))))
 
 
+(JR.classPackage "InGameOptionsFormFactory" "org.allbinary.game.configuration")
 

@@ -1,58 +1,63 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.behavior.topview.placement
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2022 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.behavior.topview.placement
 
-local TiledMap = require("org.mapeditor.core.TiledMap")
-local TileMapPlacementVisitor = require("org.allbinary.game.behavior.topview.placement.TileMapPlacementVisitor")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass AllAnimationsEverywhereTileMapPlacementVisitor (TileMapPlacementVisitor)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun AllAnimationsEverywhereTileMapPlacementVisitor.jnew_0 ()
+  (let ((this (make-instance 'AllAnimationsEverywhereTileMapPlacementVisitor)))
+    (AllAnimationsEverywhereTileMapPlacementVisitor.jinit_0 this)
+    this))
 
-local AllAnimationsEverywhereTileMapPlacementVisitor = {}
-AllAnimationsEverywhereTileMapPlacementVisitor.__index = AllAnimationsEverywhereTileMapPlacementVisitor
-AllAnimationsEverywhereTileMapPlacementVisitor.className = "AllAnimationsEverywhereTileMapPlacementVisitor"
-setmetatable(AllAnimationsEverywhereTileMapPlacementVisitor, {__index = TileMapPlacementVisitor})
+(defun AllAnimationsEverywhereTileMapPlacementVisitor.jinit_0 (this)
+  (JR.superInit "TileMapPlacementVisitor" 0 this)
+  this)
 
-function AllAnimationsEverywhereTileMapPlacementVisitor.new()
-    local self = setmetatable(TileMapPlacementVisitor.new(), AllAnimationsEverywhereTileMapPlacementVisitor)
-    return self
-end
+    
+(unless (fboundp 'jm_visit_2) (defgeneric jm_visit_2 (this p1 p2)))
+(defmethod jm_visit_2 ((this AllAnimationsEverywhereTileMapPlacementVisitor) _lastMap _mapData)
+  (declare (ignorable this _lastMap _mapData))
+  (let (_size _size2 _index2 _index)
+  (declare (ignorable _size _size2 _index2 _index))
+    (block jreturn
+        (setf _size (length _mapData))
+        (setf _size2 (JR.i32 (- (length (aref _mapData 0)) 7)))
+        (progn
+            (setf _index 0)
+            (block jbreak (loop while (< _index _size) do
+                (block jcontinue
+            (progn
+                (setf _index2 0)
+                (block jbreak (loop while (< _index2 _size2) do
+                    (block jcontinue
+                (setf (aref (aref _mapData _index) _index2) 1)
+                (setf (aref (aref _mapData _index) (JR.i32 (+ _index2 1))) 17)
+                (setf (aref (aref _mapData _index) (JR.i32 (+ _index2 2))) 33)
+                (setf (aref (aref _mapData _index) (JR.i32 (+ _index2 3))) 49)
+                (setf (aref (aref _mapData _index) (JR.i32 (+ _index2 4))) 65)
+                (setf (aref (aref _mapData _index) (JR.i32 (+ _index2 5))) 81)
+                (setf (aref (aref _mapData _index) (JR.i32 (+ _index2 6))) 97))
+                    (setf _index2 (JR.i32 (+ _index2 7)))))))
+                (setf _index (JR.i32 (+ _index 1)))))))))
+(JR.inheritStatics "AllAnimationsEverywhereTileMapPlacementVisitor" "TileMapPlacementVisitor")
 
 
-function AllAnimationsEverywhereTileMapPlacementVisitor:visit(lastMap, mapData)
-        local size = (mapData.n or #mapData)
-        local size2 = (mapData[1].n or #mapData[1]) - 7
-        for index = 0, size - 1 do
-            for index2 = 0, size2 - 1, 7 do
-                mapData[index + 1][index2 + 1] = 1
-                mapData[index + 1][index2 + 1 + 1] = 17
-                mapData[index + 1][index2 + 2 + 1] = 33
-                mapData[index + 1][index2 + 3 + 1] = 49
-                mapData[index + 1][index2 + 4 + 1] = 65
-                mapData[index + 1][index2 + 5 + 1] = 81
-                mapData[index + 1][index2 + 6 + 1] = 97
-            end
-        end
-end
-
-return AllAnimationsEverywhereTileMapPlacementVisitor
+(JR.classPackage "AllAnimationsEverywhereTileMapPlacementVisitor" "org.allbinary.game.behavior.topview.placement")
 

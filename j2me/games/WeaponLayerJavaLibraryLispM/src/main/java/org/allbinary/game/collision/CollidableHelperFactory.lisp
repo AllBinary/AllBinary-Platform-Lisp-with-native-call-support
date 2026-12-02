@@ -23,7 +23,11 @@
 
 (defun CollidableHelperFactory.jnew_0 ()
   (let ((this (make-instance 'CollidableHelperFactory)))
+    (CollidableHelperFactory.jinit_0 this)
     this))
+
+(defun CollidableHelperFactory.jinit_0 (this)
+  this)
 
     
 (defun CollidableHelperFactory.jm_getInstance_0 ()
@@ -36,4 +40,5 @@
             (return-from jreturn (SourceCollisionHelper.jnew_1 (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))))))))
 
 
+(JR.classPackage "CollidableHelperFactory" "org.allbinary.game.collision")
 

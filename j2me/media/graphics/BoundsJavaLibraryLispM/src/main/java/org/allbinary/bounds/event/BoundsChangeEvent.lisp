@@ -25,10 +25,15 @@
 (defun BoundsChangeEvent.jnew_1 (_rectangle)
   (declare (ignorable _rectangle))
   (let ((this (make-instance 'BoundsChangeEvent)))
+    (BoundsChangeEvent.jinit_1 this _rectangle)
+    this))
+
+(defun BoundsChangeEvent.jinit_1 (this _rectangle)
+  (declare (ignorable this _rectangle))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "AllBinaryEventObject" 1 this _rectangle) nil)))
+  this)
 
     
 (unless (fboundp 'jm_getRectangle_0) (defgeneric jm_getRectangle_0 (this)))
@@ -37,6 +42,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_getSource_0 this)))))
+(JR.inheritStatics "BoundsChangeEvent" "AllBinaryEventObject")
 
 
+(JR.classPackage "BoundsChangeEvent" "org.allbinary.bounds.event")
 

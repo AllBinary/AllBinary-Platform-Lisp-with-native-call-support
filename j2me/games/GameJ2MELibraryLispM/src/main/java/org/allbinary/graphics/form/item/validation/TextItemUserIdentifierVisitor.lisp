@@ -24,10 +24,16 @@
     
 (defun TextItemUserIdentifierVisitor.jnew_0 ()
   (let ((this (make-instance 'TextItemUserIdentifierVisitor)))
+    (TextItemUserIdentifierVisitor.jinit_0 this)
+    this))
+
+(defun TextItemUserIdentifierVisitor.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "Visitor" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_visit_1) (defgeneric jm_visit_1 (this p1)))
@@ -50,9 +56,9 @@
                 (progn
                 (handler-case (progn
                     (jm_fireError_1 (TextNotificationUtil.jm_getInstance_0) "Only Letters & Numbers Allowed"))
-                    (error (_e) (declare (ignorable _e))
+                    (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
                     (setf _commonStrings (CommonStrings.jm_getInstance_0))
-                    (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_VISIT) _e)))
+                    (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_VISIT) _e))))
                 (return-from jreturn (slot-value (BooleanFactory.jm_getInstance_0) 'f_FALSE))))))
             (progn
             (return-from jreturn (slot-value (BooleanFactory.jm_getInstance_0) 'f_FALSE)))))))
@@ -66,6 +72,8 @@
     (block jreturn
         (setf _value _charValue)
         (return-from jreturn (or (and (> _value 64) (< _value 91)) (and (> _value 96) (< _value 123)))))))
+(JR.inheritStatics "TextItemUserIdentifierVisitor" "Visitor")
 
 
+(JR.classPackage "TextItemUserIdentifierVisitor" "org.allbinary.graphics.form.item.validation")
 

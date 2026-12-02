@@ -26,14 +26,19 @@
 (defun AllBinaryAdjustedSpriteRotationAnimation.jnew_5 (_sprite _image _dx _dy _animationBehavior)
   (declare (ignorable _sprite _image _dx _dy _animationBehavior))
   (let ((this (make-instance 'AllBinaryAdjustedSpriteRotationAnimation)))
-    
-    
+    (AllBinaryAdjustedSpriteRotationAnimation.jinit_5 this _sprite _image _dx _dy _animationBehavior)
+    this))
+
+(defun AllBinaryAdjustedSpriteRotationAnimation.jinit_5 (this _sprite _image _dx _dy _animationBehavior)
+  (declare (ignorable this _sprite _image _dx _dy _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "AllBinarySpriteRotationAnimation" 3 this _sprite _image _animationBehavior)
+    
+     nil)
         (setf (slot-value this 'f_dx) _dx)
         (setf (slot-value this 'f_dy) _dy)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paintXY_3) (defgeneric jm_paintXY_3 (this p1 p2 p3)))
@@ -43,6 +48,8 @@
     (block jreturn
         (jm_setPosition_2 (slot-value this 'f_sprite) (JR.i32 (+ _x (slot-value this 'f_dx))) (JR.i32 (+ _y (slot-value this 'f_dy))))
         (jm_paint_1 this _g))))
+(JR.inheritStatics "AllBinaryAdjustedSpriteRotationAnimation" "AllBinarySpriteRotationAnimation")
 
 
+(JR.classPackage "AllBinaryAdjustedSpriteRotationAnimation" "org.allbinary.animation.image.sprite")
 

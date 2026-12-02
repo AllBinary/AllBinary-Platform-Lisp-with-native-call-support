@@ -1,94 +1,83 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.map
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(defclass GeographicMapCellType (JObject)
+  ((f_logUtil :initform nil)
+   (f_type :initform 0)))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(defvar GeographicMapCellType.jcell_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY :jnone)
+(defun GeographicMapCellType.jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY ()
+  (when (eq GeographicMapCellType.jcell_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY :jnone) (setf GeographicMapCellType.jcell_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY (JR.newArray nil 0)))
+  GeographicMapCellType.jcell_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY)
+(defun (setf GeographicMapCellType.jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY) (value) (setf GeographicMapCellType.jcell_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY value))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defvar GeographicMapCellType.jcell_NULL_GEOGRAPHIC_MAP_CELL_TYPE :jnone)
+(defun GeographicMapCellType.jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE ()
+  (when (eq GeographicMapCellType.jcell_NULL_GEOGRAPHIC_MAP_CELL_TYPE :jnone) (setf GeographicMapCellType.jcell_NULL_GEOGRAPHIC_MAP_CELL_TYPE (GeographicMapCellType.jnew_2 (Integer.jstatic_MIN_VALUE) 0)))
+  GeographicMapCellType.jcell_NULL_GEOGRAPHIC_MAP_CELL_TYPE)
+(defun (setf GeographicMapCellType.jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE) (value) (setf GeographicMapCellType.jcell_NULL_GEOGRAPHIC_MAP_CELL_TYPE value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun GeographicMapCellType.jnew_2 (_type _reset)
+  (declare (ignorable _type _reset))
+  (let ((this (make-instance 'GeographicMapCellType)))
+    (GeographicMapCellType.jinit_2 this _type _reset)
+    this))
 
-local GeographicMapCellType = {}
-GeographicMapCellType.__index = GeographicMapCellType
-GeographicMapCellType.className = "GeographicMapCellType"
+(defun GeographicMapCellType.jinit_2 (this _type _reset)
+  (declare (ignorable this _type _reset))
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    
+  (let (_geographicMapCellTypeFactory _geographicMapCellTypeArray)
+  (declare (ignorable _geographicMapCellTypeFactory _geographicMapCellTypeArray))
+    (block jreturn
+        (setf (slot-value this 'f_type) _type)
+        (if (/= _type (Integer.jstatic_MIN_VALUE))
+            (progn
+            (setf _geographicMapCellTypeFactory (GeographicMapCellTypeFactory.jm_getInstance_0))
+            (setf _geographicMapCellTypeArray (jm_getGeographicMapCellTypeArray_0 _geographicMapCellTypeFactory))
+            (if (or (null (aref _geographicMapCellTypeArray _type)) (= _reset 1))
+                (progn
+                (setf (aref _geographicMapCellTypeArray _type) this))
+                (progn
+                (if (/= _reset (JR.i32 (- 1)))
+                    (progn
+                    (JR.throw (JR.newException "RuntimeException"))))))))))
+  this)
 
-function GeographicMapCellType:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.type = nil
-end
+    
+(unless (fboundp 'jm_getType_0) (defgeneric jm_getType_0 (this)))
+(defmethod jm_getType_0 ((this GeographicMapCellType))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_type)))))
 
-
-function GeographicMapCellType.new(type, reset)
-    local self = setmetatable({}, GeographicMapCellType)
-    self:_init_fields()
-        self.type = type
-        if type ~= Integer.MIN_VALUE then
-            local geographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
-            local geographicMapCellTypeArray = geographicMapCellTypeFactory:getGeographicMapCellTypeArray()
-            if geographicMapCellTypeArray[type + 1] == nil or reset == 1 then
-                geographicMapCellTypeArray[type + 1] = self
-            else
-                if reset ~= -1 then
-                    error(java_exception("RuntimeException"), 0)
-                end
-            end
-        end
-    return self
-end
-
-
-function GeographicMapCellType:getType()
-        return self.type
-end
+    
+(unless (fboundp 'jm_toString_0) (defgeneric jm_toString_0 (this)))
+(defmethod jm_toString_0 ((this GeographicMapCellType))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (JR.toString (jm_getAt_1 (SmallIntegerSingletonFactory.jm_getInstance_0) (slot-value this 'f_type)))))))
 
 
-function GeographicMapCellType:toString()
-        return tostring(SmallIntegerSingletonFactory.getInstance():getAt(self.type))
-end
-GeographicMapCellType.__tostring = function(self) return self:toString() end
-
-GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = java_new_array(nil, 0)
-GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE = GeographicMapCellType.new(Integer.MIN_VALUE, 0)
-
-return GeographicMapCellType
+(JR.classPackage "GeographicMapCellType" "org.allbinary.media.graphics.geography.map")
 

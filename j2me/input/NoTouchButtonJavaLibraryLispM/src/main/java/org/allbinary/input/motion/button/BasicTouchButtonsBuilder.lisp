@@ -29,8 +29,13 @@
 
 (defun BasicTouchButtonsBuilder.jnew_0 ()
   (let ((this (make-instance 'BasicTouchButtonsBuilder)))
-    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (BasicTouchButtonsBuilder.jinit_0 this)
     this))
+
+(defun BasicTouchButtonsBuilder.jinit_0 (this)
+  (JR.superInit "BaseTouchInput" 0 this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+  this)
 
     
 (defun BasicTouchButtonsBuilder.jm_getInstance_0 ()
@@ -49,9 +54,11 @@
             (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this (slot-value (slot-value this 'f_commonStrings) 'f_GET_LIST))
             (setf _list (BasicArrayListD.jnew_0))
             (return-from jreturn _list))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_GET_LIST) _e)
-            (return-from jreturn (jm_getImmutableInstance_0 (BasicArrayListUtil.jm_getInstance_0))))))))
+            (return-from jreturn (jm_getImmutableInstance_0 (BasicArrayListUtil.jm_getInstance_0)))))))))
+(JR.inheritStatics "BasicTouchButtonsBuilder" "BaseTouchInput")
 
 
+(JR.classPackage "BasicTouchButtonsBuilder" "org.allbinary.input.motion.button")
 

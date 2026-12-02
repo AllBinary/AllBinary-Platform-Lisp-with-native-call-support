@@ -36,10 +36,17 @@
     
 (defun TouchButtonStrafeRightResource.jnew_0 ()
   (let ((this (make-instance 'TouchButtonStrafeRightResource)))
-  (let ()
-    (block jreturn
-        nil))
+    (TouchButtonStrafeRightResource.jinit_0 this)
     this))
 
+(defun TouchButtonStrafeRightResource.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "TouchButtonResource" 2 this "/touch_button_strafe_right_arrow_64_by_64.png" "/touch_button_strafe_right_arrow_hint_64_by_64.png") nil)))
+  this)
+(JR.inheritStatics "TouchButtonStrafeRightResource" "TouchButtonResource")
 
+
+(JR.classPackage "TouchButtonStrafeRightResource" "org.allbinary.input.motion.button")
 

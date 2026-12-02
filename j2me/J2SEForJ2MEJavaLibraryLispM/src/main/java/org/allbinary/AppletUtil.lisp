@@ -31,9 +31,14 @@
     
 (defun AppletUtil.jnew_0 ()
   (let ((this (make-instance 'AppletUtil)))
+    (AppletUtil.jinit_0 this)
+    this))
+
+(defun AppletUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun AppletUtil.jm_setApplet_0 ()
@@ -49,4 +54,5 @@
         (return-from jreturn (AppletUtil.jstatic_applet)))))
 
 
+(JR.classPackage "AppletUtil" "org.allbinary")
 

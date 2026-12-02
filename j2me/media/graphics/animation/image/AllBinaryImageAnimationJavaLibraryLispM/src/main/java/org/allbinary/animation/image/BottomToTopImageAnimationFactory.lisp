@@ -25,10 +25,15 @@
 (defun BottomToTopImageAnimationFactory.jnew_2 (_image _animationBehaviorFactory)
   (declare (ignorable _image _animationBehaviorFactory))
   (let ((this (make-instance 'BottomToTopImageAnimationFactory)))
+    (BottomToTopImageAnimationFactory.jinit_2 this _image _animationBehaviorFactory)
+    this))
+
+(defun BottomToTopImageAnimationFactory.jinit_2 (this _image _animationBehaviorFactory)
+  (declare (ignorable this _image _animationBehaviorFactory))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "BaseImageAnimationFactory" 7 this _image (PrimitiveIntUtil.jm_getArrayInstance_0) (jm_getWidth_0 _image) (jm_getHeight_0 _image) 0 0 _animationBehaviorFactory) nil)))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -39,6 +44,8 @@
     (block jreturn
         (setf _scaledImage (jm_createImage_5 (slot-value this 'f_animationFactoryImageScaleUtil) (jm_getImage_0 this) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_width) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_height) (slot-value (slot-value this 'f_scaleProperties) 'f_scaleWidth) (slot-value (slot-value this 'f_scaleProperties) 'f_scaleHeight)))
         (return-from jreturn (BottomToTopImageAnimation.jnew_2 _scaledImage (jm_getOrCreateInstance_0 (slot-value this 'f_animationBehaviorFactory)))))))
+(JR.inheritStatics "BottomToTopImageAnimationFactory" "BaseImageAnimationFactory")
 
 
+(JR.classPackage "BottomToTopImageAnimationFactory" "org.allbinary.animation.image")
 

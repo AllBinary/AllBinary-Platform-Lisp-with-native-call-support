@@ -33,6 +33,12 @@
 (defun DirectionalAnalogLocationInputProcessor.jnew_1 (_inputProcessorArray)
   (declare (ignorable _inputProcessorArray))
   (let ((this (make-instance 'DirectionalAnalogLocationInputProcessor)))
+    (DirectionalAnalogLocationInputProcessor.jinit_1 this _inputProcessorArray)
+    this))
+
+(defun DirectionalAnalogLocationInputProcessor.jinit_1 (this _inputProcessorArray)
+  (declare (ignorable this _inputProcessorArray))
+  (JR.superInit "AnalogLocationInputProcessor" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
     (setf (slot-value this 'f_gameKeyFactory) (GameKeyFactory.jm_getInstance_0))
@@ -53,10 +59,10 @@
             (setf (slot-value this 'f_downGameKeyEvent) (jm_getInstanceForInput_2 (GameKeyEventFactory.jm_getInstance_0) this (slot-value (slot-value this 'f_gameKeyFactory) 'f_DOWN)))
             (setf (slot-value this 'f_leftTriggerGameKeyEvent) (jm_getInstanceForInput_2 (GameKeyEventFactory.jm_getInstance_0) this (slot-value (slot-value this 'f_gameKeyFactory) 'f_KEY_NUM0)))
             (setf (slot-value this 'f_rightTriggerGameKeyEvent) (jm_getInstanceForInput_2 (GameKeyEventFactory.jm_getInstance_0) this (slot-value (slot-value this 'f_gameKeyFactory) 'f_KEY_NUM5))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_CONSTRUCTOR) _e)))))
-    this))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_CONSTRUCTOR) _e))))))
+  this)
 
     
 (unless (fboundp 'jm_process_2) (defgeneric jm_process_2 (this p1 p2)))
@@ -90,9 +96,9 @@
             (if (> _rightTrigger 0)
                 (progn
                 (jm_processAnalog_3 (aref (slot-value this 'f_inputProcessorArray) (jm_getKey_0 (slot-value this 'f_rightTriggerGameKeyEvent))) _allbinaryLayerManager (slot-value this 'f_rightTriggerGameKeyEvent) _rightTrigger))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) "Unable to process analog input" this (slot-value _commonStrings 'f_PROCESS) _e))))))
+            (jm_put_4 (slot-value this 'f_logUtil) "Unable to process analog input" this (slot-value _commonStrings 'f_PROCESS) _e)))))))
 
     
 (unless (fboundp 'jm_getSourceId_0) (defgeneric jm_getSourceId_0 (this)))
@@ -101,6 +107,9 @@
   (let ()
     (block jreturn
         (return-from jreturn 0))))
+(JR.inheritStatics "DirectionalAnalogLocationInputProcessor" "AnalogLocationInputProcessor")
+(JR.inheritStatics "DirectionalAnalogLocationInputProcessor" "GameKeyEventSourceInterface")
 
 
+(JR.classPackage "DirectionalAnalogLocationInputProcessor" "org.allbinary.input")
 

@@ -11,7 +11,11 @@
 
 (defun OpenGLESGraphicsFactory.jnew_0 ()
   (let ((this (make-instance 'OpenGLESGraphicsFactory)))
+    (OpenGLESGraphicsFactory.jinit_0 this)
     this))
+
+(defun OpenGLESGraphicsFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getOpenGLESGraphicsInstance_0) (defgeneric jm_getOpenGLESGraphicsInstance_0 (this)))
@@ -22,4 +26,5 @@
         (return-from jreturn (OpenGLESNullGraphicsFactory.jm_getInstance_0)))))
 
 
+(JR.classPackage "OpenGLESGraphicsFactory" "org.allbinary.device")
 

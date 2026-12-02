@@ -29,7 +29,11 @@
 
 (defun NullRecordComparator.jnew_0 ()
   (let ((this (make-instance 'NullRecordComparator)))
+    (NullRecordComparator.jinit_0 this)
     this))
+
+(defun NullRecordComparator.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_compare_2) (defgeneric jm_compare_2 (this p1 p2)))
@@ -38,6 +42,8 @@
   (let ()
     (block jreturn
         (return-from jreturn 0))))
+(JR.inheritStatics "NullRecordComparator" "RecordComparator")
 
 
+(JR.classPackage "NullRecordComparator" "org.allbinary.game.configuration.persistance")
 

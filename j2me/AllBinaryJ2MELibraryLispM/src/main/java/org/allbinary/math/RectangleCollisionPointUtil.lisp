@@ -24,9 +24,14 @@
     
 (defun RectangleCollisionPointUtil.jnew_0 ()
   (let ((this (make-instance 'RectangleCollisionPointUtil)))
+    (RectangleCollisionPointUtil.jinit_0 this)
+    this))
+
+(defun RectangleCollisionPointUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun RectangleCollisionPointUtil.jm_allPointsInside_5 (_rectX1 _rectY1 _rectX2 _rectY2 _list)
@@ -65,4 +70,5 @@
         (return-from jreturn t))))
 
 
+(JR.classPackage "RectangleCollisionPointUtil" "org.allbinary.math")
 

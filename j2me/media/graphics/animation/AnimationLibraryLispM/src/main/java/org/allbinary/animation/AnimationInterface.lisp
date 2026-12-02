@@ -23,7 +23,11 @@
 
 (defun AnimationInterface.jnew_0 ()
   (let ((this (make-instance 'AnimationInterface)))
+    (AnimationInterface.jinit_0 this)
     this))
+
+(defun AnimationInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_nextFrame_0) (defgeneric jm_nextFrame_0 (this)))
@@ -36,6 +40,8 @@
 (defmethod jm_paintThreedXYZ_4 ((this AnimationInterface) _graphics _x _y _z)
   (declare (ignorable this _graphics _x _y _z))
   (error (JR.newException "AbstractMethodError" "paintThreedXYZ")))
+(JR.inheritStatics "AnimationInterface" "LocationPaintableInterface")
 
 
+(JR.classPackage "AnimationInterface" "org.allbinary.animation")
 

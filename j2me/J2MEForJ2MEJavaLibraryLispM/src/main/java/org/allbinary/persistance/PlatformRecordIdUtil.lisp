@@ -29,8 +29,12 @@
 
 (defun PlatformRecordIdUtil.jnew_0 ()
   (let ((this (make-instance 'PlatformRecordIdUtil)))
-    (setf (slot-value this 'f_PLATFORM_SHORT_NAME) "JME")
+    (PlatformRecordIdUtil.jinit_0 this)
     this))
+
+(defun PlatformRecordIdUtil.jinit_0 (this)
+    (setf (slot-value this 'f_PLATFORM_SHORT_NAME) "JME")
+  this)
 
     
 (defun PlatformRecordIdUtil.jm_getInstance_0 ()
@@ -47,4 +51,5 @@
         (return-from jreturn (jm_toString_0 (jm_append_1 (jm_append_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (jm_toShortString_0 _abeClientInformation)) (slot-value (CommonSeps.jm_getInstance_0) 'f_UNDERSCORE)) (slot-value this 'f_PLATFORM_SHORT_NAME)) _baseRecordId))))))
 
 
+(JR.classPackage "PlatformRecordIdUtil" "org.allbinary.persistance")
 

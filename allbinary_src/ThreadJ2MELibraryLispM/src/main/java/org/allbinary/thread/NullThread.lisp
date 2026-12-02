@@ -29,7 +29,12 @@
 
 (defun NullThread.jnew_0 ()
   (let ((this (make-instance 'NullThread)))
+    (NullThread.jinit_0 this)
     this))
 
+(defun NullThread.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "NullThread" "org.allbinary.thread")
 

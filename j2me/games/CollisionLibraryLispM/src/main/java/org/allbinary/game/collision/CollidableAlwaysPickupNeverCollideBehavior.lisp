@@ -24,10 +24,15 @@
     
 (defun CollidableAlwaysPickupNeverCollideBehavior.jnew_0 ()
   (let ((this (make-instance 'CollidableAlwaysPickupNeverCollideBehavior)))
+    (CollidableAlwaysPickupNeverCollideBehavior.jinit_0 this)
+    this))
+
+(defun CollidableAlwaysPickupNeverCollideBehavior.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "CollidableNeverCollideBehavior" 1 this t) nil)))
+  this)
 
     
 (unless (fboundp 'jm_getCollisionTypeWith_1) (defgeneric jm_getCollisionTypeWith_1 (this p1)))
@@ -36,6 +41,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value (CollisionTypeFactory.jm_getInstance_0) 'f_PICKUP)))))
+(JR.inheritStatics "CollidableAlwaysPickupNeverCollideBehavior" "CollidableNeverCollideBehavior")
 
 
+(JR.classPackage "CollidableAlwaysPickupNeverCollideBehavior" "org.allbinary.game.collision")
 

@@ -37,6 +37,11 @@
 
 (defun CurrentlyPressedTouchButtonSingletonDebug.jnew_0 ()
   (let ((this (make-instance 'CurrentlyPressedTouchButtonSingletonDebug)))
+    (CurrentlyPressedTouchButtonSingletonDebug.jinit_0 this)
+    this))
+
+(defun CurrentlyPressedTouchButtonSingletonDebug.jinit_0 (this)
+  (JR.superInit "CurrentlyPressedTouchButtonSingleton" 0 this)
     (setf (slot-value this 'f_string) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
     (setf (slot-value this 'f_listString) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
     (setf (slot-value this 'f_appendText) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
@@ -46,7 +51,7 @@
     (setf (slot-value this 'f_RELEASED_AND_FIRED) "rel & fired 1")
     (setf (slot-value this 'f_RELEASED_AND_FIRED_2) "rel & fired 2")
     (setf (slot-value this 'f_RELEASED_AND_NOT_FIRED) "rel & not fired")
-    this))
+  this)
 
     
 (defun CurrentlyPressedTouchButtonSingletonDebug.jm_getInstance_0 ()
@@ -175,6 +180,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_string)))))
+(JR.inheritStatics "CurrentlyPressedTouchButtonSingletonDebug" "CurrentlyPressedTouchButtonSingleton")
 
 
+(JR.classPackage "CurrentlyPressedTouchButtonSingletonDebug" "org.allbinary.input.motion.button")
 

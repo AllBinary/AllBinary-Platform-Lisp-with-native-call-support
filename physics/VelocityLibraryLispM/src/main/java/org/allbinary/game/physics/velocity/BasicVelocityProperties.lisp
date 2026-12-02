@@ -29,6 +29,11 @@
     
 (defun BasicVelocityProperties.jnew_0 ()
   (let ((this (make-instance 'BasicVelocityProperties)))
+    (BasicVelocityProperties.jinit_0 this)
+    this))
+
+(defun BasicVelocityProperties.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
     
@@ -40,7 +45,7 @@
         (setf (slot-value this 'f_velocityXBasicDecimal) (BasicDecimal.jnew_1 0))
         (setf (slot-value this 'f_velocityYBasicDecimal) (BasicDecimal.jnew_1 0))
         (setf (slot-value this 'f_velocityZBasicDecimal) (BasicDecimal.jnew_1 0))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_zero_0) (defgeneric jm_zero_0 (this)))
@@ -163,9 +168,9 @@
   (let (_xVector _yVector _zVector)
   (declare (ignorable _xVector _yVector _zVector))
     (block jreturn
-        (setf _xVector (JR.idiv (jm_calculateX_2 (slot-value this 'f_axisMathVectorUtil) _magnitude _angle) (jm_getScaledFactorValue_0 (slot-value this 'f_velocityXBasicDecimal))))
-        (setf _yVector (JR.idiv (jm_calculateY_2 (slot-value this 'f_axisMathVectorUtil) _magnitude _angle) (jm_getScaledFactorValue_0 (slot-value this 'f_velocityYBasicDecimal))))
-        (setf _zVector (JR.idiv (jm_calculateZ_2 (slot-value this 'f_axisMathVectorUtil) _magnitude _otherAngle) (jm_getScaledFactorValue_0 (slot-value this 'f_velocityZBasicDecimal))))
+        (setf _xVector (JR.ldiv (jm_calculateX_2 (slot-value this 'f_axisMathVectorUtil) _magnitude _angle) (jm_getScaledFactorValue_0 (slot-value this 'f_velocityXBasicDecimal))))
+        (setf _yVector (JR.ldiv (jm_calculateY_2 (slot-value this 'f_axisMathVectorUtil) _magnitude _angle) (jm_getScaledFactorValue_0 (slot-value this 'f_velocityYBasicDecimal))))
+        (setf _zVector (JR.ldiv (jm_calculateZ_2 (slot-value this 'f_axisMathVectorUtil) _magnitude _otherAngle) (jm_getScaledFactorValue_0 (slot-value this 'f_velocityZBasicDecimal))))
         (jm_setlong_1 (slot-value this 'f_velocityXBasicDecimal) _xVector)
         (jm_setlong_1 (slot-value this 'f_velocityYBasicDecimal) _yVector)
         (jm_setlong_1 (slot-value this 'f_velocityZBasicDecimal) _zVector))))
@@ -177,9 +182,9 @@
   (let (_xVector _yVector _zVector)
   (declare (ignorable _xVector _yVector _zVector))
     (block jreturn
-        (setf _xVector (JR.idiv (jm_calculateX_2 (slot-value this 'f_axisMathVectorUtil) _magnitude _angle) (jm_getScaledFactorValue_0 (slot-value this 'f_velocityXBasicDecimal))))
-        (setf _yVector (JR.idiv (jm_calculateY_2 (slot-value this 'f_axisMathVectorUtil) _magnitude _angle) (jm_getScaledFactorValue_0 (slot-value this 'f_velocityYBasicDecimal))))
-        (setf _zVector (JR.idiv (jm_calculateZ_2 (slot-value this 'f_axisMathVectorUtil) _magnitude _otherAngle) (jm_getScaledFactorValue_0 (slot-value this 'f_velocityZBasicDecimal))))
+        (setf _xVector (JR.ldiv (jm_calculateX_2 (slot-value this 'f_axisMathVectorUtil) _magnitude _angle) (jm_getScaledFactorValue_0 (slot-value this 'f_velocityXBasicDecimal))))
+        (setf _yVector (JR.ldiv (jm_calculateY_2 (slot-value this 'f_axisMathVectorUtil) _magnitude _angle) (jm_getScaledFactorValue_0 (slot-value this 'f_velocityYBasicDecimal))))
+        (setf _zVector (JR.ldiv (jm_calculateZ_2 (slot-value this 'f_axisMathVectorUtil) _magnitude _otherAngle) (jm_getScaledFactorValue_0 (slot-value this 'f_velocityZBasicDecimal))))
         (jm_addlong_1 (slot-value this 'f_velocityXBasicDecimal) _xVector)
         (jm_addlong_1 (slot-value this 'f_velocityYBasicDecimal) _yVector)
         (jm_addlong_1 (slot-value this 'f_velocityZBasicDecimal) _zVector))))
@@ -205,6 +210,8 @@
         (jm_append_1 _stringBuffer (slot-value _positionStrings 'f_Z_LABEL))
         (jm_append_1 _stringBuffer (jm_toString_1 _stringUtil (slot-value this 'f_velocityZBasicDecimal)))
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
+(JR.inheritStatics "BasicVelocityProperties" "BasicVelocityInterface")
 
 
+(JR.classPackage "BasicVelocityProperties" "org.allbinary.game.physics.velocity")
 

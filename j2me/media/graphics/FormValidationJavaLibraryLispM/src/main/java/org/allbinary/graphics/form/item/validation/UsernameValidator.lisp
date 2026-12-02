@@ -25,10 +25,17 @@
 (defun UsernameValidator.jnew_4 (_textFieldItem _min _max _allowOnEmpty)
   (declare (ignorable _textFieldItem _min _max _allowOnEmpty))
   (let ((this (make-instance 'UsernameValidator)))
-  (let ()
-    (block jreturn
-        nil))
+    (UsernameValidator.jinit_4 this _textFieldItem _min _max _allowOnEmpty)
     this))
 
+(defun UsernameValidator.jinit_4 (this _textFieldItem _min _max _allowOnEmpty)
+  (declare (ignorable this _textFieldItem _min _max _allowOnEmpty))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "TextFieldItemValidator" 4 this _textFieldItem _min _max _allowOnEmpty) nil)))
+  this)
+(JR.inheritStatics "UsernameValidator" "TextFieldItemValidator")
 
+
+(JR.classPackage "UsernameValidator" "org.allbinary.graphics.form.item.validation")
 

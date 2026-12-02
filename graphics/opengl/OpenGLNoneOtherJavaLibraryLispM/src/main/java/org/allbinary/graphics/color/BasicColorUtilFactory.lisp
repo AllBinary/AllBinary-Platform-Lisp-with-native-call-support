@@ -23,7 +23,11 @@
 
 (defun BasicColorUtilFactory.jnew_0 ()
   (let ((this (make-instance 'BasicColorUtilFactory)))
+    (BasicColorUtilFactory.jinit_0 this)
     this))
+
+(defun BasicColorUtilFactory.jinit_0 (this)
+  this)
 
     
 (defun BasicColorUtilFactory.jm_getInstance_0 ()
@@ -32,4 +36,5 @@
         (return-from jreturn (BasicColorUtil.jm_getInstance_0)))))
 
 
+(JR.classPackage "BasicColorUtilFactory" "org.allbinary.graphics.color")
 

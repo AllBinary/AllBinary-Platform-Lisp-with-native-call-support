@@ -24,9 +24,15 @@
     
 (defun DemoGameMidletState.jnew_0 ()
   (let ((this (make-instance 'DemoGameMidletState)))
-  (let ()
-    (block jreturn nil))
+    (DemoGameMidletState.jinit_0 this)
     this))
 
+(defun DemoGameMidletState.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn nil))
+  this)
 
+
+(JR.classPackage "DemoGameMidletState" "org.allbinary.game.midlet")
 

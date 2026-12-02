@@ -23,7 +23,12 @@
 
 (defun BasicArrayListCacheable.jnew_0 ()
   (let ((this (make-instance 'BasicArrayListCacheable)))
+    (BasicArrayListCacheable.jinit_0 this)
     this))
+
+(defun BasicArrayListCacheable.jinit_0 (this)
+  (JR.superInit "BasicArrayListD" 0 this)
+  this)
 
     
 (unless (fboundp 'jm_getKey_0) (defgeneric jm_getKey_0 (this)))
@@ -32,6 +37,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING)))))
+(JR.inheritStatics "BasicArrayListCacheable" "BasicArrayListD")
+(JR.inheritStatics "BasicArrayListCacheable" "CacheableInterface")
 
 
+(JR.classPackage "BasicArrayListCacheable" "org.allbinary.logic.util.cache")
 

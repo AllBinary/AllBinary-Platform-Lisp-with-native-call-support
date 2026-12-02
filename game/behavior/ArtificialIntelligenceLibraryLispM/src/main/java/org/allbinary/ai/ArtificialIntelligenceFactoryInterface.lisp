@@ -23,7 +23,11 @@
 
 (defun ArtificialIntelligenceFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'ArtificialIntelligenceFactoryInterface)))
+    (ArtificialIntelligenceFactoryInterface.jinit_0 this)
     this))
+
+(defun ArtificialIntelligenceFactoryInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getInstance")))
 
 
+(JR.classPackage "ArtificialIntelligenceFactoryInterface" "org.allbinary.ai")
 

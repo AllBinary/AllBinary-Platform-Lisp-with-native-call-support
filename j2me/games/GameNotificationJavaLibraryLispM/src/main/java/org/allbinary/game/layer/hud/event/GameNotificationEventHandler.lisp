@@ -30,10 +30,16 @@
     
 (defun GameNotificationEventHandler.jnew_0 ()
   (let ((this (make-instance 'GameNotificationEventHandler)))
+    (GameNotificationEventHandler.jinit_0 this)
+    this))
+
+(defun GameNotificationEventHandler.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicEventHandler" 0 this)
     (setf (slot-value this 'f_enabled) t)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_removeAllListeners_0) (defgeneric jm_removeAllListeners_0 (this)))
@@ -70,6 +76,8 @@
             (return-from jreturn)))
         (setf _gameNotificationListenerInterface _eventListenerInterface)
         (jm_onGameNotificationEvent_1 _gameNotificationListenerInterface _eventObject))))
+(JR.inheritStatics "GameNotificationEventHandler" "BasicEventHandler")
 
 
+(JR.classPackage "GameNotificationEventHandler" "org.allbinary.game.layer.hud.event")
 

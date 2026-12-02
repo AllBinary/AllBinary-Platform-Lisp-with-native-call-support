@@ -23,7 +23,11 @@
 
 (defun GameInitializationInterfaceFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'GameInitializationInterfaceFactoryInterface)))
+    (GameInitializationInterfaceFactoryInterface.jinit_0 this)
     this))
+
+(defun GameInitializationInterfaceFactoryInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_0) (defgeneric jm_getInstance_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getInstance")))
 
 
+(JR.classPackage "GameInitializationInterfaceFactoryInterface" "org.allbinary.game.init")
 

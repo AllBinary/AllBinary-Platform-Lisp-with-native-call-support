@@ -42,6 +42,12 @@
     
 (defun AllMotionRecognizer.jnew_0 ()
   (let ((this (make-instance 'AllMotionRecognizer)))
+    (AllMotionRecognizer.jinit_0 this)
+    this))
+
+(defun AllMotionRecognizer.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "MotionRecognizer" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
     (setf (slot-value this 'f_touchButtonProcessing) nil)
@@ -54,7 +60,7 @@
         (setf (slot-value this 'f_id) (prog1 (AllMotionRecognizer.jstatic_index) (setf (AllMotionRecognizer.jstatic_index) (JR.i32 (+ (AllMotionRecognizer.jstatic_index) 1)))))
         (setf (slot-value this 'f_motionGestureRecognizer) (MotionGestureRecognizer.jnew_1 (slot-value this 'f_id)))
         (setf (slot-value this 'f_touchButtonRecognizer) (TouchButtonRecognizer.jnew_0))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processStartMotionEvent_4) (defgeneric jm_processStartMotionEvent_4 (this p1 p2 p3 p4)))
@@ -145,6 +151,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_motionGestureRecognizer)))))
+(JR.inheritStatics "AllMotionRecognizer" "MotionRecognizer")
 
 
+(JR.classPackage "AllMotionRecognizer" "org.allbinary.input.motion")
 

@@ -36,11 +36,18 @@
     
 (defun NoSound.jnew_0 ()
   (let ((this (make-instance 'NoSound)))
-  (let ()
-    (block jreturn
-        nil
-        (jm_setPlayerP_1 this (NoPlayer.jstatic_NO_PLAYER))))
+    (NoSound.jinit_0 this)
     this))
 
+(defun NoSound.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "Sound" 1 this (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING)) nil)
+        (jm_setPlayerP_1 this (NoPlayer.jstatic_NO_PLAYER))))
+  this)
+(JR.inheritStatics "NoSound" "Sound")
 
+
+(JR.classPackage "NoSound" "org.allbinary.media.audio")
 

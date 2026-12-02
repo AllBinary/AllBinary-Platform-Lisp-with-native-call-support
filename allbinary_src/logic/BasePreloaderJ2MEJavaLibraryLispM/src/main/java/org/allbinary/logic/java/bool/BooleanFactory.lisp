@@ -34,13 +34,17 @@
 
 (defun BooleanFactory.jnew_0 ()
   (let ((this (make-instance 'BooleanFactory)))
+    (BooleanFactory.jinit_0 this)
+    this))
+
+(defun BooleanFactory.jinit_0 (this)
     (setf (slot-value this 'f_TRUE) t)
     (setf (slot-value this 'f_FALSE) nil)
     (setf (slot-value this 'f_TRUE_STRING) (jm_toString_0 (slot-value this 'f_TRUE)))
     (setf (slot-value this 'f_FALSE_STRING) (jm_toString_0 (slot-value this 'f_FALSE)))
     (setf (slot-value this 'f_YES) "yes")
     (setf (slot-value this 'f_NO) "no")
-    this))
+  this)
 
     
 (defun BooleanFactory.jm_getInstance_0 ()
@@ -61,4 +65,5 @@
             (return-from jreturn (slot-value this 'f_FALSE_STRING)))))))
 
 
+(JR.classPackage "BooleanFactory" "org.allbinary.logic.java.bool")
 

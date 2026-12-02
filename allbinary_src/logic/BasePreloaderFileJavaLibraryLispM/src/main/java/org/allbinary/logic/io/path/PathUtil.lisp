@@ -38,11 +38,16 @@
     
 (defun PathUtil.jnew_0 ()
   (let ((this (make-instance 'PathUtil)))
+    (PathUtil.jinit_0 this)
+    this))
+
+(defun PathUtil.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_abPathData) (AbPathData.jm_getInstance_0))
     (setf (slot-value this 'f_filePathData) (FilePathData.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getExtensionWithAbFilePath_1) (defgeneric jm_getExtensionWithAbFilePath_1 (this p1)))
@@ -140,7 +145,7 @@
     (block jreturn
         (if (not (jm_isValidStart_1 this _path))
             (progn
-            (setf _path (JR.concat (JR.str (slot-value (slot-value this 'f_abPathData) 'f_SEPARATOR)) _path))))
+            (setf _path (JR.concat (slot-value (slot-value this 'f_abPathData) 'f_SEPARATOR) _path))))
         (return-from jreturn _path))))
 
     
@@ -151,7 +156,7 @@
     (block jreturn
         (if (not (jm_isValidEnd_1 this _path))
             (progn
-            (setf _path (JR.concat _path (JR.str (slot-value (slot-value this 'f_abPathData) 'f_SEPARATOR))))))
+            (setf _path (JR.concat _path (slot-value (slot-value this 'f_abPathData) 'f_SEPARATOR)))))
         (return-from jreturn _path))))
 
     
@@ -192,4 +197,5 @@
             (return-from jreturn (AbPath.jnew_2 _pathWithoutName (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))))))))
 
 
+(JR.classPackage "PathUtil" "org.allbinary.logic.io.path")
 

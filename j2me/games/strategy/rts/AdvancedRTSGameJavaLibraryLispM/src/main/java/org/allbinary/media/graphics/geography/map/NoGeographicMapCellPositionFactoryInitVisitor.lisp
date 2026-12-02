@@ -1,45 +1,42 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2022 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.map
 
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local GeographicMapCellPositionFactoryInitVisitorInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInitVisitorInterface")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass NoGeographicMapCellPositionFactoryInitVisitor (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun NoGeographicMapCellPositionFactoryInitVisitor.jnew_0 ()
+  (let ((this (make-instance 'NoGeographicMapCellPositionFactoryInitVisitor)))
+    (NoGeographicMapCellPositionFactoryInitVisitor.jinit_0 this)
+    this))
 
-local NoGeographicMapCellPositionFactoryInitVisitor = {}
-NoGeographicMapCellPositionFactoryInitVisitor.__index = NoGeographicMapCellPositionFactoryInitVisitor
-NoGeographicMapCellPositionFactoryInitVisitor.className = "NoGeographicMapCellPositionFactoryInitVisitor"
+(defun NoGeographicMapCellPositionFactoryInitVisitor.jinit_0 (this)
+  this)
 
-function NoGeographicMapCellPositionFactoryInitVisitor.new()
-    local self = setmetatable({}, NoGeographicMapCellPositionFactoryInitVisitor)
-    return self
-end
+    
+(unless (fboundp 'jm_visit_2) (defgeneric jm_visit_2 (this p1 p2)))
+(defmethod jm_visit_2 ((this NoGeographicMapCellPositionFactoryInitVisitor) _tiledLayer _cellPosition)
+  (declare (ignorable this _tiledLayer _cellPosition))
+  (let ()
+    (block jreturn nil)))
+(JR.inheritStatics "NoGeographicMapCellPositionFactoryInitVisitor" "GeographicMapCellPositionFactoryInitVisitorInterface")
 
 
--- throws Exception
-function NoGeographicMapCellPositionFactoryInitVisitor:visit(tiledLayer, cellPosition)
-end
-
-return NoGeographicMapCellPositionFactoryInitVisitor
+(JR.classPackage "NoGeographicMapCellPositionFactoryInitVisitor" "org.allbinary.media.graphics.geography.map")
 

@@ -29,7 +29,11 @@
 
 (defun ProgressCanvasFactory.jnew_0 ()
   (let ((this (make-instance 'ProgressCanvasFactory)))
+    (ProgressCanvasFactory.jinit_0 this)
     this))
+
+(defun ProgressCanvasFactory.jinit_0 (this)
+  this)
 
     
 (defun ProgressCanvasFactory.jm_getInstance_0 ()
@@ -47,4 +51,5 @@
         (return-from jreturn (NullPaintable.jm_getInstance_0)))))
 
 
+(JR.classPackage "ProgressCanvasFactory" "org.allbinary.graphics.canvas.transition.progress")
 

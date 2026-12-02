@@ -40,6 +40,11 @@
 (defun ShaderManager.jnew_2 (_GL_VERTEX_SHADER _GL_FRAGMENT_SHADER)
   (declare (ignorable _GL_VERTEX_SHADER _GL_FRAGMENT_SHADER))
   (let ((this (make-instance 'ShaderManager)))
+    (ShaderManager.jinit_2 this _GL_VERTEX_SHADER _GL_FRAGMENT_SHADER)
+    this))
+
+(defun ShaderManager.jinit_2 (this _GL_VERTEX_SHADER _GL_FRAGMENT_SHADER)
+  (declare (ignorable this _GL_VERTEX_SHADER _GL_FRAGMENT_SHADER))
     (setf (slot-value this 'f_LOAD_SHADER) "loadShader")
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     
@@ -48,7 +53,7 @@
     (block jreturn
         (setf (slot-value this 'f_GL_VERTEX_SHADER) _GL_VERTEX_SHADER)
         (setf (slot-value this 'f_GL_FRAGMENT_SHADER) _GL_FRAGMENT_SHADER)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_load_4) (defgeneric jm_load_4 (this p1 p2 p3 p4)))
@@ -67,4 +72,5 @@
         (return-from jreturn (JR.i32 (- 1))))))
 
 
+(JR.classPackage "ShaderManager" "org.allbinary.graphics.opengles.shader")
 

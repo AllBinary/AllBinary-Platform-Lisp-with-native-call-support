@@ -35,7 +35,12 @@
 
 (defun NullImage.jnew_0 ()
   (let ((this (make-instance 'NullImage)))
+    (NullImage.jinit_0 this)
     this))
 
+(defun NullImage.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "NullImage" "javax.microedition.lcdui")
 

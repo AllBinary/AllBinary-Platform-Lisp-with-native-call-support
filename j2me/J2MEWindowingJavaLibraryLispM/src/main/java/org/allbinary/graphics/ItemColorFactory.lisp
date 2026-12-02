@@ -31,10 +31,14 @@
 
 (defun ItemColorFactory.jnew_0 ()
   (let ((this (make-instance 'ItemColorFactory)))
+    (ItemColorFactory.jinit_0 this)
+    this))
+
+(defun ItemColorFactory.jinit_0 (this)
     (setf (slot-value this 'f_INVERT_PAINT) #xFF000000)
     (setf (slot-value this 'f_PAINT) #xFFe07718)
     (setf (slot-value this 'f_TEXT_FIELD_NO_FOCUS) #x7F7F7F)
-    this))
+  this)
 
     
 (defun ItemColorFactory.jm_getInstance_0 ()
@@ -43,4 +47,5 @@
         (return-from jreturn (ItemColorFactory.jstatic_instance)))))
 
 
+(JR.classPackage "ItemColorFactory" "org.allbinary.graphics")
 

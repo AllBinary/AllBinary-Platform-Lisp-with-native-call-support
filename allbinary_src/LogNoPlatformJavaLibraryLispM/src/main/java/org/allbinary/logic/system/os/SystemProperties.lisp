@@ -37,9 +37,14 @@
     
 (defun SystemProperties.jnew_0 ()
   (let ((this (make-instance 'SystemProperties)))
+    (SystemProperties.jinit_0 this)
+    this))
+
+(defun SystemProperties.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getName_0) (defgeneric jm_getName_0 (this)))
@@ -47,7 +52,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getArch_0) (defgeneric jm_getArch_0 (this)))
@@ -55,7 +60,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getVersion_0) (defgeneric jm_getVersion_0 (this)))
@@ -63,7 +68,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getUserHomePath_0) (defgeneric jm_getUserHomePath_0 (this)))
@@ -71,7 +76,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
 
+(JR.classPackage "SystemProperties" "org.allbinary.logic.system.os")
 

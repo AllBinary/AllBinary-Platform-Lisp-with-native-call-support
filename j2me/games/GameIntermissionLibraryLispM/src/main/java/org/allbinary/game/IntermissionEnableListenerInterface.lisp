@@ -23,7 +23,11 @@
 
 (defun IntermissionEnableListenerInterface.jnew_0 ()
   (let ((this (make-instance 'IntermissionEnableListenerInterface)))
+    (IntermissionEnableListenerInterface.jinit_0 this)
     this))
+
+(defun IntermissionEnableListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_notifyIntermission_1) (defgeneric jm_notifyIntermission_1 (this p1)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "notifyIntermission")))
 
 
+(JR.classPackage "IntermissionEnableListenerInterface" "org.allbinary.game")
 

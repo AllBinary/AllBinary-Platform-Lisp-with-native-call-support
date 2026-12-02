@@ -23,7 +23,11 @@
 
 (defun Controllable2.jnew_0 ()
   (let ((this (make-instance 'Controllable2)))
+    (Controllable2.jinit_0 this)
     this))
+
+(defun Controllable2.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_setVolume_2) (defgeneric jm_setVolume_2 (this p1 p2)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "setVolume")))
 
 
+(JR.classPackage "Controllable2" "org.allbinary.media.audio")
 

@@ -1,62 +1,62 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2007 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.input.motion.button
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2007 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.input.motion.button
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local BaseTouchInput = require("org.allbinary.input.motion.button.BaseTouchInput")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass TouchButtonsListBuilder (BaseTouchInput)
+  ((f_baseTouchInputList :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun TouchButtonsListBuilder.jnew_0 ()
+  (let ((this (make-instance 'TouchButtonsListBuilder)))
+    (TouchButtonsListBuilder.jinit_0 this)
+    this))
 
-local TouchButtonsListBuilder = {}
-TouchButtonsListBuilder.__index = TouchButtonsListBuilder
-TouchButtonsListBuilder.className = "TouchButtonsListBuilder"
-setmetatable(TouchButtonsListBuilder, {__index = BaseTouchInput})
+(defun TouchButtonsListBuilder.jinit_0 (this)
+  (JR.superInit "BaseTouchInput" 0 this)
+    (setf (slot-value this 'f_baseTouchInputList) (BasicArrayListD.jnew_0))
+  this)
 
-function TouchButtonsListBuilder:_init_fields()
-    self.baseTouchInputList = BasicArrayListD.new()
-end
+    
+(unless (fboundp 'jm_addList_1) (defgeneric jm_addList_1 (this p1)))
+(defmethod jm_addList_1 ((this TouchButtonsListBuilder) _list)
+  (declare (ignorable this _list))
+  (let (_size _baseTouchInput _index)
+  (declare (ignorable _size _baseTouchInput _index))
+    (block jreturn
+        (setf _size (jm_size_0 (slot-value this 'f_baseTouchInputList)))
+        (setf _baseTouchInput nil)
+        (progn
+            (setf _index 0)
+            (block jbreak (loop while (< _index _size) do
+                (block jcontinue
+            (setf _baseTouchInput (jm_get_1 (slot-value this 'f_baseTouchInputList) _index))
+            (jm_addAllList_1 _list (jm_getList_0 _baseTouchInput)))
+                (setf _index (JR.i32 (+ _index 1)))))))))
 
-function TouchButtonsListBuilder.new()
-    local self = setmetatable(BaseTouchInput.new(), TouchButtonsListBuilder)
-    self:_init_fields()
-    return self
-end
+    
+(unless (fboundp 'jm_add_1) (defgeneric jm_add_1 (this p1)))
+(defmethod jm_add_1 ((this TouchButtonsListBuilder) _baseTouchInput)
+  (declare (ignorable this _baseTouchInput))
+  (let ()
+    (block jreturn
+        (jm_add_1 (slot-value this 'f_baseTouchInputList) _baseTouchInput))))
+(JR.inheritStatics "TouchButtonsListBuilder" "BaseTouchInput")
 
 
-function TouchButtonsListBuilder:addList(list)
-        local size = self.baseTouchInputList:size()
-        local baseTouchInput = nil
-        for index = 0, size - 1 do
-            baseTouchInput = self.baseTouchInputList:get(index)
-            list:addAllList(baseTouchInput:getList())
-        end
-end
-
-
-function TouchButtonsListBuilder:add(baseTouchInput)
-        self.baseTouchInputList:add(baseTouchInput)
-end
-
-return TouchButtonsListBuilder
+(JR.classPackage "TouchButtonsListBuilder" "org.allbinary.input.motion.button")
 

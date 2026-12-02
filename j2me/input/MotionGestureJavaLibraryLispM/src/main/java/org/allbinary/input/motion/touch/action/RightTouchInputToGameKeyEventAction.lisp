@@ -39,10 +39,17 @@
     
 (defun RightTouchInputToGameKeyEventAction.jnew_0 ()
   (let ((this (make-instance 'RightTouchInputToGameKeyEventAction)))
-  (let ()
-    (block jreturn
-        nil))
+    (RightTouchInputToGameKeyEventAction.jinit_0 this)
     this))
 
+(defun RightTouchInputToGameKeyEventAction.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "GameKeyCompleteMotionGestureInputEvent" 3 this "Right Action" (slot-value (TouchMotionGestureFactory.jm_getInstance_0) 'f_RIGHT) (jm_getInputMapping_0 (jm_getPersistentInputMappingInstance_0 (PlatformInputMappingFactory.jm_getInstance_0)))) nil)))
+  this)
+(JR.inheritStatics "RightTouchInputToGameKeyEventAction" "GameKeyCompleteMotionGestureInputEvent")
 
+
+(JR.classPackage "RightTouchInputToGameKeyEventAction" "org.allbinary.input.motion.touch.action")
 

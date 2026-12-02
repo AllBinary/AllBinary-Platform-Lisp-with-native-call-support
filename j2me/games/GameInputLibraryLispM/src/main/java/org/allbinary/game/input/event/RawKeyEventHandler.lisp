@@ -49,12 +49,17 @@
     
 (defun RawKeyEventHandler.jnew_0 ()
   (let ((this (make-instance 'RawKeyEventHandler)))
+    (RawKeyEventHandler.jinit_0 this)
+    this))
+
+(defun RawKeyEventHandler.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_eventListenerInterfaceList) (BasicArrayListD.jnew_0))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_removeAllListeners_0) (defgeneric jm_removeAllListeners_0 (this)))
@@ -131,9 +136,9 @@
             (handler-case (progn
                 (setf _eventListenerInterface (jm_get_1 (slot-value this 'f_eventListenerInterfaceList) _index))
                 (jm_process_4 this _keyCode _deviceId _repeated _eventListenerInterface))
-                (error (_e) (declare (ignorable _e))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
                 (setf _commonStrings (CommonStrings.jm_getInstance_0))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e)))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e))))
             (setf _index (JR.i32 (+ _index 1)))))))))
 
     
@@ -170,11 +175,12 @@
                 (setf _eventListenerInterface (jm_get_1 (slot-value this 'f_eventListenerInterfaceList) _index))
                 (jm_append_1 _stringBuffer (RawKeyEventHandler.jstatic_LISTENER_LABEL))
                 (jm_append_1 _stringBuffer (jm_toString_0 _eventListenerInterface)))
-                (error (_e) (declare (ignorable _e))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
                 (setf _commonStrings (CommonStrings.jm_getInstance_0))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_TOSTRING) _e)))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_TOSTRING) _e))))
             (setf _index (JR.i32 (+ _index 1))))))
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "RawKeyEventHandler" "org.allbinary.game.input.event")
 

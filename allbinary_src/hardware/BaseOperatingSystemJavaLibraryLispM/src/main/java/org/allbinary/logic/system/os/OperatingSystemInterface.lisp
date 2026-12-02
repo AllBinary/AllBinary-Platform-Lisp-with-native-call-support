@@ -23,7 +23,11 @@
 
 (defun OperatingSystemInterface.jnew_0 ()
   (let ((this (make-instance 'OperatingSystemInterface)))
+    (OperatingSystemInterface.jinit_0 this)
     this))
+
+(defun OperatingSystemInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getName_0) (defgeneric jm_getName_0 (this)))
@@ -86,4 +90,5 @@
   (error (JR.newException "AbstractMethodError" "toString")))
 
 
+(JR.classPackage "OperatingSystemInterface" "org.allbinary.logic.system.os")
 

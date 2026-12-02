@@ -29,7 +29,11 @@
 
 (defun ShaderManagerFactory.jnew_0 ()
   (let ((this (make-instance 'ShaderManagerFactory)))
+    (ShaderManagerFactory.jinit_0 this)
     this))
+
+(defun ShaderManagerFactory.jinit_0 (this)
+  this)
 
     
 (defun ShaderManagerFactory.jm_getInstance_0 ()
@@ -46,4 +50,5 @@
         (return-from jreturn (ShaderManager.jm_getInstance_0)))))
 
 
+(JR.classPackage "ShaderManagerFactory" "org.allbinary.graphics.opengles.shader")
 

@@ -40,6 +40,11 @@
     
 (defun PATH_GLOBALS.jnew_0 ()
   (let ((this (make-instance 'PATH_GLOBALS)))
+    (PATH_GLOBALS.jinit_0 this)
+    this))
+
+(defun PATH_GLOBALS.jinit_0 (this)
+  (declare (ignorable this))
     
     
     
@@ -73,7 +78,8 @@
         (jm_append_1 _stringBuffer "views")
         (jm_append_1 _stringBuffer (slot-value _abPathData 'f_SEPARATOR))
         (setf (slot-value this 'f_VIEWS_PATH) (jm_toString_0 _stringBuffer))))
-    this))
+  this)
 
 
+(JR.classPackage "PATH_GLOBALS" "org.allbinary.globals")
 

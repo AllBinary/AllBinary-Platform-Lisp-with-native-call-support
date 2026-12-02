@@ -38,17 +38,22 @@
 (defun LevelHudWidget.jnew_3 (_maxlevel _location _direction)
   (declare (ignorable _maxlevel _location _direction))
   (let ((this (make-instance 'LevelHudWidget)))
+    (LevelHudWidget.jinit_3 this _maxlevel _location _direction)
+    this))
+
+(defun LevelHudWidget.jinit_3 (this _maxlevel _location _direction)
+  (declare (ignorable this _maxlevel _location _direction))
+  (let (_LEVEL)
+  (declare (ignorable _LEVEL))
+    (block jreturn
+        (progn (JR.superInit "BasicHud" 4 this _location _direction 2 (slot-value (BasicColorFactory.jm_getInstance_0) 'f_GREY))
     
     
     
     (setf (slot-value this 'f_levelNumberCharArray) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_CHAR_ARRAY))
     
     
-    
-  (let (_LEVEL)
-  (declare (ignorable _LEVEL))
-    (block jreturn
-        nil
+     nil)
         (setf (slot-value this 'f_primitiveLongUtil) (PrimitiveLongUtil.jm_createPowerOfTen_1 1000))
         (setf _LEVEL "Lv ")
         (setf (slot-value this 'f_levelString) (JR.toCharArray _LEVEL))
@@ -56,7 +61,7 @@
         (setf (slot-value this 'f_level) _maxlevel)
         (jm_update_0 this)
         (setf (slot-value this 'f_updateMaxHeight) 14)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -135,6 +140,9 @@
   (declare (ignorable this _graphics))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "LevelHudWidget" "BasicHud")
+(JR.inheritStatics "LevelHudWidget" "PaintableInterface")
 
 
+(JR.classPackage "LevelHudWidget" "org.allbinary.game.ag.layer.hud.basic.level")
 

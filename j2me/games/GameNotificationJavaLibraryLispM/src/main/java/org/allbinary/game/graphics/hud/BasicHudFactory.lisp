@@ -45,6 +45,11 @@
     
 (defun BasicHudFactory.jnew_0 ()
   (let ((this (make-instance 'BasicHudFactory)))
+    (BasicHudFactory.jinit_0 this)
+    this))
+
+(defun BasicHudFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_DIRECTION_EXCEPTION) "Only Horizontal Direction is Allowed Currently")
     (setf (slot-value this 'f_VERTICAL) 0)
     (setf (slot-value this 'f_HORIZONTAL) 1)
@@ -57,7 +62,8 @@
     (setf (slot-value this 'f_ABSOLUTE) 6)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
 
+(JR.classPackage "BasicHudFactory" "org.allbinary.game.graphics.hud")
 

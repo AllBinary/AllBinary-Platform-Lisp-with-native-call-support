@@ -29,7 +29,11 @@
 
 (defun FileFactory.jnew_0 ()
   (let ((this (make-instance 'FileFactory)))
+    (FileFactory.jinit_0 this)
     this))
+
+(defun FileFactory.jinit_0 (this)
+  this)
 
     
 (defun FileFactory.jm_getInstance_0 ()
@@ -68,4 +72,5 @@
             (return-from jreturn nil))))))
 
 
+(JR.classPackage "FileFactory" "org.allbinary.logic.io.file")
 

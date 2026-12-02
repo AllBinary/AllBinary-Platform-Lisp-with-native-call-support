@@ -32,6 +32,11 @@
 (defun GameFeatureItemStateListener.jnew_1 (_gameOptionsForm)
   (declare (ignorable _gameOptionsForm))
   (let ((this (make-instance 'GameFeatureItemStateListener)))
+    (GameFeatureItemStateListener.jinit_1 this _gameOptionsForm)
+    this))
+
+(defun GameFeatureItemStateListener.jinit_1 (this _gameOptionsForm)
+  (declare (ignorable this _gameOptionsForm))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
   (let (_gameFeatureFactory)
@@ -47,7 +52,7 @@
         (GameFeatureItemStateListener.jm_add_1 (slot-value _gameFeatureFactory 'f_HEALTH_BARS))
         (GameFeatureItemStateListener.jm_add_1 (slot-value _gameFeatureFactory 'f_SOUND))
         (GameFeatureItemStateListener.jm_add_1 (slot-value _gameFeatureFactory 'f_TICKABLE_LAYER_PROCESSOR))))
-    this))
+  this)
 
     
 (defun GameFeatureItemStateListener.jm_add_1 (_gameFeature)
@@ -79,9 +84,11 @@
                     (jm_updateExclusiveForChoiceGroup_1 _gameFeatureUtil _item))
                     (progn
                     (jm_updateMultiple_1 _gameFeatureUtil _item)))))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "itemStateChanged" _e))))))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "itemStateChanged" _e)))))))
+(JR.inheritStatics "GameFeatureItemStateListener" "ItemStateListener")
 
 
+(JR.classPackage "GameFeatureItemStateListener" "org.allbinary.game.configuration.feature")
 

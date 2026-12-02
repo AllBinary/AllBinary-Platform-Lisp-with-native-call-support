@@ -1,68 +1,57 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2022 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.pathfinding
 
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local PathFindingNodeCostInfoFactoryBaseInterface = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBaseInterface")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(defclass PathFindingNodeCostInfoFactoryBase (JObject)
+  ())
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defvar PathFindingNodeCostInfoFactoryBase.jcell_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE :jnone)
+(defun PathFindingNodeCostInfoFactoryBase.jstatic_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE ()
+  (when (eq PathFindingNodeCostInfoFactoryBase.jcell_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE :jnone) (setf PathFindingNodeCostInfoFactoryBase.jcell_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE (PathFindingNodeCostInfoFactoryBase.jnew_0)))
+  PathFindingNodeCostInfoFactoryBase.jcell_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE)
+(defun (setf PathFindingNodeCostInfoFactoryBase.jstatic_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE) (value) (setf PathFindingNodeCostInfoFactoryBase.jcell_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun PathFindingNodeCostInfoFactoryBase.jnew_0 ()
+  (let ((this (make-instance 'PathFindingNodeCostInfoFactoryBase)))
+    (PathFindingNodeCostInfoFactoryBase.jinit_0 this)
+    this))
 
-local PathFindingNodeCostInfoFactoryBase = {}
-PathFindingNodeCostInfoFactoryBase.__index = PathFindingNodeCostInfoFactoryBase
-PathFindingNodeCostInfoFactoryBase.className = "PathFindingNodeCostInfoFactoryBase"
+(defun PathFindingNodeCostInfoFactoryBase.jinit_0 (this)
+  this)
 
-function PathFindingNodeCostInfoFactoryBase.new()
-    local self = setmetatable({}, PathFindingNodeCostInfoFactoryBase)
-    return self
-end
+    
+(unless (fboundp 'jm_create_5) (defgeneric jm_create_5 (this p1 p2 p3 p4 p5)))
+(defmethod jm_create_5 ((this PathFindingNodeCostInfoFactoryBase) _geographicMapInterface _comingFromGeographicMapCellPosition _geographicMapCellPosition _costFromStart _costToEnd)
+  (declare (ignorable this _geographicMapInterface _comingFromGeographicMapCellPosition _geographicMapCellPosition _costFromStart _costToEnd))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
 
-
--- throws Exception
-function PathFindingNodeCostInfoFactoryBase:create(geographicMapInterface, comingFromGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd)
-        error(java_exception("RuntimeException"), 0)
-end
+    
+(unless (fboundp 'jm_getTotalCost_3) (defgeneric jm_getTotalCost_3 (this p1 p2 p3)))
+(defmethod jm_getTotalCost_3 ((this PathFindingNodeCostInfoFactoryBase) _geographicMapInterface _comingFromGeographicMapCellPosition _geographicMapCellPosition)
+  (declare (ignorable this _geographicMapInterface _comingFromGeographicMapCellPosition _geographicMapCellPosition))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
+(JR.inheritStatics "PathFindingNodeCostInfoFactoryBase" "PathFindingNodeCostInfoFactoryBaseInterface")
 
 
--- throws Exception
-function PathFindingNodeCostInfoFactoryBase:getTotalCost(geographicMapInterface, comingFromGeographicMapCellPosition, geographicMapCellPosition)
-        error(java_exception("RuntimeException"), 0)
-end
-
-PathFindingNodeCostInfoFactoryBase.NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE = PathFindingNodeCostInfoFactoryBase.new()
-
-return PathFindingNodeCostInfoFactoryBase
+(JR.classPackage "PathFindingNodeCostInfoFactoryBase" "org.allbinary.media.graphics.geography.pathfinding")
 

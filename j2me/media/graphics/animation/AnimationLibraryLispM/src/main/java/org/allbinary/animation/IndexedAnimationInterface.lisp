@@ -23,7 +23,11 @@
 
 (defun IndexedAnimationInterface.jnew_0 ()
   (let ((this (make-instance 'IndexedAnimationInterface)))
+    (IndexedAnimationInterface.jinit_0 this)
     this))
+
+(defun IndexedAnimationInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_reset_0) (defgeneric jm_reset_0 (this)))
@@ -42,6 +46,8 @@
 (defmethod jm_getFrame_0 ((this IndexedAnimationInterface))
   (declare (ignorable this))
   (error (JR.newException "AbstractMethodError" "getFrame")))
+(JR.inheritStatics "IndexedAnimationInterface" "SequentialAnimationInterface")
 
 
+(JR.classPackage "IndexedAnimationInterface" "org.allbinary.animation")
 

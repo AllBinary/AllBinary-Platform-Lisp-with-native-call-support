@@ -33,12 +33,16 @@
 
 (defun FormTypeFactory.jnew_0 ()
   (let ((this (make-instance 'FormTypeFactory)))
+    (FormTypeFactory.jinit_0 this)
+    this))
+
+(defun FormTypeFactory.jinit_0 (this)
     (setf (slot-value this 'f_UNK) "Unknown FormType")
     (setf (slot-value this 'f_NULL_FORM_TYPE) (FormType.jnew_1 (slot-value (StringUtil.jm_getInstance_0) 'f_NULL_STRING)))
     (setf (slot-value this 'f_TEMP_HORIZONTAL_FORM) (FormType.jnew_1 "TempHorizontal"))
     (setf (slot-value this 'f_HORIZONTAL_FORM) (FormType.jnew_1 "Horizontal"))
     (setf (slot-value this 'f_VERTICAL_CENTER_FORM) (FormType.jnew_1 "Vertical"))
-    this))
+  this)
 
     
 (defun FormTypeFactory.jm_getInstance_0 ()
@@ -63,4 +67,5 @@
         (return-from jreturn _formType))))
 
 
+(JR.classPackage "FormTypeFactory" "org.allbinary.graphics.form")
 

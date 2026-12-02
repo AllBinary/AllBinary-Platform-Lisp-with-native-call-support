@@ -41,17 +41,22 @@
 (defun MotionGestureEvent.jnew_3 (_source _id _motionGesture)
   (declare (ignorable _source _id _motionGesture))
   (let ((this (make-instance 'MotionGestureEvent)))
+    (MotionGestureEvent.jinit_3 this _source _id _motionGesture)
+    this))
+
+(defun MotionGestureEvent.jinit_3 (this _source _id _motionGesture)
+  (declare (ignorable this _source _id _motionGesture))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "AllBinaryEventObject" 1 this _source)
     (setf (slot-value this 'f_motionGesture) (slot-value (TouchMotionGestureFactory.jm_getInstance_0) 'f_NO_MOTION))
     
     (setf (slot-value this 'f_previousPoint) (slot-value (PointFactory.jm_getInstance_0) 'f_ZERO_ZERO))
     (setf (slot-value this 'f_currentPoint) (slot-value (PointFactory.jm_getInstance_0) 'f_ZERO_ZERO))
-    (setf (slot-value this 'f_commonLabels) (CommonLabels.jm_getInstance_0))
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_commonLabels) (CommonLabels.jm_getInstance_0)) nil)
         (setf (slot-value this 'f_id) _id)
         (jm_setMotionGesture_1 this _motionGesture)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getMotionGesture_0) (defgeneric jm_getMotionGesture_0 (this)))
@@ -126,6 +131,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_id)))))
+(JR.inheritStatics "MotionGestureEvent" "AllBinaryEventObject")
 
 
+(JR.classPackage "MotionGestureEvent" "org.allbinary.input.motion.gesture.observer")
 

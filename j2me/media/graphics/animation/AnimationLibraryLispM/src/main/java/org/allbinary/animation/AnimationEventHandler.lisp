@@ -30,15 +30,23 @@
     
 (defun AnimationEventHandler.jnew_0 ()
   (let ((this (make-instance 'AnimationEventHandler)))
+    (AnimationEventHandler.jinit_0 this)
+    this))
+
+(defun AnimationEventHandler.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicEventHandler" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun AnimationEventHandler.jm_getInstance_0 ()
   (let ()
     (block jreturn
         (return-from jreturn (AnimationEventHandler.jstatic_eventHandler)))))
+(JR.inheritStatics "AnimationEventHandler" "BasicEventHandler")
 
 
+(JR.classPackage "AnimationEventHandler" "org.allbinary.animation")
 

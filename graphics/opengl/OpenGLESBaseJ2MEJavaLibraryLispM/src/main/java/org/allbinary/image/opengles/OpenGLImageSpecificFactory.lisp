@@ -30,9 +30,13 @@
 
 (defun OpenGLImageSpecificFactory.jnew_0 ()
   (let ((this (make-instance 'OpenGLImageSpecificFactory)))
+    (OpenGLImageSpecificFactory.jinit_0 this)
+    this))
+
+(defun OpenGLImageSpecificFactory.jinit_0 (this)
     (setf (slot-value this 'f_imageFactory) (OpenGLImageFactory.jstatic_NULL_OPENGL_IMAGE_FACTORY))
     (setf (slot-value this 'f_updating) nil)
-    this))
+  this)
 
     
 (defun OpenGLImageSpecificFactory.jm_getInstance_0 ()
@@ -58,4 +62,5 @@
         (return-from jreturn (slot-value this 'f_imageFactory)))))
 
 
+(JR.classPackage "OpenGLImageSpecificFactory" "org.allbinary.image.opengles")
 

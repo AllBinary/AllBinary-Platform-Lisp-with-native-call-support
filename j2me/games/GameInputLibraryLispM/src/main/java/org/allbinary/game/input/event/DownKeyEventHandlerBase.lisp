@@ -36,10 +36,16 @@
     
 (defun DownKeyEventHandlerBase.jnew_0 ()
   (let ((this (make-instance 'DownKeyEventHandlerBase)))
+    (DownKeyEventHandlerBase.jinit_0 this)
+    this))
+
+(defun DownKeyEventHandlerBase.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicEventHandler" 0 this)
     (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_addListener_1) (defgeneric jm_addListener_1 (this p1)))
@@ -92,8 +98,8 @@
             (handler-case (progn
                 (setf _playerGameInput (aref (slot-value (slot-value this 'f_list) 'f_objectArray) _index))
                 (jm_onDownKey_1 _playerGameInput _eventObject))
-                (error (_e) (declare (ignorable _e))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e)))))))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e))))))))
         (setf _index 0)
         (setf _eventListenerInterface nil)
         (block jbreak (loop while (< _index (jm_size_0 (slot-value this 'f_eventListenerInterfaceList))) do
@@ -101,8 +107,8 @@
             (handler-case (progn
                 (setf _eventListenerInterface (jm_get_1 (slot-value this 'f_eventListenerInterfaceList) _index))
                 (jm_processI_2 this _eventObject _eventListenerInterface))
-                (error (_e) (declare (ignorable _e))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e)))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e))))
             (setf _index (JR.i32 (+ _index 1)))))))))
 
     
@@ -120,8 +126,8 @@
             (handler-case (progn
                 (setf _playerGameInput (aref (slot-value (slot-value this 'f_list) 'f_objectArray) _index))
                 (jm_onDownKeyEvent_1 _playerGameInput _eventObject))
-                (error (_e) (declare (ignorable _e))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e)))))))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e))))))))
         (setf _index 0)
         (setf _eventListenerInterface nil)
         (block jbreak (loop while (< _index (jm_size_0 (slot-value this 'f_eventListenerInterfaceList))) do
@@ -129,8 +135,8 @@
             (handler-case (progn
                 (setf _eventListenerInterface (jm_get_1 (slot-value this 'f_eventListenerInterfaceList) _index))
                 (jm_processEvent_2 this _eventObject _eventListenerInterface))
-                (error (_e) (declare (ignorable _e))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e)))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e))))
             (setf _index (JR.i32 (+ _index 1)))))))))
 
     
@@ -173,10 +179,12 @@
                 (setf _eventListenerInterface (jm_get_1 (slot-value this 'f_list) _index))
                 (jm_append_1 _stringBuffer (DownKeyEventHandlerBase.jstatic_LISTENER_LABEL))
                 (jm_append_1 _stringBuffer (jm_toString_0 _eventListenerInterface)))
-                (error (_e) (declare (ignorable _e))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_TOSTRING) _e))))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_TOSTRING) _e)))))
                 (setf _index (JR.i32 (+ _index 1))))))
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
+(JR.inheritStatics "DownKeyEventHandlerBase" "BasicEventHandler")
 
 
+(JR.classPackage "DownKeyEventHandlerBase" "org.allbinary.game.input.event")
 

@@ -45,9 +45,9 @@
     (block jreturn
         (handler-case (progn
             (return-from jreturn (NullGameCanvas.jnew_1 (AllBinaryGameLayerManager.jm_getNullInstance_0))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (jm_put_4 (LogUtil.jm_getInstance_0) (slot-value (CommonStrings.jm_getInstance_0) 'f_EXCEPTION) "NullGameCanvas" (slot-value (CommonStrings.jm_getInstance_0) 'f_GET_INSTANCE) _e)
-            (error (JR.newException "RuntimeException")))))))
+            (JR.throw (JR.newException "RuntimeException"))))))))
 
     
 (defun NullGameCanvas.jm_getInstance_0 ()
@@ -73,12 +73,17 @@
 (defun NullGameCanvas.jnew_1 (_gameLayerManager)
   (declare (ignorable _gameLayerManager))
   (let ((this (make-instance 'NullGameCanvas)))
-    (setf (slot-value this 'f_runningNull) t)
+    (NullGameCanvas.jinit_1 this _gameLayerManager)
+    this))
+
+(defun NullGameCanvas.jinit_1 (this _gameLayerManager)
+  (declare (ignorable this _gameLayerManager))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "AllBinaryGameCanvas" 5 this (NullCommandListener.jstatic_NULL_COMMAND_LISTENER) _gameLayerManager (NoHighScoresFactory.jm_getInstance_0) (BasicBuildGameInitializerFactory.jstatic_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY) nil)
+    (setf (slot-value this 'f_runningNull) t) nil)
         (jm_setWait_1 this 1200)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_isGameOver_0) (defgeneric jm_isGameOver_0 (this)))
@@ -152,8 +157,8 @@
         (handler-case (progn
             (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START_RUNNABLE) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN))
             (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_END_RUNNABLE) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN)))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN) _e)))))))
 
     
 (unless (fboundp 'jm_getType_0) (defgeneric jm_getType_0 (this)))
@@ -162,6 +167,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (NullGameCanvas.jstatic_TYPE)))))
+(JR.inheritStatics "NullGameCanvas" "AllBinaryGameCanvas")
 
 
+(JR.classPackage "NullGameCanvas" "org.allbinary.game.displayable.canvas")
 

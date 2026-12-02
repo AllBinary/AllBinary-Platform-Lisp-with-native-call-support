@@ -1,50 +1,49 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.input
 
-local GameKeyEvent = require("org.allbinary.game.input.event.GameKeyEvent")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local SelectedRTSLayersPlayerGameInputProcessor = require("org.allbinary.game.input.SelectedRTSLayersPlayerGameInputProcessor")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass SelectedRTSLayersPlayerDowngradeGameInputProcessor (SelectedRTSLayersPlayerGameInputProcessor)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun SelectedRTSLayersPlayerDowngradeGameInputProcessor.jnew_1 (_selectedRTSLayersPlayerGameInput)
+  (declare (ignorable _selectedRTSLayersPlayerGameInput))
+  (let ((this (make-instance 'SelectedRTSLayersPlayerDowngradeGameInputProcessor)))
+    (SelectedRTSLayersPlayerDowngradeGameInputProcessor.jinit_1 this _selectedRTSLayersPlayerGameInput)
+    this))
 
-local SelectedRTSLayersPlayerDowngradeGameInputProcessor = {}
-SelectedRTSLayersPlayerDowngradeGameInputProcessor.__index = SelectedRTSLayersPlayerDowngradeGameInputProcessor
-SelectedRTSLayersPlayerDowngradeGameInputProcessor.className = "SelectedRTSLayersPlayerDowngradeGameInputProcessor"
-setmetatable(SelectedRTSLayersPlayerDowngradeGameInputProcessor, {__index = SelectedRTSLayersPlayerGameInputProcessor})
+(defun SelectedRTSLayersPlayerDowngradeGameInputProcessor.jinit_1 (this _selectedRTSLayersPlayerGameInput)
+  (declare (ignorable this _selectedRTSLayersPlayerGameInput))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "SelectedRTSLayersPlayerGameInputProcessor" 1 this _selectedRTSLayersPlayerGameInput) nil)))
+  this)
+
+    
+(unless (fboundp 'jm_processEvent_2) (defgeneric jm_processEvent_2 (this p1 p2)))
+(defmethod jm_processEvent_2 ((this SelectedRTSLayersPlayerDowngradeGameInputProcessor) _allbinaryLayerManager _gameKeyEvent)
+  (declare (ignorable this _allbinaryLayerManager _gameKeyEvent))
+  (let ()
+    (block jreturn
+        (jm_downgrade_0 (slot-value this 'f_selectedRTSLayersPlayerGameInput)))))
+(JR.inheritStatics "SelectedRTSLayersPlayerDowngradeGameInputProcessor" "SelectedRTSLayersPlayerGameInputProcessor")
 
 
-function SelectedRTSLayersPlayerDowngradeGameInputProcessor.new(selectedRTSLayersPlayerGameInput)
-    local self = setmetatable(SelectedRTSLayersPlayerGameInputProcessor.new(selectedRTSLayersPlayerGameInput), SelectedRTSLayersPlayerDowngradeGameInputProcessor)
-        -- super(...) made self above
-    return self
-end
-
-
--- throws Exception
-function SelectedRTSLayersPlayerDowngradeGameInputProcessor:processEvent(allbinaryLayerManager, gameKeyEvent)
-        self.selectedRTSLayersPlayerGameInput:downgrade()
-end
-
-return SelectedRTSLayersPlayerDowngradeGameInputProcessor
+(JR.classPackage "SelectedRTSLayersPlayerDowngradeGameInputProcessor" "org.allbinary.game.input")
 

@@ -34,15 +34,20 @@
 (defun StraightMultiProjectileWeaponPart.jnew_7 (_animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship)
   (declare (ignorable _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship))
   (let ((this (make-instance 'StraightMultiProjectileWeaponPart)))
-    
-    
-    (setf (slot-value this 'f_noDecimalTrigTable) (NoDecimalTrigTable.jm_getInstance_0))
+    (StraightMultiProjectileWeaponPart.jinit_7 this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship)
+    this))
+
+(defun StraightMultiProjectileWeaponPart.jinit_7 (this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship)
+  (declare (ignorable this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "BasicWeaponPart" 5 this _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
+    
+    
+    (setf (slot-value this 'f_noDecimalTrigTable) (NoDecimalTrigTable.jm_getInstance_0)) nil)
         (setf (slot-value this 'f_total) _total)
         (setf (slot-value this 'f_weaponLayerCircularStaticPool) _weaponLayerCircularStaticPool)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processScore_5) (defgeneric jm_processScore_5 (this p1 p2 p3 p4 p5)))
@@ -67,14 +72,16 @@
             (setf _index 0)
             (block jbreak (loop while (< _index (slot-value this 'f_total)) do
                 (block jcontinue
-            (setf _sine (JR.i32 (* _next (jm_sin_1 (slot-value this 'f_noDecimalTrigTable) _angle))))
-            (setf _beamX (JR.ldiv _sine (slot-value (slot-value this 'f_noDecimalTrigTable) 'f_SCALE)))
-            (setf _cosine (JR.i32 (* _next (jm_cos_1 (slot-value this 'f_noDecimalTrigTable) _angle))))
-            (setf _beamY (JR.i32 (- (JR.ldiv _cosine (slot-value (slot-value this 'f_noDecimalTrigTable) 'f_SCALE)))))
+            (setf _sine (JR.i64 (* _next (jm_sin_1 (slot-value this 'f_noDecimalTrigTable) _angle))))
+            (setf _beamX (JR.i32 (JR.ldiv _sine (slot-value (slot-value this 'f_noDecimalTrigTable) 'f_SCALE))))
+            (setf _cosine (JR.i64 (* _next (jm_cos_1 (slot-value this 'f_noDecimalTrigTable) _angle))))
+            (setf _beamY (JR.i32 (- (JR.i32 (JR.ldiv _cosine (slot-value (slot-value this 'f_noDecimalTrigTable) 'f_SCALE))))))
             (setf _weaponLayer (jm_getInstanceWeaponLayer_8 (slot-value this 'f_weaponLayerCircularStaticPool) _sourceLayerInterface (JR.i32 (+ _x _beamX)) (JR.i32 (+ _y _beamY)) 0 _angle _otherAngle _weaponProperties _scoreableInterface))
             (jm_append_1 _allbinaryLayerManager _weaponLayer)
             (setf _next (JR.i32 (+ _next _increment))))
                 (setf _index (JR.i32 (+ _index 1)))))))))
+(JR.inheritStatics "StraightMultiProjectileWeaponPart" "BasicWeaponPart")
 
 
+(JR.classPackage "StraightMultiProjectileWeaponPart" "org.allbinary.game.part.weapon")
 

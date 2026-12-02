@@ -23,7 +23,11 @@
 
 (defun DisplayableInterface.jnew_0 ()
   (let ((this (make-instance 'DisplayableInterface)))
+    (DisplayableInterface.jinit_0 this)
     this))
+
+(defun DisplayableInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_addCommand_1) (defgeneric jm_addCommand_1 (this p1)))
@@ -56,4 +60,5 @@
   (error (JR.newException "AbstractMethodError" "setCommandListener")))
 
 
+(JR.classPackage "DisplayableInterface" "org.allbinary.graphics.displayable")
 

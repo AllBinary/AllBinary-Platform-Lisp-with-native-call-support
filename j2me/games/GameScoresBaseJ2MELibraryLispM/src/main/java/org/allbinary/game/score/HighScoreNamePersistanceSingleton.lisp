@@ -35,6 +35,10 @@
 
 (defun HighScoreNamePersistanceSingleton.jnew_0 ()
   (let ((this (make-instance 'HighScoreNamePersistanceSingleton)))
+    (HighScoreNamePersistanceSingleton.jinit_0 this)
+    this))
+
+(defun HighScoreNamePersistanceSingleton.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_tsUtil) (TsUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
@@ -42,7 +46,7 @@
     (setf (slot-value this 'f_RECORD_ID) "_SN")
     (setf (slot-value this 'f_name) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
     (setf (slot-value this 'f_nameBasicArrayList) (BasicArrayListD.jnew_0))
-    this))
+  this)
 
     
 (defun HighScoreNamePersistanceSingleton.jm_getInstance_0 ()
@@ -95,8 +99,8 @@
             (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) "Deleting: ") _deleteId)) this (slot-value (slot-value this 'f_commonStrings) 'f_delete))
             (setf _recordStore (RecordStore.jm_openRecordStore_2 (jm_getRecordId_1 this _abeClientInformation) t))
             (jm_deleteRecord_1 _recordStore _deleteId))
-            (error (_e) (declare (ignorable _e))
-            (error _e)))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (JR.throw _e))))
             (progn
             (if (not (null _recordStore))
                 (progn
@@ -140,17 +144,17 @@
                             (block jcontinue
                         (setf (slot-value this 'f_name) (jm_readUTF_0 _inputStream)))))
                     (jm_add_1 (slot-value this 'f_nameBasicArrayList) (jm_getAt_1 _smallIntegerSingletonFactory _id))))))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (jm_save_3 this _abeClientInformation _gameInfo (slot-value this 'f_name))
-            (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION_LABEL)) (jm_getStackTrace_1 (ExceptionUtil.jm_getInstance_0) _e))) this (slot-value (slot-value this 'f_commonStrings) 'f_LOAD))))
+            (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION_LABEL)) (jm_getStackTrace_1 (ExceptionUtil.jm_getInstance_0) _e))) this (slot-value (slot-value this 'f_commonStrings) 'f_LOAD)))))
             (progn
             (handler-case (progn
                 (if (not (null _recordStore))
                     (progn
                     (PreLogUtil.jm_put_3 "Closing RecordStore" this (slot-value (slot-value this 'f_commonStrings) 'f_LOAD))
                     (jm_closeRecordStore_0 _recordStore))))
-                (error (_e) (declare (ignorable _e))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_LOAD) _e)))))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_LOAD) _e))))))
         (return-from jreturn (slot-value this 'f_name)))))
 
     
@@ -170,16 +174,17 @@
             (setf _savedGameBytes (jm_toByteArray_0 _byteArrayOutputStream))
             (jm_addRecord_3 _recordStore _savedGameBytes 0 (length _savedGameBytes))
             (setf (slot-value this 'f_name) _name))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_SAVE) _e)))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_SAVE) _e))))
             (progn
             (handler-case (progn
                 (if (not (null _recordStore))
                     (progn
                     (PreLogUtil.jm_put_3 "Closing RecordStore" this (slot-value (slot-value this 'f_commonStrings) 'f_SAVE))
                     (jm_closeRecordStore_0 _recordStore))))
-                (error (_e) (declare (ignorable _e))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_SAVE) _e))))))))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_SAVE) _e)))))))))
 
 
+(JR.classPackage "HighScoreNamePersistanceSingleton" "org.allbinary.game.score")
 

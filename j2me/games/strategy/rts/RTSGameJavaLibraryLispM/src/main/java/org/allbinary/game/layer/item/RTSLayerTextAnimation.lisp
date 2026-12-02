@@ -1,72 +1,74 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.item
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer.item
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
--- local Image = require("javax.microedition.lcdui.Image")
-local Animation = require("org.allbinary.animation.Animation")
-local MyFontProcessor = require("org.allbinary.graphics.font.MyFontProcessor")
-local UpdateMyFontInterface = require("org.allbinary.graphics.font.UpdateMyFontInterface")
-local UpdateMyFontProcessor = require("org.allbinary.graphics.font.UpdateMyFontProcessor")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass RTSLayerTextAnimation (Animation)
+  ((f_image :initform nil)
+   (f_text :initform nil)
+   (f_myFontProcessor :initform nil)
+   (f_fontHeight :initform 0)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun RTSLayerTextAnimation.jnew_2 (_text _image)
+  (declare (ignorable _text _image))
+  (let ((this (make-instance 'RTSLayerTextAnimation)))
+    (RTSLayerTextAnimation.jinit_2 this _text _image)
+    this))
 
-local RTSLayerTextAnimation = {}
-RTSLayerTextAnimation.__index = RTSLayerTextAnimation
-RTSLayerTextAnimation.className = "RTSLayerTextAnimation"
-setmetatable(RTSLayerTextAnimation, {__index = Animation})
+(defun RTSLayerTextAnimation.jinit_2 (this _text _image)
+  (declare (ignorable this _text _image))
+  (JR.superInit "Animation" 0 this)
+    
+    
+    (setf (slot-value this 'f_myFontProcessor) (UpdateMyFontProcessor.jnew_1 this))
+    (setf (slot-value this 'f_fontHeight) 0)
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_text) _text)
+        (setf (slot-value this 'f_image) _image)))
+  this)
 
-function RTSLayerTextAnimation:_init_fields()
-    self.image = nil
-    self.text = nil
-    self.myFontProcessor = UpdateMyFontProcessor.new(self)
-    self.fontHeight = 0
-end
+    
+(unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
+(defmethod jm_updateMeasurement_1 ((this RTSLayerTextAnimation) _graphics)
+  (declare (ignorable this _graphics))
+  (let (_font)
+  (declare (ignorable _font))
+    (block jreturn
+        (setf _font (jm_getFont_0 _graphics))
+        (setf (slot-value this 'f_fontHeight) (jm_getHeight_0 _font))
+        (setf (slot-value this 'f_myFontProcessor) (MyFontProcessor.jm_getInstance_0)))))
+
+    
+(unless (fboundp 'jm_paintXY_3) (defgeneric jm_paintXY_3 (this p1 p2 p3)))
+(defmethod jm_paintXY_3 ((this RTSLayerTextAnimation) _graphics _x _y)
+  (declare (ignorable this _graphics _x _y))
+  (let (_adjustedCostY)
+  (declare (ignorable _adjustedCostY))
+    (block jreturn
+        (jm_process_1 (slot-value this 'f_myFontProcessor) _graphics)
+        (call-next-method this _graphics _x _y)
+        (setf _adjustedCostY (JR.i32 (- (jm_getHeight_0 (slot-value this 'f_image)) (slot-value this 'f_fontHeight))))
+        (jm_drawString_4 _graphics (slot-value this 'f_text) _x (JR.i32 (+ _y _adjustedCostY)) 0))))
+(JR.inheritStatics "RTSLayerTextAnimation" "Animation")
+(JR.inheritStatics "RTSLayerTextAnimation" "UpdateMyFontInterface")
 
 
-function RTSLayerTextAnimation.new(text, image)
-    local self = setmetatable(Animation.new(), RTSLayerTextAnimation)
-    self:_init_fields()
-        self.text = text
-        self.image = image
-    return self
-end
-
-
-function RTSLayerTextAnimation:updateMeasurement(graphics)
-        local font = graphics:getFont()
-        self.fontHeight = font:getHeight()
-        self.myFontProcessor = MyFontProcessor.getInstance()
-end
-
-
-function RTSLayerTextAnimation:paintXY(graphics, x, y)
-        self.myFontProcessor:process(graphics)
-        Animation.paintXY(self, graphics, x, y)
-        local adjustedCostY = self.image:getHeight() - self.fontHeight
-        graphics:drawString(self.text, x, y + adjustedCostY, 0)
-end
-
-return RTSLayerTextAnimation
+(JR.classPackage "RTSLayerTextAnimation" "org.allbinary.game.layer.item")
 

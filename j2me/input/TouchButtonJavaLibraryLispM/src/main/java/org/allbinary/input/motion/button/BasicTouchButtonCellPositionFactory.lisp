@@ -46,6 +46,11 @@
     
 (defun BasicTouchButtonCellPositionFactory.jnew_0 ()
   (let ((this (make-instance 'BasicTouchButtonCellPositionFactory)))
+    (BasicTouchButtonCellPositionFactory.jinit_0 this)
+    this))
+
+(defun BasicTouchButtonCellPositionFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     
@@ -117,7 +122,8 @@
             (setf (slot-value this 'f_BOTTOM_FOURTH_FROM_RIGHT) (slot-value _cellPositionFactory 'f_NONE))
             (setf (slot-value this 'f_TOP_SECOND_FROM_LEFT) (slot-value _cellPositionFactory 'f_NONE))
             (setf (slot-value this 'f_TOP_SECOND_FROM_RIGHT) (slot-value _cellPositionFactory 'f_NONE))))))
-    this))
+  this)
 
 
+(JR.classPackage "BasicTouchButtonCellPositionFactory" "org.allbinary.input.motion.button")
 

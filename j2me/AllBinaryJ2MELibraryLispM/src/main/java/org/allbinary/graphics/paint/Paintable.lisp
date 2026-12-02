@@ -23,7 +23,11 @@
 
 (defun Paintable.jnew_0 ()
   (let ((this (make-instance 'Paintable)))
+    (Paintable.jinit_0 this)
     this))
+
+(defun Paintable.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_setBasicColorP_1) (defgeneric jm_setBasicColorP_1 (this p1)))
@@ -45,6 +49,8 @@
   (declare (ignorable this _graphics))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "Paintable" "PaintableInterface")
 
 
+(JR.classPackage "Paintable" "org.allbinary.graphics.paint")
 

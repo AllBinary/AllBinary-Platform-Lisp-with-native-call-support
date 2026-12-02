@@ -27,6 +27,11 @@
 (defun CustomTextBoxIndexedAnimationFactory.jnew_2 (_fontSize _maxLength)
   (declare (ignorable _fontSize _maxLength))
   (let ((this (make-instance 'CustomTextBoxIndexedAnimationFactory)))
+    (CustomTextBoxIndexedAnimationFactory.jinit_2 this _fontSize _maxLength)
+    this))
+
+(defun CustomTextBoxIndexedAnimationFactory.jinit_2 (this _fontSize _maxLength)
+  (declare (ignorable this _fontSize _maxLength))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
     
@@ -35,7 +40,7 @@
         (setf (slot-value this 'f_scaleProperties) (ScaleProperties.jnew_0))
         (setf (slot-value (slot-value this 'f_scaleProperties) 'f_scaleHeight) _fontSize)
         (setf (slot-value this 'f_maxLength) _maxLength)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -62,6 +67,8 @@
         (if (< (slot-value (slot-value this 'f_scaleProperties) 'f_scaleHeight) 6)
             (progn
             (setf (slot-value (slot-value this 'f_scaleProperties) 'f_scaleHeight) _fontSize))))))
+(JR.inheritStatics "CustomTextBoxIndexedAnimationFactory" "AnimationInterfaceFactoryInterface")
 
 
+(JR.classPackage "CustomTextBoxIndexedAnimationFactory" "org.allbinary.animation.text")
 

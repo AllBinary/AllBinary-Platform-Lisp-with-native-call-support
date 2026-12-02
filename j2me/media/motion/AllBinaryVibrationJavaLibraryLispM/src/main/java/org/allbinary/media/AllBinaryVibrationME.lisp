@@ -23,7 +23,11 @@
 
 (defun AllBinaryVibrationME.jnew_0 ()
   (let ((this (make-instance 'AllBinaryVibrationME)))
+    (AllBinaryVibrationME.jinit_0 this)
     this))
+
+(defun AllBinaryVibrationME.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_vibrate_3) (defgeneric jm_vibrate_3 (this p1 p2 p3)))
@@ -33,4 +37,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "AllBinaryVibrationME" "org.allbinary.media")
 

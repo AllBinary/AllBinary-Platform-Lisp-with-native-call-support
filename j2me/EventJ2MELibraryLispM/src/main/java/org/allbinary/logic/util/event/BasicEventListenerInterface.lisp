@@ -23,7 +23,13 @@
 
 (defun BasicEventListenerInterface.jnew_0 ()
   (let ((this (make-instance 'BasicEventListenerInterface)))
+    (BasicEventListenerInterface.jinit_0 this)
     this))
 
+(defun BasicEventListenerInterface.jinit_0 (this)
+  this)
+(JR.inheritStatics "BasicEventListenerInterface" "EventListenerInterface")
 
+
+(JR.classPackage "BasicEventListenerInterface" "org.allbinary.logic.util.event")
 

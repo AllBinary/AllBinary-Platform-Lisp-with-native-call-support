@@ -32,13 +32,19 @@
 (defun VelocityProperties.jnew_2 (_maxForwardVelocity _maxReverseVelocity)
   (declare (ignorable _maxForwardVelocity _maxReverseVelocity))
   (let ((this (make-instance 'VelocityProperties)))
+    (VelocityProperties.jinit_2 this _maxForwardVelocity _maxReverseVelocity)
+    this))
+
+(defun VelocityProperties.jinit_2 (this _maxForwardVelocity _maxReverseVelocity)
+  (declare (ignorable this _maxForwardVelocity _maxReverseVelocity))
+  (JR.superInit "BasicVelocityProperties" 0 this)
     
     
   (let ()
     (block jreturn
         (jm_setMaxForwardVelocity_1 this _maxForwardVelocity)
         (jm_setMaxReverseVelocity_1 this _maxReverseVelocity)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getMaxForwardVelocity_0) (defgeneric jm_getMaxForwardVelocity_0 (this)))
@@ -233,6 +239,9 @@
     (block jreturn
         (call-next-method this _magnitude _angle _otherAngle)
         (jm_limitXYToForwardAndReverseMaxVelocity_0 this))))
+(JR.inheritStatics "VelocityProperties" "BasicVelocityProperties")
+(JR.inheritStatics "VelocityProperties" "VelocityInterface")
 
 
+(JR.classPackage "VelocityProperties" "org.allbinary.game.physics.velocity")
 

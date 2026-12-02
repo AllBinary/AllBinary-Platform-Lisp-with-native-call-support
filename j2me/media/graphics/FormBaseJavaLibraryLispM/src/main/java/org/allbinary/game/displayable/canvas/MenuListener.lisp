@@ -23,7 +23,11 @@
 
 (defun MenuListener.jnew_0 ()
   (let ((this (make-instance 'MenuListener)))
+    (MenuListener.jinit_0 this)
     this))
+
+(defun MenuListener.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_open_0) (defgeneric jm_open_0 (this)))
@@ -36,6 +40,8 @@
 (defmethod jm_close_0 ((this MenuListener))
   (declare (ignorable this))
   (error (JR.newException "AbstractMethodError" "close")))
+(JR.inheritStatics "MenuListener" "GameKeyEventSourceInterface")
 
 
+(JR.classPackage "MenuListener" "org.allbinary.game.displayable.canvas")
 

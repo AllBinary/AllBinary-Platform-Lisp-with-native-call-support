@@ -1,97 +1,93 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.image
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.image
 
--- local GL = require("javax.microedition.khronos.opengles.GL")
--- local ChoiceGroupImageFactory = require("javax.microedition.lcdui.ChoiceGroupImageFactory")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
--- local Image = require("javax.microedition.lcdui.Image")
-local OpenGLFeatureFactory = require("org.allbinary.graphics.opengles.OpenGLFeatureFactory")
-local Features = require("org.allbinary.game.configuration.feature.Features")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass ChoiceGroupImageUtil (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar ChoiceGroupImageUtil.jcell_instance :jnone)
+(defun ChoiceGroupImageUtil.jstatic_instance ()
+  (when (eq ChoiceGroupImageUtil.jcell_instance :jnone) (setf ChoiceGroupImageUtil.jcell_instance (ChoiceGroupImageUtil.jnew_0)))
+  ChoiceGroupImageUtil.jcell_instance)
+(defun (setf ChoiceGroupImageUtil.jstatic_instance) (value) (setf ChoiceGroupImageUtil.jcell_instance value))
 
-local ChoiceGroupImageUtil = {}
-ChoiceGroupImageUtil.__index = ChoiceGroupImageUtil
-ChoiceGroupImageUtil.className = "ChoiceGroupImageUtil"
+(defun ChoiceGroupImageUtil.jnew_0 ()
+  (let ((this (make-instance 'ChoiceGroupImageUtil)))
+    (ChoiceGroupImageUtil.jinit_0 this)
+    this))
 
-function ChoiceGroupImageUtil.new()
-    local self = setmetatable({}, ChoiceGroupImageUtil)
-    return self
-end
+(defun ChoiceGroupImageUtil.jinit_0 (this)
+  this)
+
+    
+(defun ChoiceGroupImageUtil.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (ChoiceGroupImageUtil.jstatic_instance)))))
+
+    
+(unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
+(defmethod jm_init_0 ((this ChoiceGroupImageUtil))
+  (declare (ignorable this))
+  (let (_features _choiceGroupFactory _imageArray _preResourceImageUtil _size _index)
+  (declare (ignorable _features _choiceGroupFactory _imageArray _preResourceImageUtil _size _index))
+    (block jreturn
+        (setf _features (Features.jm_getInstance_0))
+        (setf _choiceGroupFactory (ChoiceGroupImageFactory.jm_getInstance_0))
+        (setf _imageArray (jm_getImageArray_0 _choiceGroupFactory))
+        (if (jm_isDefault_1 _features (slot-value (OpenGLFeatureFactory.jm_getInstance_0) 'f_OPENGL))
+            (progn
+            (setf _preResourceImageUtil (PreResourceImageUtil.jm_getInstance_0))
+            (setf _size (length _imageArray))
+            (progn
+                (setf _index 0)
+                (block jbreak (loop while (< _index _size) do
+                    (block jcontinue
+                (setf (aref _imageArray _index) (jm_encapsulate_1 _preResourceImageUtil (aref _imageArray _index))))
+                    (setf _index (JR.i32 (+ _index 1))))))
+            (jm_init_1 _choiceGroupFactory _imageArray))))))
+
+    
+;; Java overload update has the Lisp parameter classes of a later overload, which CLOS keeps
+
+    
+(unless (fboundp 'jm_update_1) (defgeneric jm_update_1 (this p1)))
+(defmethod jm_update_1 ((this ChoiceGroupImageUtil) (_graphics t))
+  (declare (ignorable this _graphics))
+  (let (_features _choiceGroupFactory _imageArray _preResourceImageUtil _size _index)
+  (declare (ignorable _features _choiceGroupFactory _imageArray _preResourceImageUtil _size _index))
+    (block jreturn
+        (setf _features (Features.jm_getInstance_0))
+        (setf _choiceGroupFactory (ChoiceGroupImageFactory.jm_getInstance_0))
+        (setf _imageArray (jm_getImageArray_0 _choiceGroupFactory))
+        (if (jm_isDefault_1 _features (slot-value (OpenGLFeatureFactory.jm_getInstance_0) 'f_OPENGL))
+            (progn
+            (setf _preResourceImageUtil (PreResourceImageUtil.jm_getInstance_0))
+            (setf _size (length _imageArray))
+            (progn
+                (setf _index 0)
+                (block jbreak (loop while (< _index _size) do
+                    (block jcontinue
+                (jm_update_2 _preResourceImageUtil _graphics (aref _imageArray _index)))
+                    (setf _index (JR.i32 (+ _index 1))))))))
+        (jm_init_1 _choiceGroupFactory _imageArray))))
 
 
-function ChoiceGroupImageUtil.getInstance()
-        return ChoiceGroupImageUtil.instance
-end
-
-
-function ChoiceGroupImageUtil:init()
-        local features = Features.getInstance()
-        local choiceGroupFactory = ChoiceGroupImageFactory.getInstance()
-        local imageArray = choiceGroupFactory:getImageArray()
-        if features:isDefault(OpenGLFeatureFactory.getInstance().OPENGL) then
-            local preResourceImageUtil = PreResourceImageUtil.getInstance()
-            local size = (imageArray.n or #imageArray)
-            for index = 0, size - 1 do
-                imageArray[index + 1] = preResourceImageUtil:encapsulate(imageArray[index + 1])
-            end
-            choiceGroupFactory:init(imageArray)
-        end
-end
-
-
-function ChoiceGroupImageUtil:update(gl)
-        local features = Features.getInstance()
-        local choiceGroupFactory = ChoiceGroupImageFactory.getInstance()
-        local imageArray = choiceGroupFactory:getImageArray()
-        if features:isDefault(OpenGLFeatureFactory.getInstance().OPENGL) then
-            local preResourceImageUtil = PreResourceImageUtil.getInstance()
-            local size = (imageArray.n or #imageArray)
-            for index = 0, size - 1 do
-                preResourceImageUtil:updateGL(gl, imageArray[index + 1])
-            end
-        end
-        choiceGroupFactory:init(imageArray)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function ChoiceGroupImageUtil:update(graphics)
-        local features = Features.getInstance()
-        local choiceGroupFactory = ChoiceGroupImageFactory.getInstance()
-        local imageArray = choiceGroupFactory:getImageArray()
-        if features:isDefault(OpenGLFeatureFactory.getInstance().OPENGL) then
-            local preResourceImageUtil = PreResourceImageUtil.getInstance()
-            local size = (imageArray.n or #imageArray)
-            for index = 0, size - 1 do
-                preResourceImageUtil:update(graphics, imageArray[index + 1])
-            end
-        end
-        choiceGroupFactory:init(imageArray)
-end
-
-ChoiceGroupImageUtil.instance = ChoiceGroupImageUtil.new()
-
-return ChoiceGroupImageUtil
+(JR.classPackage "ChoiceGroupImageUtil" "org.allbinary.image")
 

@@ -29,7 +29,11 @@
 
 (defun FontDebugFactory.jnew_0 ()
   (let ((this (make-instance 'FontDebugFactory)))
+    (FontDebugFactory.jinit_0 this)
     this))
+
+(defun FontDebugFactory.jinit_0 (this)
+  this)
 
     
 (defun FontDebugFactory.jm_getInstance_0 ()
@@ -46,4 +50,5 @@
         (jm_setFont_1 _graphics _font))))
 
 
+(JR.classPackage "FontDebugFactory" "org.allbinary.graphics.font")
 

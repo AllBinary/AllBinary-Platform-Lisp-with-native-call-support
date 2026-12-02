@@ -23,7 +23,11 @@
 
 (defun DamageableInterface.jnew_0 ()
   (let ((this (make-instance 'DamageableInterface)))
+    (DamageableInterface.jinit_0 this)
     this))
+
+(defun DamageableInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_damage_2) (defgeneric jm_damage_2 (this p1 p2)))
@@ -36,6 +40,8 @@
 (defmethod jm_getDamage_1 ((this DamageableInterface) _damageType)
   (declare (ignorable this _damageType))
   (error (JR.newException "AbstractMethodError" "getDamage")))
+(JR.inheritStatics "DamageableInterface" "NamedInterface")
 
 
+(JR.classPackage "DamageableInterface" "org.allbinary.game.combat.damage")
 

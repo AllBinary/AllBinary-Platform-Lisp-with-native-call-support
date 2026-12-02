@@ -30,9 +30,13 @@
 
 (defun PlatformBitmapBase.jnew_0 ()
   (let ((this (make-instance 'PlatformBitmapBase)))
+    (PlatformBitmapBase.jinit_0 this)
+    this))
+
+(defun PlatformBitmapBase.jinit_0 (this)
     (setf (slot-value this 'f_alpha) 255)
     (setf (slot-value this 'f_basicColor) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_NULL_COLOR))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getWidth_0) (defgeneric jm_getWidth_0 (this)))
@@ -59,4 +63,5 @@
         (return-from jreturn (NullImage.jstatic_NULL_IMAGE)))))
 
 
+(JR.classPackage "PlatformBitmapBase" "org.allbinary.platform.graphics")
 

@@ -23,7 +23,14 @@
 
 (defun ABStack.jnew_0 ()
   (let ((this (make-instance 'ABStack)))
+    (ABStack.jinit_0 this)
     this))
 
+(defun ABStack.jinit_0 (this)
+  (JR.superInit "Stack" 0 this)
+  this)
+(JR.inheritStatics "ABStack" "Stack")
 
+
+(JR.classPackage "ABStack" "org.allbinary.util")
 

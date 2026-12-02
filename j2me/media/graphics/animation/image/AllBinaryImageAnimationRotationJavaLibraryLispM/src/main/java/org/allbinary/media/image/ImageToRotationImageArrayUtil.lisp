@@ -36,9 +36,14 @@
     
 (defun ImageToRotationImageArrayUtil.jnew_0 ()
   (let ((this (make-instance 'ImageToRotationImageArrayUtil)))
+    (ImageToRotationImageArrayUtil.jinit_0 this)
+    this))
+
+(defun ImageToRotationImageArrayUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_generate_3) (defgeneric jm_generate_3 (this p1 p2 p3)))
@@ -60,4 +65,5 @@
         (return-from jreturn _imageArray))))
 
 
+(JR.classPackage "ImageToRotationImageArrayUtil" "org.allbinary.media.image")
 

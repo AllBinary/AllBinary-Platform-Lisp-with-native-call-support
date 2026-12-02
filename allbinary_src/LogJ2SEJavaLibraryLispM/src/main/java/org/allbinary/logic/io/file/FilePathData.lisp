@@ -37,6 +37,11 @@
     
 (defun FilePathData.jnew_0 ()
   (let ((this (make-instance 'FilePathData)))
+    (FilePathData.jinit_0 this)
+    this))
+
+(defun FilePathData.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_SEPARATORCHAR) (File.jstatic_separatorChar))
     (setf (slot-value this 'f_PATH_START) (File.jstatic_separator))
   (let ()
@@ -44,7 +49,8 @@
         (if (eq (File.jstatic_separatorChar) 92)
             (progn
             (setf (slot-value this 'f_PATH_START) (JR.concat (File.jstatic_separator) (File.jstatic_separator)))))))
-    this))
+  this)
 
 
+(JR.classPackage "FilePathData" "org.allbinary.logic.io.file")
 

@@ -27,14 +27,19 @@
     
 (defun AllBinaryLayerManager.jnew_0 ()
   (let ((this (make-instance 'AllBinaryLayerManager)))
+    (AllBinaryLayerManager.jinit_0 this)
+    this))
+
+(defun AllBinaryLayerManager.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "LayerManager" 1 this (LayerManagerNoDebug.jm_getInstance_0))
     (setf (slot-value this 'f_layerManagerEventHandler) (LayerManagerEventHandler.jm_getInstance_0))
     (setf (slot-value this 'f_createLayerManagerEvent) (LayerManagerEvent.jnew_2 this (slot-value (slot-value this 'f_layerManagerEventHandler) 'f_CREATE)))
     (setf (slot-value this 'f_deleteLayerManagerEvent) (LayerManagerEvent.jnew_2 this (slot-value (slot-value this 'f_layerManagerEventHandler) 'f_DELETE)))
-    (setf (slot-value this 'f_basicLayerProcessorArray) (JR.newArray nil 0))
-  (let ()
-    (block jreturn
-        nil))
-    this))
+    (setf (slot-value this 'f_basicLayerProcessorArray) (JR.newArray nil 0)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_getLayerProcessorArray_0) (defgeneric jm_getLayerProcessorArray_0 (this)))
@@ -160,6 +165,8 @@
             (jm_cleanup_0 (jm_getLayerManager_0 _layerProcessorInterface)))
                 (setf _index (JR.i32 (+ _index 1))))))
         (call-next-method this))))
+(JR.inheritStatics "AllBinaryLayerManager" "LayerManager")
 
 
+(JR.classPackage "AllBinaryLayerManager" "org.allbinary.layer")
 

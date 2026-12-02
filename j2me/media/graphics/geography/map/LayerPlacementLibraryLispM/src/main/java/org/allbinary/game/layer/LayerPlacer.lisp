@@ -27,6 +27,11 @@
 (defun LayerPlacer.jnew_2 (_layerInterfaceVisitor _dimension)
   (declare (ignorable _layerInterfaceVisitor _dimension))
   (let ((this (make-instance 'LayerPlacer)))
+    (LayerPlacer.jinit_2 this _layerInterfaceVisitor _dimension)
+    this))
+
+(defun LayerPlacer.jinit_2 (this _layerInterfaceVisitor _dimension)
+  (declare (ignorable this _layerInterfaceVisitor _dimension))
     (setf (slot-value this 'f_enumerationUtil) (EnumerationUtil.jm_getInstance_0))
     
     
@@ -34,7 +39,7 @@
     (block jreturn
         (setf (slot-value this 'f_layerInterfaceVisitor) _layerInterfaceVisitor)
         (setf (slot-value this 'f_dimension) _dimension)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processList_1) (defgeneric jm_processList_1 (this p1)))
@@ -104,7 +109,8 @@
             (setf _y (JR.i32 (- _height)))
             (return-from jreturn (jm_createXY_2 _pointFactory _x _y)))
             (progn
-            (error (JR.newException "Exception" "PlacementType Not Recognized"))))))))
+            (JR.throw (JR.newException "Exception" "PlacementType Not Recognized"))))))))
 
 
+(JR.classPackage "LayerPlacer" "org.allbinary.game.layer")
 

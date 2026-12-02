@@ -25,11 +25,17 @@
 (defun UpdateMyFontProcessor.jnew_1 (_keyValueDrawCharArray)
   (declare (ignorable _keyValueDrawCharArray))
   (let ((this (make-instance 'UpdateMyFontProcessor)))
+    (UpdateMyFontProcessor.jinit_1 this _keyValueDrawCharArray)
+    this))
+
+(defun UpdateMyFontProcessor.jinit_1 (this _keyValueDrawCharArray)
+  (declare (ignorable this _keyValueDrawCharArray))
+  (JR.superInit "MyFontProcessor" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_updateMeasurementProcessor) _keyValueDrawCharArray)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_1) (defgeneric jm_process_1 (this p1)))
@@ -38,6 +44,8 @@
   (let ()
     (block jreturn
         (jm_updateMeasurement_1 (slot-value this 'f_updateMeasurementProcessor) _graphics))))
+(JR.inheritStatics "UpdateMyFontProcessor" "MyFontProcessor")
 
 
+(JR.classPackage "UpdateMyFontProcessor" "org.allbinary.graphics.font")
 

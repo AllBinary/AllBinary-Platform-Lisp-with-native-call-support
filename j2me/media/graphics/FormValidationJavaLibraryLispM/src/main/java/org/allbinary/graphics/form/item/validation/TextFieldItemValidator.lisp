@@ -28,6 +28,12 @@
 (defun TextFieldItemValidator.jnew_4 (_textFieldItem _min _max _allowOnEmpty)
   (declare (ignorable _textFieldItem _min _max _allowOnEmpty))
   (let ((this (make-instance 'TextFieldItemValidator)))
+    (TextFieldItemValidator.jinit_4 this _textFieldItem _min _max _allowOnEmpty)
+    this))
+
+(defun TextFieldItemValidator.jinit_4 (this _textFieldItem _min _max _allowOnEmpty)
+  (declare (ignorable this _textFieldItem _min _max _allowOnEmpty))
+  (JR.superInit "ValidatorBase" 0 this)
     
     
     
@@ -38,7 +44,7 @@
         (setf (slot-value this 'f_min) _min)
         (setf (slot-value this 'f_max) _max)
         (setf (slot-value this 'f_allowOnEmpty) _allowOnEmpty)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_isValid_0) (defgeneric jm_isValid_0 (this)))
@@ -86,6 +92,8 @@
                 (progn
                 (jm_add_1 _list (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) _name) " is to long"))))))))
         (return-from jreturn _list))))
+(JR.inheritStatics "TextFieldItemValidator" "ValidatorBase")
 
 
+(JR.classPackage "TextFieldItemValidator" "org.allbinary.graphics.form.item.validation")
 

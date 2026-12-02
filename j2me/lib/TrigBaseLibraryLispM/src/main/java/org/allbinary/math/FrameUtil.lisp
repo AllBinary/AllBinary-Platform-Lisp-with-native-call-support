@@ -36,9 +36,14 @@
     
 (defun FrameUtil.jnew_0 ()
   (let ((this (make-instance 'FrameUtil)))
+    (FrameUtil.jinit_0 this)
+    this))
+
+(defun FrameUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getFrameForAngle_2) (defgeneric jm_getFrameForAngle_2 (this p1 p2)))
@@ -81,4 +86,5 @@
         (return-from jreturn _currentAngle))))
 
 
+(JR.classPackage "FrameUtil" "org.allbinary.math")
 

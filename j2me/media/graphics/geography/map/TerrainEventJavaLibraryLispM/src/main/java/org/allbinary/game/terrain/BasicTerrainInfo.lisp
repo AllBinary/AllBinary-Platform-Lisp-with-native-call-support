@@ -31,11 +31,16 @@
 (defun BasicTerrainInfo.jnew_1 (_angle)
   (declare (ignorable _angle))
   (let ((this (make-instance 'BasicTerrainInfo)))
+    (BasicTerrainInfo.jinit_1 this _angle)
+    this))
+
+(defun BasicTerrainInfo.jinit_1 (this _angle)
+  (declare (ignorable this _angle))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_angle) _angle)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getAngle_0) (defgeneric jm_getAngle_0 (this)))
@@ -54,4 +59,5 @@
         (setf (slot-value this 'f_angle) _angle))))
 
 
+(JR.classPackage "BasicTerrainInfo" "org.allbinary.game.terrain")
 

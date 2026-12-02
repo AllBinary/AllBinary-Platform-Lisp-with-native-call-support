@@ -25,12 +25,19 @@
 (defun NamedAngle.jnew_2 (_angle _name)
   (declare (ignorable _angle _name))
   (let ((this (make-instance 'NamedAngle)))
-    
-  (let ()
-    (block jreturn
-        nil
-        (setf (slot-value this 'f_name) _name)))
+    (NamedAngle.jinit_2 this _angle _name)
     this))
 
+(defun NamedAngle.jinit_2 (this _angle _name)
+  (declare (ignorable this _angle _name))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "Angle" 1 this _angle)
+     nil)
+        (setf (slot-value this 'f_name) _name)))
+  this)
+(JR.inheritStatics "NamedAngle" "Angle")
 
+
+(JR.classPackage "NamedAngle" "org.allbinary.math")
 

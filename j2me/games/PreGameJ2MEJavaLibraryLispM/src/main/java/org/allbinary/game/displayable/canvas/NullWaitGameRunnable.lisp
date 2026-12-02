@@ -29,13 +29,20 @@
 
 (defun NullWaitGameRunnable.jnew_0 ()
   (let ((this (make-instance 'NullWaitGameRunnable)))
+    (NullWaitGameRunnable.jinit_0 this)
     this))
+
+(defun NullWaitGameRunnable.jinit_0 (this)
+  (JR.superInit "GameRunnable" 0 this)
+  this)
 
     
 (defun NullWaitGameRunnable.jm_getInstance_0 ()
   (let ()
     (block jreturn
         (return-from jreturn (NullWaitGameRunnable.jstatic_instance)))))
+(JR.inheritStatics "NullWaitGameRunnable" "GameRunnable")
 
 
+(JR.classPackage "NullWaitGameRunnable" "org.allbinary.game.displayable.canvas")
 

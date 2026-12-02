@@ -32,11 +32,15 @@
 
 (defun BufferedWriterUtil.jnew_0 ()
   (let ((this (make-instance 'BufferedWriterUtil)))
+    (BufferedWriterUtil.jinit_0 this)
+    this))
+
+(defun BufferedWriterUtil.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_commonLabels) (CommonLabels.jm_getInstance_0))
     (setf (slot-value this 'f_REMOVING_OLD) "Remove old for overwriting: ")
-    this))
+  this)
 
     
 (defun BufferedWriterUtil.jm_getInstance_0 ()
@@ -79,7 +83,7 @@
     (block jreturn
         (if (jm_exists_0 _abFile)
             (progn
-            (jm_putF_3 (slot-value this 'f_logUtil) (JR.concat (slot-value this 'f_REMOVING_OLD) (JR.str (jm_getPath_0 _abFile))) this (slot-value (slot-value this 'f_commonStrings) 'f_CREATE))
+            (jm_putF_3 (slot-value this 'f_logUtil) (JR.concat (slot-value this 'f_REMOVING_OLD) (jm_getPath_0 _abFile)) this (slot-value (slot-value this 'f_commonStrings) 'f_CREATE))
             (jm_delete_0 _abFile))
             (progn
             (setf _name (jm_removeNameFromPath_1 (AbPathData.jm_getInstance_0) (jm_getAbsolutePath_0 _abFile)))
@@ -108,4 +112,5 @@
         (jm_flush_0 _fileOut))))
 
 
+(JR.classPackage "BufferedWriterUtil" "org.allbinary.logic.io")
 

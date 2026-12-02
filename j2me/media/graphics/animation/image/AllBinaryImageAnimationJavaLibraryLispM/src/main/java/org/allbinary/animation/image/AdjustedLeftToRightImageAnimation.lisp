@@ -26,13 +26,18 @@
 (defun AdjustedLeftToRightImageAnimation.jnew_5 (_image _sequenceArray _dx _dy _animationBehavior)
   (declare (ignorable _image _sequenceArray _dx _dy _animationBehavior))
   (let ((this (make-instance 'AdjustedLeftToRightImageAnimation)))
-    
-    
+    (AdjustedLeftToRightImageAnimation.jinit_5 this _image _sequenceArray _dx _dy _animationBehavior)
+    this))
+
+(defun AdjustedLeftToRightImageAnimation.jinit_5 (this _image _sequenceArray _dx _dy _animationBehavior)
+  (declare (ignorable this _image _sequenceArray _dx _dy _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "LeftToRightImageAnimation" 3 this _image _sequenceArray _animationBehavior)
+    
+     nil)
         (jm_init_2 this _dx _dy)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_2) (defgeneric jm_init_2 (this p1 p2)))
@@ -50,6 +55,8 @@
   (let ()
     (block jreturn
         (call-next-method this _graphics (JR.i32 (+ _x (slot-value this 'f_dx))) (JR.i32 (+ _y (slot-value this 'f_dy)))))))
+(JR.inheritStatics "AdjustedLeftToRightImageAnimation" "LeftToRightImageAnimation")
 
 
+(JR.classPackage "AdjustedLeftToRightImageAnimation" "org.allbinary.animation.image")
 

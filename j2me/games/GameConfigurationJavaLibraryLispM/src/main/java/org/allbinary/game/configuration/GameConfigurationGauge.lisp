@@ -25,10 +25,17 @@
 (defun GameConfigurationGauge.jnew_1 (_gameConfiguration)
   (declare (ignorable _gameConfiguration))
   (let ((this (make-instance 'GameConfigurationGauge)))
-  (let ()
-    (block jreturn
-        nil))
+    (GameConfigurationGauge.jinit_1 this _gameConfiguration)
     this))
 
+(defun GameConfigurationGauge.jinit_1 (this _gameConfiguration)
+  (declare (ignorable this _gameConfiguration))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "Gauge" 4 this (jm_getName_0 _gameConfiguration) (jm_booleanValue_0 (jm_isModifiable_0 _gameConfiguration)) (JR.i32 (- (jm_intValue_0 (jm_getMaxValue_0 _gameConfiguration)) (jm_intValue_0 (jm_getMinValue_0 _gameConfiguration)))) (JR.i32 (- (jm_intValue_0 (jm_getValue_0 _gameConfiguration)) (jm_intValue_0 (jm_getMinValue_0 _gameConfiguration))))) nil)))
+  this)
+(JR.inheritStatics "GameConfigurationGauge" "Gauge")
 
+
+(JR.classPackage "GameConfigurationGauge" "org.allbinary.game.configuration")
 

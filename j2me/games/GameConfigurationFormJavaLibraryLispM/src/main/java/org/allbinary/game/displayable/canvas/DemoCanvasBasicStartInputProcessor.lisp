@@ -25,10 +25,15 @@
 (defun DemoCanvasBasicStartInputProcessor.jnew_2 (_gameKeyEventList _gameCanvas)
   (declare (ignorable _gameKeyEventList _gameCanvas))
   (let ((this (make-instance 'DemoCanvasBasicStartInputProcessor)))
+    (DemoCanvasBasicStartInputProcessor.jinit_2 this _gameKeyEventList _gameCanvas)
+    this))
+
+(defun DemoCanvasBasicStartInputProcessor.jinit_2 (this _gameKeyEventList _gameCanvas)
+  (declare (ignorable this _gameKeyEventList _gameCanvas))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "BasicMenuInputProcessor" 3 this _gameKeyEventList (JR.i32 (- 1)) _gameCanvas) nil)))
+  this)
 
     
 (unless (fboundp 'jm_processInputList_0) (defgeneric jm_processInputList_0 (this)))
@@ -49,6 +54,8 @@
                 (setf _index (JR.i32 (+ _index 1))))))
         (jm_commandAction_2 (jm_getCustomCommandListener_0 (jm_getCanvas_0 this)) (slot-value (GameCommandsFactory.jm_getInstance_0) 'f_START_COMMAND) (NullCanvas.jstatic_NULL_CANVAS))
         (return-from jreturn _size))))
+(JR.inheritStatics "DemoCanvasBasicStartInputProcessor" "BasicMenuInputProcessor")
 
 
+(JR.classPackage "DemoCanvasBasicStartInputProcessor" "org.allbinary.game.displayable.canvas")
 

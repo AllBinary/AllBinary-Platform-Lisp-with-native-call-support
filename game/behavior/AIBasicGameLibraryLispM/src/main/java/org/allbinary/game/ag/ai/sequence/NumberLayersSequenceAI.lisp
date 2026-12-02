@@ -25,12 +25,17 @@
 (defun NumberLayersSequenceAI.jnew_4 (_numberOfEnemiesLeft _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
   (declare (ignorable _numberOfEnemiesLeft _artificialIntelligenceInterface _ownerLayerInterface _gameInput))
   (let ((this (make-instance 'NumberLayersSequenceAI)))
-    
+    (NumberLayersSequenceAI.jinit_4 this _numberOfEnemiesLeft _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
+    this))
+
+(defun NumberLayersSequenceAI.jinit_4 (this _numberOfEnemiesLeft _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
+  (declare (ignorable this _numberOfEnemiesLeft _artificialIntelligenceInterface _ownerLayerInterface _gameInput))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "SequenceAI" 3 this _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
+     nil)
         (setf (slot-value this 'f_numberOfLayersLeft) _numberOfEnemiesLeft)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
@@ -38,12 +43,14 @@
   (declare (ignorable this _allBinaryLayerManager))
   (let ()
     (block jreturn
-        (if (eq (jm_getIndex_0 this) 0)
+        (if (= (jm_getIndex_0 this) 0)
             (progn
             (if (< (jm_getSize_0 _allBinaryLayerManager) (slot-value this 'f_numberOfLayersLeft))
                 (progn
                 (jm_setIndex_1 this 1)))))
         (call-next-method this _allBinaryLayerManager))))
+(JR.inheritStatics "NumberLayersSequenceAI" "SequenceAI")
 
 
+(JR.classPackage "NumberLayersSequenceAI" "org.allbinary.game.ag.ai.sequence")
 

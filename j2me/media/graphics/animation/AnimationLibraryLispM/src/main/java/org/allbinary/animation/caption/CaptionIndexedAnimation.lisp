@@ -34,20 +34,25 @@
 (defun CaptionIndexedAnimation.jnew_9 (_animationInterface _movieIndexedAnimationInterface _player _captionDx _captionDy _dx _dy _time _animationBehavior)
   (declare (ignorable _animationInterface _movieIndexedAnimationInterface _player _captionDx _captionDy _dx _dy _time _animationBehavior))
   (let ((this (make-instance 'CaptionIndexedAnimation)))
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    (CaptionIndexedAnimation.jinit_9 this _animationInterface _movieIndexedAnimationInterface _player _captionDx _captionDy _dx _dy _time _animationBehavior)
+    this))
+
+(defun CaptionIndexedAnimation.jinit_9 (this _animationInterface _movieIndexedAnimationInterface _player _captionDx _captionDy _dx _dy _time _animationBehavior)
+  (declare (ignorable this _animationInterface _movieIndexedAnimationInterface _player _captionDx _captionDy _dx _dy _time _animationBehavior))
   (let (_timePerFrame)
   (declare (ignorable _timePerFrame))
     (block jreturn
-        nil
+        (progn (JR.superInit "IndexedAnimation" 1 this _animationBehavior)
+    
+    
+    
+    
+    
+    
+    
+    
+    
+     nil)
         (setf (slot-value this 'f_animationInterface) _animationInterface)
         (setf (slot-value this 'f_movieIndexedAnimationInterface) _movieIndexedAnimationInterface)
         (setf (slot-value this 'f_captionDx) _captionDx)
@@ -60,7 +65,7 @@
         (setf (slot-value this 'f_timeDelayHelper) (TimeDelayHelper.jnew_1 _timePerFrame))
         (setf (slot-value this 'f_player) _player)
         (jm_start_0 (slot-value this 'f_player))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_nextFrame_0) (defgeneric jm_nextFrame_0 (this)))
@@ -151,6 +156,8 @@
     (block jreturn
         (jm_paintThreedXYZ_4 (slot-value this 'f_animationInterface) _graphics (JR.i32 (+ _x (slot-value this 'f_captionDx))) (JR.i32 (+ _y (slot-value this 'f_captionDy))) _z)
         (jm_paintThreedXYZ_4 (slot-value this 'f_movieIndexedAnimationInterface) _graphics (JR.i32 (+ (JR.i32 (+ _x (slot-value this 'f_captionDx))) (slot-value this 'f_dx))) (JR.i32 (+ (JR.i32 (+ _y (slot-value this 'f_captionDy))) (slot-value this 'f_dy))) _z))))
+(JR.inheritStatics "CaptionIndexedAnimation" "IndexedAnimation")
 
 
+(JR.classPackage "CaptionIndexedAnimation" "org.allbinary.animation.caption")
 

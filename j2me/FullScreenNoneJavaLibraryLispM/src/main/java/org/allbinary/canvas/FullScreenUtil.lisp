@@ -29,7 +29,11 @@
 
 (defun FullScreenUtil.jnew_0 ()
   (let ((this (make-instance 'FullScreenUtil)))
+    (FullScreenUtil.jinit_0 this)
     this))
+
+(defun FullScreenUtil.jinit_0 (this)
+  this)
 
     
 (defun FullScreenUtil.jm_getInstance_0 ()
@@ -77,4 +81,5 @@
         (return-from jreturn (jm_isScreenChange_1 this nil)))))
 
 
+(JR.classPackage "FullScreenUtil" "org.allbinary.canvas")
 

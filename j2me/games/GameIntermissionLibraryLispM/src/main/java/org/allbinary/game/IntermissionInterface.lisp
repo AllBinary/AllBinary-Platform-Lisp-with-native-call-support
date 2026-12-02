@@ -23,7 +23,11 @@
 
 (defun IntermissionInterface.jnew_0 ()
   (let ((this (make-instance 'IntermissionInterface)))
+    (IntermissionInterface.jinit_0 this)
     this))
+
+(defun IntermissionInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getTimeDelayHelper_0) (defgeneric jm_getTimeDelayHelper_0 (this)))
@@ -50,4 +54,5 @@
   (error (JR.newException "AbstractMethodError" "setListener")))
 
 
+(JR.classPackage "IntermissionInterface" "org.allbinary.game")
 

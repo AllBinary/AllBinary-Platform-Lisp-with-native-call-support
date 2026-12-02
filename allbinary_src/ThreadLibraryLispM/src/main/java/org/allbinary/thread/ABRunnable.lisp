@@ -23,8 +23,12 @@
 
 (defun ABRunnable.jnew_0 ()
   (let ((this (make-instance 'ABRunnable)))
-    (setf (slot-value this 'f_running) nil)
+    (ABRunnable.jinit_0 this)
     this))
+
+(defun ABRunnable.jinit_0 (this)
+    (setf (slot-value this 'f_running) nil)
+  this)
 
     
 (unless (fboundp 'jm_setThread_1) (defgeneric jm_setThread_1 (this p1)))
@@ -63,6 +67,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (JR.i32 (- 1))))))
+(JR.inheritStatics "ABRunnable" "RunnableInterface")
 
 
+(JR.classPackage "ABRunnable" "org.allbinary.thread")
 

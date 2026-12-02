@@ -23,7 +23,11 @@
 
 (defun ResourceRelativeRelationshipFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'ResourceRelativeRelationshipFactoryInterface)))
+    (ResourceRelativeRelationshipFactoryInterface.jinit_0 this)
     this))
+
+(defun ResourceRelativeRelationshipFactoryInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getResourceRelativeRelationshipList_1) (defgeneric jm_getResourceRelativeRelationshipList_1 (this p1)))
@@ -36,6 +40,8 @@
 (defmethod jm_addResourceRelativeRelationship_2 ((this ResourceRelativeRelationshipFactoryInterface) _resource _relativeRelationship)
   (declare (ignorable this _resource _relativeRelationship))
   (error (JR.newException "AbstractMethodError" "addResourceRelativeRelationship")))
+(JR.inheritStatics "ResourceRelativeRelationshipFactoryInterface" "GameFeatureControlledInterface")
 
 
+(JR.classPackage "ResourceRelativeRelationshipFactoryInterface" "org.allbinary.game.resource")
 

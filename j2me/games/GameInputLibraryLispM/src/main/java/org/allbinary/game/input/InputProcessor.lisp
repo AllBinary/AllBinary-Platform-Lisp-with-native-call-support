@@ -23,8 +23,12 @@
 
 (defun InputProcessor.jnew_0 ()
   (let ((this (make-instance 'InputProcessor)))
-    (setf (slot-value this 'f_gameInputStrings) (GameInputStrings.jm_getInstance_0))
+    (InputProcessor.jinit_0 this)
     this))
+
+(defun InputProcessor.jinit_0 (this)
+    (setf (slot-value this 'f_gameInputStrings) (GameInputStrings.jm_getInstance_0))
+  this)
 
     
 (unless (fboundp 'jm_keyPressedByDevice_2) (defgeneric jm_keyPressedByDevice_2 (this p1 p2)))
@@ -41,4 +45,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "InputProcessor" "org.allbinary.game.input")
 

@@ -24,10 +24,15 @@
     
 (defun CollidableInterfaceLayerProcessor.jnew_0 ()
   (let ((this (make-instance 'CollidableInterfaceLayerProcessor)))
+    (CollidableInterfaceLayerProcessor.jinit_0 this)
+    this))
+
+(defun CollidableInterfaceLayerProcessor.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "LayerProcessor" 1 this (CollidableInterfaceLayerManager.jnew_0)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_processAt_3) (defgeneric jm_processAt_3 (this p1 p2 p3)))
@@ -52,6 +57,8 @@
             (return-from jreturn t))
             (progn
             (return-from jreturn nil))))))
+(JR.inheritStatics "CollidableInterfaceLayerProcessor" "LayerProcessor")
 
 
+(JR.classPackage "CollidableInterfaceLayerProcessor" "org.allbinary.game.collision.layer")
 

@@ -51,6 +51,11 @@
     
 (defun AbeClientInformationData.jnew_0 ()
   (let ((this (make-instance 'AbeClientInformationData)))
+    (AbeClientInformationData.jinit_0 this)
+    this))
+
+(defun AbeClientInformationData.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_KEY) "KEY")
     (setf (slot-value this 'f_NAME) "NAME")
     (setf (slot-value this 'f_VERSION) "VERSION")
@@ -69,7 +74,8 @@
     (setf (slot-value this 'f_SPECIAL) "SPECIAL")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
 
+(JR.classPackage "AbeClientInformationData" "org.allbinary.logic.system.security.licensing")
 

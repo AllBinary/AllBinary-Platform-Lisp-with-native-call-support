@@ -1,87 +1,88 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles.shader
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2025 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.graphics.opengles.shader
 
--- local EGLConfig = require("javax.microedition.khronos.egl.EGLConfig")
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local ShaderUpdater = require("org.allbinary.graphics.opengles.shader.ShaderUpdater")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(defclass CompositeShaderUpdater (ShaderUpdater)
+  ((f_commonSeps :initform nil)
+   (f_shaderStrings :initform nil)
+   (f_uniformBlockHandleArray :initform nil)
+   (f_uniformBlockArray :initform nil)
+   (f_uniformHandleArray :initform nil)
+   (f_uniformArray :initform nil)
+   (f_attributeHandleArray :initform nil)
+   (f_attributeArray :initform nil)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defvar CompositeShaderUpdater.jcell_instanceC :jnone)
+(defun CompositeShaderUpdater.jstatic_instanceC ()
+  (when (eq CompositeShaderUpdater.jcell_instanceC :jnone) (setf CompositeShaderUpdater.jcell_instanceC (CompositeShaderUpdater.jnew_4 (jm_getArrayInstance_0 (StringUtil.jm_getInstance_0)) (jm_getArrayInstance_0 (StringUtil.jm_getInstance_0)) (jm_getArrayInstance_0 (StringUtil.jm_getInstance_0)) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_INT_ARRAY))))
+  CompositeShaderUpdater.jcell_instanceC)
+(defun (setf CompositeShaderUpdater.jstatic_instanceC) (value) (setf CompositeShaderUpdater.jcell_instanceC value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun CompositeShaderUpdater.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (CompositeShaderUpdater.jstatic_instanceC)))))
 
-local CompositeShaderUpdater = {}
-CompositeShaderUpdater.__index = CompositeShaderUpdater
-CompositeShaderUpdater.className = "CompositeShaderUpdater"
-setmetatable(CompositeShaderUpdater, {__index = ShaderUpdater})
+    
+(defun CompositeShaderUpdater.jnew_4 (_uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
+  (declare (ignorable _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray))
+  (let ((this (make-instance 'CompositeShaderUpdater)))
+    (CompositeShaderUpdater.jinit_4 this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
+    this))
 
-function CompositeShaderUpdater:_init_fields()
-    self.commonSeps = CommonSeps.getInstance()
-    self.shaderStrings = ShaderStrings.getInstance()
-    self.uniformBlockHandleArray = nil
-    self.uniformBlockArray = nil
-    self.uniformHandleArray = nil
-    self.uniformArray = nil
-    self.attributeHandleArray = nil
-    self.attributeArray = nil
-end
+(defun CompositeShaderUpdater.jinit_4 (this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
+  (declare (ignorable this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray))
+  (JR.superInit "ShaderUpdater" 0 this)
+    (setf (slot-value this 'f_commonSeps) (CommonSeps.jm_getInstance_0))
+    (setf (slot-value this 'f_shaderStrings) (ShaderStrings.jm_getInstance_0))
+    
+    
+    
+    
+    
+    
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_uniformBlockArray) _uniformBlockArray)
+        (setf (slot-value this 'f_uniformBlockHandleArray) (JR.tagArray "I" (JR.newArray 0 (length (slot-value this 'f_uniformBlockArray)))))
+        (setf (slot-value this 'f_uniformArray) _uniformArray)
+        (setf (slot-value this 'f_uniformHandleArray) (JR.tagArray "I" (JR.newArray 0 (length (slot-value this 'f_uniformArray)))))
+        (setf (slot-value this 'f_attributeArray) _attributeArray)
+        (setf (slot-value this 'f_attributeHandleArray) _attributeHandleArray)))
+  this)
+
+    
+(unless (fboundp 'jm_onSurfaceCreated_3) (defgeneric jm_onSurfaceCreated_3 (this p1 p2 p3)))
+(defmethod jm_onSurfaceCreated_3 ((this CompositeShaderUpdater) _gl _eglConfig _programHandle)
+  (declare (ignorable this _gl _eglConfig _programHandle))
+  (let ()
+    (block jreturn nil)))
+
+    
+(unless (fboundp 'jm_onSurfaceDestroyed_1) (defgeneric jm_onSurfaceDestroyed_1 (this p1)))
+(defmethod jm_onSurfaceDestroyed_1 ((this CompositeShaderUpdater) _gl)
+  (declare (ignorable this _gl))
+  (let ()
+    (block jreturn nil)))
+(JR.inheritStatics "CompositeShaderUpdater" "ShaderUpdater")
 
 
-function CompositeShaderUpdater.getInstance()
-        return CompositeShaderUpdater.instanceC
-end
-
-
-function CompositeShaderUpdater.new(uniformBlockArray, uniformArray, attributeArray, attributeHandleArray)
-    local self = setmetatable(ShaderUpdater.new(), CompositeShaderUpdater)
-    self:_init_fields()
-        self.uniformBlockArray = uniformBlockArray
-        self.uniformBlockHandleArray = java_new_array(0, (self.uniformBlockArray.n or #self.uniformBlockArray))
-        self.uniformArray = uniformArray
-        self.uniformHandleArray = java_new_array(0, (self.uniformArray.n or #self.uniformArray))
-        self.attributeArray = attributeArray
-        self.attributeHandleArray = attributeHandleArray
-    return self
-end
-
-
-function CompositeShaderUpdater:onSurfaceCreated(gl, eglConfig, programHandle)
-end
-
-
-function CompositeShaderUpdater:onSurfaceDestroyed(gl)
-end
-
-CompositeShaderUpdater.instanceC = CompositeShaderUpdater.new(StringUtil.getInstance():getArrayInstance(), StringUtil.getInstance():getArrayInstance(), StringUtil.getInstance():getArrayInstance(), NullUtil.getInstance().NULL_INT_ARRAY)
-
-return CompositeShaderUpdater
+(JR.classPackage "CompositeShaderUpdater" "org.allbinary.graphics.opengles.shader")
 

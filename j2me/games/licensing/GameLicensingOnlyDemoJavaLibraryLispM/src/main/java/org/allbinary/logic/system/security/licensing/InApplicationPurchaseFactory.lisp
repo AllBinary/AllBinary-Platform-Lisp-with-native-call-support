@@ -28,9 +28,14 @@
     
 (defun InApplicationPurchaseFactory.jnew_0 ()
   (let ((this (make-instance 'InApplicationPurchaseFactory)))
+    (InApplicationPurchaseFactory.jinit_0 this)
+    this))
+
+(defun InApplicationPurchaseFactory.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_2) (defgeneric jm_init_2 (this p1 p2)))
@@ -120,4 +125,5 @@
         (return-from jreturn nil))))
 
 
+(JR.classPackage "InApplicationPurchaseFactory" "org.allbinary.logic.system.security.licensing")
 

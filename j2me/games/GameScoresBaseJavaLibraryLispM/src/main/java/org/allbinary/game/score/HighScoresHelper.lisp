@@ -24,9 +24,14 @@
 
 (defun HighScoresHelper.jnew_0 ()
   (let ((this (make-instance 'HighScoresHelper)))
+    (HighScoresHelper.jinit_0 this)
+    this))
+
+(defun HighScoresHelper.jinit_0 (this)
+  (JR.superInit "HighScoresHelperBase" 0 this)
     (setf (slot-value this 'f_circularIndexUtil) (CircularIndexUtil.jm_createInstanceAt_2 0 0))
     (setf (slot-value this 'f_lastIndex) (JR.i32 (- 1)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setHighScoresArray_1) (defgeneric jm_setHighScoresArray_1 (this p1)))
@@ -76,6 +81,8 @@
                 (setf _anyScores t))))
                 (setf _index (JR.i32 (- _index 1))))))
         (return-from jreturn _anyScores))))
+(JR.inheritStatics "HighScoresHelper" "HighScoresHelperBase")
 
 
+(JR.classPackage "HighScoresHelper" "org.allbinary.game.score")
 

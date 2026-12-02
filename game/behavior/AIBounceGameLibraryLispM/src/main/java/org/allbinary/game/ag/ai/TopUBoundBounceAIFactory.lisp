@@ -23,7 +23,11 @@
 
 (defun TopUBoundBounceAIFactory.jnew_0 ()
   (let ((this (make-instance 'TopUBoundBounceAIFactory)))
+    (TopUBoundBounceAIFactory.jinit_0 this)
     this))
+
+(defun TopUBoundBounceAIFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_3) (defgeneric jm_getInstance_3 (this p1 p2 p3)))
@@ -41,6 +45,8 @@
         (setf _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
         (setf _rectangle (Rectangle.jnew_3 _point (JR.i32 (- (JR.i32 (- (jm_getLastWidth_0 _displayInfo) _halfWidth)) (jm_getX_0 _point))) (JR.i32 (- (JR.i32 (- (jm_getLastHeight_0 _displayInfo) _halfHeight)) (jm_getY_0 _point)))))
         (return-from jreturn (BoundBounceAI.jnew_4 _ownerLayerInterface _gameInput (TopULayerBounds.jnew_1 _rectangle) (ReverseVelocityBoundsVisitor.jnew_1 _ownerLayerInterface))))))
+(JR.inheritStatics "TopUBoundBounceAIFactory" "ArtificialIntelligenceInterfaceFactoryInterface")
 
 
+(JR.classPackage "TopUBoundBounceAIFactory" "org.allbinary.game.ag.ai")
 

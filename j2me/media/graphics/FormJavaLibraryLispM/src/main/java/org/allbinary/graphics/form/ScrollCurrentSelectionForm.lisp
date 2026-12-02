@@ -32,6 +32,14 @@
 (defun ScrollCurrentSelectionForm.jnew_8 (_title _items _formPaintableFactory _border _adjustedExtraBorder _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
   (declare (ignorable _title _items _formPaintableFactory _border _adjustedExtraBorder _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'ScrollCurrentSelectionForm)))
+    (ScrollCurrentSelectionForm.jinit_8 this _title _items _formPaintableFactory _border _adjustedExtraBorder _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
+    this))
+
+(defun ScrollCurrentSelectionForm.jinit_8 (this _title _items _formPaintableFactory _border _adjustedExtraBorder _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
+  (declare (ignorable this _title _items _formPaintableFactory _border _adjustedExtraBorder _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "ScrollSelectionForm" 7 this _title _items _formPaintableFactory _border _adjustedExtraBorder _backgroundBasicColor _foregroundBasicColor)
     
     (setf (slot-value this 'f_updateMyFontProcessor) (UpdateMyFontProcessor.jnew_1 this))
     (setf (slot-value this 'f_myFontProcessor) (slot-value this 'f_updateMyFontProcessor))
@@ -39,12 +47,9 @@
     (setf (slot-value this 'f_preItemIndexDx) (ItemIndexDx.jm_getInstance_0))
     
     
-    (setf (slot-value this 'f_maxWidth) 0)
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_maxWidth) 0) nil)
         (setf (slot-value this 'f_moveForSmallScreen) _moveForSmallScreen)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_2) (defgeneric jm_init_2 (this p1 p2)))
@@ -236,10 +241,13 @@
                     (progn
                     (setf _deltaY _delta))
                     (progn
-                    (error (JR.newException "Exception" (slot-value _formTypeFactory 'f_UNK))))))))
+                    (JR.throw (JR.newException "Exception" (slot-value _formTypeFactory 'f_UNK))))))))
                     (setf _index (JR.i32 (+ _index 1)))))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_canvasStrings) 'f_PAINT) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_canvasStrings) 'f_PAINT) _e)))))))
+(JR.inheritStatics "ScrollCurrentSelectionForm" "ScrollSelectionForm")
+(JR.inheritStatics "ScrollCurrentSelectionForm" "UpdateMyFontInterface")
 
 
+(JR.classPackage "ScrollCurrentSelectionForm" "org.allbinary.graphics.form")
 

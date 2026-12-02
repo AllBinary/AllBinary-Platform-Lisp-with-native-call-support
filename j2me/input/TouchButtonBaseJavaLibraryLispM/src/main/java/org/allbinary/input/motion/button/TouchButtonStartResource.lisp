@@ -36,10 +36,17 @@
     
 (defun TouchButtonStartResource.jnew_0 ()
   (let ((this (make-instance 'TouchButtonStartResource)))
-  (let ()
-    (block jreturn
-        nil))
+    (TouchButtonStartResource.jinit_0 this)
     this))
 
+(defun TouchButtonStartResource.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "TouchButtonResource" 2 this "/touch_button_start_64_by_64.png" "/touch_button_start_hint_64_by_64.png") nil)))
+  this)
+(JR.inheritStatics "TouchButtonStartResource" "TouchButtonResource")
 
+
+(JR.classPackage "TouchButtonStartResource" "org.allbinary.input.motion.button")
 

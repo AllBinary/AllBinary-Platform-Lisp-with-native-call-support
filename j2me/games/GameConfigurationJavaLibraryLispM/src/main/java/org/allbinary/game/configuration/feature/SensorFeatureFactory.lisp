@@ -43,6 +43,11 @@
     
 (defun SensorFeatureFactory.jnew_0 ()
   (let ((this (make-instance 'SensorFeatureFactory)))
+    (SensorFeatureFactory.jinit_0 this)
+    this))
+
+(defun SensorFeatureFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_NO_ORIENTATION) (SensorFeature.jnew_1 "No Orientation"))
     (setf (slot-value this 'f_ORIENTATION_SENSORS) (SensorFeature.jnew_1 "Orientation Sensors"))
     (setf (slot-value this 'f_SIMULATED_ORIENTATION_SENSORS) (SensorFeature.jnew_1 "Simulated Orientation Sensors"))
@@ -53,7 +58,8 @@
     (setf (slot-value this 'f_ROLL) (SensorFeature.jnew_1 "Roll"))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
 
+(JR.classPackage "SensorFeatureFactory" "org.allbinary.game.configuration.feature")
 

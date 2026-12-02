@@ -29,13 +29,20 @@
 
 (defun SimpleShaderInitializer.jnew_0 ()
   (let ((this (make-instance 'SimpleShaderInitializer)))
+    (SimpleShaderInitializer.jinit_0 this)
     this))
+
+(defun SimpleShaderInitializer.jinit_0 (this)
+  (JR.superInit "ShaderInitializer" 0 this)
+  this)
 
     
 (defun SimpleShaderInitializer.jm_getInstance_0 ()
   (let ()
     (block jreturn
         (return-from jreturn (SimpleShaderInitializer.jstatic_instanceC)))))
+(JR.inheritStatics "SimpleShaderInitializer" "ShaderInitializer")
 
 
+(JR.classPackage "SimpleShaderInitializer" "org.allbinary.graphics.opengles.shader")
 

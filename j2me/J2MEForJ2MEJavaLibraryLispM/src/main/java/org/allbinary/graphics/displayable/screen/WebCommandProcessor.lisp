@@ -31,10 +31,14 @@
 
 (defun WebCommandProcessor.jnew_0 ()
   (let ((this (make-instance 'WebCommandProcessor)))
+    (WebCommandProcessor.jinit_0 this)
+    this))
+
+(defun WebCommandProcessor.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_aboutCommandProcessor) (AboutCommandProcessor.jm_getInstance_0))
     (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
-    this))
+  this)
 
     
 (defun WebCommandProcessor.jm_getInstance_0 ()
@@ -51,9 +55,10 @@
     (block jreturn
         (handler-case (progn
             (jm_removeAt_1 (slot-value this 'f_list) 0))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_PROCESS) _e))))))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_PROCESS) _e)))))))
 
 
+(JR.classPackage "WebCommandProcessor" "org.allbinary.graphics.displayable.screen")
 

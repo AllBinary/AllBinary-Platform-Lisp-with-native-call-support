@@ -31,10 +31,14 @@
 
 (defun ThreadPoolStrings.jnew_0 ()
   (let ((this (make-instance 'ThreadPoolStrings)))
+    (ThreadPoolStrings.jinit_0 this)
+    this))
+
+(defun ThreadPoolStrings.jinit_0 (this)
     (setf (slot-value this 'f_ADD_TASK) "addTask")
     (setf (slot-value this 'f_START_TASK) "Started Task: ")
     (setf (slot-value this 'f_COMPLETE_TASK) "Completed Task: ")
-    this))
+  this)
 
     
 (defun ThreadPoolStrings.jm_getInstance_0 ()
@@ -43,4 +47,5 @@
         (return-from jreturn (ThreadPoolStrings.jstatic_instance)))))
 
 
+(JR.classPackage "ThreadPoolStrings" "org.allbinary.thread")
 

@@ -23,7 +23,11 @@
 
 (defun ViewPositionFactory.jnew_0 ()
   (let ((this (make-instance 'ViewPositionFactory)))
+    (ViewPositionFactory.jinit_0 this)
     this))
+
+(defun ViewPositionFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_0) (defgeneric jm_getInstance_0 (this)))
@@ -32,6 +36,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (ViewPosition.jm_getInstanceD_0)))))
+(JR.inheritStatics "ViewPositionFactory" "ViewPositionFactoryInterface")
 
 
+(JR.classPackage "ViewPositionFactory" "org.allbinary.view")
 

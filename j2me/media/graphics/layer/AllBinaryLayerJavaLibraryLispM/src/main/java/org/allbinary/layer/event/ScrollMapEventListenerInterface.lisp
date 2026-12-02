@@ -23,13 +23,19 @@
 
 (defun ScrollMapEventListenerInterface.jnew_0 ()
   (let ((this (make-instance 'ScrollMapEventListenerInterface)))
+    (ScrollMapEventListenerInterface.jinit_0 this)
     this))
+
+(defun ScrollMapEventListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onMoveEvent_1) (defgeneric jm_onMoveEvent_1 (this p1)))
 (defmethod jm_onMoveEvent_1 ((this ScrollMapEventListenerInterface) _layerManagerEvent)
   (declare (ignorable this _layerManagerEvent))
   (error (JR.newException "AbstractMethodError" "onMoveEvent")))
+(JR.inheritStatics "ScrollMapEventListenerInterface" "EventListenerInterface")
 
 
+(JR.classPackage "ScrollMapEventListenerInterface" "org.allbinary.layer.event")
 

@@ -30,9 +30,15 @@
     
 (defun LogConfigTypes.jnew_0 ()
   (let ((this (make-instance 'LogConfigTypes)))
-  (let ()
-    (block jreturn nil))
+    (LogConfigTypes.jinit_0 this)
     this))
 
+(defun LogConfigTypes.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn nil))
+  this)
 
+
+(JR.classPackage "LogConfigTypes" "org.allbinary.logic.communication.log.config.type")
 

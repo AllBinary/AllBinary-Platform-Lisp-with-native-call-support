@@ -1,67 +1,56 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2007 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.input.motion.button
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2007 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.input.motion.button
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local BasicArrayListUtil = require("org.allbinary.util.BasicArrayListUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local TouchButtonsListBuilder = require("org.allbinary.input.motion.button.TouchButtonsListBuilder")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass EndLevelTouchButtonsBuilder (TouchButtonsListBuilder)
+  ((f_logUtil :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun EndLevelTouchButtonsBuilder.jnew_0 ()
+  (let ((this (make-instance 'EndLevelTouchButtonsBuilder)))
+    (EndLevelTouchButtonsBuilder.jinit_0 this)
+    this))
 
-local EndLevelTouchButtonsBuilder = {}
-EndLevelTouchButtonsBuilder.__index = EndLevelTouchButtonsBuilder
-EndLevelTouchButtonsBuilder.className = "EndLevelTouchButtonsBuilder"
-setmetatable(EndLevelTouchButtonsBuilder, {__index = TouchButtonsListBuilder})
+(defun EndLevelTouchButtonsBuilder.jinit_0 (this)
+  (JR.superInit "TouchButtonsListBuilder" 0 this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+  this)
 
-function EndLevelTouchButtonsBuilder:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
+    
+(unless (fboundp 'jm_getList_0) (defgeneric jm_getList_0 (this)))
+(defmethod jm_getList_0 ((this EndLevelTouchButtonsBuilder))
+  (declare (ignorable this))
+  (let (_list)
+  (declare (ignorable _list))
+    (block jreturn
+        (handler-case (progn
+            (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))
+            (setf _list (BasicArrayListD.jnew_0))
+            (jm_addAllList_1 _list (jm_getList_0 (BasicTouchButtonsBuilder.jnew_0)))
+            (jm_addAllList_1 _list (jm_getList_0 (BuildingScrollTouchButtonsBuilder.jnew_0)))
+            (jm_addAllList_1 _list (jm_getList_0 (UpgradeDowngradeTouchButtonsBuilder.jnew_0)))
+            (jm_addList_1 this _list)
+            (return-from jreturn _list))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR) _e)
+            (return-from jreturn (jm_getImmutableInstance_0 (BasicArrayListUtil.jm_getInstance_0)))))))))
+(JR.inheritStatics "EndLevelTouchButtonsBuilder" "TouchButtonsListBuilder")
 
-function EndLevelTouchButtonsBuilder.new()
-    local self = setmetatable(TouchButtonsListBuilder.new(), EndLevelTouchButtonsBuilder)
-    self:_init_fields()
-    return self
-end
 
-
-function EndLevelTouchButtonsBuilder:getList()
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-            local list = BasicArrayListD.new()
-            list:addAllList(BasicTouchButtonsBuilder.new():getList())
-            list:addAllList(BuildingScrollTouchButtonsBuilder.new():getList())
-            list:addAllList(UpgradeDowngradeTouchButtonsBuilder.new():getList())
-            self:addList(list)
-            return list
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-            return BasicArrayListUtil.getInstance():getImmutableInstance()
-        end
-end
-
-return EndLevelTouchButtonsBuilder
+(JR.classPackage "EndLevelTouchButtonsBuilder" "org.allbinary.input.motion.button")
 

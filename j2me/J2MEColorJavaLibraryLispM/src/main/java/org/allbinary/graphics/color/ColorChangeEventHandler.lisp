@@ -30,15 +30,23 @@
     
 (defun ColorChangeEventHandler.jnew_0 ()
   (let ((this (make-instance 'ColorChangeEventHandler)))
+    (ColorChangeEventHandler.jinit_0 this)
+    this))
+
+(defun ColorChangeEventHandler.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicEventHandler" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun ColorChangeEventHandler.jm_getInstance_0 ()
   (let ()
     (block jreturn
         (return-from jreturn (ColorChangeEventHandler.jstatic_eventHandler)))))
+(JR.inheritStatics "ColorChangeEventHandler" "BasicEventHandler")
 
 
+(JR.classPackage "ColorChangeEventHandler" "org.allbinary.graphics.color")
 

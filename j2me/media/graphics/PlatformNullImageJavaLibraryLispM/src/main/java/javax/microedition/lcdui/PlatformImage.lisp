@@ -24,7 +24,11 @@
 
 (defun PlatformImage.jnew_0 ()
   (let ((this (make-instance 'PlatformImage)))
+    (PlatformImage.jinit_0 this)
     this))
+
+(defun PlatformImage.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getImage_1) (defgeneric jm_getImage_1 (this p1)))
@@ -72,7 +76,7 @@
   (declare (ignorable this _graphicsSurface _width _height _image))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_drawImage_6) (defgeneric jm_drawImage_6 (this p1 p2 p3 p4 p5 p6)))
@@ -111,4 +115,5 @@
         (return-from jreturn (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_INT_ARRAY)))))
 
 
+(JR.classPackage "PlatformImage" "javax.microedition.lcdui")
 

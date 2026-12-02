@@ -25,9 +25,15 @@
 (defun LicenseLoadingType.jnew_1 (_name)
   (declare (ignorable _name))
   (let ((this (make-instance 'LicenseLoadingType)))
-  (let ()
-    (block jreturn nil))
+    (LicenseLoadingType.jinit_1 this _name)
     this))
 
+(defun LicenseLoadingType.jinit_1 (this _name)
+  (declare (ignorable this _name))
+  (let ()
+    (block jreturn nil))
+  this)
 
+
+(JR.classPackage "LicenseLoadingType" "org.allbinary.game.midlet")
 

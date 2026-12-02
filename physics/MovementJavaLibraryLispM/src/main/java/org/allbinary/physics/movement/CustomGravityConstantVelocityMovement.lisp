@@ -26,13 +26,18 @@
 (defun CustomGravityConstantVelocityMovement.jnew_2 (_speedBasicDecimal _customGravity)
   (declare (ignorable _speedBasicDecimal _customGravity))
   (let ((this (make-instance 'CustomGravityConstantVelocityMovement)))
-    
-    (setf (slot-value this 'f_gravityUtil) (GravityUtil.jm_getInstance_0))
+    (CustomGravityConstantVelocityMovement.jinit_2 this _speedBasicDecimal _customGravity)
+    this))
+
+(defun CustomGravityConstantVelocityMovement.jinit_2 (this _speedBasicDecimal _customGravity)
+  (declare (ignorable this _speedBasicDecimal _customGravity))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "BasicConstantVelocityMovement" 2 this _speedBasicDecimal (VelocityProperties.jnew_2 (JR.i32 (jm_getUnscaled_0 _speedBasicDecimal)) (JR.i32 (jm_getUnscaled_0 _speedBasicDecimal))))
+    
+    (setf (slot-value this 'f_gravityUtil) (GravityUtil.jm_getInstance_0)) nil)
         (setf (slot-value this 'f_customGravity) _customGravity)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_1) (defgeneric jm_process_1 (this p1)))
@@ -45,6 +50,8 @@
         (jm_process_2 (slot-value this 'f_gravityUtil) (jm_getVelocityProperties_0 this) (slot-value this 'f_customGravity))
         (setf _velocityProperties (jm_getVelocityProperties_0 this))
         (jm_limitMaxYForwardVelocity_0 _velocityProperties))))
+(JR.inheritStatics "CustomGravityConstantVelocityMovement" "BasicConstantVelocityMovement")
 
 
+(JR.classPackage "CustomGravityConstantVelocityMovement" "org.allbinary.physics.movement")
 

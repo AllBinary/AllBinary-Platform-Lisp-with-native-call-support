@@ -32,11 +32,15 @@
 
 (defun ShakeEventFactory.jnew_0 ()
   (let ((this (make-instance 'ShakeEventFactory)))
+    (ShakeEventFactory.jinit_0 this)
+    this))
+
+(defun ShakeEventFactory.jinit_0 (this)
     (setf (slot-value this 'f_MICRO) (ShakeEvent.jnew_0))
     (setf (slot-value this 'f_SMALL) (ShakeEvent.jnew_0))
     (setf (slot-value this 'f_MEDIUM) (ShakeEvent.jnew_0))
     (setf (slot-value this 'f_LARGE) (ShakeEvent.jnew_0))
-    this))
+  this)
 
     
 (defun ShakeEventFactory.jm_getInstance_0 ()
@@ -52,4 +56,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "ShakeEventFactory" "org.allbinary.animation.transition.shake")
 

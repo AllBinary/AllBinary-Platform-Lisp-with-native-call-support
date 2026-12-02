@@ -36,10 +36,16 @@
     
 (defun CompleteMotionGestureInputEventHandler.jnew_0 ()
   (let ((this (make-instance 'CompleteMotionGestureInputEventHandler)))
+    (CompleteMotionGestureInputEventHandler.jinit_0 this)
+    this))
+
+(defun CompleteMotionGestureInputEventHandler.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicEventHandler" 0 this)
     (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_addListener_1) (defgeneric jm_addListener_1 (this p1)))
@@ -83,8 +89,8 @@
             (handler-case (progn
                 (setf _completeMotionGestureInputEventListener (aref (slot-value (slot-value this 'f_list) 'f_objectArray) _index))
                 (jm_onCompleteMotionGestureInputEvent_1 _completeMotionGestureInputEventListener _eventObject))
-                (error (_e) (declare (ignorable _e))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e)))))))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e))))))))
         (call-next-method this _eventObject))))
 
     
@@ -96,6 +102,8 @@
     (block jreturn
         (setf _completeMotionGestureInputEventListenerInterface _eventListenerInterface)
         (jm_onCompleteMotionGestureInputEvent_1 _completeMotionGestureInputEventListenerInterface _eventObject))))
+(JR.inheritStatics "CompleteMotionGestureInputEventHandler" "BasicEventHandler")
 
 
+(JR.classPackage "CompleteMotionGestureInputEventHandler" "org.allbinary.game.input")
 

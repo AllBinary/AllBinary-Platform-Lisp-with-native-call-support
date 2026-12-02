@@ -29,8 +29,12 @@
 
 (defun ColorTemperatureUtil.jnew_0 ()
   (let ((this (make-instance 'ColorTemperatureUtil)))
-    (setf (slot-value this 'f_basicColorFactory) (BasicColorFactory.jm_getInstance_0))
+    (ColorTemperatureUtil.jinit_0 this)
     this))
+
+(defun ColorTemperatureUtil.jinit_0 (this)
+    (setf (slot-value this 'f_basicColorFactory) (BasicColorFactory.jm_getInstance_0))
+  this)
 
     
 (defun ColorTemperatureUtil.jm_getInstance_0 ()
@@ -70,4 +74,5 @@
         (return-from jreturn _basicColor))))
 
 
+(JR.classPackage "ColorTemperatureUtil" "org.allbinary.graphics.color")
 

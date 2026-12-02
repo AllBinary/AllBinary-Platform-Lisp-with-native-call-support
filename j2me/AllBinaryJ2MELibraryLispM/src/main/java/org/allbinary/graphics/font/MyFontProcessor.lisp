@@ -29,7 +29,11 @@
 
 (defun MyFontProcessor.jnew_0 ()
   (let ((this (make-instance 'MyFontProcessor)))
+    (MyFontProcessor.jinit_0 this)
     this))
+
+(defun MyFontProcessor.jinit_0 (this)
+  this)
 
     
 (defun MyFontProcessor.jm_defaultCharWidth_1 (_font)
@@ -59,4 +63,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "MyFontProcessor" "org.allbinary.graphics.font")
 

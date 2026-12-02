@@ -31,10 +31,14 @@
 
 (defun ThirdPartyMessageFactory.jnew_0 ()
   (let ((this (make-instance 'ThirdPartyMessageFactory)))
+    (ThirdPartyMessageFactory.jinit_0 this)
+    this))
+
+(defun ThirdPartyMessageFactory.jinit_0 (this)
     (setf (slot-value this 'f_AUTHORIZED) "Authorized")
     (setf (slot-value this 'f_NOT_AUTHORIZED) "Not Authorized")
     (setf (slot-value this 'f_LINKAGE_ERROR) "Linkage Error")
-    this))
+  this)
 
     
 (defun ThirdPartyMessageFactory.jm_getInstance_0 ()
@@ -43,4 +47,5 @@
         (return-from jreturn (ThirdPartyMessageFactory.jstatic_instance)))))
 
 
+(JR.classPackage "ThirdPartyMessageFactory" "org.allbinary.thirdparty.store")
 

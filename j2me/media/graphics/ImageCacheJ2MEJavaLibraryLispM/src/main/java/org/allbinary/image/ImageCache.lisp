@@ -31,11 +31,17 @@
     
 (defun ImageCache.jnew_0 ()
   (let ((this (make-instance 'ImageCache)))
+    (ImageCache.jinit_0 this)
+    this))
+
+(defun ImageCache.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "ImageCacheBase" 0 this)
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_tsUtil) (TsUtil.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_addListener_1) (defgeneric jm_addListener_1 (this p1)))
@@ -63,7 +69,7 @@
                 (return-from jreturn _index))))
                 (setf _index (JR.i32 (+ _index 1))))))
         (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "unable to find key: ") (jm_toString_1 (StringUtil.jm_getInstance_0) _key))) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN))
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_get_3) (defgeneric jm_get_3 (this p1 p2 p3)))
@@ -108,17 +114,17 @@
             (setf _resourceInputStream (jm_getResourceAsStream_1 _resourceUtil _key))
             (if (null _resourceInputStream)
                 (progn
-                (error (JR.newException "RuntimeException" (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "Image resource is not available for key: ") (jm_toString_1 (StringUtil.jm_getInstance_0) _key)))))))
+                (JR.throw (JR.newException "RuntimeException" (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "Image resource is not available for key: ") (jm_toString_1 (StringUtil.jm_getInstance_0) _key)))))))
             (handler-case (progn
                 (setf _image (jm_createImageFromInputStream_2 this _key _resourceInputStream)))
-                (error (_e) (declare (ignorable _e))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
                 (jm_put_4 (slot-value this 'f_logUtil) "Exception: Trying Again After GC" this (slot-value (slot-value this 'f_commonStrings) 'f_GET) _e)
                 (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "InputStream: ") (jm_toString_1 (StringUtil.jm_getInstance_0) _resourceInputStream))) this (slot-value (slot-value this 'f_commonStrings) 'f_GET))
                 (jm_gc_0 (slot-value this 'f_tsUtil))
                 (jm_gc_0 (slot-value this 'f_tsUtil))
                 (jm_putF_3 (slot-value this 'f_logUtil) (Memory.jm_getInfo_0) this (slot-value (slot-value this 'f_commonStrings) 'f_GET))
                 (Thread.jm_sleep_1 100)
-                (setf _image (jm_createImageFromInputStream_2 this _key _resourceInputStream))))
+                (setf _image (jm_createImageFromInputStream_2 this _key _resourceInputStream)))))
             (if (J2MEUtil.jm_isHTML_0)
                 (progn
                 nil)
@@ -155,6 +161,8 @@
   (let ()
     (block jreturn
         (return-from jreturn nil))))
+(JR.inheritStatics "ImageCache" "ImageCacheBase")
 
 
+(JR.classPackage "ImageCache" "org.allbinary.image")
 

@@ -23,7 +23,15 @@
 
 (defun GameKeyEventListenerInterface.jnew_0 ()
   (let ((this (make-instance 'GameKeyEventListenerInterface)))
+    (GameKeyEventListenerInterface.jinit_0 this)
     this))
 
+(defun GameKeyEventListenerInterface.jinit_0 (this)
+  this)
+(JR.inheritStatics "GameKeyEventListenerInterface" "DownGameKeyEventListenerInterface")
+(JR.inheritStatics "GameKeyEventListenerInterface" "UpGameKeyEventListenerInterface")
+(JR.inheritStatics "GameKeyEventListenerInterface" "PressGameKeyEventListenerInterface")
 
+
+(JR.classPackage "GameKeyEventListenerInterface" "org.allbinary.game.input.event")
 

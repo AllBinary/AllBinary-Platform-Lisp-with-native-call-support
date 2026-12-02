@@ -30,10 +30,16 @@
     
 (defun FeaturedResourceRelativeRelationshipFactory.jnew_0 ()
   (let ((this (make-instance 'FeaturedResourceRelativeRelationshipFactory)))
+    (FeaturedResourceRelativeRelationshipFactory.jinit_0 this)
+    this))
+
+(defun FeaturedResourceRelativeRelationshipFactory.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "FeaturedResourceFactory" 0 this)
     (setf (slot-value this 'f_basicArrayListUtil) (BasicArrayListUtil.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun FeaturedResourceRelativeRelationshipFactory.jm_getInstance_0 ()
@@ -62,7 +68,7 @@
                     (progn
                     (return-from jreturn (jm_duplicate_2 this _list _layer)))))))
                 (setf _index (JR.i32 (+ _index 1))))))
-        (error (JR.newException "Exception" (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "Not available for current feature selection or Resource: ") _resource)))))))
+        (JR.throw (JR.newException "Exception" (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "Not available for current feature selection or Resource: ") _resource)))))))
 
     
 (unless (fboundp 'jm_duplicate_2) (defgeneric jm_duplicate_2 (this p1 p2)))
@@ -82,6 +88,8 @@
             (jm_add_1 _newList (RelativeLayerRelationship.jnew_3 _layer (jm_createXY_2 _pointFactory (jm_getX_0 _relativeRelationship) (jm_getY_0 _relativeRelationship)) (jm_getImmutableInstance_0 (BasicArrayListUtil.jm_getInstance_0)))))
                 (setf _index (JR.i32 (+ _index 1))))))
         (return-from jreturn _newList))))
+(JR.inheritStatics "FeaturedResourceRelativeRelationshipFactory" "FeaturedResourceFactory")
 
 
+(JR.classPackage "FeaturedResourceRelativeRelationshipFactory" "org.allbinary.game.resource")
 

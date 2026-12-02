@@ -30,9 +30,13 @@
 
 (defun MakeCountedPartsSingletonArrayFactory.jnew_0 ()
   (let ((this (make-instance 'MakeCountedPartsSingletonArrayFactory)))
+    (MakeCountedPartsSingletonArrayFactory.jinit_0 this)
+    this))
+
+(defun MakeCountedPartsSingletonArrayFactory.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_list) (jm_getImmutableInstance_0 (BasicArrayListUtil.jm_getInstance_0)))
-    this))
+  this)
 
     
 (defun MakeCountedPartsSingletonArrayFactory.jm_getInstance_0 ()
@@ -82,4 +86,5 @@
         (return-from jreturn _newPartInterfaceArray))))
 
 
+(JR.classPackage "MakeCountedPartsSingletonArrayFactory" "org.allbinary.game.part")
 

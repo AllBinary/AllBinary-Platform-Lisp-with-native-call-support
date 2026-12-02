@@ -23,7 +23,12 @@
 
 (defun SynchObject.jnew_0 ()
   (let ((this (make-instance 'SynchObject)))
+    (SynchObject.jinit_0 this)
     this))
 
+(defun SynchObject.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "SynchObject" "org.allbinary.thread")
 

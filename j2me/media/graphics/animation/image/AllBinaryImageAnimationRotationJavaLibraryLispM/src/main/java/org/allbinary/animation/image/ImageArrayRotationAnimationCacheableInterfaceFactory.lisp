@@ -23,7 +23,11 @@
 
 (defun ImageArrayRotationAnimationCacheableInterfaceFactory.jnew_0 ()
   (let ((this (make-instance 'ImageArrayRotationAnimationCacheableInterfaceFactory)))
+    (ImageArrayRotationAnimationCacheableInterfaceFactory.jinit_0 this)
     this))
+
+(defun ImageArrayRotationAnimationCacheableInterfaceFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -32,6 +36,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (ImageArrayRotationAnimationCacheable.jnew_2 _key (AnimationBehavior.jm_getInstance_0))))))
+(JR.inheritStatics "ImageArrayRotationAnimationCacheableInterfaceFactory" "CacheableInterfaceFactoryInterface")
 
 
+(JR.classPackage "ImageArrayRotationAnimationCacheableInterfaceFactory" "org.allbinary.animation.image")
 

@@ -23,7 +23,11 @@
 
 (defun MovementInterface.jnew_0 ()
   (let ((this (make-instance 'MovementInterface)))
+    (MovementInterface.jinit_0 this)
     this))
+
+(defun MovementInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_init_3) (defgeneric jm_init_3 (this p1 p2 p3)))
@@ -44,4 +48,5 @@
   (error (JR.newException "AbstractMethodError" "stop")))
 
 
+(JR.classPackage "MovementInterface" "org.allbinary.physics.movement")
 

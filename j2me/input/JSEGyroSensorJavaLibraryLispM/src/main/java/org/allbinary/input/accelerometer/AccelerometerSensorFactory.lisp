@@ -29,7 +29,11 @@
 
 (defun AccelerometerSensorFactory.jnew_0 ()
   (let ((this (make-instance 'AccelerometerSensorFactory)))
+    (AccelerometerSensorFactory.jinit_0 this)
     this))
+
+(defun AccelerometerSensorFactory.jinit_0 (this)
+  this)
 
     
 (defun AccelerometerSensorFactory.jm_init_0 ()
@@ -40,15 +44,15 @@
         (setf _sensorFeatureFactory (SensorFeatureFactory.jm_getInstance_0))
         (if (jm_isFeature_1 _features (slot-value _sensorFeatureFactory 'f_ORIENTATION_SENSORS))
             (progn
-            (error (JR.newException "Exception" "No Orientation Sensors")))
+            (JR.throw (JR.newException "Exception" "No Orientation Sensors")))
             (if (jm_isFeature_1 _features (slot-value _sensorFeatureFactory 'f_SIMULATED_ORIENTATION_SENSORS))
             (progn
-            (error (JR.newException "Exception" "No Simulation Sensors")))
+            (JR.throw (JR.newException "Exception" "No Simulation Sensors")))
             (if (jm_isFeature_1 _features (slot-value _sensorFeatureFactory 'f_NO_ORIENTATION))
             (progn
             (setf (AccelerometerSensorFactory.jstatic_allBinaryAccelerometerSensor) (NoAccelerometerSensor.jnew_0)))
             (progn
-            (error (JR.newException "Exception" "Not Such SensorFeature")))))))))
+            (JR.throw (JR.newException "Exception" "Not Such SensorFeature")))))))))
 
     
 (defun AccelerometerSensorFactory.jm_getInstance_0 ()
@@ -57,4 +61,5 @@
         (return-from jreturn (AccelerometerSensorFactory.jstatic_allBinaryAccelerometerSensor)))))
 
 
+(JR.classPackage "AccelerometerSensorFactory" "org.allbinary.input.accelerometer")
 

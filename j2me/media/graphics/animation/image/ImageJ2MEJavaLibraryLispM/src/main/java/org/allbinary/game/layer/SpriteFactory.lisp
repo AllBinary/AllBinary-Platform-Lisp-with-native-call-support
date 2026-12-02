@@ -29,8 +29,12 @@
 
 (defun SpriteFactory.jnew_0 ()
   (let ((this (make-instance 'SpriteFactory)))
-    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (SpriteFactory.jinit_0 this)
     this))
+
+(defun SpriteFactory.jinit_0 (this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+  this)
 
     
 (defun SpriteFactory.jm_getInstance_0 ()
@@ -45,6 +49,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (Sprite.jnew_3 _image _frameWidth _frameHeight)))))
+(JR.inheritStatics "SpriteFactory" "SpriteFactoryInterface")
 
 
+(JR.classPackage "SpriteFactory" "org.allbinary.game.layer")
 

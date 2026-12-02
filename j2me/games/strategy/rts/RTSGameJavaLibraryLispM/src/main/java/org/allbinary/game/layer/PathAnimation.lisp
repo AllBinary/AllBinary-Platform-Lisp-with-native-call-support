@@ -1,119 +1,118 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local Animation = require("org.allbinary.animation.Animation")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local CanvasStrings = require("org.allbinary.graphics.displayable.CanvasStrings")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellHistory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellHistory")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCompositeInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface")
-local SimpleGeographicMapCellPositionFactory = require("org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass PathAnimation (Animation)
+  ((f_logUtil :initform nil)
+   (f_linePathAnimation :initform nil)
+   (f_pathFindingLayer :initform nil)
+   (f_allBinaryGameLayerManagerP :initform nil)
+   (f_startColor :initform nil)
+   (f_middleColor :initform nil)
+   (f_endColor :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun PathAnimation.jnew_2 (_pathFindingLayer _linePathAnimation)
+  (declare (ignorable _pathFindingLayer _linePathAnimation))
+  (let ((this (make-instance 'PathAnimation)))
+    (PathAnimation.jinit_2 this _pathFindingLayer _linePathAnimation)
+    this))
 
-local PathAnimation = {}
-PathAnimation.__index = PathAnimation
-PathAnimation.className = "PathAnimation"
-setmetatable(PathAnimation, {__index = Animation})
+(defun PathAnimation.jinit_2 (this _pathFindingLayer _linePathAnimation)
+  (declare (ignorable this _pathFindingLayer _linePathAnimation))
+  (JR.superInit "Animation" 0 this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    
+    
+    (setf (slot-value this 'f_allBinaryGameLayerManagerP) (AllBinaryGameLayerManager.jm_getNullInstance_0))
+    (setf (slot-value this 'f_startColor) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_RED))
+    (setf (slot-value this 'f_middleColor) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_BLUE))
+    (setf (slot-value this 'f_endColor) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_GREEN))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_pathFindingLayer) _pathFindingLayer)
+        (setf (slot-value this 'f_linePathAnimation) _linePathAnimation)))
+  this)
 
-function PathAnimation:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.linePathAnimation = nil
-    self.pathFindingLayer = nil
-    self.allBinaryGameLayerManagerP = AllBinaryGameLayerManager.getNullInstance()
-    self.startColor = BasicColorFactory.getInstance().RED
-    self.middleColor = BasicColorFactory.getInstance().BLUE
-    self.endColor = BasicColorFactory.getInstance().GREEN
-end
+    
+(unless (fboundp 'jm_setAllBinaryGameLayerManager_1) (defgeneric jm_setAllBinaryGameLayerManager_1 (this p1)))
+(defmethod jm_setAllBinaryGameLayerManager_1 ((this PathAnimation) _allBinaryGameLayerManager)
+  (declare (ignorable this _allBinaryGameLayerManager))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_allBinaryGameLayerManagerP) _allBinaryGameLayerManager))))
+
+    
+(unless (fboundp 'jm_nextFrame_0) (defgeneric jm_nextFrame_0 (this)))
+(defmethod jm_nextFrame_0 ((this PathAnimation))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn nil)))
+
+    
+(unless (fboundp 'jm_paintXY_3) (defgeneric jm_paintXY_3 (this p1 p2 p3)))
+(defmethod jm_paintXY_3 ((this PathAnimation) _graphics _x _y)
+  (declare (ignorable this _graphics _x _y))
+  (let (_waypointBehaviorBase _geographicMapCellHistory _list _size _geographicMapCompositeInterface _geographicMapInterface _tiledLayer _geographicMapCellPosition _nextPoint _point _start _index)
+  (declare (ignorable _waypointBehaviorBase _geographicMapCellHistory _list _size _geographicMapCompositeInterface _geographicMapInterface _tiledLayer _geographicMapCellPosition _nextPoint _point _start _index))
+    (block jreturn
+        (handler-case (progn
+            (setf _waypointBehaviorBase (jm_getWaypointBehavior_0 (slot-value this 'f_pathFindingLayer)))
+            (if (not (null _waypointBehaviorBase))
+                (progn
+                (setf _geographicMapCellHistory (jm_getCurrentGeographicMapCellHistory_0 _waypointBehaviorBase))
+                (setf _list (jm_getTracked_0 _geographicMapCellHistory))
+                (setf _size (jm_size_0 _list))
+                (if (> _size 0)
+                    (progn
+                    (setf _geographicMapCompositeInterface (slot-value this 'f_allBinaryGameLayerManagerP))
+                    (setf _geographicMapInterface (aref (jm_getGeographicMapInterface_0 _geographicMapCompositeInterface) 0))
+                    (setf _tiledLayer (jm_getAllBinaryTiledLayer_0 _geographicMapInterface))
+                    (setf _geographicMapCellPosition (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+                    (setf _nextPoint nil)
+                    (setf _point nil)
+                    (setf _start (JR.i32 (- _size 2)))
+                    (progn
+                        (setf _index 0)
+                        (block jbreak (loop while (< _index (JR.i32 (- _size 1))) do
+                            (block jcontinue
+                        (if (= _index _start)
+                            (progn
+                            (jm_setBasicColorP_1 this (slot-value this 'f_startColor))
+                            (jm_setBasicColorP3_3 (slot-value this 'f_basicSetColorUtil) _graphics (jm_getBasicColorP_0 this) (jm_getColor_0 this)))
+                            (if (jm_isVisited_1 _geographicMapCellHistory _geographicMapCellPosition)
+                            (progn
+                            (jm_setBasicColorP_1 this (slot-value this 'f_endColor))
+                            (jm_setBasicColorP3_3 (slot-value this 'f_basicSetColorUtil) _graphics (jm_getBasicColorP_0 this) (jm_getColor_0 this)))
+                            (progn
+                            (jm_setBasicColorP_1 this (slot-value this 'f_middleColor))
+                            (jm_setBasicColorP3_3 (slot-value this 'f_basicSetColorUtil) _graphics (jm_getBasicColorP_0 this) (jm_getColor_0 this)))))
+                        (setf _geographicMapCellPosition (jm_get_1 _list _index))
+                        (setf _point (jm_getMidPoint_0 _geographicMapCellPosition))
+                        (setf _geographicMapCellPosition (jm_get_1 _list (JR.i32 (+ _index 1))))
+                        (setf _nextPoint (jm_getMidPoint_0 _geographicMapCellPosition))
+                        (jm_paint_4 (slot-value this 'f_linePathAnimation) _graphics _point _nextPoint _tiledLayer))
+                            (setf _index (JR.i32 (+ _index 1)))))))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_putF_3 (slot-value this 'f_logUtil) "Cleared Target" this (slot-value (CanvasStrings.jm_getInstance_0) 'f_PAINT))))))))
+(JR.inheritStatics "PathAnimation" "Animation")
 
 
-function PathAnimation.new(pathFindingLayer, linePathAnimation)
-    local self = setmetatable(Animation.new(), PathAnimation)
-    self:_init_fields()
-        self.pathFindingLayer = pathFindingLayer
-        self.linePathAnimation = linePathAnimation
-    return self
-end
-
-
--- throws Exception
-function PathAnimation:setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        self.allBinaryGameLayerManagerP = allBinaryGameLayerManager
-end
-
-
--- throws Exception
-function PathAnimation:nextFrame()
-end
-
-
-function PathAnimation:paintXY(graphics, x, y)
-        local try_ok, try_error = pcall(function()
-            local waypointBehaviorBase = self.pathFindingLayer:getWaypointBehavior()
-            if waypointBehaviorBase ~= nil then
-                local geographicMapCellHistory = waypointBehaviorBase:getCurrentGeographicMapCellHistory()
-                local list = geographicMapCellHistory:getTracked()
-                local size = list:size()
-                if size > 0 then
-                    local geographicMapCompositeInterface = self.allBinaryGameLayerManagerP
-                    local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-                    local tiledLayer = geographicMapInterface:getAllBinaryTiledLayer()
-                    local geographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-                    local nextPoint = nil
-                    local point = nil
-                    local start = size - 2
-                    for index = 0, size - 1 - 1 do
-                        if index == start then
-                            self:setBasicColorP(self.startColor)
-                            self.basicSetColorUtil:setBasicColorP3(graphics, self:getBasicColorP(), self:getColor())
-                        elseif geographicMapCellHistory:isVisited(geographicMapCellPosition) then
-                            self:setBasicColorP(self.endColor)
-                            self.basicSetColorUtil:setBasicColorP3(graphics, self:getBasicColorP(), self:getColor())
-                        else
-                            self:setBasicColorP(self.middleColor)
-                            self.basicSetColorUtil:setBasicColorP3(graphics, self:getBasicColorP(), self:getColor())
-                        end
-                        geographicMapCellPosition = list:get(index)
-                        point = geographicMapCellPosition:getMidPoint()
-                        geographicMapCellPosition = list:get(index + 1)
-                        nextPoint = geographicMapCellPosition:getMidPoint()
-                        self.linePathAnimation:paint(graphics, point, nextPoint, tiledLayer)
-                    end
-                end
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:putF("Cleared Target", self, CanvasStrings.getInstance().PAINT)
-        end
-end
-
-return PathAnimation
+(JR.classPackage "PathAnimation" "org.allbinary.game.layer")
 

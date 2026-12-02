@@ -29,7 +29,11 @@
 
 (defun ThreedResources.jnew_0 ()
   (let ((this (make-instance 'ThreedResources)))
+    (ThreedResources.jinit_0 this)
     this))
+
+(defun ThreedResources.jinit_0 (this)
+  this)
 
     
 (defun ThreedResources.jm_getThreedResources_0 ()
@@ -45,4 +49,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "ThreedResources" "org.allbinary")
 

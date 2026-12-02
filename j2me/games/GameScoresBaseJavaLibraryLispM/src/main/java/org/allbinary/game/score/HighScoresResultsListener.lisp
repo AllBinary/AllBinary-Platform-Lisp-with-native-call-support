@@ -23,7 +23,11 @@
 
 (defun HighScoresResultsListener.jnew_0 ()
   (let ((this (make-instance 'HighScoresResultsListener)))
+    (HighScoresResultsListener.jinit_0 this)
     this))
+
+(defun HighScoresResultsListener.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_setHighScoresArray_1) (defgeneric jm_setHighScoresArray_1 (this p1)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "setHighScoresArray")))
 
 
+(JR.classPackage "HighScoresResultsListener" "org.allbinary.game.score")
 

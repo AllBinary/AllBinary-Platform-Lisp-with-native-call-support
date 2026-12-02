@@ -30,11 +30,16 @@
     
 (defun CountedPickedUpLayerInterfaceFactoryPool.jnew_0 ()
   (let ((this (make-instance 'CountedPickedUpLayerInterfaceFactoryPool)))
+    (CountedPickedUpLayerInterfaceFactoryPool.jinit_0 this)
+    this))
+
+(defun CountedPickedUpLayerInterfaceFactoryPool.jinit_0 (this)
+  (declare (ignorable this))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getList_0) (defgeneric jm_getList_0 (this)))
@@ -57,4 +62,5 @@
         (setf (CountedPickedUpLayerInterfaceFactoryPool.jstatic_SINGLETON) (CountedPickedUpLayerInterfaceFactoryPool.jnew_0)))))
 
 
+(JR.classPackage "CountedPickedUpLayerInterfaceFactoryPool" "org.allbinary.game.layer.pickup")
 

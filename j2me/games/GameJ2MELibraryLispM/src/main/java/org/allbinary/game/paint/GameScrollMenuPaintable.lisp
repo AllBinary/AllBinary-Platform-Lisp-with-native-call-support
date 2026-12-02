@@ -25,12 +25,17 @@
 (defun GameScrollMenuPaintable.jnew_4 (_mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface _basicColor)
   (declare (ignorable _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface _basicColor))
   (let ((this (make-instance 'GameScrollMenuPaintable)))
+    (GameScrollMenuPaintable.jinit_4 this _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface _basicColor)
+    this))
+
+(defun GameScrollMenuPaintable.jinit_4 (this _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface _basicColor)
+  (declare (ignorable this _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface _basicColor))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "BasicGameDemoPaintable" 3 this _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface) nil)
         (jm_setColor_1 this _basicColor)
         (jm_addListenerInterface_1 (ColorChangeEventHandler.jm_getInstance_0) this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setState_1) (defgeneric jm_setState_1 (this p1)))
@@ -71,6 +76,9 @@
                 (progn
                 (jm_setForegroundBasicColor_1 _stringComponent _basicColor))))
                 (setf _index (JR.i32 (- _index 1)))))))))
+(JR.inheritStatics "GameScrollMenuPaintable" "BasicGameDemoPaintable")
+(JR.inheritStatics "GameScrollMenuPaintable" "ColorChangeListener")
 
 
+(JR.classPackage "GameScrollMenuPaintable" "org.allbinary.game.paint")
 

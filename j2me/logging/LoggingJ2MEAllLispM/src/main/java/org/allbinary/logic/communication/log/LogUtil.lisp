@@ -38,11 +38,16 @@
     
 (defun LogUtil.jnew_0 ()
   (let ((this (make-instance 'LogUtil)))
+    (LogUtil.jinit_0 this)
+    this))
+
+(defun LogUtil.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logFormatUtil) (LogFormatUtil.jm_getInstance_0))
     (setf (slot-value this 'f_LOG_SUCCESS) "org.allbinary: ")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_putL_1) (defgeneric jm_putL_1 (this p1)))
@@ -101,4 +106,5 @@
         (JR.println _message))))
 
 
+(JR.classPackage "LogUtil" "org.allbinary.logic.communication.log")
 

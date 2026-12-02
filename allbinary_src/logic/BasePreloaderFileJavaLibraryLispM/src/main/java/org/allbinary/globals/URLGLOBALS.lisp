@@ -29,7 +29,11 @@
 
 (defun URLGLOBALS.jnew_0 ()
   (let ((this (make-instance 'URLGLOBALS)))
+    (URLGLOBALS.jinit_0 this)
     this))
+
+(defun URLGLOBALS.jinit_0 (this)
+  this)
 
     
 (defun URLGLOBALS.jm_init_1 (_urlGlobalsInterface)
@@ -63,4 +67,5 @@
         (return-from jreturn (jm_getMainPath_0 (URLGLOBALS.jstatic_urlGlobalsInterface))))))
 
 
+(JR.classPackage "URLGLOBALS" "org.allbinary.globals")
 

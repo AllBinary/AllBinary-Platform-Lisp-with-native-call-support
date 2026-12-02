@@ -36,6 +36,11 @@
 (defun AngleIncrementInfo.jnew_1 (_angleIncrement)
   (declare (ignorable _angleIncrement))
   (let ((this (make-instance 'AngleIncrementInfo)))
+    (AngleIncrementInfo.jinit_1 this _angleIncrement)
+    this))
+
+(defun AngleIncrementInfo.jinit_1 (this _angleIncrement)
+  (declare (ignorable this _angleIncrement))
     
     
     
@@ -52,7 +57,7 @@
         (setf (slot-value this 'f_UP_FRAME) (jm_getAt_1 _smallIntegerSingletonFactory (jm_getValue_0 (slot-value _angleFactory 'f_UP))))
         (setf (slot-value this 'f_LEFT_FRAME) (jm_getAt_1 _smallIntegerSingletonFactory (JR.idiv (jm_getValue_0 (slot-value _angleFactory 'f_LEFT)) (slot-value this 'f_angleIncrement))))
         (setf (slot-value this 'f_RIGHT_FRAME) (jm_getAt_1 _smallIntegerSingletonFactory (JR.idiv (jm_getValue_0 (slot-value _angleFactory 'f_RIGHT)) (slot-value this 'f_angleIncrement))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getFrameAngle_1) (defgeneric jm_getFrameAngle_1 (this p1)))
@@ -101,4 +106,5 @@
         (return-from jreturn (jm_intValue_0 _closestDirection)))))
 
 
+(JR.classPackage "AngleIncrementInfo" "org.allbinary.math")
 

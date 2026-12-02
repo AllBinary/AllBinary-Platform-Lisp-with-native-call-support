@@ -1,57 +1,42 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.pathfinding
 
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(defclass PathFinderGraphVisitorFactoryBase (JObject)
+  ())
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defun PathFinderGraphVisitorFactoryBase.jnew_0 ()
+  (let ((this (make-instance 'PathFinderGraphVisitorFactoryBase)))
+    (PathFinderGraphVisitorFactoryBase.jinit_0 this)
+    this))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun PathFinderGraphVisitorFactoryBase.jinit_0 (this)
+  this)
 
-local PathFinderGraphVisitorFactoryBase = {}
-PathFinderGraphVisitorFactoryBase.__index = PathFinderGraphVisitorFactoryBase
-PathFinderGraphVisitorFactoryBase.className = "PathFinderGraphVisitorFactoryBase"
-
-function PathFinderGraphVisitorFactoryBase.new()
-    local self = setmetatable({}, PathFinderGraphVisitorFactoryBase)
-    return self
-end
+    
+(unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
+(defmethod jm_getInstance_1 ((this PathFinderGraphVisitorFactoryBase) _geographicMapInterface)
+  (declare (ignorable this _geographicMapInterface))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
 
 
-function PathFinderGraphVisitorFactoryBase:getInstance(geographicMapInterface)
-        error(java_exception("RuntimeException"), 0)
-end
-
-return PathFinderGraphVisitorFactoryBase
+(JR.classPackage "PathFinderGraphVisitorFactoryBase" "org.allbinary.media.graphics.geography.pathfinding")
 

@@ -27,6 +27,11 @@
 (defun SaveHighScoreRunnable.jnew_2 (_isLast _textBox)
   (declare (ignorable _isLast _textBox))
   (let ((this (make-instance 'SaveHighScoreRunnable)))
+    (SaveHighScoreRunnable.jinit_2 this _isLast _textBox)
+    this))
+
+(defun SaveHighScoreRunnable.jinit_2 (this _isLast _textBox)
+  (declare (ignorable this _isLast _textBox))
     (setf (slot-value this 'f_progressCanvas) (ProgressCanvasFactory.jm_getInstance_0))
     
     
@@ -34,7 +39,7 @@
     (block jreturn
         (setf (slot-value this 'f_isLast) _isLast)
         (setf (slot-value this 'f_textBox) _textBox)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_run_0) (defgeneric jm_run_0 (this)))
@@ -50,10 +55,12 @@
                 (jm_submit_0 (slot-value this 'f_textBox)))
                 (progn
                 (jm_saveHighScore_0 (slot-value this 'f_textBox)))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
             (jm_put_4 _logUtil (slot-value _commonStrings 'f_EXCEPTION) this "run" _e)
-            (jm_end_0 (slot-value this 'f_progressCanvas)))))))
+            (jm_end_0 (slot-value this 'f_progressCanvas))))))))
+(JR.inheritStatics "SaveHighScoreRunnable" "Runnable")
 
 
+(JR.classPackage "SaveHighScoreRunnable" "org.allbinary.game.displayable.canvas")
 

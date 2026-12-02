@@ -26,14 +26,19 @@
 (defun AdjustCustomTextAnimation.jnew_5 (_text _fontSize _dx _dy _animationBehavior)
   (declare (ignorable _text _fontSize _dx _dy _animationBehavior))
   (let ((this (make-instance 'AdjustCustomTextAnimation)))
-    
-    
+    (AdjustCustomTextAnimation.jinit_5 this _text _fontSize _dx _dy _animationBehavior)
+    this))
+
+(defun AdjustCustomTextAnimation.jinit_5 (this _text _fontSize _dx _dy _animationBehavior)
+  (declare (ignorable this _text _fontSize _dx _dy _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "CustomTextAnimation" 3 this _text _fontSize _animationBehavior)
+    
+     nil)
         (setf (slot-value this 'f_dx) _dx)
         (setf (slot-value this 'f_dy) _dy)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getDx_0) (defgeneric jm_getDx_0 (this)))
@@ -74,6 +79,8 @@
   (let ()
     (block jreturn
         (call-next-method this _graphics (JR.i32 (+ _x (slot-value this 'f_dx))) (JR.i32 (+ _y (slot-value this 'f_dy)))))))
+(JR.inheritStatics "AdjustCustomTextAnimation" "CustomTextAnimation")
 
 
+(JR.classPackage "AdjustCustomTextAnimation" "org.allbinary.animation.text")
 

@@ -25,11 +25,16 @@
 (defun ColorChangeEvent.jnew_1 (_anyType)
   (declare (ignorable _anyType))
   (let ((this (make-instance 'ColorChangeEvent)))
-    (setf (slot-value this 'f_basicColor) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_WHITE))
+    (ColorChangeEvent.jinit_1 this _anyType)
+    this))
+
+(defun ColorChangeEvent.jinit_1 (this _anyType)
+  (declare (ignorable this _anyType))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "AllBinaryEventObject" 1 this _anyType)
+    (setf (slot-value this 'f_basicColor) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_WHITE)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_setBasicColorP_1) (defgeneric jm_setBasicColorP_1 (this p1)))
@@ -46,6 +51,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_basicColor)))))
+(JR.inheritStatics "ColorChangeEvent" "AllBinaryEventObject")
 
 
+(JR.classPackage "ColorChangeEvent" "org.allbinary.graphics.color")
 

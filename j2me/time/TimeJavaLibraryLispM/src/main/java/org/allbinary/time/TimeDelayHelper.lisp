@@ -27,6 +27,11 @@
 (defun TimeDelayHelper.jnew_1 (_delay)
   (declare (ignorable _delay))
   (let ((this (make-instance 'TimeDelayHelper)))
+    (TimeDelayHelper.jinit_1 this _delay)
+    this))
+
+(defun TimeDelayHelper.jinit_1 (this _delay)
+  (declare (ignorable this _delay))
     (setf (slot-value this 'f_startTime) (JR.i32 (- 1)))
     (setf (slot-value this 'f_elapsedTimeAtPause) (Long.jstatic_MIN_VALUE))
     
@@ -34,7 +39,7 @@
     (block jreturn
         (setf (slot-value this 'f_delay) _delay)
         (jm_setStartTimeTNT_0 this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_isTimeTNT_0) (defgeneric jm_isTimeTNT_0 (this)))
@@ -220,4 +225,5 @@
             (return-from jreturn (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING)))))))
 
 
+(JR.classPackage "TimeDelayHelper" "org.allbinary.time")
 

@@ -1,65 +1,77 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
+
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
+
+(defclass RTSGameStrings (JObject)
+  ((f_DRAG_TO_SPOT :initform nil)
+   (f_NOT_YOURS :initform nil)
+   (f_NEW_UNIT :initform nil)
+   (f_NEW_WAYPOINT :initform nil)
+   (f_BUILDING :initform nil)
+   (f_UPGRADE :initform nil)
+   (f_DOWNGRADE :initform nil)
+   (f_NO_MONEY :initform nil)
+   (f_SPOT_TAKEN :initform nil)
+   (f_BUILDING_COLLISION :initform nil)
+   (f_STRUCTURE_TO_CLOSE :initform nil)
+   (f_MAP_EDGE :initform nil)
+   (f_ROAD_COLLISION :initform nil)
+   (f_SELECT_BUILD_SPOT :initform nil)
+   (f_BUILD_ON_PATH :initform nil)
+   (f_DRAGGABLE :initform nil)))
+
+(defvar RTSGameStrings.jcell_instance :jnone)
+(defun RTSGameStrings.jstatic_instance ()
+  (when (eq RTSGameStrings.jcell_instance :jnone) (setf RTSGameStrings.jcell_instance (RTSGameStrings.jnew_0)))
+  RTSGameStrings.jcell_instance)
+(defun (setf RTSGameStrings.jstatic_instance) (value) (setf RTSGameStrings.jcell_instance value))
+
+(defun RTSGameStrings.jnew_0 ()
+  (let ((this (make-instance 'RTSGameStrings)))
+    (RTSGameStrings.jinit_0 this)
+    this))
+
+(defun RTSGameStrings.jinit_0 (this)
+    (setf (slot-value this 'f_DRAG_TO_SPOT) "Please Drag")
+    (setf (slot-value this 'f_NOT_YOURS) "Not Yours")
+    (setf (slot-value this 'f_NEW_UNIT) "New Unit")
+    (setf (slot-value this 'f_NEW_WAYPOINT) "New Waypoint")
+    (setf (slot-value this 'f_BUILDING) "Building")
+    (setf (slot-value this 'f_UPGRADE) "Upgrading")
+    (setf (slot-value this 'f_DOWNGRADE) "Downgrading")
+    (setf (slot-value this 'f_NO_MONEY) "Not Enough Money")
+    (setf (slot-value this 'f_SPOT_TAKEN) "Spot Taken")
+    (setf (slot-value this 'f_BUILDING_COLLISION) "Building Collision")
+    (setf (slot-value this 'f_STRUCTURE_TO_CLOSE) "Building To Close")
+    (setf (slot-value this 'f_MAP_EDGE) "Map Edge")
+    (setf (slot-value this 'f_ROAD_COLLISION) "Road Collision")
+    (setf (slot-value this 'f_SELECT_BUILD_SPOT) "Select Build Spot")
+    (setf (slot-value this 'f_BUILD_ON_PATH) "Not On Path")
+    (setf (slot-value this 'f_DRAGGABLE) "Draggable")
+  this)
+
+    
+(defun RTSGameStrings.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (RTSGameStrings.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local RTSGameStrings = {}
-RTSGameStrings.__index = RTSGameStrings
-RTSGameStrings.className = "RTSGameStrings"
-
-function RTSGameStrings:_init_fields()
-    self.DRAG_TO_SPOT = "Please Drag"
-    self.NOT_YOURS = "Not Yours"
-    self.NEW_UNIT = "New Unit"
-    self.NEW_WAYPOINT = "New Waypoint"
-    self.BUILDING = "Building"
-    self.UPGRADE = "Upgrading"
-    self.DOWNGRADE = "Downgrading"
-    self.NO_MONEY = "Not Enough Money"
-    self.SPOT_TAKEN = "Spot Taken"
-    self.BUILDING_COLLISION = "Building Collision"
-    self.STRUCTURE_TO_CLOSE = "Building To Close"
-    self.MAP_EDGE = "Map Edge"
-    self.ROAD_COLLISION = "Road Collision"
-    self.SELECT_BUILD_SPOT = "Select Build Spot"
-    self.BUILD_ON_PATH = "Not On Path"
-    self.DRAGGABLE = "Draggable"
-end
-
-function RTSGameStrings.new()
-    local self = setmetatable({}, RTSGameStrings)
-    self:_init_fields()
-    return self
-end
-
-
-function RTSGameStrings.getInstance()
-        return RTSGameStrings.instance
-end
-
-RTSGameStrings.instance = RTSGameStrings.new()
-
-return RTSGameStrings
+(JR.classPackage "RTSGameStrings" "org.allbinary.game.layer")
 

@@ -47,6 +47,11 @@
 (defun PersistentInputMapping.jnew_1 (_name)
   (declare (ignorable _name))
   (let ((this (make-instance 'PersistentInputMapping)))
+    (PersistentInputMapping.jinit_1 this _name)
+    this))
+
+(defun PersistentInputMapping.jinit_1 (this _name)
+  (declare (ignorable this _name))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_enumerationUtil) (EnumerationUtil.jm_getInstance_0))
@@ -57,7 +62,7 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_inputPersistance) (InputPersistance.jnew_1 _name))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getTotalMapped_0) (defgeneric jm_getTotalMapped_0 (this)))
@@ -124,11 +129,11 @@
         (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this (slot-value (slot-value this 'f_commonStrings) 'f_INIT))
         (handler-case (progn
             (jm_loadAll_1 (slot-value this 'f_inputPersistance) _abeClientInformation))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (PreLogUtil.jm_putOE_4 (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_INIT) _e)
             (jm_deleteRecoreStore_1 (slot-value this 'f_inputPersistance) _abeClientInformation)
             (jm_setDefault_1 this _abeClientInformation)
-            (jm_loadAll_1 (slot-value this 'f_inputPersistance) _abeClientInformation)))
+            (jm_loadAll_1 (slot-value this 'f_inputPersistance) _abeClientInformation))))
         (setf _list (jm_getList_0 (slot-value this 'f_inputPersistance)))
         (setf _totalMappedTo 0)
         (setf _size (jm_size_0 _list))
@@ -186,7 +191,7 @@
   (declare (ignorable this _input))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_isSystemInput_1) (defgeneric jm_isSystemInput_1 (this p1)))
@@ -194,7 +199,8 @@
   (declare (ignorable this _input))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
 
+(JR.classPackage "PersistentInputMapping" "org.allbinary.game.input.mapping")
 

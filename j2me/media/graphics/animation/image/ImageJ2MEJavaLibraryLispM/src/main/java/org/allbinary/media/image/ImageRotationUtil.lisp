@@ -36,10 +36,15 @@
     
 (defun ImageRotationUtil.jnew_0 ()
   (let ((this (make-instance 'ImageRotationUtil)))
+    (ImageRotationUtil.jinit_0 this)
+    this))
+
+(defun ImageRotationUtil.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_anchor) (Anchor.jstatic_TOP_LEFT))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_createRotatedImage_2) (defgeneric jm_createRotatedImage_2 (this p1 p2)))
@@ -50,4 +55,5 @@
         (return-from jreturn _originalImage))))
 
 
+(JR.classPackage "ImageRotationUtil" "org.allbinary.media.image")
 

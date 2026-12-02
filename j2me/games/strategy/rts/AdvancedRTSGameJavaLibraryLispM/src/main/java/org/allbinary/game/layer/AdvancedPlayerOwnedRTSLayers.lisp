@@ -1,197 +1,257 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2006 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
 
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local PlayerOwnedRTSLayers = require("org.allbinary.game.layer.PlayerOwnedRTSLayers")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass AdvancedPlayerOwnedRTSLayers (PlayerOwnedRTSLayers)
+  ((f_unitsList :initform nil)
+   (f_waypointsList :initform nil)
+   (f_buildingList :initform nil)
+   (f_baseList :initform nil)
+   (f_garrisonList :initform nil)
+   (f_houseList :initform nil)
+   (f_labList :initform nil)
+   (f_factoryList :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun AdvancedPlayerOwnedRTSLayers.jnew_0 ()
+  (let ((this (make-instance 'AdvancedPlayerOwnedRTSLayers)))
+    (AdvancedPlayerOwnedRTSLayers.jinit_0 this)
+    this))
 
-local AdvancedPlayerOwnedRTSLayers = {}
-AdvancedPlayerOwnedRTSLayers.__index = AdvancedPlayerOwnedRTSLayers
-AdvancedPlayerOwnedRTSLayers.className = "AdvancedPlayerOwnedRTSLayers"
-setmetatable(AdvancedPlayerOwnedRTSLayers, {__index = PlayerOwnedRTSLayers})
+(defun AdvancedPlayerOwnedRTSLayers.jinit_0 (this)
+  (JR.superInit "PlayerOwnedRTSLayers" 0 this)
+    (setf (slot-value this 'f_unitsList) (BasicArrayListD.jnew_0))
+    (setf (slot-value this 'f_waypointsList) (BasicArrayListD.jnew_0))
+    (setf (slot-value this 'f_buildingList) (BasicArrayListD.jnew_0))
+    (setf (slot-value this 'f_baseList) (BasicArrayListD.jnew_0))
+    (setf (slot-value this 'f_garrisonList) (BasicArrayListD.jnew_0))
+    (setf (slot-value this 'f_houseList) (BasicArrayListD.jnew_0))
+    (setf (slot-value this 'f_labList) (BasicArrayListD.jnew_0))
+    (setf (slot-value this 'f_factoryList) (BasicArrayListD.jnew_0))
+  this)
 
-function AdvancedPlayerOwnedRTSLayers:_init_fields()
-    self.unitsList = BasicArrayListD.new()
-    self.waypointsList = BasicArrayListD.new()
-    self.buildingList = BasicArrayListD.new()
-    self.baseList = BasicArrayListD.new()
-    self.garrisonList = BasicArrayListD.new()
-    self.houseList = BasicArrayListD.new()
-    self.labList = BasicArrayListD.new()
-    self.factoryList = BasicArrayListD.new()
-end
+    
+(unless (fboundp 'jm_addUnit_1) (defgeneric jm_addUnit_1 (this p1)))
+(defmethod jm_addUnit_1 ((this AdvancedPlayerOwnedRTSLayers) _rtsLayer)
+  (declare (ignorable this _rtsLayer))
+  (let ()
+    (block jreturn
+        (jm_add_1 (slot-value this 'f_unitsList) _rtsLayer)
+        (jm_add_1 (slot-value this 'f_rtsLayerList) _rtsLayer))))
 
-function AdvancedPlayerOwnedRTSLayers.new()
-    local self = setmetatable(PlayerOwnedRTSLayers.new(), AdvancedPlayerOwnedRTSLayers)
-    self:_init_fields()
-    return self
-end
+    
+(unless (fboundp 'jm_addWaypoint_1) (defgeneric jm_addWaypoint_1 (this p1)))
+(defmethod jm_addWaypoint_1 ((this AdvancedPlayerOwnedRTSLayers) _rtsLayer)
+  (declare (ignorable this _rtsLayer))
+  (let ()
+    (block jreturn
+        (jm_add_1 (slot-value this 'f_waypointsList) _rtsLayer)
+        (jm_add_1 (slot-value this 'f_rtsLayerList) _rtsLayer))))
+
+    
+(unless (fboundp 'jm_addBase_1) (defgeneric jm_addBase_1 (this p1)))
+(defmethod jm_addBase_1 ((this AdvancedPlayerOwnedRTSLayers) _rtsLayer)
+  (declare (ignorable this _rtsLayer))
+  (let ()
+    (block jreturn
+        (jm_add_1 (slot-value this 'f_baseList) _rtsLayer)
+        (jm_add_1 (slot-value this 'f_buildingList) _rtsLayer)
+        (jm_add_1 (slot-value this 'f_rtsLayerList) _rtsLayer))))
+
+    
+(unless (fboundp 'jm_addGarrison_1) (defgeneric jm_addGarrison_1 (this p1)))
+(defmethod jm_addGarrison_1 ((this AdvancedPlayerOwnedRTSLayers) _rtsLayer)
+  (declare (ignorable this _rtsLayer))
+  (let ()
+    (block jreturn
+        (jm_add_1 (slot-value this 'f_garrisonList) _rtsLayer)
+        (jm_add_1 (slot-value this 'f_buildingList) _rtsLayer)
+        (jm_add_1 (slot-value this 'f_rtsLayerList) _rtsLayer))))
+
+    
+(unless (fboundp 'jm_addHouse_1) (defgeneric jm_addHouse_1 (this p1)))
+(defmethod jm_addHouse_1 ((this AdvancedPlayerOwnedRTSLayers) _rtsLayer)
+  (declare (ignorable this _rtsLayer))
+  (let ()
+    (block jreturn
+        (jm_add_1 (slot-value this 'f_houseList) _rtsLayer)
+        (jm_add_1 (slot-value this 'f_buildingList) _rtsLayer)
+        (jm_add_1 (slot-value this 'f_rtsLayerList) _rtsLayer))))
+
+    
+(unless (fboundp 'jm_addLab_1) (defgeneric jm_addLab_1 (this p1)))
+(defmethod jm_addLab_1 ((this AdvancedPlayerOwnedRTSLayers) _rtsLayer)
+  (declare (ignorable this _rtsLayer))
+  (let ()
+    (block jreturn
+        (jm_add_1 (slot-value this 'f_labList) _rtsLayer)
+        (jm_add_1 (slot-value this 'f_buildingList) _rtsLayer)
+        (jm_add_1 (slot-value this 'f_rtsLayerList) _rtsLayer))))
+
+    
+(unless (fboundp 'jm_addFactory_1) (defgeneric jm_addFactory_1 (this p1)))
+(defmethod jm_addFactory_1 ((this AdvancedPlayerOwnedRTSLayers) _rtsLayer)
+  (declare (ignorable this _rtsLayer))
+  (let ()
+    (block jreturn
+        (jm_add_1 (slot-value this 'f_factoryList) _rtsLayer)
+        (jm_add_1 (slot-value this 'f_buildingList) _rtsLayer)
+        (jm_add_1 (slot-value this 'f_rtsLayerList) _rtsLayer))))
+
+    
+(unless (fboundp 'jm_removeUnit_1) (defgeneric jm_removeUnit_1 (this p1)))
+(defmethod jm_removeUnit_1 ((this AdvancedPlayerOwnedRTSLayers) _gameLayer)
+  (declare (ignorable this _gameLayer))
+  (let ()
+    (block jreturn
+        (jm_remove_1 (slot-value this 'f_unitsList) _gameLayer)
+        (jm_remove_1 (slot-value this 'f_rtsLayerList) _gameLayer))))
+
+    
+(unless (fboundp 'jm_removeWaypoint_1) (defgeneric jm_removeWaypoint_1 (this p1)))
+(defmethod jm_removeWaypoint_1 ((this AdvancedPlayerOwnedRTSLayers) _gameLayer)
+  (declare (ignorable this _gameLayer))
+  (let ()
+    (block jreturn
+        (jm_remove_1 (slot-value this 'f_waypointsList) _gameLayer)
+        (jm_remove_1 (slot-value this 'f_rtsLayerList) _gameLayer))))
+
+    
+(unless (fboundp 'jm_getUnitsList_0) (defgeneric jm_getUnitsList_0 (this)))
+(defmethod jm_getUnitsList_0 ((this AdvancedPlayerOwnedRTSLayers))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_unitsList)))))
+
+    
+(unless (fboundp 'jm_getWaypointsList_0) (defgeneric jm_getWaypointsList_0 (this)))
+(defmethod jm_getWaypointsList_0 ((this AdvancedPlayerOwnedRTSLayers))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_waypointsList)))))
+
+    
+(unless (fboundp 'jm_getBaseList_0) (defgeneric jm_getBaseList_0 (this)))
+(defmethod jm_getBaseList_0 ((this AdvancedPlayerOwnedRTSLayers))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_baseList)))))
+
+    
+(unless (fboundp 'jm_getGarrisonList_0) (defgeneric jm_getGarrisonList_0 (this)))
+(defmethod jm_getGarrisonList_0 ((this AdvancedPlayerOwnedRTSLayers))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_garrisonList)))))
+
+    
+(unless (fboundp 'jm_getHouseList_0) (defgeneric jm_getHouseList_0 (this)))
+(defmethod jm_getHouseList_0 ((this AdvancedPlayerOwnedRTSLayers))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_houseList)))))
+
+    
+(unless (fboundp 'jm_getLabList_0) (defgeneric jm_getLabList_0 (this)))
+(defmethod jm_getLabList_0 ((this AdvancedPlayerOwnedRTSLayers))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_labList)))))
+
+    
+(unless (fboundp 'jm_getFactoryList_0) (defgeneric jm_getFactoryList_0 (this)))
+(defmethod jm_getFactoryList_0 ((this AdvancedPlayerOwnedRTSLayers))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_factoryList)))))
+
+    
+(unless (fboundp 'jm_getTotalBuildings_0) (defgeneric jm_getTotalBuildings_0 (this)))
+(defmethod jm_getTotalBuildings_0 ((this AdvancedPlayerOwnedRTSLayers))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (JR.i32 (+ (JR.i32 (+ (JR.i32 (+ (JR.i32 (+ (jm_size_0 (slot-value this 'f_baseList)) (jm_size_0 (slot-value this 'f_garrisonList)))) (jm_size_0 (slot-value this 'f_houseList)))) (jm_size_0 (slot-value this 'f_labList)))) (jm_size_0 (slot-value this 'f_factoryList))))))))
+
+    
+(unless (fboundp 'jm_removeBuilding_1) (defgeneric jm_removeBuilding_1 (this p1)))
+(defmethod jm_removeBuilding_1 ((this AdvancedPlayerOwnedRTSLayers) _layerInterface)
+  (declare (ignorable this _layerInterface))
+  (let ()
+    (block jreturn
+        (jm_add_1 (slot-value this 'f_buildingList) _layerInterface)
+        (if (jm_remove_1 (jm_getBaseList_0 this) _layerInterface)
+            (progn
+            (jm_remove_1 (slot-value this 'f_rtsLayerList) _layerInterface))
+            (if (jm_remove_1 (jm_getFactoryList_0 this) _layerInterface)
+            (progn
+            (jm_remove_1 (slot-value this 'f_rtsLayerList) _layerInterface))
+            (if (jm_remove_1 (jm_getGarrisonList_0 this) _layerInterface)
+            (progn
+            (jm_remove_1 (slot-value this 'f_rtsLayerList) _layerInterface))
+            (if (jm_remove_1 (jm_getLabList_0 this) _layerInterface)
+            (progn
+            (jm_remove_1 (slot-value this 'f_rtsLayerList) _layerInterface))
+            (if (jm_remove_1 (jm_getHouseList_0 this) _layerInterface)
+            (progn
+            (jm_remove_1 (slot-value this 'f_rtsLayerList) _layerInterface))))))))))
+
+    
+(unless (fboundp 'jm_toString_0) (defgeneric jm_toString_0 (this)))
+(defmethod jm_toString_0 ((this AdvancedPlayerOwnedRTSLayers))
+  (declare (ignorable this))
+  (let (_stringBuffer)
+  (declare (ignorable _stringBuffer))
+    (block jreturn
+        (setf _stringBuffer (StringMaker.jnew_0))
+        (jm_append_1 _stringBuffer (call-next-method this))
+        (jm_append_1 _stringBuffer " Bases: ")
+        (jm_appendint_1 _stringBuffer (jm_size_0 (jm_getBaseList_0 this)))
+        (jm_append_1 _stringBuffer " Factory: ")
+        (jm_appendint_1 _stringBuffer (jm_size_0 (jm_getFactoryList_0 this)))
+        (jm_append_1 _stringBuffer " Garrison: ")
+        (jm_appendint_1 _stringBuffer (jm_size_0 (jm_getGarrisonList_0 this)))
+        (jm_append_1 _stringBuffer " Labs: ")
+        (jm_appendint_1 _stringBuffer (jm_size_0 (jm_getLabList_0 this)))
+        (jm_append_1 _stringBuffer " Houses: ")
+        (jm_appendint_1 _stringBuffer (jm_size_0 (jm_getHouseList_0 this)))
+        (jm_append_1 _stringBuffer " Waypoints: ")
+        (jm_appendint_1 _stringBuffer (jm_size_0 (jm_getWaypointsList_0 this)))
+        (jm_append_1 _stringBuffer " Units: ")
+        (jm_appendint_1 _stringBuffer (jm_size_0 (jm_getUnitsList_0 this)))
+        (return-from jreturn (jm_toString_0 _stringBuffer)))))
+
+    
+(unless (fboundp 'jm_getBuildingList_0) (defgeneric jm_getBuildingList_0 (this)))
+(defmethod jm_getBuildingList_0 ((this AdvancedPlayerOwnedRTSLayers))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_buildingList)))))
+(JR.inheritStatics "AdvancedPlayerOwnedRTSLayers" "PlayerOwnedRTSLayers")
 
 
-function AdvancedPlayerOwnedRTSLayers:addUnit(rtsLayer)
-        self.unitsList:add(rtsLayer)
-        self.rtsLayerList:add(rtsLayer)
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:addWaypoint(rtsLayer)
-        self.waypointsList:add(rtsLayer)
-        self.rtsLayerList:add(rtsLayer)
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:addBase(rtsLayer)
-        self.baseList:add(rtsLayer)
-        self.buildingList:add(rtsLayer)
-        self.rtsLayerList:add(rtsLayer)
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:addGarrison(rtsLayer)
-        self.garrisonList:add(rtsLayer)
-        self.buildingList:add(rtsLayer)
-        self.rtsLayerList:add(rtsLayer)
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:addHouse(rtsLayer)
-        self.houseList:add(rtsLayer)
-        self.buildingList:add(rtsLayer)
-        self.rtsLayerList:add(rtsLayer)
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:addLab(rtsLayer)
-        self.labList:add(rtsLayer)
-        self.buildingList:add(rtsLayer)
-        self.rtsLayerList:add(rtsLayer)
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:addFactory(rtsLayer)
-        self.factoryList:add(rtsLayer)
-        self.buildingList:add(rtsLayer)
-        self.rtsLayerList:add(rtsLayer)
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:removeUnit(gameLayer)
-        self.unitsList:remove(gameLayer)
-        self.rtsLayerList:remove(gameLayer)
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:removeWaypoint(gameLayer)
-        self.waypointsList:remove(gameLayer)
-        self.rtsLayerList:remove(gameLayer)
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:getUnitsList()
-        return self.unitsList
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:getWaypointsList()
-        return self.waypointsList
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:getBaseList()
-        return self.baseList
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:getGarrisonList()
-        return self.garrisonList
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:getHouseList()
-        return self.houseList
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:getLabList()
-        return self.labList
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:getFactoryList()
-        return self.factoryList
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:getTotalBuildings()
-        return self.baseList:size() + self.garrisonList:size() + self.houseList:size() + self.labList:size() + self.factoryList:size()
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:removeBuilding(layerInterface)
-        self.buildingList:add(layerInterface)
-        if self:getBaseList():remove(layerInterface) then
-            self.rtsLayerList:remove(layerInterface)
-        elseif self:getFactoryList():remove(layerInterface) then
-            self.rtsLayerList:remove(layerInterface)
-        elseif self:getGarrisonList():remove(layerInterface) then
-            self.rtsLayerList:remove(layerInterface)
-        elseif self:getLabList():remove(layerInterface) then
-            self.rtsLayerList:remove(layerInterface)
-        elseif self:getHouseList():remove(layerInterface) then
-            self.rtsLayerList:remove(layerInterface)
-        end
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(tostring(PlayerOwnedRTSLayers))
-        stringBuffer:append(" Bases: ")
-        stringBuffer:appendint(self:getBaseList():size())
-        stringBuffer:append(" Factory: ")
-        stringBuffer:appendint(self:getFactoryList():size())
-        stringBuffer:append(" Garrison: ")
-        stringBuffer:appendint(self:getGarrisonList():size())
-        stringBuffer:append(" Labs: ")
-        stringBuffer:appendint(self:getLabList():size())
-        stringBuffer:append(" Houses: ")
-        stringBuffer:appendint(self:getHouseList():size())
-        stringBuffer:append(" Waypoints: ")
-        stringBuffer:appendint(self:getWaypointsList():size())
-        stringBuffer:append(" Units: ")
-        stringBuffer:appendint(self:getUnitsList():size())
-        return tostring(stringBuffer)
-end
-AdvancedPlayerOwnedRTSLayers.__tostring = function(self) return self:toString() end
-
-
-function AdvancedPlayerOwnedRTSLayers:getBuildingList()
-        return self.buildingList
-end
-
-return AdvancedPlayerOwnedRTSLayers
+(JR.classPackage "AdvancedPlayerOwnedRTSLayers" "org.allbinary.game.layer")
 

@@ -26,13 +26,18 @@
 (defun AdjustedImageBaseRotationAnimation.jnew_6 (_image _angleInfo _totalAngle _dx _dy _animationBehavior)
   (declare (ignorable _image _angleInfo _totalAngle _dx _dy _animationBehavior))
   (let ((this (make-instance 'AdjustedImageBaseRotationAnimation)))
-    
-    
+    (AdjustedImageBaseRotationAnimation.jinit_6 this _image _angleInfo _totalAngle _dx _dy _animationBehavior)
+    this))
+
+(defun AdjustedImageBaseRotationAnimation.jinit_6 (this _image _angleInfo _totalAngle _dx _dy _animationBehavior)
+  (declare (ignorable this _image _angleInfo _totalAngle _dx _dy _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "ImageBaseRotationAnimation" 4 this _image _angleInfo _totalAngle _animationBehavior)
+    
+     nil)
         (jm_init_2 this _dx _dy)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_2) (defgeneric jm_init_2 (this p1 p2)))
@@ -50,6 +55,8 @@
   (let ()
     (block jreturn
         (call-next-method this _graphics (JR.i32 (+ _x (slot-value this 'f_dx))) (JR.i32 (+ _y (slot-value this 'f_dy)))))))
+(JR.inheritStatics "AdjustedImageBaseRotationAnimation" "ImageBaseRotationAnimation")
 
 
+(JR.classPackage "AdjustedImageBaseRotationAnimation" "org.allbinary.animation.image")
 

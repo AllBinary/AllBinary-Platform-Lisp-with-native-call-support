@@ -23,7 +23,11 @@
 
 (defun HighScoresInterface.jnew_0 ()
   (let ((this (make-instance 'HighScoresInterface)))
+    (HighScoresInterface.jinit_0 this)
     this))
+
+(defun HighScoresInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getList_0) (defgeneric jm_getList_0 (this)))
@@ -50,4 +54,5 @@
   (error (JR.newException "AbstractMethodError" "isBestScore")))
 
 
+(JR.classPackage "HighScoresInterface" "org.allbinary.game.score")
 

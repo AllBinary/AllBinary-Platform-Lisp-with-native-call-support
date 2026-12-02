@@ -23,7 +23,11 @@
 
 (defun ThirdPartyInApplicationPurchase.jnew_0 ()
   (let ((this (make-instance 'ThirdPartyInApplicationPurchase)))
+    (ThirdPartyInApplicationPurchase.jinit_0 this)
     this))
+
+(defun ThirdPartyInApplicationPurchase.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_isPurchased_1) (defgeneric jm_isPurchased_1 (this p1)))
@@ -118,6 +122,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "ThirdPartyInApplicationPurchase" "ThirdPartyInApplicationPurchaseInterface")
 
 
+(JR.classPackage "ThirdPartyInApplicationPurchase" "org.allbinary.logic.system.security.licensing")
 

@@ -80,6 +80,10 @@
 
 (defun CommonStrings.jnew_0 ()
   (let ((this (make-instance 'CommonStrings)))
+    (CommonStrings.jinit_0 this)
+    this))
+
+(defun CommonStrings.jinit_0 (this)
     (setf (slot-value this 'f_EMPTY) "Empty")
     (setf (slot-value this 'f_CREATE_IMAGE) "createImage")
     (setf (slot-value this 'f_PLEASE_WAIT) "Please Wait")
@@ -132,7 +136,7 @@
     (setf (slot-value this 'f_ADD_LISTENER) "addListener")
     (setf (slot-value this 'f_REMOVE_LISTENER) "removeListener")
     (setf (slot-value this 'f_SIZE) "size")
-    this))
+  this)
 
     
 (defun CommonStrings.jm_getInstance_0 ()
@@ -141,4 +145,5 @@
         (return-from jreturn (CommonStrings.jstatic_instance)))))
 
 
+(JR.classPackage "CommonStrings" "org.allbinary.string")
 

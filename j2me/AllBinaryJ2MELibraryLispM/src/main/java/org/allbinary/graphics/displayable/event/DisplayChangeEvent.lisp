@@ -25,10 +25,17 @@
 (defun DisplayChangeEvent.jnew_1 (_anyType)
   (declare (ignorable _anyType))
   (let ((this (make-instance 'DisplayChangeEvent)))
-  (let ()
-    (block jreturn
-        nil))
+    (DisplayChangeEvent.jinit_1 this _anyType)
     this))
 
+(defun DisplayChangeEvent.jinit_1 (this _anyType)
+  (declare (ignorable this _anyType))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "AllBinaryEventObject" 1 this _anyType) nil)))
+  this)
+(JR.inheritStatics "DisplayChangeEvent" "AllBinaryEventObject")
 
+
+(JR.classPackage "DisplayChangeEvent" "org.allbinary.graphics.displayable.event")
 

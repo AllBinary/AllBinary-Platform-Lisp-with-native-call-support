@@ -29,7 +29,11 @@
 
 (defun VectorUtil.jnew_0 ()
   (let ((this (make-instance 'VectorUtil)))
+    (VectorUtil.jinit_0 this)
     this))
+
+(defun VectorUtil.jinit_0 (this)
+  this)
 
     
 (defun VectorUtil.jm_getInstance_0 ()
@@ -58,4 +62,5 @@
         (return-from jreturn (jm_elementAt_1 _vector _index)))))
 
 
+(JR.classPackage "VectorUtil" "org.allbinary.logic")
 

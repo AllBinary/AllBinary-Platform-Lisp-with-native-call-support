@@ -29,8 +29,12 @@
 
 (defun LastFetchHighScoresFactory.jnew_0 ()
   (let ((this (make-instance 'LastFetchHighScoresFactory)))
-    (setf (slot-value this 'f_highScoresArray) (slot-value (NoHighScoresFactory.jm_getInstance_0) 'f_NO_HIGH_SCORES))
+    (LastFetchHighScoresFactory.jinit_0 this)
     this))
+
+(defun LastFetchHighScoresFactory.jinit_0 (this)
+    (setf (slot-value this 'f_highScoresArray) (slot-value (NoHighScoresFactory.jm_getInstance_0) 'f_NO_HIGH_SCORES))
+  this)
 
     
 (defun LastFetchHighScoresFactory.jm_getInstance_0 ()
@@ -42,4 +46,5 @@
         (return-from jreturn (LastFetchHighScoresFactory.jstatic_instance)))))
 
 
+(JR.classPackage "LastFetchHighScoresFactory" "org.allbinary.game.score")
 

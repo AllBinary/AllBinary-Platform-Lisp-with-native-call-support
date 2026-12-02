@@ -25,11 +25,18 @@
 (defun DamageWeaponLayer.jnew_11 (_name _remoteInfo _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition _username _actorSessionId _id _multiPlayerType)
   (declare (ignorable _name _remoteInfo _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition _username _actorSessionId _id _multiPlayerType))
   (let ((this (make-instance 'DamageWeaponLayer)))
-  (let ()
-    (block jreturn
-        nil
-        (jm_setCollidableInferface_1 this (CollidableDamageWeaponBehavior.jnew_1 t))))
+    (DamageWeaponLayer.jinit_11 this _name _remoteInfo _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition _username _actorSessionId _id _multiPlayerType)
     this))
 
+(defun DamageWeaponLayer.jinit_11 (this _name _remoteInfo _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition _username _actorSessionId _id _multiPlayerType)
+  (declare (ignorable this _name _remoteInfo _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition _username _actorSessionId _id _multiPlayerType))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "WeaponLayer" 8 this _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition) nil)
+        (jm_setCollidableInferface_1 this (CollidableDamageWeaponBehavior.jnew_1 t))))
+  this)
+(JR.inheritStatics "DamageWeaponLayer" "WeaponLayer")
 
+
+(JR.classPackage "DamageWeaponLayer" "org.allbinary.game.layer.weapon")
 

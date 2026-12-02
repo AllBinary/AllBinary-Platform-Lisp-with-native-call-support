@@ -36,10 +36,15 @@
     
 (defun InGameFeatureChoiceGroups.jnew_0 ()
   (let ((this (make-instance 'InGameFeatureChoiceGroups)))
+    (InGameFeatureChoiceGroups.jinit_0 this)
+    this))
+
+(defun InGameFeatureChoiceGroups.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_hashtable) (jm_createHashtable_0 (StdUtil.jm_getInstance_0)))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun InGameFeatureChoiceGroups.jm_getExclusiveInstance_0 ()
@@ -70,4 +75,5 @@
         (jm_put_2 (slot-value this 'f_hashtable) _name _list))))
 
 
+(JR.classPackage "InGameFeatureChoiceGroups" "org.allbinary.game.configuration.feature")
 

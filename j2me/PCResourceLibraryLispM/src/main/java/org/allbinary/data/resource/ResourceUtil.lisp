@@ -39,12 +39,17 @@
     
 (defun ResourceUtil.jnew_0 ()
   (let ((this (make-instance 'ResourceUtil)))
+    (ResourceUtil.jinit_0 this)
+    this))
+
+(defun ResourceUtil.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_path) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
     (setf (slot-value this 'f_ext) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setLoadingPaths_2) (defgeneric jm_setLoadingPaths_2 (this p1 p2)))
@@ -75,7 +80,7 @@
             (setf _inputStream (jm_getResourceAsStreamAtStart_2 this _resource 1))
             (if (null _inputStream)
                 (progn
-                (error (JR.newException "Exception" (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "Unable to obtain: ") _resource))))))))
+                (JR.throw (JR.newException "Exception" (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "Unable to obtain: ") _resource))))))))
         (return-from jreturn _inputStream))))
 
     
@@ -88,7 +93,7 @@
         (setf _inputStream (FileInputStream.jnew_1 (jm_toString_0 (jm_append_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (slot-value this 'f_path)) _resource) (slot-value this 'f_ext)))))
         (if (not (null _inputStream))
             (progn
-            (setf _byteArray (JR.newArray 0 (jm_available_0 _inputStream)))
+            (setf _byteArray (JR.tagArray "B" (JR.newArray 0 (jm_available_0 _inputStream))))
             (jm_getByteArray_3 (StreamUtil.jm_getInstance_0) _inputStream (ByteArrayOutputStream.jnew_0) _byteArray)
             (return-from jreturn (ByteArrayInputStream.jnew_1 _byteArray))))
         (return-from jreturn _inputStream))))
@@ -101,4 +106,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "ResourceUtil" "org.allbinary.data.resource")
 

@@ -25,16 +25,21 @@
 (defun J2MEGameKey.jnew_2 (_key _keyName)
   (declare (ignorable _key _keyName))
   (let ((this (make-instance 'J2MEGameKey)))
+    (J2MEGameKey.jinit_2 this _key _keyName)
+    this))
+
+(defun J2MEGameKey.jinit_2 (this _key _keyName)
+  (declare (ignorable this _key _keyName))
   (let (_id _inputFactory)
   (declare (ignorable _id _inputFactory))
     (block jreturn
-        nil
+        (progn (JR.superInit "Input" 2 this _key _keyName) nil)
         (setf _id (jm_getId_0 this))
         (if (>= _id 0)
             (progn
             (setf _inputFactory (InputFactory.jm_getInstance_0))
             (jm_add_2 _inputFactory _id this)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_toString_0) (defgeneric jm_toString_0 (this)))
@@ -56,6 +61,8 @@
             (return-from jreturn (jm_getName_0 _input)))
             (progn
             (return-from jreturn (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING)))))))
+(JR.inheritStatics "J2MEGameKey" "Input")
 
 
+(JR.classPackage "J2MEGameKey" "org.allbinary.game.input")
 

@@ -30,16 +30,23 @@
     
 (defun DropWeaponSound.jnew_0 ()
   (let ((this (make-instance 'DropWeaponSound)))
+    (DropWeaponSound.jinit_0 this)
+    this))
+
+(defun DropWeaponSound.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "CompositeSound" 1 this "resource:/wav/mine.wav") nil)))
+  this)
 
     
 (defun DropWeaponSound.jm_getInstance_0 ()
   (let ()
     (block jreturn
         (return-from jreturn (DropWeaponSound.jstatic_soundInterface)))))
+(JR.inheritStatics "DropWeaponSound" "CompositeSound")
 
 
+(JR.classPackage "DropWeaponSound" "org.allbinary.ag.weapon.media.audio")
 

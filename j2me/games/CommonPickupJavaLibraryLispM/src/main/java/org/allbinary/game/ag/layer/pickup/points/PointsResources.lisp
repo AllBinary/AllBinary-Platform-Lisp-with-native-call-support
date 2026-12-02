@@ -33,13 +33,18 @@
     
 (defun PointsResources.jnew_0 ()
   (let ((this (make-instance 'PointsResources)))
+    (PointsResources.jinit_0 this)
+    this))
+
+(defun PointsResources.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_RESOURCE) "points_drop_20_by_20.png")
     (setf (slot-value this 'f_RESOURCE_2) "points_2_drop_20_by_20.png")
     (setf (slot-value this 'f_RESOURCE_3) "points_3_drop_20_by_20.png")
     (setf (slot-value this 'f_RESOURCE_4) "points_4_drop_20_by_20.png")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun PointsResources.jm_getInstance_0 ()
@@ -48,4 +53,5 @@
         (return-from jreturn (PointsResources.jstatic_SINGLETON)))))
 
 
+(JR.classPackage "PointsResources" "org.allbinary.game.ag.layer.pickup.points")
 

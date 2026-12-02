@@ -23,13 +23,19 @@
 
 (defun J2SECacheInterface.jnew_0 ()
   (let ((this (make-instance 'J2SECacheInterface)))
+    (J2SECacheInterface.jinit_0 this)
     this))
+
+(defun J2SECacheInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_keySet_0) (defgeneric jm_keySet_0 (this)))
 (defmethod jm_keySet_0 ((this J2SECacheInterface))
   (declare (ignorable this))
   (error (JR.newException "AbstractMethodError" "keySet")))
+(JR.inheritStatics "J2SECacheInterface" "AutomaticCacheInterface")
 
 
+(JR.classPackage "J2SECacheInterface" "org.allbinary.logic.util.cache")
 

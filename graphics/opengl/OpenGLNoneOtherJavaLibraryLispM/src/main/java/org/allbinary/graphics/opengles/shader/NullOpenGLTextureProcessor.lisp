@@ -29,7 +29,11 @@
 
 (defun NullOpenGLTextureProcessor.jnew_0 ()
   (let ((this (make-instance 'NullOpenGLTextureProcessor)))
+    (NullOpenGLTextureProcessor.jinit_0 this)
     this))
+
+(defun NullOpenGLTextureProcessor.jinit_0 (this)
+  this)
 
     
 (defun NullOpenGLTextureProcessor.jm_getInstance_0 ()
@@ -38,4 +42,5 @@
         (return-from jreturn (NullOpenGLTextureProcessor.jstatic_instance)))))
 
 
+(JR.classPackage "NullOpenGLTextureProcessor" "org.allbinary.graphics.opengles.shader")
 

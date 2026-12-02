@@ -29,7 +29,11 @@
 
 (defun PartInterfaceUtil.jnew_0 ()
   (let ((this (make-instance 'PartInterfaceUtil)))
+    (PartInterfaceUtil.jinit_0 this)
     this))
+
+(defun PartInterfaceUtil.jinit_0 (this)
+  this)
 
     
 (defun PartInterfaceUtil.jm_getZeroArray_0 ()
@@ -38,4 +42,5 @@
         (return-from jreturn (PartInterfaceUtil.jstatic_SINGLETON)))))
 
 
+(JR.classPackage "PartInterfaceUtil" "org.allbinary.game.part")
 

@@ -24,10 +24,17 @@
     
 (defun OptimizedAllBinaryCollisionLayerManager.jnew_0 ()
   (let ((this (make-instance 'OptimizedAllBinaryCollisionLayerManager)))
-  (let ()
-    (block jreturn
-        nil))
+    (OptimizedAllBinaryCollisionLayerManager.jinit_0 this)
     this))
 
+(defun OptimizedAllBinaryCollisionLayerManager.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "LayerManager" 1 this (LayerManagerNoDebug.jm_getInstance_0)) nil)))
+  this)
+(JR.inheritStatics "OptimizedAllBinaryCollisionLayerManager" "LayerManager")
 
+
+(JR.classPackage "OptimizedAllBinaryCollisionLayerManager" "org.allbinary.game.collision")
 

@@ -26,15 +26,20 @@
 (defun LoadGameForm.jnew_4 (_commandListener _title _backgrounBasicColor _foregroundBasicColor)
   (declare (ignorable _commandListener _title _backgrounBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'LoadGameForm)))
-    (setf (slot-value this 'f_meUtil) (MIDPUtil.jm_getInstance_0))
-    
+    (LoadGameForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
+    this))
+
+(defun LoadGameForm.jinit_4 (this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
+  (declare (ignorable this _commandListener _title _backgrounBasicColor _foregroundBasicColor))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "CommandForm" 4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
+    (setf (slot-value this 'f_meUtil) (MIDPUtil.jm_getInstance_0))
+     nil)
         (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))
         (jm_update_0 this)
         (jm_initCommands_1 this _commandListener)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_initCommands_1) (defgeneric jm_initCommands_1 (this p1)))
@@ -130,6 +135,8 @@
             (return-from jreturn _value))
             (progn
             (return-from jreturn (JR.i32 (- 1))))))))
+(JR.inheritStatics "LoadGameForm" "CommandForm")
 
 
+(JR.classPackage "LoadGameForm" "org.allbinary.game.configuration")
 

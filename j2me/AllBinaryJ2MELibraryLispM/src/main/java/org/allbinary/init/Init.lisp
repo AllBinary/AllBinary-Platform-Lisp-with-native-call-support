@@ -23,8 +23,12 @@
 
 (defun Init.jnew_0 ()
   (let ((this (make-instance 'Init)))
-    (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
+    (Init.jinit_0 this)
     this))
+
+(defun Init.jinit_0 (this)
+    (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -32,6 +36,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "Init" "InitInterface")
 
 
+(JR.classPackage "Init" "org.allbinary.init")
 

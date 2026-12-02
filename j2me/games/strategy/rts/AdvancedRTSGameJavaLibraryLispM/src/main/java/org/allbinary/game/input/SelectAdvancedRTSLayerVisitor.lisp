@@ -1,76 +1,71 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2006 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.input
 
-local AssignWaypointsUtil = require("org.allbinary.game.input.form.AssignWaypointsUtil")
-local AdvancedRTSGameLayer = require("org.allbinary.game.layer.AdvancedRTSGameLayer")
-local RTSLayer = require("org.allbinary.game.layer.RTSLayer")
-local BuildingLayer = require("org.allbinary.game.layer.building.BuildingLayer")
-local CollidableDestroyableDamageableLayer = require("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
-local UnitLayer = require("org.allbinary.game.layer.unit.UnitLayer")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local Visitor = require("org.allbinary.logic.util.visitor.Visitor")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass SelectAdvancedRTSLayerVisitor (Visitor)
+  ((f_selectedRTSLayersPlayerGameInput :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun SelectAdvancedRTSLayerVisitor.jnew_1 (_selectedRTSLayersPlayerGameInput)
+  (declare (ignorable _selectedRTSLayersPlayerGameInput))
+  (let ((this (make-instance 'SelectAdvancedRTSLayerVisitor)))
+    (SelectAdvancedRTSLayerVisitor.jinit_1 this _selectedRTSLayersPlayerGameInput)
+    this))
 
-local SelectAdvancedRTSLayerVisitor = {}
-SelectAdvancedRTSLayerVisitor.__index = SelectAdvancedRTSLayerVisitor
-SelectAdvancedRTSLayerVisitor.className = "SelectAdvancedRTSLayerVisitor"
-setmetatable(SelectAdvancedRTSLayerVisitor, {__index = Visitor})
+(defun SelectAdvancedRTSLayerVisitor.jinit_1 (this _selectedRTSLayersPlayerGameInput)
+  (declare (ignorable this _selectedRTSLayersPlayerGameInput))
+  (JR.superInit "Visitor" 0 this)
+    
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_selectedRTSLayersPlayerGameInput) _selectedRTSLayersPlayerGameInput)))
+  this)
 
-function SelectAdvancedRTSLayerVisitor:_init_fields()
-    self.selectedRTSLayersPlayerGameInput = nil
-end
+    
+(unless (fboundp 'jm_visit_1) (defgeneric jm_visit_1 (this p1)))
+(defmethod jm_visit_1 ((this SelectAdvancedRTSLayerVisitor) _anyType)
+  (declare (ignorable this _anyType))
+  (let (_selectedLayer _rtsGameLayer _assignWaypointsUtil _list _currentRTSLayer _unitLayer _index)
+  (declare (ignorable _selectedLayer _rtsGameLayer _assignWaypointsUtil _list _currentRTSLayer _unitLayer _index))
+    (block jreturn
+        (setf _selectedLayer _anyType)
+        (if (and (not (eq _selectedLayer (CollidableDestroyableDamageableLayer.jm_getNullInstance_0))) (= (jm_getType_0 _selectedLayer) (BuildingLayer.jm_getStaticType_0)))
+            (progn
+            (setf _rtsGameLayer _selectedLayer)
+            (setf _assignWaypointsUtil (AssignWaypointsUtil.jm_getInstance_0))
+            (setf _list (jm_getSelectedBasicArrayList_0 (slot-value this 'f_selectedRTSLayersPlayerGameInput)))
+            (setf _currentRTSLayer nil)
+            (setf _unitLayer nil)
+            (progn
+                (setf _index (JR.i32 (- (jm_size_0 _list) 1)))
+                (block jbreak (loop while (>= _index 0) do
+                    (block jcontinue
+                (setf _currentRTSLayer (jm_get_1 _list _index))
+                (if (= (jm_getType_0 _currentRTSLayer) (UnitLayer.jm_getStaticType_0))
+                    (progn
+                    (setf _unitLayer _currentRTSLayer)
+                    (jm_setParentLayer_1 _unitLayer _rtsGameLayer)
+                    (jm_set_2 _assignWaypointsUtil _unitLayer _rtsGameLayer))))
+                    (setf _index (JR.i32 (- _index 1))))))))
+        (return-from jreturn (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_OBJECT)))))
+(JR.inheritStatics "SelectAdvancedRTSLayerVisitor" "Visitor")
 
 
-function SelectAdvancedRTSLayerVisitor.new(selectedRTSLayersPlayerGameInput)
-    local self = setmetatable(Visitor.new(), SelectAdvancedRTSLayerVisitor)
-    self:_init_fields()
-        self.selectedRTSLayersPlayerGameInput = selectedRTSLayersPlayerGameInput
-    return self
-end
-
-
-function SelectAdvancedRTSLayerVisitor:visit(anyType)
-        local selectedLayer = anyType
-        if selectedLayer ~= CollidableDestroyableDamageableLayer.getNullInstance() and selectedLayer:getType() == BuildingLayer.getStaticType() then
-            local rtsGameLayer = selectedLayer
-            local assignWaypointsUtil = AssignWaypointsUtil.getInstance()
-            local list = self.selectedRTSLayersPlayerGameInput:getSelectedBasicArrayList()
-            local currentRTSLayer = nil
-            local unitLayer = nil
-            for index = list:size() - 1, 0, -1 do
-                currentRTSLayer = list:get(index)
-                if currentRTSLayer:getType() == UnitLayer.getStaticType() then
-                    unitLayer = currentRTSLayer
-                    unitLayer:setParentLayer(rtsGameLayer)
-                    assignWaypointsUtil:set(unitLayer, rtsGameLayer)
-                end
-            end
-        end
-        return NullUtil.getInstance().NULL_OBJECT
-end
-
-return SelectAdvancedRTSLayerVisitor
+(JR.classPackage "SelectAdvancedRTSLayerVisitor" "org.allbinary.game.input")
 

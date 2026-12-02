@@ -25,9 +25,15 @@
     
 (defun NullDisplayable.jnew_0 ()
   (let ((this (make-instance 'NullDisplayable)))
+    (NullDisplayable.jinit_0 this)
+    this))
+
+(defun NullDisplayable.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "Canvas" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -35,6 +41,8 @@
   (declare (ignorable this _graphics))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NullDisplayable" "Canvas")
 
 
+(JR.classPackage "NullDisplayable" "org.allbinary.game.displayable.canvas")
 

@@ -30,9 +30,13 @@
 
 (defun ABToGBUtil.jnew_0 ()
   (let ((this (make-instance 'ABToGBUtil)))
+    (ABToGBUtil.jinit_0 this)
+    this))
+
+(defun ABToGBUtil.jinit_0 (this)
     (setf (slot-value this 'f_abCanvas) (NullCanvas.jstatic_NULL_CANVAS))
     (setf (slot-value this 'f_allBinaryGameLayerManager) (AllBinaryGameLayerManager.jm_getNullInstance_0))
-    this))
+  this)
 
     
 (defun ABToGBUtil.jm_getInstance_0 ()
@@ -41,4 +45,5 @@
         (return-from jreturn (ABToGBUtil.jstatic_instance)))))
 
 
+(JR.classPackage "ABToGBUtil" "org.allbinary.game.canvas")
 

@@ -1,58 +1,59 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2006 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
 
-local GameType = require("org.allbinary.game.GameType")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local RTSPlayerLayerInterface = require("org.allbinary.game.layer.RTSPlayerLayerInterface")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass AdvancedRTSPlayerLayerInterface (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun AdvancedRTSPlayerLayerInterface.jnew_0 ()
+  (let ((this (make-instance 'AdvancedRTSPlayerLayerInterface)))
+    (AdvancedRTSPlayerLayerInterface.jinit_0 this)
+    this))
 
--- Java interface
-local AdvancedRTSPlayerLayerInterface = {}
-AdvancedRTSPlayerLayerInterface.__index = AdvancedRTSPlayerLayerInterface
-AdvancedRTSPlayerLayerInterface.className = "AdvancedRTSPlayerLayerInterface"
-setmetatable(AdvancedRTSPlayerLayerInterface, {__index = RTSPlayerLayerInterface})
+(defun AdvancedRTSPlayerLayerInterface.jinit_0 (this)
+  this)
+
+    
+(unless (fboundp 'jm_getAdvancedPlayerOwnedRTSLayers_0) (defgeneric jm_getAdvancedPlayerOwnedRTSLayers_0 (this)))
+(defmethod jm_getAdvancedPlayerOwnedRTSLayers_0 ((this AdvancedRTSPlayerLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getAdvancedPlayerOwnedRTSLayers")))
+
+    
+(unless (fboundp 'jm_isLocalPlayer_0) (defgeneric jm_isLocalPlayer_0 (this)))
+(defmethod jm_isLocalPlayer_0 ((this AdvancedRTSPlayerLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "isLocalPlayer")))
+
+    
+(unless (fboundp 'jm_getGameType_0) (defgeneric jm_getGameType_0 (this)))
+(defmethod jm_getGameType_0 ((this AdvancedRTSPlayerLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getGameType")))
+
+    
+(unless (fboundp 'jm_getDecalBasicColor_0) (defgeneric jm_getDecalBasicColor_0 (this)))
+(defmethod jm_getDecalBasicColor_0 ((this AdvancedRTSPlayerLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getDecalBasicColor")))
+(JR.inheritStatics "AdvancedRTSPlayerLayerInterface" "RTSPlayerLayerInterface")
 
 
-function AdvancedRTSPlayerLayerInterface:getAdvancedPlayerOwnedRTSLayers()
-    error("abstract method getAdvancedPlayerOwnedRTSLayers")
-end
-
-
-function AdvancedRTSPlayerLayerInterface:isLocalPlayer()
-    error("abstract method isLocalPlayer")
-end
-
-
-function AdvancedRTSPlayerLayerInterface:getGameType()
-    error("abstract method getGameType")
-end
-
-
-function AdvancedRTSPlayerLayerInterface:getDecalBasicColor()
-    error("abstract method getDecalBasicColor")
-end
-
-return AdvancedRTSPlayerLayerInterface
+(JR.classPackage "AdvancedRTSPlayerLayerInterface" "org.allbinary.game.layer")
 

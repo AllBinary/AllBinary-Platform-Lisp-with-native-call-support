@@ -23,7 +23,11 @@
 
 (defun ItemArraySingletonFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'ItemArraySingletonFactoryInterface)))
+    (ItemArraySingletonFactoryInterface.jinit_0 this)
     this))
+
+(defun ItemArraySingletonFactoryInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getItems_0) (defgeneric jm_getItems_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getItems")))
 
 
+(JR.classPackage "ItemArraySingletonFactoryInterface" "org.allbinary.graphics.form.item")
 

@@ -1,43 +1,40 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2025 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.pathfinding
 
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellHistory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellHistory")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass PathGeneratorInterface (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun PathGeneratorInterface.jnew_0 ()
+  (let ((this (make-instance 'PathGeneratorInterface)))
+    (PathGeneratorInterface.jinit_0 this)
+    this))
 
--- Java interface
-local PathGeneratorInterface = {}
-PathGeneratorInterface.__index = PathGeneratorInterface
-PathGeneratorInterface.className = "PathGeneratorInterface"
+(defun PathGeneratorInterface.jinit_0 (this)
+  this)
+
+    
+(unless (fboundp 'jm_createList_4) (defgeneric jm_createList_4 (this p1 p2 p3 p4)))
+(defmethod jm_createList_4 ((this PathGeneratorInterface) _geographicMapInterface _geographicMapCellHistory _pathFindingInfo _totalPaths)
+  (declare (ignorable this _geographicMapInterface _geographicMapCellHistory _pathFindingInfo _totalPaths))
+  (error (JR.newException "AbstractMethodError" "createList")))
 
 
--- throws Exception
-function PathGeneratorInterface:createList(geographicMapInterface, geographicMapCellHistory, pathFindingInfo, totalPaths)
-    error("abstract method createList")
-end
-
-return PathGeneratorInterface
+(JR.classPackage "PathGeneratorInterface" "org.allbinary.media.graphics.geography.pathfinding")
 

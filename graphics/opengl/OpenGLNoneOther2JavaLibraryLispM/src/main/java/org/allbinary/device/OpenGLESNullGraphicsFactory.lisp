@@ -17,7 +17,11 @@
 
 (defun OpenGLESNullGraphicsFactory.jnew_0 ()
   (let ((this (make-instance 'OpenGLESNullGraphicsFactory)))
+    (OpenGLESNullGraphicsFactory.jinit_0 this)
     this))
+
+(defun OpenGLESNullGraphicsFactory.jinit_0 (this)
+  this)
 
     
 (defun OpenGLESNullGraphicsFactory.jm_getInstance_0 ()
@@ -26,4 +30,5 @@
         (return-from jreturn (OpenGLESNullGraphicsFactory.jstatic_instance)))))
 
 
+(JR.classPackage "OpenGLESNullGraphicsFactory" "org.allbinary.device")
 

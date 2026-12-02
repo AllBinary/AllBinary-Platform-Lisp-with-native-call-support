@@ -23,7 +23,11 @@
 
 (defun ValidatorBaseInterface.jnew_0 ()
   (let ((this (make-instance 'ValidatorBaseInterface)))
+    (ValidatorBaseInterface.jinit_0 this)
     this))
+
+(defun ValidatorBaseInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_isValid_0) (defgeneric jm_isValid_0 (this)))
@@ -50,4 +54,5 @@
   (error (JR.newException "AbstractMethodError" "toList")))
 
 
+(JR.classPackage "ValidatorBaseInterface" "org.allbinary.logic.control.validate")
 

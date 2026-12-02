@@ -33,13 +33,18 @@
 (defun PlayerQueue.jnew_1 (_max)
   (declare (ignorable _max))
   (let ((this (make-instance 'PlayerQueue)))
+    (PlayerQueue.jinit_1 this _max)
+    this))
+
+(defun PlayerQueue.jinit_1 (this _max)
+  (declare (ignorable this _max))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_max) _max)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_add_1) (defgeneric jm_add_1 (this p1)))
@@ -51,8 +56,8 @@
             (if (not (jm_contains_1 (slot-value this 'f_list) _sound))
                 (progn
                 (jm_add_1 (slot-value this 'f_list) _sound))))
-            (error (_e) (declare (ignorable _e))
-            (PreLogUtil.jm_put_3 (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_ADD)))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (PreLogUtil.jm_put_3 (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_ADD))))))))
 
     
 (unless (fboundp 'jm_process_0) (defgeneric jm_process_0 (this)))
@@ -75,13 +80,13 @@
                     (jm_removeAt_1 (slot-value this 'f_list) 0))))
                 (setf _played t)))
             (return-from jreturn _played))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _resource (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
             (if (not (null _sound))
                 (progn
                 (setf _resource (jm_getResource_0 _sound))))
             (PreLogUtil.jm_put_3 (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION_LABEL)) _resource)) this (slot-value (slot-value this 'f_commonStrings) 'f_PROCESS))
-            (return-from jreturn nil))))))
+            (return-from jreturn nil)))))))
 
     
 (unless (fboundp 'jm_clear_0) (defgeneric jm_clear_0 (this)))
@@ -100,4 +105,5 @@
         (return-from jreturn (jm_toString_0 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) (PlayerQueue.jstatic_TOTAL)) (jm_size_0 (slot-value this 'f_list))))))))
 
 
+(JR.classPackage "PlayerQueue" "org.allbinary.media.audio")
 

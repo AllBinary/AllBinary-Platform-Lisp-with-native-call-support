@@ -38,6 +38,10 @@
 
 (defun PickedUpLayerTypeFactory.jnew_0 ()
   (let ((this (make-instance 'PickedUpLayerTypeFactory)))
+    (PickedUpLayerTypeFactory.jinit_0 this)
+    this))
+
+(defun PickedUpLayerTypeFactory.jinit_0 (this)
     (setf (slot-value this 'f_NONE) (PickedUpLayerType.jnew_1 (slot-value (StringUtil.jm_getInstance_0) 'f_NULL_STRING)))
     (setf (slot-value this 'f_BEAM) (PickedUpLayerType.jnew_1 "BEAM"))
     (setf (slot-value this 'f_MINE) (PickedUpLayerType.jnew_1 "MINE"))
@@ -48,7 +52,7 @@
     (setf (slot-value this 'f_HEAL) (PickedUpLayerType.jnew_1 "Heal"))
     (setf (slot-value this 'f_LIFE) (PickedUpLayerType.jnew_1 "Life"))
     (setf (slot-value this 'f_POINTS) (PickedUpLayerType.jnew_1 "Points"))
-    this))
+  this)
 
     
 (defun PickedUpLayerTypeFactory.jm_getInstance_0 ()
@@ -57,4 +61,5 @@
         (return-from jreturn (PickedUpLayerTypeFactory.jstatic_instance)))))
 
 
+(JR.classPackage "PickedUpLayerTypeFactory" "org.allbinary.game.layer.pickup")
 

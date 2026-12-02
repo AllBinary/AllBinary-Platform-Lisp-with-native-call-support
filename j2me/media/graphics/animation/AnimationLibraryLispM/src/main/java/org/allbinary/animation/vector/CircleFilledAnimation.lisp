@@ -26,15 +26,20 @@
 (defun CircleFilledAnimation.jnew_3 (_width _height _basicColor)
   (declare (ignorable _width _height _basicColor))
   (let ((this (make-instance 'CircleFilledAnimation)))
-    
-    
+    (CircleFilledAnimation.jinit_3 this _width _height _basicColor)
+    this))
+
+(defun CircleFilledAnimation.jinit_3 (this _width _height _basicColor)
+  (declare (ignorable this _width _height _basicColor))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "Animation" 0 this)
+    
+     nil)
         (setf (slot-value this 'f_width) _width)
         (setf (slot-value this 'f_height) _height)
         (jm_setBasicColorP_1 this _basicColor)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_nextFrame_0) (defgeneric jm_nextFrame_0 (this)))
@@ -67,6 +72,9 @@
   (let ()
     (block jreturn
         (call-next-method this _basicColor))))
+(JR.inheritStatics "CircleFilledAnimation" "Animation")
+(JR.inheritStatics "CircleFilledAnimation" "ColorCompositeInterface")
 
 
+(JR.classPackage "CircleFilledAnimation" "org.allbinary.animation.vector")
 

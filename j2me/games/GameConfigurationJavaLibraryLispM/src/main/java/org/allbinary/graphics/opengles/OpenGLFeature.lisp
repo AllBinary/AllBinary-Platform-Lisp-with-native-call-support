@@ -25,10 +25,17 @@
 (defun OpenGLFeature.jnew_1 (_name)
   (declare (ignorable _name))
   (let ((this (make-instance 'OpenGLFeature)))
-  (let ()
-    (block jreturn
-        nil))
+    (OpenGLFeature.jinit_1 this _name)
     this))
 
+(defun OpenGLFeature.jinit_1 (this _name)
+  (declare (ignorable this _name))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "Feature" 1 this _name) nil)))
+  this)
+(JR.inheritStatics "OpenGLFeature" "Feature")
 
+
+(JR.classPackage "OpenGLFeature" "org.allbinary.graphics.opengles")
 

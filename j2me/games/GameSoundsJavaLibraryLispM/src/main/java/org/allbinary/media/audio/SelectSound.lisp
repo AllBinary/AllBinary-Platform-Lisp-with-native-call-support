@@ -31,16 +31,23 @@
     
 (defun SelectSound.jnew_0 ()
   (let ((this (make-instance 'SelectSound)))
+    (SelectSound.jinit_0 this)
+    this))
+
+(defun SelectSound.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "CompositeSound" 1 this "resource:/wav/select.wav") nil)))
+  this)
 
     
 (defun SelectSound.jm_getInstance_0 ()
   (let ()
     (block jreturn
         (return-from jreturn (SelectSound.jstatic_soundInterface)))))
+(JR.inheritStatics "SelectSound" "CompositeSound")
 
 
+(JR.classPackage "SelectSound" "org.allbinary.media.audio")
 

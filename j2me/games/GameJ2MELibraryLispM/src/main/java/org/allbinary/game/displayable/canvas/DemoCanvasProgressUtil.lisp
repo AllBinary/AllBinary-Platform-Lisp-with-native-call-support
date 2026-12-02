@@ -23,7 +23,11 @@
 
 (defun DemoCanvasProgressUtil.jnew_0 ()
   (let ((this (make-instance 'DemoCanvasProgressUtil)))
+    (DemoCanvasProgressUtil.jinit_0 this)
     this))
+
+(defun DemoCanvasProgressUtil.jinit_0 (this)
+  this)
 
     
 (defun DemoCanvasProgressUtil.jm_showProgress_1 (_demoCanvas)
@@ -47,4 +51,5 @@
         (jm_setPaintableInterface_1 _demoCanvas (jm_getDefaultPaintableInterface_0 _demoCanvas)))))
 
 
+(JR.classPackage "DemoCanvasProgressUtil" "org.allbinary.game.displayable.canvas")
 

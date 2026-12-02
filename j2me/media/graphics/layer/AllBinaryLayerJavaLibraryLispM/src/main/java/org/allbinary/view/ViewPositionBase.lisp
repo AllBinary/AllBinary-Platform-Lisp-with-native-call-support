@@ -31,10 +31,15 @@
 (defun ViewPositionBase.jnew_3 (_x _y _z)
   (declare (ignorable _x _y _z))
   (let ((this (make-instance 'ViewPositionBase)))
+    (ViewPositionBase.jinit_3 this _x _y _z)
+    this))
+
+(defun ViewPositionBase.jinit_3 (this _x _y _z)
+  (declare (ignorable this _x _y _z))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "GPoint" 3 this _x _y _z) nil)))
+  this)
 
     
 (unless (fboundp 'jm_getX2_0) (defgeneric jm_getX2_0 (this)))
@@ -66,6 +71,8 @@
   (declare (ignorable this _allbinaryLayer))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "ViewPositionBase" "GPoint")
 
 
+(JR.classPackage "ViewPositionBase" "org.allbinary.view")
 

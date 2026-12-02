@@ -29,7 +29,11 @@
 
 (defun ThrustAIVisitorFactory.jnew_0 ()
   (let ((this (make-instance 'ThrustAIVisitorFactory)))
+    (ThrustAIVisitorFactory.jinit_0 this)
     this))
+
+(defun ThrustAIVisitorFactory.jinit_0 (this)
+  this)
 
     
 (defun ThrustAIVisitorFactory.jm_getInstance_0 ()
@@ -38,4 +42,5 @@
         (return-from jreturn (ThrustAIVisitorFactory.jstatic_instance)))))
 
 
+(JR.classPackage "ThrustAIVisitorFactory" "org.allbinary.game.ag.ai")
 

@@ -30,9 +30,15 @@
     
 (defun PickupLayerCircularStaticPool.jnew_0 ()
   (let ((this (make-instance 'PickupLayerCircularStaticPool)))
+    (PickupLayerCircularStaticPool.jinit_0 this)
+    this))
+
+(defun PickupLayerCircularStaticPool.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "AllBinaryLayerCircularPool" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun PickupLayerCircularStaticPool.jm_getInstance_0 ()
@@ -51,6 +57,8 @@
         (jm_initXYZ_3 _pickupLayer _x _y _z)
         (jm_init_2 _pickupLayer _pickedUpLayerInterfaceFactoryInterface (jm_getAnimationInterface_0 _pickedUpLayerInterfaceFactoryInterface))
         (return-from jreturn _pickupLayer))))
+(JR.inheritStatics "PickupLayerCircularStaticPool" "AllBinaryLayerCircularPool")
 
 
+(JR.classPackage "PickupLayerCircularStaticPool" "org.allbinary.game.layer.pickup")
 

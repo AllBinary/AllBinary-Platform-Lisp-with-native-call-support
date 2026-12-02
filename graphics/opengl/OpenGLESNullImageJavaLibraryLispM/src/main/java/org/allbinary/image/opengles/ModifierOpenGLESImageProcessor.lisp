@@ -29,13 +29,20 @@
 
 (defun ModifierOpenGLESImageProcessor.jnew_0 ()
   (let ((this (make-instance 'ModifierOpenGLESImageProcessor)))
+    (ModifierOpenGLESImageProcessor.jinit_0 this)
     this))
+
+(defun ModifierOpenGLESImageProcessor.jinit_0 (this)
+  (JR.superInit "OpenGLESImageProcessor" 0 this)
+  this)
 
     
 (defun ModifierOpenGLESImageProcessor.jm_getInstance_0 ()
   (let ()
     (block jreturn
         (return-from jreturn (ModifierOpenGLESImageProcessor.jstatic_instanceC)))))
+(JR.inheritStatics "ModifierOpenGLESImageProcessor" "OpenGLESImageProcessor")
 
 
+(JR.classPackage "ModifierOpenGLESImageProcessor" "org.allbinary.image.opengles")
 

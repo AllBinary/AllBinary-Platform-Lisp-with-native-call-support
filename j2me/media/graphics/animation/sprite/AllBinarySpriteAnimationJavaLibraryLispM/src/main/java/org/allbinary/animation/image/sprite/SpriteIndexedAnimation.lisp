@@ -27,19 +27,24 @@
 (defun SpriteIndexedAnimation.jnew_4 (_sprite _image _basicColorArray _animationBehavior)
   (declare (ignorable _sprite _image _basicColorArray _animationBehavior))
   (let ((this (make-instance 'SpriteIndexedAnimation)))
-    
-    
-    
+    (SpriteIndexedAnimation.jinit_4 this _sprite _image _basicColorArray _animationBehavior)
+    this))
+
+(defun SpriteIndexedAnimation.jinit_4 (this _sprite _image _basicColorArray _animationBehavior)
+  (declare (ignorable this _sprite _image _basicColorArray _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "IndexedAnimation" 1 this _animationBehavior)
+    
+    
+     nil)
         (setf (slot-value this 'f_sprite) _sprite)
         (setf (slot-value this 'f_image) _image)
         (setf (slot-value this 'f_basicColorArray) _basicColorArray)
         (if (and (/= (length (slot-value this 'f_basicColorArray)) 0) (/= (jm_getSize_0 this) (length (slot-value this 'f_basicColorArray))))
             (progn
-            (error (JR.newException "Exception" (jm_toString_0 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (CommonLabels.jm_getInstance_0) 'f_TOTAL_LABEL)) (jm_getSize_0 this)) "!=") (length (slot-value this 'f_basicColorArray))))))))))
-    this))
+            (JR.throw (JR.newException "Exception" (jm_toString_0 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (CommonLabels.jm_getInstance_0) 'f_TOTAL_LABEL)) (jm_getSize_0 this)) "!=") (length (slot-value this 'f_basicColorArray))))))))))
+  this)
 
     
 (unless (fboundp 'jm_getAnimationSize_0) (defgeneric jm_getAnimationSize_0 (this)))
@@ -193,6 +198,9 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "SpriteIndexedAnimation" "IndexedAnimation")
+(JR.inheritStatics "SpriteIndexedAnimation" "ColorCompositeInterface")
 
 
+(JR.classPackage "SpriteIndexedAnimation" "org.allbinary.animation.image.sprite")
 

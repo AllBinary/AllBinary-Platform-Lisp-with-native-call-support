@@ -45,6 +45,14 @@
 (defun TitleAnimation.jnew_7 (_animationInterfaceArray _basicColorArray _dxArray _dyArray _y _width _animationBehavior)
   (declare (ignorable _animationInterfaceArray _basicColorArray _dxArray _dyArray _y _width _animationBehavior))
   (let ((this (make-instance 'TitleAnimation)))
+    (TitleAnimation.jinit_7 this _animationInterfaceArray _basicColorArray _dxArray _dyArray _y _width _animationBehavior)
+    this))
+
+(defun TitleAnimation.jinit_7 (this _animationInterfaceArray _basicColorArray _dxArray _dyArray _y _width _animationBehavior)
+  (declare (ignorable this _animationInterfaceArray _basicColorArray _dxArray _dyArray _y _width _animationBehavior))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "SpecialAnimation" 1 this _animationBehavior)
     (setf (slot-value this 'f_systemWrapper) (ABSystemWrapper.jm_getInstance_0))
     
     
@@ -58,10 +66,7 @@
     
     
     (setf (slot-value this 'f_displayInfoSingleton) (DisplayInfoSingleton.jm_getInstance_0))
-    (setf (slot-value this 'f_CLEAR_COLOR) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_CLEAR_COLOR))
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_CLEAR_COLOR) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_CLEAR_COLOR)) nil)
         (setf (slot-value this 'f_lastFrameStartTime) (jm_currentTimeMillis_0 (slot-value this 'f_systemWrapper)))
         (setf (slot-value this 'f_animationInterfaceArray) _animationInterfaceArray)
         (setf (slot-value this 'f_sizeP) (length (slot-value this 'f_animationInterfaceArray)))
@@ -71,7 +76,7 @@
         (setf (slot-value this 'f_y) _y)
         (setf (slot-value this 'f_widthP) _width)
         (jm_reset_0 this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_nextFrame_0) (defgeneric jm_nextFrame_0 (this)))
@@ -99,7 +104,7 @@
   (declare (ignorable _indexedAnimationBehavior))
     (block jreturn
         (setf _indexedAnimationBehavior (jm_getAnimationBehavior_0 this))
-        (if (or (or (eq (slot-value _indexedAnimationBehavior 'f_loopTotal) (JR.i32 (- 1))) (< (slot-value _indexedAnimationBehavior 'f_loopIndex) (slot-value _indexedAnimationBehavior 'f_loopTotal))) (/= (jm_getFrame_0 this) 0))
+        (if (or (or (= (slot-value _indexedAnimationBehavior 'f_loopTotal) (JR.i32 (- 1))) (< (slot-value _indexedAnimationBehavior 'f_loopIndex) (slot-value _indexedAnimationBehavior 'f_loopTotal))) (/= (jm_getFrame_0 this) 0))
             (progn
             (return-from jreturn nil))
             (progn
@@ -216,6 +221,8 @@
                 (jm_setBasicColorP_2 (slot-value this 'f_basicSetColorUtil) _graphics (aref (slot-value this 'f_basicColorArray) _index))))
             (jm_paintXY_3 (aref (slot-value this 'f_animationInterfaceArray) _index) _graphics _deltaX _deltaY))
                 (setf _index (JR.i32 (+ _index 1)))))))))
+(JR.inheritStatics "TitleAnimation" "SpecialAnimation")
 
 
+(JR.classPackage "TitleAnimation" "org.allbinary.animation.special")
 

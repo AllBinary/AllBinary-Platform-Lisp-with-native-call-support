@@ -29,6 +29,11 @@
 (defun GameMotionGestureListener.jnew_1 (_signed)
   (declare (ignorable _signed))
   (let ((this (make-instance 'GameMotionGestureListener)))
+    (GameMotionGestureListener.jinit_1 this _signed)
+    this))
+
+(defun GameMotionGestureListener.jinit_1 (this _signed)
+  (declare (ignorable this _signed))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_motionGestureCollection) (BasicArrayListD.jnew_0))
@@ -38,7 +43,7 @@
     (block jreturn
         (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))
         (setf (slot-value this 'f_signed) _signed)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_onEvent_1) (defgeneric jm_onEvent_1 (this p1)))
@@ -131,11 +136,11 @@
             (jm_add_1 (slot-value this 'f_touchGestureCollection) (jm_getMotionGesture_0 _ev))
             (jm_onMotionGestureCompleted_1 (slot-value this 'f_signed) (slot-value this 'f_touchGestureCollection))
             (jm_clear_0 (slot-value this 'f_touchGestureCollection)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _stringBuffer (StringMaker.jnew_0))
             (jm_append_1 _stringBuffer (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION_LABEL))
             (jm_append_1 _stringBuffer (jm_toString_1 (StringUtil.jm_getInstance_0) (jm_getMotionGesture_0 _ev)))
-            (jm_put_4 (slot-value this 'f_logUtil) (jm_toString_0 _stringBuffer) this "release" _e))))))
+            (jm_put_4 (slot-value this 'f_logUtil) (jm_toString_0 _stringBuffer) this "release" _e)))))))
 
     
 (unless (fboundp 'jm_onScrolledMotionGestureEvent_1) (defgeneric jm_onScrolledMotionGestureEvent_1 (this p1)))
@@ -164,11 +169,13 @@
                 (jm_onMotionGestureCompleted_1 (slot-value this 'f_signed) (slot-value this 'f_motionGestureCollection))
                 (jm_clear_0 (slot-value this 'f_motionGestureCollection))
                 (jm_clear_0 (slot-value this 'f_touchGestureCollection))))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _stringBuffer (StringMaker.jnew_0))
             (jm_append_1 _stringBuffer (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION_LABEL))
             (jm_append_1 _stringBuffer (jm_toString_1 (StringUtil.jm_getInstance_0) (jm_getMotionGesture_0 _ev)))
-            (jm_put_4 (slot-value this 'f_logUtil) (jm_toString_0 _stringBuffer) this "onMotionGestureEvent" _e))))))
+            (jm_put_4 (slot-value this 'f_logUtil) (jm_toString_0 _stringBuffer) this "onMotionGestureEvent" _e)))))))
+(JR.inheritStatics "GameMotionGestureListener" "MotionGestureEventListener")
 
 
+(JR.classPackage "GameMotionGestureListener" "org.allbinary.input.motion.gesture.observer")
 

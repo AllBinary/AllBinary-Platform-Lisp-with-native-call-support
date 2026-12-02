@@ -44,6 +44,11 @@
     
 (defun GraphicsFeatureFactory.jnew_0 ()
   (let ((this (make-instance 'GraphicsFeatureFactory)))
+    (GraphicsFeatureFactory.jinit_0 this)
+    this))
+
+(defun GraphicsFeatureFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_NONE) (GraphicsFeature.jnew_1 (slot-value (StringUtil.jm_getInstance_0) 'f_NULL_STRING)))
     (setf (slot-value this 'f_TRANSPARENT_IMAGE_CREATION) (GraphicsFeature.jnew_1 "Transparent Image Creation"))
     (setf (slot-value this 'f_IMAGE_GRAPHICS) (GraphicsFeature.jnew_1 "Image Graphics"))
@@ -55,7 +60,8 @@
     (setf (slot-value this 'f_VECTOR_TO_IMAGE_GRAPHICS) (GraphicsFeature.jnew_1 "BasicArrayList To Image Graphics"))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
 
+(JR.classPackage "GraphicsFeatureFactory" "org.allbinary.game.configuration.feature")
 

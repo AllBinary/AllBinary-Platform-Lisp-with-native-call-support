@@ -41,6 +41,12 @@
     
 (defun MineWeaponResources.jnew_0 ()
   (let ((this (make-instance 'MineWeaponResources)))
+    (MineWeaponResources.jinit_0 this)
+    this))
+
+(defun MineWeaponResources.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicGameResources" 0 this)
     (setf (slot-value this 'f_DROP_TEXT_RESOURCE) "/mine_drop_text_20_by_20.png")
     (setf (slot-value this 'f_DROP_RESOURCE) "/mine_drop_20_by_20.png")
     (setf (slot-value this 'f_DROP_ICON_RESOURCE) "/mine_drop_icon_20_by_20.png")
@@ -55,7 +61,9 @@
         (setf _SIZE_SIX _SMALL)
         (setf _SIZE (vector _SMALL _MEDIUM _SIZE_FOUR _SIZE_FIVE _SIZE_SIX))
         (jm_init_2 this _ROOT _SIZE)))
-    this))
+  this)
+(JR.inheritStatics "MineWeaponResources" "BasicGameResources")
 
 
+(JR.classPackage "MineWeaponResources" "org.allbinary.game.ag.layer.weapon.mine")
 

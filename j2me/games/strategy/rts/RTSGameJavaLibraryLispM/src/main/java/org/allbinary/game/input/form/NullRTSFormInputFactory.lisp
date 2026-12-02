@@ -1,46 +1,46 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input.form
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.input.form
 
-local BasicGroupFactory = require("org.allbinary.game.identification.BasicGroupFactory")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass NullRTSFormInputFactory (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar NullRTSFormInputFactory.jcell_SINGLETON :jnone)
+(defun NullRTSFormInputFactory.jstatic_SINGLETON ()
+  (when (eq NullRTSFormInputFactory.jcell_SINGLETON :jnone) (setf NullRTSFormInputFactory.jcell_SINGLETON (RTSFormInput.jnew_1 (slot-value (BasicGroupFactory.jm_getInstance_0) 'f_NONE_ARRAY))))
+  NullRTSFormInputFactory.jcell_SINGLETON)
+(defun (setf NullRTSFormInputFactory.jstatic_SINGLETON) (value) (setf NullRTSFormInputFactory.jcell_SINGLETON value))
 
-local NullRTSFormInputFactory = {}
-NullRTSFormInputFactory.__index = NullRTSFormInputFactory
-NullRTSFormInputFactory.className = "NullRTSFormInputFactory"
+(defun NullRTSFormInputFactory.jnew_0 ()
+  (let ((this (make-instance 'NullRTSFormInputFactory)))
+    (NullRTSFormInputFactory.jinit_0 this)
+    this))
 
-function NullRTSFormInputFactory.new()
-    local self = setmetatable({}, NullRTSFormInputFactory)
-    return self
-end
+(defun NullRTSFormInputFactory.jinit_0 (this)
+  this)
+
+    
+(defun NullRTSFormInputFactory.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (NullRTSFormInputFactory.jstatic_SINGLETON)))))
 
 
-function NullRTSFormInputFactory.getInstance()
-        return NullRTSFormInputFactory.SINGLETON
-end
-
-NullRTSFormInputFactory.SINGLETON = RTSFormInput.new(BasicGroupFactory.getInstance().NONE_ARRAY)
-
-return NullRTSFormInputFactory
+(JR.classPackage "NullRTSFormInputFactory" "org.allbinary.game.input.form")
 

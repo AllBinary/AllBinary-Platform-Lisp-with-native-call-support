@@ -40,6 +40,11 @@
     
 (defun InputFeatureFactory.jnew_0 ()
   (let ((this (make-instance 'InputFeatureFactory)))
+    (InputFeatureFactory.jinit_0 this)
+    this))
+
+(defun InputFeatureFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_REMOVE_DUPLICATE_KEY_PRESSES) (InputFeature.jnew_1 "Remove Duplicate Key Presses"))
     (setf (slot-value this 'f_INPUT_MAPPING) (InputFeature.jnew_1 "Input Mapping"))
     (setf (slot-value this 'f_MULTI_KEY_PRESS) (InputFeature.jnew_1 "Multi Key Press"))
@@ -47,7 +52,7 @@
     (setf (slot-value this 'f_SINGLE_KEY_PRESS) (InputFeature.jnew_1 "Single Key Press"))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_isSingleKeyProcessing_0) (defgeneric jm_isSingleKeyProcessing_0 (this)))
@@ -64,4 +69,5 @@
             (return-from jreturn nil))))))
 
 
+(JR.classPackage "InputFeatureFactory" "org.allbinary.game.configuration.feature")
 

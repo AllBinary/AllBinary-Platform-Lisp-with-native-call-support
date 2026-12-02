@@ -34,6 +34,11 @@
 (defun Direction.jnew_4 (_name _otherName _value _frameFactor)
   (declare (ignorable _name _otherName _value _frameFactor))
   (let ((this (make-instance 'Direction)))
+    (Direction.jinit_4 this _name _otherName _value _frameFactor)
+    this))
+
+(defun Direction.jinit_4 (this _name _otherName _value _frameFactor)
+  (declare (ignorable this _name _otherName _value _frameFactor))
     
     
     
@@ -45,7 +50,7 @@
         (setf (slot-value this 'f_value) _value)
         (setf (slot-value this 'f_frameFactor) _frameFactor)
         (setf (aref (Direction.jstatic_directionArray) _value) this)))
-    this))
+  this)
 
     
 (defun Direction.jm_getInstance_1 (_direction)
@@ -103,4 +108,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "Direction" "org.allbinary.direction")
 

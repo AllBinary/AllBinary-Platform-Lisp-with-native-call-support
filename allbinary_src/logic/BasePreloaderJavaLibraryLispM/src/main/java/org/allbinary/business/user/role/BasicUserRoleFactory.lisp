@@ -49,6 +49,10 @@
 
 (defun BasicUserRoleFactory.jnew_0 ()
   (let ((this (make-instance 'BasicUserRoleFactory)))
+    (BasicUserRoleFactory.jinit_0 this)
+    this))
+
+(defun BasicUserRoleFactory.jinit_0 (this)
     (setf (slot-value this 'f_INACTIVITYTIMEOUT) 360000000)
     (setf (slot-value this 'f_CUSTOMERTIMEOUT) 360000000)
     (setf (slot-value this 'f_CUSTOMERMAXSESSIONTIME) 360000000)
@@ -70,7 +74,7 @@
     (setf (slot-value this 'f_WORKFLOWEDITOR) (BasicUserRole.jnew_5 "WorkFlowEditor" "WorkFlow Editor" 13 (slot-value this 'f_MAXSESSIONTIME) (slot-value this 'f_INACTIVITYTIMEOUT)))
     (setf (slot-value this 'f_WIZARD) (BasicUserRole.jnew_5 "WizardUser" "Wizard User" 14 (slot-value this 'f_MAXSESSIONTIME) (slot-value this 'f_INACTIVITYTIMEOUT)))
     (setf (slot-value this 'f_VIEWEDITOR) (BasicUserRole.jnew_5 "ViewEditor" "View Editor" 15 (slot-value this 'f_MAXSESSIONTIME) (slot-value this 'f_INACTIVITYTIMEOUT)))
-    this))
+  this)
 
     
 (defun BasicUserRoleFactory.jm_getInstance_0 ()
@@ -79,4 +83,5 @@
         (return-from jreturn (BasicUserRoleFactory.jstatic_instance)))))
 
 
+(JR.classPackage "BasicUserRoleFactory" "org.allbinary.business.user.role")
 

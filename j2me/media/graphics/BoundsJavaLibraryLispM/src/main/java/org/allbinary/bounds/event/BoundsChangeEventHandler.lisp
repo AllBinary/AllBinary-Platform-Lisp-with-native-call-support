@@ -30,9 +30,15 @@
     
 (defun BoundsChangeEventHandler.jnew_0 ()
   (let ((this (make-instance 'BoundsChangeEventHandler)))
+    (BoundsChangeEventHandler.jinit_0 this)
+    this))
+
+(defun BoundsChangeEventHandler.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicEventHandler" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun BoundsChangeEventHandler.jm_getInstance_0 ()
@@ -49,6 +55,8 @@
     (block jreturn
         (setf _boundsChangeEventListener _eventListenerInterface)
         (jm_onBoundsChangeEvent_1 _boundsChangeEventListener _eventObject))))
+(JR.inheritStatics "BoundsChangeEventHandler" "BasicEventHandler")
 
 
+(JR.classPackage "BoundsChangeEventHandler" "org.allbinary.bounds.event")
 

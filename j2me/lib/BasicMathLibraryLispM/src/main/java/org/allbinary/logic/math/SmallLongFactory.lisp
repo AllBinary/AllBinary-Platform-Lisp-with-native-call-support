@@ -95,6 +95,11 @@
     
 (defun SmallLongFactory.jnew_0 ()
   (let ((this (make-instance 'SmallLongFactory)))
+    (SmallLongFactory.jinit_0 this)
+    this))
+
+(defun SmallLongFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_NEGATIVE_MAX) 500)
     (setf (slot-value this 'f_POSITIVE_MAX) #x2D1)
     (setf (slot-value this 'f_INTEGER_ARRAY) (JR.newArray nil (JR.i32 (+ (slot-value this 'f_NEGATIVE_MAX) (slot-value this 'f_POSITIVE_MAX)))))
@@ -104,7 +109,7 @@
     (setf (slot-value this 'f_lastNegativeMin) 0)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstanceNoThrow_1) (defgeneric jm_getInstanceNoThrow_1 (this p1)))
@@ -131,4 +136,5 @@
         (return-from jreturn (aref (slot-value this 'f_STRING_ARRAY) _i)))))
 
 
+(JR.classPackage "SmallLongFactory" "org.allbinary.logic.math")
 

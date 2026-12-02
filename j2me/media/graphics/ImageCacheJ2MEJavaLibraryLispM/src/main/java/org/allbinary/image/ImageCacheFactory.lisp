@@ -29,7 +29,11 @@
 
 (defun ImageCacheFactory.jnew_0 ()
   (let ((this (make-instance 'ImageCacheFactory)))
+    (ImageCacheFactory.jinit_0 this)
     this))
+
+(defun ImageCacheFactory.jinit_0 (this)
+  this)
 
     
 (defun ImageCacheFactory.jm_getInstance_0 ()
@@ -43,4 +47,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "ImageCacheFactory" "org.allbinary.image")
 

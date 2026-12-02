@@ -30,16 +30,23 @@
     
 (defun ErrorSound.jnew_0 ()
   (let ((this (make-instance 'ErrorSound)))
+    (ErrorSound.jinit_0 this)
+    this))
+
+(defun ErrorSound.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "CompositeSound" 1 this "resource:/wav/error.wav") nil)))
+  this)
 
     
 (defun ErrorSound.jm_getInstance_0 ()
   (let ()
     (block jreturn
         (return-from jreturn (ErrorSound.jstatic_soundInterface)))))
+(JR.inheritStatics "ErrorSound" "CompositeSound")
 
 
+(JR.classPackage "ErrorSound" "org.allbinary.media.audio")
 

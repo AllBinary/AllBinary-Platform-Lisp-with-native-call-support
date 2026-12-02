@@ -46,6 +46,10 @@
 
 (defun CanvasStrings.jnew_0 ()
   (let ((this (make-instance 'CanvasStrings)))
+    (CanvasStrings.jinit_0 this)
+    this))
+
+(defun CanvasStrings.jinit_0 (this)
     (setf (slot-value this 'f_CONSTRUCTOR) "MyCanvas::MyCanvas")
     (setf (slot-value this 'f_PAUSE) "MyCanvas::pause")
     (setf (slot-value this 'f_UN_PAUSE) "MyCanvas::unPause")
@@ -64,7 +68,7 @@
     (setf (slot-value this 'f_OBJ_MODEL) "_obj")
     (setf (slot-value this 'f_MD2_MODEL) "_md2")
     (setf (slot-value this 'f__PNG) ".png")
-    this))
+  this)
 
     
 (defun CanvasStrings.jm_getInstance_0 ()
@@ -73,4 +77,5 @@
         (return-from jreturn (CanvasStrings.jstatic_instance)))))
 
 
+(JR.classPackage "CanvasStrings" "org.allbinary.graphics.displayable")
 

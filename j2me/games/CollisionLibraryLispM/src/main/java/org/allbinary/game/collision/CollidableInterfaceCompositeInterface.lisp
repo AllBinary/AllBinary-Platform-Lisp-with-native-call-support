@@ -23,7 +23,11 @@
 
 (defun CollidableInterfaceCompositeInterface.jnew_0 ()
   (let ((this (make-instance 'CollidableInterfaceCompositeInterface)))
+    (CollidableInterfaceCompositeInterface.jinit_0 this)
     this))
+
+(defun CollidableInterfaceCompositeInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getCollidableInferface_0) (defgeneric jm_getCollidableInferface_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getCollidableInferface")))
 
 
+(JR.classPackage "CollidableInterfaceCompositeInterface" "org.allbinary.game.collision")
 

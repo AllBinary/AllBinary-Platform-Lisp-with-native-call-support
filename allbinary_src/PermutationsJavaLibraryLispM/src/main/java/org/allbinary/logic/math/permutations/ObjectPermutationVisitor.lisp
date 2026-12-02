@@ -14,12 +14,18 @@
 (defun ObjectPermutationVisitor.jnew_1 (_data)
   (declare (ignorable _data))
   (let ((this (make-instance 'ObjectPermutationVisitor)))
+    (ObjectPermutationVisitor.jinit_1 this _data)
+    this))
+
+(defun ObjectPermutationVisitor.jinit_1 (this _data)
+  (declare (ignorable this _data))
+  (JR.superInit "Visitor" 0 this)
     
     (setf (slot-value this 'f_stringBuilder) (StringMaker.jnew_0))
   (let ()
     (block jreturn
         (setf (slot-value this 'f_data) _data)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_visit_1) (defgeneric jm_visit_1 (this p1)))
@@ -58,6 +64,8 @@
             (jm_append_1 _stringBuilder (slot-value (CommonSeps.jm_getInstance_0) 'f_SPACE)))
                 (setf _i (JR.i32 (+ _i 1))))))
         (JR.println (jm_toString_0 _stringBuilder)))))
+(JR.inheritStatics "ObjectPermutationVisitor" "Visitor")
 
 
+(JR.classPackage "ObjectPermutationVisitor" "org.allbinary.logic.math.permutations")
 

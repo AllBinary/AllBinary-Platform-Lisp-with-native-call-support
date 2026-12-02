@@ -23,13 +23,19 @@
 
 (defun PlayerGameInputCompositeInterface.jnew_0 ()
   (let ((this (make-instance 'PlayerGameInputCompositeInterface)))
+    (PlayerGameInputCompositeInterface.jinit_0 this)
     this))
+
+(defun PlayerGameInputCompositeInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getPlayerGameInput_0) (defgeneric jm_getPlayerGameInput_0 (this)))
 (defmethod jm_getPlayerGameInput_0 ((this PlayerGameInputCompositeInterface))
   (declare (ignorable this))
   (error (JR.newException "AbstractMethodError" "getPlayerGameInput")))
+(JR.inheritStatics "PlayerGameInputCompositeInterface" "GameInputInterface")
 
 
+(JR.classPackage "PlayerGameInputCompositeInterface" "org.allbinary.game.input")
 

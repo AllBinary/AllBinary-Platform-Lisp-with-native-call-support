@@ -26,11 +26,16 @@
 
 (defun OpenGLESDeviceImageTranslate.jnew_0 ()
   (let ((this (make-instance 'OpenGLESDeviceImageTranslate)))
+    (OpenGLESDeviceImageTranslate.jinit_0 this)
+    this))
+
+(defun OpenGLESDeviceImageTranslate.jinit_0 (this)
+  (JR.superInit "OpenGLESImageTranslate" 0 this)
     (setf (slot-value this 'f_translateX) 0.0f0)
     (setf (slot-value this 'f_translateY) 0.0f0)
     (setf (slot-value this 'f_translateX2) 0.0f0)
     (setf (slot-value this 'f_translateY2) 0.0f0)
-    this))
+  this)
 
     
 (unless (fboundp 'jm_translate_4) (defgeneric jm_translate_4 (this p1 p2 p3 p4)))
@@ -47,6 +52,8 @@
   (let ()
     (block jreturn
         (jm_translate_3 (slot-value _openGLESImage 'f_imageProcessor) _gl (slot-value this 'f_translateX2) (slot-value this 'f_translateY2)))))
+(JR.inheritStatics "OpenGLESDeviceImageTranslate" "OpenGLESImageTranslate")
 
 
+(JR.classPackage "OpenGLESDeviceImageTranslate" "org.allbinary.image.opengles")
 

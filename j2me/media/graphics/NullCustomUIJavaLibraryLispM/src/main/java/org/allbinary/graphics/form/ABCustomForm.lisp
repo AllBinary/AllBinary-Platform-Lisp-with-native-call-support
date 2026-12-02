@@ -6,7 +6,7 @@
   (setf *readtable* (copy-readtable))
   (setf (readtable-case *readtable*) :invert))
 
-(defclass ABCustomForm (CustomScreen)
+(defclass ABCustomForm (AllBinaryCustomScreen)
   ((f_logUtil :initform nil)
    (f_commonStrings :initform nil)))
 
@@ -14,11 +14,17 @@
 (defun ABCustomForm.jnew_4 (_title _items _backgroundBasicColor _foregroundBasicColor)
   (declare (ignorable _title _items _backgroundBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'ABCustomForm)))
+    (ABCustomForm.jinit_4 this _title _items _backgroundBasicColor _foregroundBasicColor)
+    this))
+
+(defun ABCustomForm.jinit_4 (this _title _items _backgroundBasicColor _foregroundBasicColor)
+  (declare (ignorable this _title _items _backgroundBasicColor _foregroundBasicColor))
+  (JR.superInit "AllBinaryCustomScreen" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getAllitems_0) (defgeneric jm_getAllitems_0 (this)))
@@ -101,7 +107,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -117,6 +123,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING)))))
+(JR.inheritStatics "ABCustomForm" "AllBinaryCustomScreen")
 
 
+(JR.classPackage "ABCustomForm" "org.allbinary.graphics.form")
 

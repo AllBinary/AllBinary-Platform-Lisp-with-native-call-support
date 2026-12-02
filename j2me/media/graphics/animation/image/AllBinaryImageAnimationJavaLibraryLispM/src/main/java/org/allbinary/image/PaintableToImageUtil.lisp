@@ -29,7 +29,11 @@
 
 (defun PaintableToImageUtil.jnew_0 ()
   (let ((this (make-instance 'PaintableToImageUtil)))
+    (PaintableToImageUtil.jinit_0 this)
     this))
+
+(defun PaintableToImageUtil.jinit_0 (this)
+  this)
 
     
 (defun PaintableToImageUtil.jm_getImage_3 (_paintableInterface _width _height)
@@ -43,4 +47,5 @@
         (return-from jreturn _image))))
 
 
+(JR.classPackage "PaintableToImageUtil" "org.allbinary.image")
 

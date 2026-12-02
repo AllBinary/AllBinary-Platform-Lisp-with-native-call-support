@@ -23,7 +23,11 @@
 
 (defun OnDemandResourcesFactory.jnew_0 ()
   (let ((this (make-instance 'OnDemandResourcesFactory)))
+    (OnDemandResourcesFactory.jinit_0 this)
     this))
+
+(defun OnDemandResourcesFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_size_0) (defgeneric jm_size_0 (this)))
@@ -42,4 +46,5 @@
         (return-from jreturn (OnDemandResources.jstatic_NULL_ON_DEMAND_RESOURCES)))))
 
 
+(JR.classPackage "OnDemandResourcesFactory" "org.allbinary.game.layer.resources")
 

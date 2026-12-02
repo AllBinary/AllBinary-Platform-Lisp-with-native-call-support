@@ -23,7 +23,11 @@
 
 (defun AccelerateableInterface.jnew_0 ()
   (let ((this (make-instance 'AccelerateableInterface)))
+    (AccelerateableInterface.jinit_0 this)
     this))
+
+(defun AccelerateableInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_accelerate_1) (defgeneric jm_accelerate_1 (this p1)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "accelerate")))
 
 
+(JR.classPackage "AccelerateableInterface" "org.allbinary.game.physics.acceleration")
 

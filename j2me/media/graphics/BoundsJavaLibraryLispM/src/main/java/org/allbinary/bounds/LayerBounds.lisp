@@ -26,12 +26,17 @@
 (defun LayerBounds.jnew_1 (_rectangle)
   (declare (ignorable _rectangle))
   (let ((this (make-instance 'LayerBounds)))
+    (LayerBounds.jinit_1 this _rectangle)
+    this))
+
+(defun LayerBounds.jinit_1 (this _rectangle)
+  (declare (ignorable this _rectangle))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_rectangle) _rectangle)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getRectangleP_0) (defgeneric jm_getRectangleP_0 (this)))
@@ -63,6 +68,8 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_rectangle) (jm_getRectangle_0 _boundsChangeEvent)))))
+(JR.inheritStatics "LayerBounds" "BoundsChangeEventListener")
 
 
+(JR.classPackage "LayerBounds" "org.allbinary.bounds")
 

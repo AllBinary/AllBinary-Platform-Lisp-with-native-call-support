@@ -17,7 +17,11 @@
 
 (defun ScreenRelationalUtil.jnew_0 ()
   (let ((this (make-instance 'ScreenRelationalUtil)))
+    (ScreenRelationalUtil.jinit_0 this)
     this))
+
+(defun ScreenRelationalUtil.jinit_0 (this)
+  this)
 
     
 (defun ScreenRelationalUtil.jm_getInstance_0 ()
@@ -76,4 +80,5 @@
         (return-from jreturn (JR.d2i (* (jm_getScaleWHA_3 this _aWidth _aHeight _add) (coerce _aHeight 'single-float)))))))
 
 
+(JR.classPackage "ScreenRelationalUtil" "org.allbinary.graphics.displayable")
 

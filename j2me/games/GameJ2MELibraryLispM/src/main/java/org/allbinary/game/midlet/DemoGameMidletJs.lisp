@@ -23,7 +23,11 @@
 
 (defun DemoGameMidletJs.jnew_0 ()
   (let ((this (make-instance 'DemoGameMidletJs)))
+    (DemoGameMidletJs.jinit_0 this)
     this))
+
+(defun DemoGameMidletJs.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_createDemoGameCanvasRunnableInterface_0) (defgeneric jm_createDemoGameCanvasRunnableInterface_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "createDemoGameCanvasRunnableInterface")))
 
 
+(JR.classPackage "DemoGameMidletJs" "org.allbinary.game.midlet")
 

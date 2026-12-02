@@ -25,6 +25,12 @@
 (defun GPointCircularPool.jnew_1 (_size)
   (declare (ignorable _size))
   (let ((this (make-instance 'GPointCircularPool)))
+    (GPointCircularPool.jinit_1 this _size)
+    this))
+
+(defun GPointCircularPool.jinit_1 (this _size)
+  (declare (ignorable this _size))
+  (JR.superInit "BaseCircularPool" 0 this)
   (let (_index)
   (declare (ignorable _index))
     (block jreturn
@@ -36,7 +42,9 @@
                 (block jcontinue
             (setf (aref (slot-value this 'f_OBJECT_ARRAY) _index) (CustomGPoint.jm_getInstance3_2 0 0)))
                 (setf _index (JR.i32 (- _index 1))))))))
-    this))
+  this)
+(JR.inheritStatics "GPointCircularPool" "BaseCircularPool")
 
 
+(JR.classPackage "GPointCircularPool" "org.allbinary.graphics")
 

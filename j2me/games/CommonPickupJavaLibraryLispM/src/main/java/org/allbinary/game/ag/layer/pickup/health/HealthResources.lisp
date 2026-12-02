@@ -30,10 +30,15 @@
     
 (defun HealthResources.jnew_0 ()
   (let ((this (make-instance 'HealthResources)))
+    (HealthResources.jinit_0 this)
+    this))
+
+(defun HealthResources.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_RESOURCE) "health_drop_20_by_20.png")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun HealthResources.jm_getInstance_0 ()
@@ -42,4 +47,5 @@
         (return-from jreturn (HealthResources.jstatic_SINGLETON)))))
 
 
+(JR.classPackage "HealthResources" "org.allbinary.game.ag.layer.pickup.health")
 

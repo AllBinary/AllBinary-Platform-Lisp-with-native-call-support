@@ -36,10 +36,15 @@
     
 (defun BooleanUtil.jnew_0 ()
   (let ((this (make-instance 'BooleanUtil)))
+    (BooleanUtil.jinit_0 this)
+    this))
+
+(defun BooleanUtil.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_tsUtil) (TsUtil.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getFromString_1) (defgeneric jm_getFromString_1 (this p1)))
@@ -54,14 +59,14 @@
             (progn
             (return-from jreturn nil)))
         (setf _booleanStringLowerCase (JR.toLowerCase _booleanString))
-        (if (eq (jm_compareTo_2 (slot-value this 'f_tsUtil) _booleanStringLowerCase (slot-value _booleanFactory 'f_TRUE_STRING)) 0)
+        (if (= (jm_compareTo_2 (slot-value this 'f_tsUtil) _booleanStringLowerCase (slot-value _booleanFactory 'f_TRUE_STRING)) 0)
             (progn
             (return-from jreturn t))
-            (if (eq (jm_compareTo_2 (slot-value this 'f_tsUtil) _booleanStringLowerCase (slot-value _booleanFactory 'f_FALSE_STRING)) 0)
+            (if (= (jm_compareTo_2 (slot-value this 'f_tsUtil) _booleanStringLowerCase (slot-value _booleanFactory 'f_FALSE_STRING)) 0)
             (progn
             (return-from jreturn nil))
             (progn
-            (error (JR.newException "Exception" "Invalid booleanString - Must be true or false"))))))))
+            (JR.throw (JR.newException "Exception" "Invalid booleanString - Must be true or false"))))))))
 
     
 (unless (fboundp 'jm_isStringBoolean_1) (defgeneric jm_isStringBoolean_1 (this p1)))
@@ -95,4 +100,5 @@
         (return-from jreturn (jm_toString_0 _stringMaker)))))
 
 
+(JR.classPackage "BooleanUtil" "org.allbinary.logic.java.bool")
 

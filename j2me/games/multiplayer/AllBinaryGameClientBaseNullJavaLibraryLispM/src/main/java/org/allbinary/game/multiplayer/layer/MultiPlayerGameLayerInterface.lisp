@@ -23,7 +23,11 @@
 
 (defun MultiPlayerGameLayerInterface.jnew_0 ()
   (let ((this (make-instance 'MultiPlayerGameLayerInterface)))
+    (MultiPlayerGameLayerInterface.jinit_0 this)
     this))
+
+(defun MultiPlayerGameLayerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getMultiplayerBehavior_0) (defgeneric jm_getMultiplayerBehavior_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getMultiplayerBehavior")))
 
 
+(JR.classPackage "MultiPlayerGameLayerInterface" "org.allbinary.game.multiplayer.layer")
 

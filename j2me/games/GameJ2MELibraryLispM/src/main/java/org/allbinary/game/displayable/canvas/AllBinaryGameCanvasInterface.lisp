@@ -23,13 +23,19 @@
 
 (defun AllBinaryGameCanvasInterface.jnew_0 ()
   (let ((this (make-instance 'AllBinaryGameCanvasInterface)))
+    (AllBinaryGameCanvasInterface.jinit_0 this)
     this))
+
+(defun AllBinaryGameCanvasInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getLayerManager_0) (defgeneric jm_getLayerManager_0 (this)))
 (defmethod jm_getLayerManager_0 ((this AllBinaryGameCanvasInterface))
   (declare (ignorable this))
   (error (JR.newException "AbstractMethodError" "getLayerManager")))
+(JR.inheritStatics "AllBinaryGameCanvasInterface" "DisplayableInterface")
 
 
+(JR.classPackage "AllBinaryGameCanvasInterface" "org.allbinary.game.displayable.canvas")
 

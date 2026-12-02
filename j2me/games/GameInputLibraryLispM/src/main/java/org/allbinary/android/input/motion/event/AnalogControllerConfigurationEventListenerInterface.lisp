@@ -23,13 +23,19 @@
 
 (defun AnalogControllerConfigurationEventListenerInterface.jnew_0 ()
   (let ((this (make-instance 'AnalogControllerConfigurationEventListenerInterface)))
+    (AnalogControllerConfigurationEventListenerInterface.jinit_0 this)
     this))
+
+(defun AnalogControllerConfigurationEventListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onAnalogControllerConfigurationEvent_1) (defgeneric jm_onAnalogControllerConfigurationEvent_1 (this p1)))
 (defmethod jm_onAnalogControllerConfigurationEvent_1 ((this AnalogControllerConfigurationEventListenerInterface) _analogControllerConfigurationEvent)
   (declare (ignorable this _analogControllerConfigurationEvent))
   (error (JR.newException "AbstractMethodError" "onAnalogControllerConfigurationEvent")))
+(JR.inheritStatics "AnalogControllerConfigurationEventListenerInterface" "EventListenerInterface")
 
 
+(JR.classPackage "AnalogControllerConfigurationEventListenerInterface" "org.allbinary.android.input.motion.event")
 

@@ -23,7 +23,11 @@
 
 (defun IconLayerFactory.jnew_0 ()
   (let ((this (make-instance 'IconLayerFactory)))
+    (IconLayerFactory.jinit_0 this)
     this))
+
+(defun IconLayerFactory.jinit_0 (this)
+  this)
 
     
 (defun IconLayerFactory.jm_getInstance_3 (_animationInterface _width _height)
@@ -33,4 +37,5 @@
         (return-from jreturn (IconLayer.jnew_3 _animationInterface _width _height)))))
 
 
+(JR.classPackage "IconLayerFactory" "org.allbinary.game.layer.pickup")
 

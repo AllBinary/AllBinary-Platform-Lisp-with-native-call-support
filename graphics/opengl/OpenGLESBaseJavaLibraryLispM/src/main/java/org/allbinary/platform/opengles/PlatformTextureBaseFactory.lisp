@@ -29,8 +29,12 @@
 
 (defun PlatformTextureBaseFactory.jnew_0 ()
   (let ((this (make-instance 'PlatformTextureBaseFactory)))
-    (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
+    (PlatformTextureBaseFactory.jinit_0 this)
     this))
+
+(defun PlatformTextureBaseFactory.jinit_0 (this)
+    (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
+  this)
 
     
 (unless (fboundp 'jm_load_6) (defgeneric jm_load_6 (this p1 p2 p3 p4 p5 p6)))
@@ -40,4 +44,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "PlatformTextureBaseFactory" "org.allbinary.platform.opengles")
 

@@ -23,7 +23,11 @@
 
 (defun BasicEventHandlerInterface.jnew_0 ()
   (let ((this (make-instance 'BasicEventHandlerInterface)))
+    (BasicEventHandlerInterface.jinit_0 this)
     this))
+
+(defun BasicEventHandlerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_addListenerInterface_1) (defgeneric jm_addListenerInterface_1 (this p1)))
@@ -56,4 +60,5 @@
   (error (JR.newException "AbstractMethodError" "removeListener")))
 
 
+(JR.classPackage "BasicEventHandlerInterface" "org.allbinary.logic.util.event.handler")
 

@@ -23,13 +23,19 @@
 
 (defun ProceduralAnimationInterfaceFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'ProceduralAnimationInterfaceFactoryInterface)))
+    (ProceduralAnimationInterfaceFactoryInterface.jinit_0 this)
     this))
+
+(defun ProceduralAnimationInterfaceFactoryInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstanceAnimation_1) (defgeneric jm_getInstanceAnimation_1 (this p1)))
 (defmethod jm_getInstanceAnimation_1 ((this ProceduralAnimationInterfaceFactoryInterface) _animationInterface)
   (declare (ignorable this _animationInterface))
   (error (JR.newException "AbstractMethodError" "getInstanceAnimation")))
+(JR.inheritStatics "ProceduralAnimationInterfaceFactoryInterface" "BasicAnimationInterfaceFactoryInterface")
 
 
+(JR.classPackage "ProceduralAnimationInterfaceFactoryInterface" "org.allbinary.animation")
 

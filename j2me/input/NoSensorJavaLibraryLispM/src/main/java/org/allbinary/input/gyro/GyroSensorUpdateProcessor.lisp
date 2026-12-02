@@ -23,7 +23,12 @@
 
 (defun GyroSensorUpdateProcessor.jnew_0 ()
   (let ((this (make-instance 'GyroSensorUpdateProcessor)))
+    (GyroSensorUpdateProcessor.jinit_0 this)
     this))
+
+(defun GyroSensorUpdateProcessor.jinit_0 (this)
+  (JR.superInit "Processor" 0 this)
+  this)
 
     
 (unless (fboundp 'jm_process_0) (defgeneric jm_process_0 (this)))
@@ -31,6 +36,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "GyroSensorUpdateProcessor" "Processor")
 
 
+(JR.classPackage "GyroSensorUpdateProcessor" "org.allbinary.input.gyro")
 

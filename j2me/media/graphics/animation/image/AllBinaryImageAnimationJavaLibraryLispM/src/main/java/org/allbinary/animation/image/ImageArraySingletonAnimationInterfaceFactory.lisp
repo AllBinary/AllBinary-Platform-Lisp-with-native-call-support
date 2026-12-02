@@ -25,10 +25,17 @@
 (defun ImageArraySingletonAnimationInterfaceFactory.jnew_1 (_imageArray)
   (declare (ignorable _imageArray))
   (let ((this (make-instance 'ImageArraySingletonAnimationInterfaceFactory)))
-  (let ()
-    (block jreturn
-        nil))
+    (ImageArraySingletonAnimationInterfaceFactory.jinit_1 this _imageArray)
     this))
 
+(defun ImageArraySingletonAnimationInterfaceFactory.jinit_1 (this _imageArray)
+  (declare (ignorable this _imageArray))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "SingletonAnimationInterfaceFactory" 1 this (ImageArrayAnimation.jnew_2 _imageArray (AnimationBehavior.jm_getInstance_0))) nil)))
+  this)
+(JR.inheritStatics "ImageArraySingletonAnimationInterfaceFactory" "SingletonAnimationInterfaceFactory")
 
+
+(JR.classPackage "ImageArraySingletonAnimationInterfaceFactory" "org.allbinary.animation.image")
 

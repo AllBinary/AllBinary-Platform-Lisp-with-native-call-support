@@ -1,48 +1,44 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.image.opengles
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.image.opengles
 
--- local Image = require("javax.microedition.lcdui.Image")
-local PlatformBitmapBaseFactory = require("org.allbinary.platform.graphics.PlatformBitmapBaseFactory")
-local PlatformTextureBaseFactory = require("org.allbinary.platform.opengles.PlatformTextureBaseFactory")
-local OpenGLImageFactory = require("org.allbinary.image.opengles.OpenGLImageFactory")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass OpenGLESGL11VBOImageFactory (OpenGLImageFactory)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun OpenGLESGL11VBOImageFactory.jnew_0 ()
+  (let ((this (make-instance 'OpenGLESGL11VBOImageFactory)))
+    (OpenGLESGL11VBOImageFactory.jinit_0 this)
+    this))
 
-local OpenGLESGL11VBOImageFactory = {}
-OpenGLESGL11VBOImageFactory.__index = OpenGLESGL11VBOImageFactory
-OpenGLESGL11VBOImageFactory.className = "OpenGLESGL11VBOImageFactory"
-setmetatable(OpenGLESGL11VBOImageFactory, {__index = OpenGLImageFactory})
+(defun OpenGLESGL11VBOImageFactory.jinit_0 (this)
+  (JR.superInit "OpenGLImageFactory" 0 this)
+  this)
 
-function OpenGLESGL11VBOImageFactory.new()
-    local self = setmetatable(OpenGLImageFactory.new(), OpenGLESGL11VBOImageFactory)
-    return self
-end
+    
+(unless (fboundp 'jm_getInstance_3) (defgeneric jm_getInstance_3 (this p1 p2 p3)))
+(defmethod jm_getInstance_3 ((this OpenGLESGL11VBOImageFactory) _image _bitmapFactory _textureFactory)
+  (declare (ignorable this _image _bitmapFactory _textureFactory))
+  (let ()
+    (block jreturn
+        (return-from jreturn (OpenGLESGL10Image.jnew_3 _image _bitmapFactory _textureFactory)))))
+(JR.inheritStatics "OpenGLESGL11VBOImageFactory" "OpenGLImageFactory")
 
 
-function OpenGLESGL11VBOImageFactory:getInstance(image, bitmapFactory, textureFactory)
-        return OpenGLESGL10Image.new(image, bitmapFactory, textureFactory)
-end
-
-return OpenGLESGL11VBOImageFactory
+(JR.classPackage "OpenGLESGL11VBOImageFactory" "org.allbinary.image.opengles")
 

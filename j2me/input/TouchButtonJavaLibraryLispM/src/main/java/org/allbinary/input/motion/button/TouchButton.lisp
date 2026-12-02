@@ -44,6 +44,12 @@
 (defun TouchButton.jnew_7 (_touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder)
   (declare (ignorable _touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder))
   (let ((this (make-instance 'TouchButton)))
+    (TouchButton.jinit_7 this _touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder)
+    this))
+
+(defun TouchButton.jinit_7 (this _touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder)
+  (declare (ignorable this _touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder))
+  (JR.superInit "Paintable" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     
@@ -68,7 +74,7 @@
         (setf (slot-value this 'f_yBorder) _yBorder)
         (jm_updateRectangle_0 this)
         (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "Created: ") (jm_toString_0 this))) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paintHint_1) (defgeneric jm_paintHint_1 (this p1)))
@@ -102,8 +108,8 @@
             (setf (slot-value this 'f_animationX) (jm_getX_0 _point))
             (setf (slot-value this 'f_animationY) (jm_getY_0 _point))
             (setf (slot-value this 'f_hintAnimationY) (JR.i32 (- (slot-value this 'f_animationY) 32))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "updateRectangle" _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "updateRectangle" _e)))))))
 
     
 (unless (fboundp 'jm_getCellPosition_0) (defgeneric jm_getCellPosition_0 (this)))
@@ -147,6 +153,8 @@
         (jm_append_1 _stringBuffer " yBorder: ")
         (jm_appendint_1 _stringBuffer (slot-value this 'f_yBorder))
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
+(JR.inheritStatics "TouchButton" "Paintable")
 
 
+(JR.classPackage "TouchButton" "org.allbinary.input.motion.button")
 

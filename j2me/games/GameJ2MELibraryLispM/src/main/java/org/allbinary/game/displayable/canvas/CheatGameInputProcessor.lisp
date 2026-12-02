@@ -33,14 +33,19 @@
 (defun CheatGameInputProcessor.jnew_1 (_gameCanvas)
   (declare (ignorable _gameCanvas))
   (let ((this (make-instance 'CheatGameInputProcessor)))
-    (setf (slot-value this 'f_PROCESS_GAME) "processGame")
-    
-    (setf (slot-value this 'f_gameKeyFactory) (GameKeyFactory.jm_getInstance_0))
+    (CheatGameInputProcessor.jinit_1 this _gameCanvas)
+    this))
+
+(defun CheatGameInputProcessor.jinit_1 (this _gameCanvas)
+  (declare (ignorable this _gameCanvas))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "PlayerGameInput" 3 this (BasicArrayListD.jnew_0) (BasicArrayListD.jnew_0) (JR.i32 (- 1)))
+    (setf (slot-value this 'f_PROCESS_GAME) "processGame")
+    
+    (setf (slot-value this 'f_gameKeyFactory) (GameKeyFactory.jm_getInstance_0)) nil)
         (setf (slot-value this 'f_gameCanvas) _gameCanvas)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_update_0) (defgeneric jm_update_0 (this)))
@@ -93,8 +98,10 @@
                     (return-from jbreak)))))))))
                     (setf _index (JR.i32 (+ _index 1))))))
             (jm_clear_0 _list))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_UPDATE) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_UPDATE) _e)))))))
+(JR.inheritStatics "CheatGameInputProcessor" "PlayerGameInput")
 
 
+(JR.classPackage "CheatGameInputProcessor" "org.allbinary.game.displayable.canvas")
 

@@ -29,7 +29,11 @@
 
 (defun AnimationFrameToImageUtil.jnew_0 ()
   (let ((this (make-instance 'AnimationFrameToImageUtil)))
+    (AnimationFrameToImageUtil.jinit_0 this)
     this))
+
+(defun AnimationFrameToImageUtil.jinit_0 (this)
+  this)
 
     
 (defun AnimationFrameToImageUtil.jm_getInstance_0 ()
@@ -66,4 +70,5 @@
         (return-from jreturn _image))))
 
 
+(JR.classPackage "AnimationFrameToImageUtil" "org.allbinary.image")
 

@@ -23,7 +23,11 @@
 
 (defun AbeClientInformationInterface.jnew_0 ()
   (let ((this (make-instance 'AbeClientInformationInterface)))
+    (AbeClientInformationInterface.jinit_0 this)
     this))
+
+(defun AbeClientInformationInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -110,4 +114,5 @@
   (error (JR.newException "AbstractMethodError" "toShortString")))
 
 
+(JR.classPackage "AbeClientInformationInterface" "org.allbinary.logic.system.security.licensing")
 

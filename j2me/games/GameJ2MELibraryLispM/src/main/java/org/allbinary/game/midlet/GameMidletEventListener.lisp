@@ -23,13 +23,19 @@
 
 (defun GameMidletEventListener.jnew_0 ()
   (let ((this (make-instance 'GameMidletEventListener)))
+    (GameMidletEventListener.jinit_0 this)
     this))
+
+(defun GameMidletEventListener.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onGameEnd_1) (defgeneric jm_onGameEnd_1 (this p1)))
 (defmethod jm_onGameEnd_1 ((this GameMidletEventListener) _eventObject)
   (declare (ignorable this _eventObject))
   (error (JR.newException "AbstractMethodError" "onGameEnd")))
+(JR.inheritStatics "GameMidletEventListener" "EventListenerInterface")
 
 
+(JR.classPackage "GameMidletEventListener" "org.allbinary.game.midlet")
 

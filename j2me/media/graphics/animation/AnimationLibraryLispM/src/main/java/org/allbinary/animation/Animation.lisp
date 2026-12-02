@@ -29,6 +29,11 @@
     
 (defun Animation.jnew_0 ()
   (let ((this (make-instance 'Animation)))
+    (Animation.jinit_0 this)
+    this))
+
+(defun Animation.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_basicSetColorUtil) (BasicColorSetUtil.jm_getInstance_0))
     (setf (slot-value this 'f_basicColor) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_WHITE))
     
@@ -37,7 +42,7 @@
     
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setAlpha_1) (defgeneric jm_setAlpha_1 (this p1)))
@@ -184,6 +189,9 @@
   (let ()
     (block jreturn
         (return-from jreturn 0))))
+(JR.inheritStatics "Animation" "AnimationInterface")
+(JR.inheritStatics "Animation" "OpenGLSurfaceChangedInterface")
 
 
+(JR.classPackage "Animation" "org.allbinary.animation")
 

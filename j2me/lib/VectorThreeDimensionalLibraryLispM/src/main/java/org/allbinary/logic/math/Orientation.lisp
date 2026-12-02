@@ -49,6 +49,11 @@
 (defun Orientation.jnew_3 (_yaw _pitch _roll)
   (declare (ignorable _yaw _pitch _roll))
   (let ((this (make-instance 'Orientation)))
+    (Orientation.jinit_3 this _yaw _pitch _roll)
+    this))
+
+(defun Orientation.jinit_3 (this _yaw _pitch _roll)
+  (declare (ignorable this _yaw _pitch _roll))
     (setf (slot-value this 'f_yaw) (BasicDecimal.jnew_1 0))
     (setf (slot-value this 'f_pitch) (BasicDecimal.jnew_1 0))
     (setf (slot-value this 'f_roll) (BasicDecimal.jnew_1 0))
@@ -57,7 +62,7 @@
         (jm_setint_1 (slot-value this 'f_yaw) _yaw)
         (jm_setint_1 (slot-value this 'f_pitch) _pitch)
         (jm_setint_1 (slot-value this 'f_roll) _roll)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_toString_0) (defgeneric jm_toString_0 (this)))
@@ -76,4 +81,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "Orientation" "org.allbinary.logic.math")
 

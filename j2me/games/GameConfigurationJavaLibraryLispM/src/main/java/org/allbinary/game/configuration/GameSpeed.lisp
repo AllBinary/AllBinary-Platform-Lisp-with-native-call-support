@@ -29,7 +29,11 @@
 
 (defun GameSpeed.jnew_0 ()
   (let ((this (make-instance 'GameSpeed)))
+    (GameSpeed.jinit_0 this)
     this))
+
+(defun GameSpeed.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getSpeed_0) (defgeneric jm_getSpeed_0 (this)))
@@ -58,4 +62,5 @@
         (return-from jreturn (GameSpeed.jstatic_instance)))))
 
 
+(JR.classPackage "GameSpeed" "org.allbinary.game.configuration")
 

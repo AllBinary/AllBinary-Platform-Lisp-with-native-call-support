@@ -29,13 +29,17 @@
 
 (defun PostGameCommandFactory.jnew_0 ()
   (let ((this (make-instance 'PostGameCommandFactory)))
+    (PostGameCommandFactory.jinit_0 this)
     this))
+
+(defun PostGameCommandFactory.jinit_0 (this)
+  this)
 
     
 (defun PostGameCommandFactory.jm_getInstance_0 ()
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_addCommands_1) (defgeneric jm_addCommands_1 (this p1)))
@@ -45,4 +49,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "PostGameCommandFactory" "org.allbinary")
 

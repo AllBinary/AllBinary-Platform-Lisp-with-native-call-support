@@ -23,7 +23,14 @@
 
 (defun ABHashMap.jnew_0 ()
   (let ((this (make-instance 'ABHashMap)))
+    (ABHashMap.jinit_0 this)
     this))
 
+(defun ABHashMap.jinit_0 (this)
+  (JR.superInit "HashMap" 0 this)
+  this)
+(JR.inheritStatics "ABHashMap" "HashMap")
 
+
+(JR.classPackage "ABHashMap" "org.allbinary.util")
 

@@ -49,6 +49,11 @@
     
 (defun LogFormatUtil.jnew_0 ()
   (let ((this (make-instance 'LogFormatUtil)))
+    (LogFormatUtil.jinit_0 this)
+    this))
+
+(defun LogFormatUtil.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_timeStampUtil) (TimeStampUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonSeps) (CommonSeps.jm_getInstance_0))
     (setf (slot-value this 'f_NONE) "None")
@@ -64,7 +69,7 @@
     (setf (slot-value this 'f_nullUtil) (NullUtil.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_get_4) (defgeneric jm_get_4 (this p1 p2 p3 p4)))
@@ -133,4 +138,5 @@
             (return-from jreturn (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING)))))))
 
 
+(JR.classPackage "LogFormatUtil" "org.allbinary.logic.communication.log")
 

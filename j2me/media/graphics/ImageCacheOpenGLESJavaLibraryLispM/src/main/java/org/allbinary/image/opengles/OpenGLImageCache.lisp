@@ -1,152 +1,142 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.image.opengles
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.image.opengles
 
--- local InputStream = require("java.io.InputStream")
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
--- local Image = require("javax.microedition.lcdui.Image")
--- local NullImage = require("javax.microedition.lcdui.NullImage")
-local NullGL10 = require("org.allbinary.device.NullGL10")
-local AllBinaryRendererBase3 = require("org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local ImageCache = require("org.allbinary.image.ImageCache")
-local ImageCacheFactory = require("org.allbinary.image.ImageCacheFactory")
-local PreResourceImageUtil = require("org.allbinary.image.PreResourceImageUtil")
-local SynchObject = require("org.allbinary.thread.SynchObject")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+;ImageCacheOpenGLESJavaLibrary
+(defclass OpenGLImageCache (ImageCache)
+  ((f_imageCache :initform nil)
+   (f_preResourceImageUtil :initform nil)
+   (f_gl :initform nil)
+   (f_lock :initform nil)
+   (f_list :initform nil)
+   (f_renderer :initform nil)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+    
+(defun OpenGLImageCache.jnew_0 ()
+  (let ((this (make-instance 'OpenGLImageCache)))
+    (OpenGLImageCache.jinit_0 this)
+    this))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun OpenGLImageCache.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "ImageCache" 0 this)
+    (setf (slot-value this 'f_imageCache) (ImageCacheFactory.jm_getInstance_0))
+    (setf (slot-value this 'f_preResourceImageUtil) (PreResourceImageUtil.jm_getInstance_0))
+    (setf (slot-value this 'f_gl) (NullGL10.jstatic_NULL_GL10))
+    (setf (slot-value this 'f_lock) (SynchObject.jnew_0))
+    (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
+    (setf (slot-value this 'f_renderer) (AllBinaryRendererBase3.jnew_0))
+  (let ()
+    (block jreturn nil))
+  this)
 
---ImageCacheOpenGLESJavaLibrary
-local OpenGLImageCache = {}
-OpenGLImageCache.__index = OpenGLImageCache
-OpenGLImageCache.className = "OpenGLImageCache"
-setmetatable(OpenGLImageCache, {__index = ImageCache})
+    
+(unless (fboundp 'jm_addListener_1) (defgeneric jm_addListener_1 (this p1)))
+(defmethod jm_addListener_1 ((this OpenGLImageCache) _renderer)
+  (declare (ignorable this _renderer))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_renderer) _renderer))))
 
-function OpenGLImageCache:_init_fields()
-    self.imageCache = ImageCacheFactory.getInstance()
-    self.preResourceImageUtil = PreResourceImageUtil.getInstance()
-    self.gl = NullGL10.NULL_GL10
-    self.lock = SynchObject.new()
-    self.list = BasicArrayListD.new()
-    self.renderer = AllBinaryRendererBase3.new()
-end
+    
+(unless (fboundp 'jm_update_1) (defgeneric jm_update_1 (this p1)))
+(defmethod jm_update_1 ((this OpenGLImageCache) _gl)
+  (declare (ignorable this _gl))
+  (let (_openGLESImage _index)
+  (declare (ignorable _openGLESImage _index))
+    (block jreturn
+        (setf (slot-value this 'f_gl) _gl)
+        (progn
+            (progn
+                (setf _index (JR.i32 (- (jm_size_0 (slot-value this 'f_list)) 1)))
+                (block jbreak (loop while (>= _index 0) do
+                    (block jcontinue
+                (setf _openGLESImage (aref (slot-value (slot-value this 'f_list) 'f_objectArray) _index))
+                (if (not (eq _openGLESImage (OpenGLESImage.jstatic_NULL_OPENGL_IMAGE)))
+                    (progn
+                    (jm_set_1 _openGLESImage _gl))))
+                    (setf _index (JR.i32 (- _index 1))))))))))
+
+    
+(unless (fboundp 'jm_createImage_3) (defgeneric jm_createImage_3 (this p1 p2 p3)))
+(defmethod jm_createImage_3 ((this OpenGLImageCache) _caller _width _height)
+  (declare (ignorable this _caller _width _height))
+  (let (_textureSize _image2 _image)
+  (declare (ignorable _textureSize _image2 _image))
+    (block jreturn
+        (setf _textureSize _width)
+        (if (> _height _width)
+            (progn
+            (setf _textureSize _height)))
+        (block jbreak (loop while (/= (rem _textureSize 4) 0) do
+                (block jcontinue
+            (setf _textureSize (JR.i32 (+ _textureSize 1))))))
+        (setf _width _textureSize)
+        (setf _height _textureSize)
+        (setf _image2 (jm_get_3 (slot-value this 'f_imageCache) _caller _width _height))
+        (setf _image (jm_encapsulate_1 (slot-value this 'f_preResourceImageUtil) _image2))
+        (progn
+            (if (not (eq _image (NullImage.jstatic_NULL_IMAGE)))
+                (progn
+                (jm_add_1 (slot-value this 'f_list) _image))))
+        (return-from jreturn _image))))
+
+    
+(unless (fboundp 'jm_createImageFromInputStream_2) (defgeneric jm_createImageFromInputStream_2 (this p1 p2)))
+(defmethod jm_createImageFromInputStream_2 ((this OpenGLImageCache) _key _inputStream)
+  (declare (ignorable this _key _inputStream))
+  (let (_cachedImage _image)
+  (declare (ignorable _cachedImage _image))
+    (block jreturn
+        (setf _cachedImage (jm_getWithKey_1 (slot-value this 'f_imageCache) _key))
+        (setf _image (jm_encapsulate_1 (slot-value this 'f_preResourceImageUtil) _cachedImage))
+        (progn
+            (if (not (eq _image (NullImage.jstatic_NULL_IMAGE)))
+                (progn
+                (jm_add_1 (slot-value this 'f_list) _image))))
+        (return-from jreturn _image))))
+
+    
+(unless (fboundp 'jm_getGlP_0) (defgeneric jm_getGlP_0 (this)))
+(defmethod jm_getGlP_0 ((this OpenGLImageCache))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_gl)))))
+
+    
+(unless (fboundp 'jm_init_1) (defgeneric jm_init_1 (this p1)))
+(defmethod jm_init_1 ((this OpenGLImageCache) _image)
+  (declare (ignorable this _image))
+  (let ()
+    (block jreturn
+        (handler-case (progn
+            (progn
+                (if (jm_contains_1 (slot-value this 'f_list) _image)
+                    (progn
+                    (JR.throw (JR.newException "RuntimeException"))))
+                (jm_add_1 (slot-value this 'f_list) _image))
+            (jm_add_1 (slot-value this 'f_renderer) _image))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_INIT) _e)))))))
+(JR.inheritStatics "OpenGLImageCache" "ImageCache")
 
 
-function OpenGLImageCache.new()
-    local self = setmetatable(ImageCache.new(), OpenGLImageCache)
-    self:_init_fields()
-    return self
-end
-
-
-function OpenGLImageCache:addListener(renderer)
-        self.renderer = renderer
-end
-
-
--- throws Exception
-function OpenGLImageCache:update(gl)
-        self.gl = gl
-        do -- synchronized (self.lock)
-            for index = self.list:size() - 1, 0, -1 do
-                local openGLESImage = (self.list.objectArray[index + 1])
-                if openGLESImage ~= OpenGLESImage.NULL_OPENGL_IMAGE then
-                    openGLESImage:set(gl)
-                end
-            end
-        end
-end
-
-
--- throws Exception
-function OpenGLImageCache:createImage(caller, width, height)
-        local textureSize = width
-        if height > width then
-            textureSize = height
-        end
-        while (math.fmod(textureSize, 4)) ~= 0 do
-            textureSize = textureSize + 1
-        end
-        width = textureSize
-        height = textureSize
-        local image2 = self.imageCache:get(caller, width, height)
-        local image = self.preResourceImageUtil:encapsulate(image2)
-        do -- synchronized (self.lock)
-            if image ~= NullImage.NULL_IMAGE then
-                self.list:add(image)
-            end
-        end
-        return image
-end
-
-
--- throws Exception
-function OpenGLImageCache:createImageFromInputStream(key, inputStream)
-        local cachedImage = self.imageCache:getWithKey(key)
-        local image = self.preResourceImageUtil:encapsulate(cachedImage)
-        do -- synchronized (self.lock)
-            if image ~= NullImage.NULL_IMAGE then
-                self.list:add(image)
-            end
-        end
-        return image
-end
-
-
-function OpenGLImageCache:getGlP()
-        return self.gl
-end
-
-
-function OpenGLImageCache:init(image)
-        local try_ok, try_error = pcall(function()
-            do -- synchronized (self.lock)
-                if self.list:contains(image) then
-                    error(java_exception("RuntimeException"), 0)
-                end
-                self.list:add(image)
-            end
-            self.renderer:add(image)
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
-        end
-end
-
-return OpenGLImageCache
+(JR.classPackage "OpenGLImageCache" "org.allbinary.image.opengles")
 

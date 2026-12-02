@@ -23,8 +23,12 @@
 
 (defun BaseSoundsFactory.jnew_0 ()
   (let ((this (make-instance 'BaseSoundsFactory)))
-    
+    (BaseSoundsFactory.jinit_0 this)
     this))
+
+(defun BaseSoundsFactory.jinit_0 (this)
+    
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -56,6 +60,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_initialized)))))
+(JR.inheritStatics "BaseSoundsFactory" "SoundsFactoryInterface")
 
 
+(JR.classPackage "BaseSoundsFactory" "org.allbinary.media.audio")
 

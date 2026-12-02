@@ -27,6 +27,11 @@
 (defun VectorRotationAnimationInterfaceFactory.jnew_3 (_currentPoints _basicColor _animationBehaviorFactory)
   (declare (ignorable _currentPoints _basicColor _animationBehaviorFactory))
   (let ((this (make-instance 'VectorRotationAnimationInterfaceFactory)))
+    (VectorRotationAnimationInterfaceFactory.jinit_3 this _currentPoints _basicColor _animationBehaviorFactory)
+    this))
+
+(defun VectorRotationAnimationInterfaceFactory.jinit_3 (this _currentPoints _basicColor _animationBehaviorFactory)
+  (declare (ignorable this _currentPoints _basicColor _animationBehaviorFactory))
     (setf (slot-value this 'f_currentPoints) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_INT_ARRAY_ARRAY_ARRAY))
     (setf (slot-value this 'f_basicColor) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_WHITE))
     
@@ -35,7 +40,7 @@
         (setf (slot-value this 'f_currentPoints) _currentPoints)
         (jm_setBasicColorP_1 this _basicColor)
         (setf (slot-value this 'f_animationBehaviorFactory) _animationBehaviorFactory)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -67,6 +72,8 @@
   (declare (ignorable this _scaleProperties))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "VectorRotationAnimationInterfaceFactory" "AnimationInterfaceFactoryInterface")
 
 
+(JR.classPackage "VectorRotationAnimationInterfaceFactory" "org.allbinary.animation")
 

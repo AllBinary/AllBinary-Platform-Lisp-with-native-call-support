@@ -36,11 +36,16 @@
     
 (defun Points20kPickedUpLayerInterfaceFactory.jnew_0 ()
   (let ((this (make-instance 'Points20kPickedUpLayerInterfaceFactory)))
-    (setf (slot-value this 'f_pool) (PointsLayerCircularStaticPool.jnew_2 (PointsLayerFactory.jnew_1 (JR.i32 (* (jm_getCompetitionValue_0 (GameConfigurationUtil.jm_getInstance_0)) 20000))) 1))
+    (Points20kPickedUpLayerInterfaceFactory.jinit_0 this)
+    this))
+
+(defun Points20kPickedUpLayerInterfaceFactory.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "PickedUpLayerInterfaceFactory" 3 this (slot-value (PickedUpLayerTypeFactory.jm_getInstance_0) 'f_POINTS) (IconLayerFactory.jm_getInstance_3 (jm_getInstance_1 (jm_get_1 (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) (slot-value (PointsResources.jm_getInstance_0) 'f_RESOURCE_2)) 0) 10 10) (jm_getInstance_1 (jm_get_1 (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) (slot-value (PointsResources.jm_getInstance_0) 'f_RESOURCE_2)) 0))
+    (setf (slot-value this 'f_pool) (PointsLayerCircularStaticPool.jnew_2 (PointsLayerFactory.jnew_1 (JR.i32 (* (jm_getCompetitionValue_0 (GameConfigurationUtil.jm_getInstance_0)) 20000))) 1)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_getTotal_0) (defgeneric jm_getTotal_0 (this)))
@@ -63,6 +68,9 @@
   (let ()
     (block jreturn
         (jm_visit_1 (slot-value this 'f_pool) _sourceLayerInterface))))
+(JR.inheritStatics "Points20kPickedUpLayerInterfaceFactory" "PickedUpLayerInterfaceFactory")
+(JR.inheritStatics "Points20kPickedUpLayerInterfaceFactory" "PickupProcessorInterface")
 
 
+(JR.classPackage "Points20kPickedUpLayerInterfaceFactory" "org.allbinary.game.ag.layer.pickup.points")
 

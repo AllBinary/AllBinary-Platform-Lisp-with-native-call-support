@@ -26,12 +26,17 @@
     
 (defun GameRunnable.jnew_0 ()
   (let ((this (make-instance 'GameRunnable)))
+    (GameRunnable.jinit_0 this)
+    this))
+
+(defun GameRunnable.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_WAIT) 240)
     (setf (slot-value this 'f_FAST) 60)
     (setf (slot-value this 'f_waitInMillis) (slot-value this 'f_WAIT))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_run_0) (defgeneric jm_run_0 (this)))
@@ -48,6 +53,8 @@
   (let ()
     (block jreturn
         (Thread.jm_sleep_1 (slot-value this 'f_waitInMillis)))))
+(JR.inheritStatics "GameRunnable" "Runnable")
 
 
+(JR.classPackage "GameRunnable" "org.allbinary.game.displayable.canvas")
 

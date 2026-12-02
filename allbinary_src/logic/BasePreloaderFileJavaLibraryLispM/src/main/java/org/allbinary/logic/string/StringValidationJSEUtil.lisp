@@ -24,9 +24,14 @@
     
 (defun StringValidationJSEUtil.jnew_0 ()
   (let ((this (make-instance 'StringValidationJSEUtil)))
+    (StringValidationJSEUtil.jinit_0 this)
+    this))
+
+(defun StringValidationJSEUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun StringValidationJSEUtil.jm_isBlank_1 (_string)
@@ -47,4 +52,5 @@
         (return-from jreturn t))))
 
 
+(JR.classPackage "StringValidationJSEUtil" "org.allbinary.logic.string")
 

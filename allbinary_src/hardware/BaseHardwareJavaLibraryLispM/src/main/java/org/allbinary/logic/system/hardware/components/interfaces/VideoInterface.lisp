@@ -23,7 +23,12 @@
 
 (defun VideoInterface.jnew_0 ()
   (let ((this (make-instance 'VideoInterface)))
+    (VideoInterface.jinit_0 this)
     this))
 
+(defun VideoInterface.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "VideoInterface" "org.allbinary.logic.system.hardware.components.interfaces")
 

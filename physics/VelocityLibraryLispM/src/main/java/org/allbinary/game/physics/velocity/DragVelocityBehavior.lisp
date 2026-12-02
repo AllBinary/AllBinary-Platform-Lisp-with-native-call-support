@@ -29,7 +29,12 @@
 
 (defun DragVelocityBehavior.jnew_0 ()
   (let ((this (make-instance 'DragVelocityBehavior)))
+    (DragVelocityBehavior.jinit_0 this)
     this))
+
+(defun DragVelocityBehavior.jinit_0 (this)
+  (JR.superInit "VelocityBehaviorBase" 0 this)
+  this)
 
     
 (unless (fboundp 'jm_reduce_3) (defgeneric jm_reduce_3 (this p1 p2 p3)))
@@ -38,12 +43,12 @@
   (let (_basicDecimal)
   (declare (ignorable _basicDecimal))
     (block jreturn
-        (if (not (eq (jm_getUnscaled_0 (jm_getVelocityXBasicDecimalP_0 _velocityProperties)) 0))
+        (if (/= (jm_getUnscaled_0 (jm_getVelocityXBasicDecimalP_0 _velocityProperties)) 0)
             (progn
             (setf _basicDecimal (jm_getVelocityXBasicDecimalP_0 _velocityProperties))
             (jm_multiplyint_1 _basicDecimal _nominator)
             (jm_divideint_1 _basicDecimal _denominator)))
-        (if (not (eq (jm_getUnscaled_0 (jm_getVelocityYBasicDecimalP_0 _velocityProperties)) 0))
+        (if (/= (jm_getUnscaled_0 (jm_getVelocityYBasicDecimalP_0 _velocityProperties)) 0)
             (progn
             (setf _basicDecimal (jm_getVelocityYBasicDecimalP_0 _velocityProperties))
             (jm_multiplyint_1 _basicDecimal _nominator)
@@ -57,7 +62,7 @@
   (declare (ignorable _basicDecimal))
     (block jreturn
         (setf _basicDecimal (jm_getVelocityXBasicDecimalP_0 _velocityProperties))
-        (if (not (eq (jm_getUnscaled_0 _basicDecimal) 0))
+        (if (/= (jm_getUnscaled_0 _basicDecimal) 0)
             (progn
             (jm_multiplyint_1 _basicDecimal _nominator)
             (jm_divideint_1 _basicDecimal _denominator))))))
@@ -69,11 +74,13 @@
   (let (_basicDecimal)
   (declare (ignorable _basicDecimal))
     (block jreturn
-        (if (not (eq (jm_getUnscaled_0 (jm_getVelocityYBasicDecimalP_0 _velocityProperties)) 0))
+        (if (/= (jm_getUnscaled_0 (jm_getVelocityYBasicDecimalP_0 _velocityProperties)) 0)
             (progn
             (setf _basicDecimal (jm_getVelocityYBasicDecimalP_0 _velocityProperties))
             (jm_multiplyint_1 _basicDecimal _nominator)
             (jm_divideint_1 _basicDecimal _denominator))))))
+(JR.inheritStatics "DragVelocityBehavior" "VelocityBehaviorBase")
 
 
+(JR.classPackage "DragVelocityBehavior" "org.allbinary.game.physics.velocity")
 

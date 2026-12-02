@@ -25,11 +25,17 @@
 (defun ProgressPaintable.jnew_1 (_progressCanvas)
   (declare (ignorable _progressCanvas))
   (let ((this (make-instance 'ProgressPaintable)))
+    (ProgressPaintable.jinit_1 this _progressCanvas)
+    this))
+
+(defun ProgressPaintable.jinit_1 (this _progressCanvas)
+  (declare (ignorable this _progressCanvas))
+  (JR.superInit "Paintable" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_progressCanvas) _progressCanvas)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -38,6 +44,8 @@
   (let ()
     (block jreturn
         (jm_paint2_1 (slot-value this 'f_progressCanvas) _graphics))))
+(JR.inheritStatics "ProgressPaintable" "Paintable")
 
 
+(JR.classPackage "ProgressPaintable" "org.allbinary.graphics.canvas.transition.progress")
 

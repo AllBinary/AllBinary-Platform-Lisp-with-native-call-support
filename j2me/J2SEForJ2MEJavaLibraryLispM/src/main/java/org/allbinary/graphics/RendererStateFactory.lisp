@@ -30,9 +30,13 @@
 
 (defun RendererStateFactory.jnew_0 ()
   (let ((this (make-instance 'RendererStateFactory)))
+    (RendererStateFactory.jinit_0 this)
+    this))
+
+(defun RendererStateFactory.jinit_0 (this)
     (setf (slot-value this 'f_loaded) nil)
     (setf (slot-value this 'f_surfaceChanged) nil)
-    this))
+  this)
 
     
 (defun RendererStateFactory.jm_getInstance_0 ()
@@ -73,4 +77,5 @@
         (return-from jreturn (slot-value this 'f_surfaceChanged)))))
 
 
+(JR.classPackage "RendererStateFactory" "org.allbinary.graphics")
 

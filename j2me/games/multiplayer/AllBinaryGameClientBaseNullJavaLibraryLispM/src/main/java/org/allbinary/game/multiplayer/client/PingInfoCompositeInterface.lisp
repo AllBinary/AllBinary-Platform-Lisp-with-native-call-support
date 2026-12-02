@@ -23,7 +23,11 @@
 
 (defun PingInfoCompositeInterface.jnew_0 ()
   (let ((this (make-instance 'PingInfoCompositeInterface)))
+    (PingInfoCompositeInterface.jinit_0 this)
     this))
+
+(defun PingInfoCompositeInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_setPingInfo_1) (defgeneric jm_setPingInfo_1 (this p1)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "setPingInfo")))
 
 
+(JR.classPackage "PingInfoCompositeInterface" "org.allbinary.game.multiplayer.client")
 

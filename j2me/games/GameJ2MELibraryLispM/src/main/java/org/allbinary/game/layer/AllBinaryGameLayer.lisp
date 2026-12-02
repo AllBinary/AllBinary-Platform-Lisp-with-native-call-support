@@ -38,15 +38,20 @@
 (defun AllBinaryGameLayer.jnew_3 (_name _layerInfo _viewPosition)
   (declare (ignorable _name _layerInfo _viewPosition))
   (let ((this (make-instance 'AllBinaryGameLayer)))
+    (AllBinaryGameLayer.jinit_3 this _name _layerInfo _viewPosition)
+    this))
+
+(defun AllBinaryGameLayer.jinit_3 (this _name _layerInfo _viewPosition)
+  (declare (ignorable this _name _layerInfo _viewPosition))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "AllBinaryLayer" 3 this _name _layerInfo _viewPosition)
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_basicSetColorUtil) (BasicColorSetUtil.jm_getInstance_0))
     (setf (slot-value this 'f_RED) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_RED))
     (setf (slot-value this 'f_paintable) (AllBinaryGameLayer.jm_createPaintable_0))
-    (setf (slot-value this 'f_gameKeyEventList) (BasicArrayListD.jnew_0))
-  (let ()
-    (block jreturn
-        nil))
-    this))
+    (setf (slot-value this 'f_gameKeyEventList) (BasicArrayListD.jnew_0)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_set_1) (defgeneric jm_set_1 (this p1)))
@@ -54,7 +59,7 @@
   (declare (ignorable this _gl))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_move_0) (defgeneric jm_move_0 (this)))
@@ -77,7 +82,7 @@
   (declare (ignorable this _allBinaryLayerManager))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_processTick_1) (defgeneric jm_processTick_1 (this p1)))
@@ -85,7 +90,7 @@
   (declare (ignorable this _allBinaryLayerManager))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_onEvent_1) (defgeneric jm_onEvent_1 (this p1)))
@@ -153,6 +158,10 @@
     (block jreturn
         (jm_setLayerHeight_1 this _height)
         (jm_setHalfHeight_1 this (ash _height (- (logand 1 31)))))))
+(JR.inheritStatics "AllBinaryGameLayer" "AllBinaryLayer")
+(JR.inheritStatics "AllBinaryGameLayer" "ViewPositionEventListenerInterface")
+(JR.inheritStatics "AllBinaryGameLayer" "OpenGLSurfaceChangedInterface")
 
 
+(JR.classPackage "AllBinaryGameLayer" "org.allbinary.game.layer")
 

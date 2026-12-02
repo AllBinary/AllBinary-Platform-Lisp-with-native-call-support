@@ -25,15 +25,20 @@
 (defun PlayerGameInputGameLayer.jnew_1 (_playerInputId)
   (declare (ignorable _playerInputId))
   (let ((this (make-instance 'PlayerGameInputGameLayer)))
-    
+    (PlayerGameInputGameLayer.jinit_1 this _playerInputId)
+    this))
+
+(defun PlayerGameInputGameLayer.jinit_1 (this _playerInputId)
+  (declare (ignorable this _playerInputId))
   (let (_canvasStrings)
   (declare (ignorable _canvasStrings))
     (block jreturn
-        nil
+        (progn (JR.superInit "AllBinaryGameLayer" 3 this (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (Rectangle.jnew_3 (slot-value (PointFactory.jm_getInstance_0) 'f_ZERO_ZERO) 0 0) (StaticViewPosition.jnew_3 0 0 0))
+     nil)
         (setf (slot-value this 'f_playerGameInput) (PlayerGameInput.jnew_3 (jm_getGameKeyEventList_0 this) (BasicArrayListD.jnew_0) _playerInputId))
         (setf _canvasStrings (CanvasStrings.jm_getInstance_0))
         (jm_putF_3 (slot-value this 'f_logUtil) "Danger Danger Danger: Should Not Be Called Except For Testing Input" this (slot-value _canvasStrings 'f_PAINT))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getPlayerGameInput_0) (defgeneric jm_getPlayerGameInput_0 (this)))
@@ -63,6 +68,9 @@
   (declare (ignorable this _graphics))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "PlayerGameInputGameLayer" "AllBinaryGameLayer")
+(JR.inheritStatics "PlayerGameInputGameLayer" "PlayerGameInputCompositeInterface")
 
 
+(JR.classPackage "PlayerGameInputGameLayer" "org.allbinary.game.layer")
 

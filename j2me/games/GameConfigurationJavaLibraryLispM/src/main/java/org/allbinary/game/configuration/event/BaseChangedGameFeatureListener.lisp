@@ -26,11 +26,15 @@
 
 (defun BaseChangedGameFeatureListener.jnew_0 ()
   (let ((this (make-instance 'BaseChangedGameFeatureListener)))
+    (BaseChangedGameFeatureListener.jinit_0 this)
+    this))
+
+(defun BaseChangedGameFeatureListener.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_gameFeatureUtil) (GameFeatureUtil.jm_getInstance_0))
     (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
     (setf (slot-value this 'f_changed) t)
-    this))
+  this)
 
     
 (unless (fboundp 'jm_onEvent_1) (defgeneric jm_onEvent_1 (this p1)))
@@ -102,6 +106,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_changed)))))
+(JR.inheritStatics "BaseChangedGameFeatureListener" "GameFeatureListenerInterface")
 
 
+(JR.classPackage "BaseChangedGameFeatureListener" "org.allbinary.game.configuration.event")
 

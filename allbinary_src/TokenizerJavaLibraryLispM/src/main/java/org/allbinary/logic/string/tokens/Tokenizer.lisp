@@ -26,15 +26,20 @@
 (defun Tokenizer.jnew_1 (_sep)
   (declare (ignorable _sep))
   (let ((this (make-instance 'Tokenizer)))
+    (Tokenizer.jinit_1 this _sep)
+    this))
+
+(defun Tokenizer.jinit_1 (this _sep)
+  (declare (ignorable this _sep))
     
     (setf (slot-value this 'f_endSep) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
   (let ()
     (block jreturn
-        (if (eq (jm_compareTo_2 (TsUtil.jm_getInstance_0) _sep (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING)) 0)
+        (if (= (jm_compareTo_2 (TsUtil.jm_getInstance_0) _sep (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING)) 0)
             (progn
-            (error (JR.newException "Exception" "Sep provided is not valid"))))
+            (JR.throw (JR.newException "Exception" "Sep provided is not valid"))))
         (setf (slot-value this 'f_sep) _sep)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setSep_1) (defgeneric jm_setSep_1 (this p1)))
@@ -123,4 +128,5 @@
         (return-from jreturn _tokenHashtable))))
 
 
+(JR.classPackage "Tokenizer" "org.allbinary.logic.string.tokens")
 

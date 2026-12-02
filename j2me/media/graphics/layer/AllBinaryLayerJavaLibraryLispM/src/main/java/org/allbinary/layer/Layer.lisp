@@ -37,6 +37,11 @@
 (defun Layer.jnew_2 (_width _height)
   (declare (ignorable _width _height))
   (let ((this (make-instance 'Layer)))
+    (Layer.jinit_2 this _width _height)
+    this))
+
+(defun Layer.jinit_2 (this _width _height)
+  (declare (ignorable this _width _height))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
     
@@ -48,7 +53,7 @@
     (block jreturn
         (jm_setLayerWidth_1 this _width)
         (jm_setLayerHeight_1 this _height)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setPosition_3) (defgeneric jm_setPosition_3 (this p1 p2 p3)))
@@ -162,7 +167,7 @@
     (block jreturn
         (if (< _width 0)
             (progn
-            (error (JR.newException "IllegalArgumentException"))))
+            (JR.throw (JR.newException "IllegalArgumentException"))))
         (setf (slot-value this 'f_width) _width))))
 
     
@@ -173,7 +178,7 @@
     (block jreturn
         (if (< _height 0)
             (progn
-            (error (JR.newException "IllegalArgumentException"))))
+            (JR.throw (JR.newException "IllegalArgumentException"))))
         (setf (slot-value this 'f_height) _height))))
 
     
@@ -184,4 +189,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "Layer" "org.allbinary.layer")
 

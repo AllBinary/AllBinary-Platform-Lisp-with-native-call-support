@@ -29,7 +29,12 @@
 
 (defun NullWriter.jnew_0 ()
   (let ((this (make-instance 'NullWriter)))
+    (NullWriter.jinit_0 this)
     this))
+
+(defun NullWriter.jinit_0 (this)
+  (JR.superInit "Writer" 0 this)
+  this)
 
     
 (unless (fboundp 'jm_write_1) (defgeneric jm_write_1 (this p1)))
@@ -72,6 +77,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NullWriter" "Writer")
 
 
+(JR.classPackage "NullWriter" "org.allbinary.logic.io")
 

@@ -31,6 +31,11 @@
     
 (defun MotionGestureConfiguration.jnew_0 ()
   (let ((this (make-instance 'MotionGestureConfiguration)))
+    (MotionGestureConfiguration.jinit_0 this)
+    this))
+
+(defun MotionGestureConfiguration.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_diagonalMotionGestureAllowed) t)
     (setf (slot-value this 'f_diagonalTolerance) 7)
     (setf (slot-value this 'f_minimumMotionGesture) 9)
@@ -41,7 +46,7 @@
     (setf (slot-value this 'f_activeCommands) (BasicArrayListD.jnew_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_addMotionGestureAction_2) (defgeneric jm_addMotionGestureAction_2 (this p1 p2)))
@@ -180,4 +185,5 @@
         (setf (slot-value this 'f_mouseButtonMask) _mouseButtonMask))))
 
 
+(JR.classPackage "MotionGestureConfiguration" "org.allbinary.input.motion.gesture.configuration")
 

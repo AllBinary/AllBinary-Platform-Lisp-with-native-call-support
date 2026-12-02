@@ -23,7 +23,11 @@
 
 (defun EventListenerInterface.jnew_0 ()
   (let ((this (make-instance 'EventListenerInterface)))
+    (EventListenerInterface.jinit_0 this)
     this))
+
+(defun EventListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onEvent_1) (defgeneric jm_onEvent_1 (this p1)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "onEvent")))
 
 
+(JR.classPackage "EventListenerInterface" "org.allbinary.logic.util.event")
 

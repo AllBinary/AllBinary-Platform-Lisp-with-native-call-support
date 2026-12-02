@@ -26,12 +26,17 @@
 (defun Sound.jnew_1 (_resource)
   (declare (ignorable _resource))
   (let ((this (make-instance 'Sound)))
+    (Sound.jinit_1 this _resource)
+    this))
+
+(defun Sound.jinit_1 (this _resource)
+  (declare (ignorable this _resource))
     
     (setf (slot-value this 'f_player) (NoPlayer.jstatic_NO_PLAYER))
   (let ()
     (block jreturn
         (setf (slot-value this 'f_resource) _resource)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getResource_0) (defgeneric jm_getResource_0 (this)))
@@ -81,9 +86,12 @@
     (block jreturn
         (handler-case (progn
             (jm_start_0 (slot-value this 'f_player)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (PreLogUtil.jm_put_3 (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_RUN)))))))
+            (PreLogUtil.jm_put_3 (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_RUN))))))))
+(JR.inheritStatics "Sound" "SoundInterface")
+(JR.inheritStatics "Sound" "Runnable")
 
 
+(JR.classPackage "Sound" "org.allbinary.media.audio")
 

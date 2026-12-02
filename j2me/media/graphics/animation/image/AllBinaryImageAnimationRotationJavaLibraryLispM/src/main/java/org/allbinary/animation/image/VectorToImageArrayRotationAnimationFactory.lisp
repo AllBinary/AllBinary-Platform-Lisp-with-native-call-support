@@ -26,13 +26,18 @@
 (defun VectorToImageArrayRotationAnimationFactory.jnew_3 (_vectorInfo _basicColor _animationBehaviorFactory)
   (declare (ignorable _vectorInfo _basicColor _animationBehaviorFactory))
   (let ((this (make-instance 'VectorToImageArrayRotationAnimationFactory)))
-    (setf (slot-value this 'f_imageArray) (NullImage.jstatic_NULL_IMAGE_ARRAY))
-    
+    (VectorToImageArrayRotationAnimationFactory.jinit_3 this _vectorInfo _basicColor _animationBehaviorFactory)
+    this))
+
+(defun VectorToImageArrayRotationAnimationFactory.jinit_3 (this _vectorInfo _basicColor _animationBehaviorFactory)
+  (declare (ignorable this _vectorInfo _basicColor _animationBehaviorFactory))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "BaseImageAnimationFactory" 7 this (jm_getInstanceTranslate_3 (AnimationFrameToImageUtil.jm_getInstance_0) (jm_getWidth_0 _vectorInfo) (jm_getHeight_0 _vectorInfo) (VectorAnimation.jm_createVectorAnimation_3 (jm_getPoints_0 _vectorInfo) _basicColor (jm_getOrCreateInstance_0 _animationBehaviorFactory))) (PrimitiveIntUtil.jm_getArrayInstance_0) 0 0 0 0 _animationBehaviorFactory)
+    (setf (slot-value this 'f_imageArray) (NullImage.jstatic_NULL_IMAGE_ARRAY))
+     nil)
         (jm_init_0 this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -51,7 +56,7 @@
   (declare (ignorable this _instanceId))
   (let ()
     (block jreturn
-        (if (or (not (eq (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dx) 0)) (not (eq (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dy) 0)))
+        (if (or (/= (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dx) 0) (/= (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dy) 0))
             (progn
             (return-from jreturn (AdjustedImageArrayRotationAnimation.jnew_6 (slot-value this 'f_imageArray) (AngleInfo.jm_getInstance_1 (JR.i16 (jm_getAngleIncrement_0 this))) (slot-value (AngleFactory.jm_getInstance_0) 'f_TOTAL_ANGLE) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dx) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dy) (jm_getOrCreateInstance_0 (slot-value this 'f_animationBehaviorFactory)))))
             (progn
@@ -71,6 +76,8 @@
   (declare (ignorable this _scaleProperties))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "VectorToImageArrayRotationAnimationFactory" "BaseImageAnimationFactory")
 
 
+(JR.classPackage "VectorToImageArrayRotationAnimationFactory" "org.allbinary.animation.image")
 

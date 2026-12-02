@@ -27,6 +27,11 @@
 (defun ReverseVelocityBoundsVisitor.jnew_1 (_layerInterface)
   (declare (ignorable _layerInterface))
   (let ((this (make-instance 'ReverseVelocityBoundsVisitor)))
+    (ReverseVelocityBoundsVisitor.jinit_1 this _layerInterface)
+    this))
+
+(defun ReverseVelocityBoundsVisitor.jinit_1 (this _layerInterface)
+  (declare (ignorable this _layerInterface))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
     
@@ -36,7 +41,7 @@
         (setf (slot-value this 'f_layerInterface) _layerInterface)
         (setf _velocityInterfaceCompositeInterface _layerInterface)
         (setf (slot-value this 'f_velocityInterface) (jm_getVelocityProperties_0 _velocityInterfaceCompositeInterface))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getX_0) (defgeneric jm_getX_0 (this)))
@@ -93,6 +98,8 @@
         (if (> (jm_getUnscaled_0 (jm_getVelocityYBasicDecimalP_0 (slot-value this 'f_velocityInterface))) 0)
             (progn
             (jm_multiplyint_1 (jm_getVelocityYBasicDecimalP_0 (slot-value this 'f_velocityInterface)) (JR.i32 (- 1))))))))
+(JR.inheritStatics "ReverseVelocityBoundsVisitor" "BoundsVisitorInterface")
 
 
+(JR.classPackage "ReverseVelocityBoundsVisitor" "org.allbinary.game.ag.ai")
 

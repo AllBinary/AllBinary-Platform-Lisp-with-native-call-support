@@ -23,7 +23,11 @@
 
 (defun UpDownVectorAIFactory.jnew_0 ()
   (let ((this (make-instance 'UpDownVectorAIFactory)))
+    (UpDownVectorAIFactory.jinit_0 this)
     this))
+
+(defun UpDownVectorAIFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_3) (defgeneric jm_getInstance_3 (this p1 p2 p3)))
@@ -32,6 +36,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (UpDownVectorAI.jnew_2 _ownerLayerInterface _gameInput)))))
+(JR.inheritStatics "UpDownVectorAIFactory" "ArtificialIntelligenceInterfaceFactoryInterface")
 
 
+(JR.classPackage "UpDownVectorAIFactory" "org.allbinary.game.ag.ai")
 

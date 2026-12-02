@@ -25,10 +25,15 @@
 (defun ImageArrayRotationAnimationCacheable.jnew_2 (_anyType _animationBehavior)
   (declare (ignorable _anyType _animationBehavior))
   (let ((this (make-instance 'ImageArrayRotationAnimationCacheable)))
+    (ImageArrayRotationAnimationCacheable.jinit_2 this _anyType _animationBehavior)
+    this))
+
+(defun ImageArrayRotationAnimationCacheable.jinit_2 (this _anyType _animationBehavior)
+  (declare (ignorable this _anyType _animationBehavior))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "AdjustedImageArrayRotationAnimation" 6 this (jm_getImageArray_0 _anyType) (jm_getAngleInfoP_0 _anyType) (jm_getTotalAngle_0 _anyType) (jm_getDx_0 _anyType) (jm_getDy_0 _anyType) _animationBehavior) nil)))
+  this)
 
     
 (unless (fboundp 'jm_getKey_0) (defgeneric jm_getKey_0 (this)))
@@ -45,6 +50,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING)))))
+(JR.inheritStatics "ImageArrayRotationAnimationCacheable" "AdjustedImageArrayRotationAnimation")
+(JR.inheritStatics "ImageArrayRotationAnimationCacheable" "CacheableInterface")
 
 
+(JR.classPackage "ImageArrayRotationAnimationCacheable" "org.allbinary.animation.image")
 

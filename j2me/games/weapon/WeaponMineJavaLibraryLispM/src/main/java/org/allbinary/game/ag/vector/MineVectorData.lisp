@@ -30,9 +30,15 @@
     
 (defun MineVectorData.jnew_0 ()
   (let ((this (make-instance 'MineVectorData)))
-  (let ()
-    (block jreturn nil))
+    (MineVectorData.jinit_0 this)
     this))
 
+(defun MineVectorData.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn nil))
+  this)
 
+
+(JR.classPackage "MineVectorData" "org.allbinary.game.ag.vector")
 

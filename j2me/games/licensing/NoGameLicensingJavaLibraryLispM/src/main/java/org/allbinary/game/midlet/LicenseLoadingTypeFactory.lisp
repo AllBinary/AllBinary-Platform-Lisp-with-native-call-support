@@ -32,11 +32,15 @@
 
 (defun LicenseLoadingTypeFactory.jnew_0 ()
   (let ((this (make-instance 'LicenseLoadingTypeFactory)))
+    (LicenseLoadingTypeFactory.jinit_0 this)
+    this))
+
+(defun LicenseLoadingTypeFactory.jinit_0 (this)
     (setf (slot-value this 'f_INITIAL_LOADING) (LicenseLoadingType.jnew_1 "Initial Loading"))
     (setf (slot-value this 'f_GAME_START) (LicenseLoadingType.jnew_1 "Game Start"))
     (setf (slot-value this 'f_LOGIN) (LicenseLoadingType.jnew_1 "Login"))
     (setf (slot-value this 'f_OTHER) (LicenseLoadingType.jnew_1 "Other/Usually The First Non Demo Level"))
-    this))
+  this)
 
     
 (defun LicenseLoadingTypeFactory.jm_getIntance_0 ()
@@ -45,4 +49,5 @@
         (return-from jreturn (LicenseLoadingTypeFactory.jstatic_instance)))))
 
 
+(JR.classPackage "LicenseLoadingTypeFactory" "org.allbinary.game.midlet")
 

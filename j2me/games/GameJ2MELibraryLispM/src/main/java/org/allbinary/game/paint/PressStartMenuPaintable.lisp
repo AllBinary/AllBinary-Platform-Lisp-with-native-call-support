@@ -34,6 +34,12 @@
     
 (defun PressStartMenuPaintable.jnew_0 ()
   (let ((this (make-instance 'PressStartMenuPaintable)))
+    (PressStartMenuPaintable.jinit_0 this)
+    this))
+
+(defun PressStartMenuPaintable.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "Paintable" 0 this)
     (setf (slot-value this 'f_displayInfo) (DisplayInfoSingleton.jm_getInstance_0))
     (setf (slot-value this 'f_PRESS_START) "Press Screen To Start")
     (setf (slot-value this 'f_KEY_START) "Press or Click F2 To Begin")
@@ -55,7 +61,7 @@
             (setf (slot-value this 'f_startString) (slot-value this 'f_KEY_START)))
             (progn
             (setf (slot-value this 'f_startString) (slot-value this 'f_MENU_START)))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -102,6 +108,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_flash)))))
+(JR.inheritStatics "PressStartMenuPaintable" "Paintable")
+(JR.inheritStatics "PressStartMenuPaintable" "UpdateMyFontInterface")
 
 
+(JR.classPackage "PressStartMenuPaintable" "org.allbinary.game.paint")
 

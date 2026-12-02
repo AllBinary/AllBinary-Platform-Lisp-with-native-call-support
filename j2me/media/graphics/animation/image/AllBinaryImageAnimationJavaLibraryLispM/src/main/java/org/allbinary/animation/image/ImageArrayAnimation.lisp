@@ -28,15 +28,20 @@
 (defun ImageArrayAnimation.jnew_2 (_imageArray _animationBehavior)
   (declare (ignorable _imageArray _animationBehavior))
   (let ((this (make-instance 'ImageArrayAnimation)))
+    (ImageArrayAnimation.jinit_2 this _imageArray _animationBehavior)
+    this))
+
+(defun ImageArrayAnimation.jinit_2 (this _imageArray _animationBehavior)
+  (declare (ignorable this _imageArray _animationBehavior))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "IndexedAnimation" 1 this _animationBehavior)
     (setf (slot-value this 'f_imageArray) (NullImage.jstatic_NULL_IMAGE_ARRAY))
     
     (setf (slot-value this 'f_circularIndexUtil) (CircularIndexUtil.jstatic_NULL_CIRCULAR_INDEX_UTIL))
-    (setf (slot-value this 'f_anchor) (Anchor.jstatic_TOP_LEFT))
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_anchor) (Anchor.jstatic_TOP_LEFT)) nil)
         (jm_setImageArray_1 this _imageArray)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getAnimationSize_0) (defgeneric jm_getAnimationSize_0 (this)))
@@ -134,6 +139,8 @@
   (let ()
     (block jreturn
         (jm_drawImage_4 _graphics (aref (slot-value this 'f_imageArray) (jm_getIndex_0 (slot-value this 'f_circularIndexUtil))) _x _y (slot-value this 'f_anchor)))))
+(JR.inheritStatics "ImageArrayAnimation" "IndexedAnimation")
 
 
+(JR.classPackage "ImageArrayAnimation" "org.allbinary.animation.image")
 

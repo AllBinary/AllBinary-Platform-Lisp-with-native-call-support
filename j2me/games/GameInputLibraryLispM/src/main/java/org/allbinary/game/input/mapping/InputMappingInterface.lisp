@@ -23,7 +23,11 @@
 
 (defun InputMappingInterface.jnew_0 ()
   (let ((this (make-instance 'InputMappingInterface)))
+    (InputMappingInterface.jinit_0 this)
     this))
+
+(defun InputMappingInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_processInputMapping_2) (defgeneric jm_processInputMapping_2 (this p1 p2)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "processInputMapping")))
 
 
+(JR.classPackage "InputMappingInterface" "org.allbinary.game.input.mapping")
 

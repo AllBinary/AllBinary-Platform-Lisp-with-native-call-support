@@ -29,7 +29,11 @@
 
 (defun ItemIndexPaintable.jnew_0 ()
   (let ((this (make-instance 'ItemIndexPaintable)))
+    (ItemIndexPaintable.jinit_0 this)
     this))
+
+(defun ItemIndexPaintable.jinit_0 (this)
+  this)
 
     
 (defun ItemIndexPaintable.jm_getInstance_0 ()
@@ -46,4 +50,5 @@
         (return-from jreturn 0))))
 
 
+(JR.classPackage "ItemIndexPaintable" "org.allbinary.graphics.form")
 

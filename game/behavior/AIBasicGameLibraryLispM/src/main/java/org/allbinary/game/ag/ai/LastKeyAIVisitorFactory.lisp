@@ -29,7 +29,11 @@
 
 (defun LastKeyAIVisitorFactory.jnew_0 ()
   (let ((this (make-instance 'LastKeyAIVisitorFactory)))
+    (LastKeyAIVisitorFactory.jinit_0 this)
     this))
+
+(defun LastKeyAIVisitorFactory.jinit_0 (this)
+  this)
 
     
 (defun LastKeyAIVisitorFactory.jm_getInstance_0 ()
@@ -38,4 +42,5 @@
         (return-from jreturn (LastKeyAIVisitorFactory.jstatic_instance)))))
 
 
+(JR.classPackage "LastKeyAIVisitorFactory" "org.allbinary.game.ag.ai")
 

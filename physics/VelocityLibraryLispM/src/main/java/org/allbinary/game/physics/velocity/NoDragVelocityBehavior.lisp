@@ -29,7 +29,14 @@
 
 (defun NoDragVelocityBehavior.jnew_0 ()
   (let ((this (make-instance 'NoDragVelocityBehavior)))
+    (NoDragVelocityBehavior.jinit_0 this)
     this))
 
+(defun NoDragVelocityBehavior.jinit_0 (this)
+  (JR.superInit "VelocityBehaviorBase" 0 this)
+  this)
+(JR.inheritStatics "NoDragVelocityBehavior" "VelocityBehaviorBase")
 
+
+(JR.classPackage "NoDragVelocityBehavior" "org.allbinary.game.physics.velocity")
 

@@ -26,12 +26,17 @@
 (defun ScoreComparator.jnew_1 (_isHighestBest)
   (declare (ignorable _isHighestBest))
   (let ((this (make-instance 'ScoreComparator)))
+    (ScoreComparator.jinit_1 this _isHighestBest)
+    this))
+
+(defun ScoreComparator.jinit_1 (this _isHighestBest)
+  (declare (ignorable this _isHighestBest))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_isHighestBest) _isHighestBest)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getBestScore_0) (defgeneric jm_getBestScore_0 (this)))
@@ -59,9 +64,9 @@
             (jm_readUTF_0 _inputStreamTwo)
             (setf _scoreOne (jm_readLong_0 _inputStreamOne))
             (setf _scoreTwo (jm_readLong_0 _inputStreamTwo)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "compare" _e)))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "compare" _e))))
         (if (slot-value this 'f_isHighestBest)
             (progn
             (return-from jreturn (jm_getHighTooLow_2 this _scoreOne _scoreTwo)))
@@ -97,6 +102,8 @@
             (return-from jreturn (RecordComparator.jstatic_FOLLOWS)))
             (progn
             (return-from jreturn (RecordComparator.jstatic_EQUIVALENT))))))))
+(JR.inheritStatics "ScoreComparator" "RecordComparator")
 
 
+(JR.classPackage "ScoreComparator" "org.allbinary.game.score")
 

@@ -45,6 +45,11 @@
 (defun PrimitiveLongUtil.jnew_2 (_powerOfTen _unused)
   (declare (ignorable _powerOfTen _unused))
   (let ((this (make-instance 'PrimitiveLongUtil)))
+    (PrimitiveLongUtil.jinit_2 this _powerOfTen _unused)
+    this))
+
+(defun PrimitiveLongUtil.jinit_2 (this _powerOfTen _unused)
+  (declare (ignorable this _powerOfTen _unused))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
     
@@ -57,8 +62,8 @@
         (setf (slot-value this 'f_maxDigits) (jm_getTotalDigits_1 (MathUtil.jm_getInstance_0) _powerOfTen))
         (setf (slot-value this 'f_powerOfTen) _powerOfTen)
         (setf (slot-value this 'f_maxValue) (JR.i32 (- (JR.i32 (* _powerOfTen 10)) 1)))
-        (setf (slot-value this 'f_charArray) (JR.newArray 0 (slot-value this 'f_maxDigits)))))
-    this))
+        (setf (slot-value this 'f_charArray) (JR.tagArray "C" (JR.newArray 0 (slot-value this 'f_maxDigits))))))
+  this)
 
     
 (unless (fboundp 'jm_getCharArray_1) (defgeneric jm_getCharArray_1 (this p1)))
@@ -118,4 +123,5 @@
         (return-from jreturn (slot-value this 'f_maxDigits)))))
 
 
+(JR.classPackage "PrimitiveLongUtil" "org.allbinary.logic.math")
 

@@ -29,7 +29,14 @@
 
 (defun NullRecordStore.jnew_0 ()
   (let ((this (make-instance 'NullRecordStore)))
+    (NullRecordStore.jinit_0 this)
     this))
 
+(defun NullRecordStore.jinit_0 (this)
+  (JR.superInit "RecordStore" 0 this)
+  this)
+(JR.inheritStatics "NullRecordStore" "RecordStore")
 
+
+(JR.classPackage "NullRecordStore" "org.allbinary.game.configuration.persistance")
 

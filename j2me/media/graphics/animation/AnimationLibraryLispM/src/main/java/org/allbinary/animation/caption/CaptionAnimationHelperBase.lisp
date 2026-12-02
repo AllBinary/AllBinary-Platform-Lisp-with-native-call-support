@@ -29,7 +29,12 @@
 
 (defun CaptionAnimationHelperBase.jnew_0 ()
   (let ((this (make-instance 'CaptionAnimationHelperBase)))
+    (CaptionAnimationHelperBase.jinit_0 this)
     this))
+
+(defun CaptionAnimationHelperBase.jinit_0 (this)
+  (JR.superInit "Animation" 0 this)
+  this)
 
     
 (unless (fboundp 'jm_isShowing_0) (defgeneric jm_isShowing_0 (this)))
@@ -59,6 +64,8 @@
   (declare (ignorable this _graphics _x _y))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "CaptionAnimationHelperBase" "Animation")
 
 
+(JR.classPackage "CaptionAnimationHelperBase" "org.allbinary.animation.caption")
 

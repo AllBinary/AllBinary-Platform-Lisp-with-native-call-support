@@ -41,6 +41,11 @@
     
 (defun MathData.jnew_0 ()
   (let ((this (make-instance 'MathData)))
+    (MathData.jinit_0 this)
+    this))
+
+(defun MathData.jinit_0 (this)
+  (declare (ignorable this))
     
     (setf (slot-value this 'f_PLUS) "+")
     (setf (slot-value this 'f_GREATER_THAN) ">")
@@ -55,7 +60,8 @@
         (setf (slot-value this 'f_MINUS) (slot-value _commonSeps 'f_DASH))
         (setf (slot-value this 'f_DIVIDE) (slot-value _commonSeps 'f_FORWARD_SLASH))
         (setf (slot-value this 'f_MULTIPLY) (slot-value (CommonPhoneStrings.jm_getInstance_0) 'f_STAR))))
-    this))
+  this)
 
 
+(JR.classPackage "MathData" "org.allbinary.logic.math")
 

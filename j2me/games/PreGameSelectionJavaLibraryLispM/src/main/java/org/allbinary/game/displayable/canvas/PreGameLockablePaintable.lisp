@@ -1,67 +1,64 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.displayable.canvas
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.displayable.canvas
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local GameFeatureImageCacheFactory = require("org.allbinary.image.GameFeatureImageCacheFactory")
-local LockedResources = require("org.allbinary.logic.system.security.licensing.LockedResources")
-local LockedUtil = require("org.allbinary.logic.system.security.licensing.LockedUtil")
-local LockablePaintable = require("org.allbinary.graphics.form.LockablePaintable")
-local ScrollCurrentSelectionForm = require("org.allbinary.graphics.form.ScrollCurrentSelectionForm")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass PreGameLockablePaintable (LockablePaintable)
+  ((f_halfWidth :initform 0)
+   (f_paintableForm :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun PreGameLockablePaintable.jnew_2 (_paintableForm _lockedIndex)
+  (declare (ignorable _paintableForm _lockedIndex))
+  (let ((this (make-instance 'PreGameLockablePaintable)))
+    (PreGameLockablePaintable.jinit_2 this _paintableForm _lockedIndex)
+    this))
 
-local PreGameLockablePaintable = {}
-PreGameLockablePaintable.__index = PreGameLockablePaintable
-PreGameLockablePaintable.className = "PreGameLockablePaintable"
-setmetatable(PreGameLockablePaintable, {__index = LockablePaintable})
+(defun PreGameLockablePaintable.jinit_2 (this _paintableForm _lockedIndex)
+  (declare (ignorable this _paintableForm _lockedIndex))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "LockablePaintable" 1 this _lockedIndex)
+    
+     nil)
+        (setf (slot-value this 'f_paintableForm) _paintableForm)
+        (setf (slot-value this 'f_halfWidth) (JR.idiv (jm_getWidth_0 (jm_getWithKey_1 (GameFeatureImageCacheFactory.jm_getInstance_0) (slot-value (LockedResources.jm_getInstance_0) 'f_LOCKED_DEMO_GAME_FEATURE_RESOURCE))) 2))))
+  this)
 
-function PreGameLockablePaintable:_init_fields()
-    self.halfWidth = nil
-    self.paintableForm = nil
-end
+    
+(unless (fboundp 'jm_paint_4) (defgeneric jm_paint_4 (this p1 p2 p3 p4)))
+(defmethod jm_paint_4 ((this PreGameLockablePaintable) _graphics _currentIndex _x _y)
+  (declare (ignorable this _graphics _currentIndex _x _y))
+  (let ()
+    (block jreturn
+        (if (and (jm_isLocked_0 (LockedUtil.jm_getInstance_0)) (>= (jm_getSelectedIndex_0 (jm_getPaintableForm_0 this)) (jm_getLockedIndex_0 this)))
+            (progn
+            (jm_paintXY_3 (jm_getAnimation_0 this) _graphics (JR.i32 (- (jm_getDx_0 (jm_getPaintableForm_0 this)) (slot-value this 'f_halfWidth))) (JR.i32 (+ (jm_getDy_0 (jm_getPaintableForm_0 this)) 34))))))))
+
+    
+(unless (fboundp 'jm_getPaintableForm_0) (defgeneric jm_getPaintableForm_0 (this)))
+(defmethod jm_getPaintableForm_0 ((this PreGameLockablePaintable))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_paintableForm)))))
+(JR.inheritStatics "PreGameLockablePaintable" "LockablePaintable")
 
 
-function PreGameLockablePaintable.new(paintableForm, lockedIndex)
-    local self = setmetatable(LockablePaintable.new(lockedIndex), PreGameLockablePaintable)
-    self:_init_fields()
-        -- super(...) made self above
-        self.paintableForm = paintableForm
-        self.halfWidth = GameFeatureImageCacheFactory.getInstance():getWithKey(LockedResources.getInstance().LOCKED_DEMO_GAME_FEATURE_RESOURCE):getWidth() / 2
-    return self
-end
-
-
-function PreGameLockablePaintable:paint(graphics, currentIndex, x, y)
-        if LockedUtil.getInstance():isLocked() and self:getPaintableForm():getSelectedIndex() >= self:getLockedIndex() then
-            self:getAnimation():paintXY(graphics, self:getPaintableForm():getDx() - self.halfWidth, self:getPaintableForm():getDy() + 34)
-        end
-end
-
-
-function PreGameLockablePaintable:getPaintableForm()
-        return self.paintableForm
-end
-
-return PreGameLockablePaintable
+(JR.classPackage "PreGameLockablePaintable" "org.allbinary.game.displayable.canvas")
 

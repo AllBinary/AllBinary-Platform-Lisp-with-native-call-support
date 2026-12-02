@@ -31,11 +31,16 @@
 (defun SequenceAI.jnew_3 (_artificialIntelligenceInterfaceArray _ownerLayerInterface _gameInput)
   (declare (ignorable _artificialIntelligenceInterfaceArray _ownerLayerInterface _gameInput))
   (let ((this (make-instance 'SequenceAI)))
-    
+    (SequenceAI.jinit_3 this _artificialIntelligenceInterfaceArray _ownerLayerInterface _gameInput)
+    this))
+
+(defun SequenceAI.jinit_3 (this _artificialIntelligenceInterfaceArray _ownerLayerInterface _gameInput)
+  (declare (ignorable this _artificialIntelligenceInterfaceArray _ownerLayerInterface _gameInput))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "ArrayAI" 3 this _artificialIntelligenceInterfaceArray _ownerLayerInterface _gameInput)
+     nil)))
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
@@ -54,7 +59,7 @@
     (block jreturn
         (setf (slot-value this 'f_index) (JR.i32 (+ (slot-value this 'f_index) 1)))
         (setf _artificialIntelligenceInterface (jm_getSelectedArtificialIntelligenceInterface_0 this))
-        (if (eq (jm_getId_0 _artificialIntelligenceInterface) (ArtificialIntelligence.jstatic_AI_ID))
+        (if (= (jm_getId_0 _artificialIntelligenceInterface) (ArtificialIntelligence.jstatic_AI_ID))
             (progn
             (setf _artificialIntelligenceTransitionInterface _artificialIntelligenceInterface)
             (jm_transition_0 _artificialIntelligenceTransitionInterface))))))
@@ -103,6 +108,8 @@
         (jm_append_1 _stringBuffer " Selected AI: ")
         (jm_append_1 _stringBuffer (jm_toString_1 (StringUtil.jm_getInstance_0) (jm_getSelectedArtificialIntelligenceInterface_0 this)))
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
+(JR.inheritStatics "SequenceAI" "ArrayAI")
 
 
+(JR.classPackage "SequenceAI" "org.allbinary.game.ag.ai.sequence")
 

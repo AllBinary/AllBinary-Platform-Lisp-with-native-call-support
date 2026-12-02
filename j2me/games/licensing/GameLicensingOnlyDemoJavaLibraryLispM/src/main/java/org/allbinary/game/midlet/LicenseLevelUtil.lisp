@@ -29,7 +29,11 @@
 
 (defun LicenseLevelUtil.jnew_0 ()
   (let ((this (make-instance 'LicenseLevelUtil)))
+    (LicenseLevelUtil.jinit_0 this)
     this))
+
+(defun LicenseLevelUtil.jinit_0 (this)
+  this)
 
     
 (defun LicenseLevelUtil.jm_getInstance_0 ()
@@ -46,4 +50,5 @@
         (return-from jreturn _demoLevel))))
 
 
+(JR.classPackage "LicenseLevelUtil" "org.allbinary.game.midlet")
 

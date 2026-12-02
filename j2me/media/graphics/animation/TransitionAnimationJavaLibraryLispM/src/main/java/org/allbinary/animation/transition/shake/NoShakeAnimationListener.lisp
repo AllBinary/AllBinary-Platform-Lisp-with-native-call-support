@@ -29,7 +29,14 @@
 
 (defun NoShakeAnimationListener.jnew_0 ()
   (let ((this (make-instance 'NoShakeAnimationListener)))
+    (NoShakeAnimationListener.jinit_0 this)
     this))
 
+(defun NoShakeAnimationListener.jinit_0 (this)
+  (JR.superInit "ShakeAnimationListener" 0 this)
+  this)
+(JR.inheritStatics "NoShakeAnimationListener" "ShakeAnimationListener")
 
+
+(JR.classPackage "NoShakeAnimationListener" "org.allbinary.animation.transition.shake")
 

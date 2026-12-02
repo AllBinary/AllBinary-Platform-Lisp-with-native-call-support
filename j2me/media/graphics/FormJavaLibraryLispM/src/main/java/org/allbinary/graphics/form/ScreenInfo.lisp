@@ -20,11 +20,15 @@
 
 (defun ScreenInfo.jnew_0 ()
   (let ((this (make-instance 'ScreenInfo)))
+    (ScreenInfo.jinit_0 this)
+    this))
+
+(defun ScreenInfo.jinit_0 (this)
     (setf (slot-value this 'f_SMALL_WIDTH) 320)
     (setf (slot-value this 'f_SMALL_HEIGHT) 240)
     (setf (slot-value this 'f_MEDIUM_WIDTH) 800)
     (setf (slot-value this 'f_MEDIUM_HEIGHT) 600)
-    this))
+  this)
 
     
 (defun ScreenInfo.jm_getInstance_0 ()
@@ -33,4 +37,5 @@
         (return-from jreturn (ScreenInfo.jstatic_instance)))))
 
 
+(JR.classPackage "ScreenInfo" "org.allbinary.graphics.form")
 

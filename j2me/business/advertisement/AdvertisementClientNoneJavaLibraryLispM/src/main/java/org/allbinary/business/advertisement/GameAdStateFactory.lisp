@@ -18,9 +18,13 @@
 
 (defun GameAdStateFactory.jnew_0 ()
   (let ((this (make-instance 'GameAdStateFactory)))
+    (GameAdStateFactory.jinit_0 this)
+    this))
+
+(defun GameAdStateFactory.jinit_0 (this)
     (setf (slot-value this 'f_gameAdStateArray) (vector (GameAdState.jnew_1 (AppNameLicensingAdConfiguration.jnew_0))))
     (setf (slot-value this 'f_gameAdState) (aref (slot-value this 'f_gameAdStateArray) 0))
-    this))
+  this)
 
     
 (defun GameAdStateFactory.jm_getInstance_0 ()
@@ -52,6 +56,8 @@
   (let ()
     (block jreturn
         (return-from jreturn nil))))
+(JR.inheritStatics "GameAdStateFactory" "GameAdStateFactoryInterface")
 
 
+(JR.classPackage "GameAdStateFactory" "org.allbinary.business.advertisement")
 

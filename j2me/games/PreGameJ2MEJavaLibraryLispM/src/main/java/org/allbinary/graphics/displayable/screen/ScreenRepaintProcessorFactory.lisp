@@ -36,9 +36,14 @@
     
 (defun ScreenRepaintProcessorFactory.jnew_0 ()
   (let ((this (make-instance 'ScreenRepaintProcessorFactory)))
+    (ScreenRepaintProcessorFactory.jinit_0 this)
+    this))
+
+(defun ScreenRepaintProcessorFactory.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_create_1) (defgeneric jm_create_1 (this p1)))
@@ -53,4 +58,5 @@
             (return-from jreturn (Processor.jm_getInstance_0)))))))
 
 
+(JR.classPackage "ScreenRepaintProcessorFactory" "org.allbinary.graphics.displayable.screen")
 

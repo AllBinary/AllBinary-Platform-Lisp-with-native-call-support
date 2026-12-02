@@ -19,10 +19,17 @@
 (defun ABCustomGaugeItem.jnew_5 (_label _maxValue _initialValue _backgroundBasicColor _foregroundBasicColor)
   (declare (ignorable _label _maxValue _initialValue _backgroundBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'ABCustomGaugeItem)))
-  (let ()
-    (block jreturn
-        nil))
+    (ABCustomGaugeItem.jinit_5 this _label _maxValue _initialValue _backgroundBasicColor _foregroundBasicColor)
     this))
 
+(defun ABCustomGaugeItem.jinit_5 (this _label _maxValue _initialValue _backgroundBasicColor _foregroundBasicColor)
+  (declare (ignorable this _label _maxValue _initialValue _backgroundBasicColor _foregroundBasicColor))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "ABCustomItem" 3 this _label _backgroundBasicColor _foregroundBasicColor) nil)))
+  this)
+(JR.inheritStatics "ABCustomGaugeItem" "ABCustomItem")
 
+
+(JR.classPackage "ABCustomGaugeItem" "org.allbinary.graphics.form.item")
 

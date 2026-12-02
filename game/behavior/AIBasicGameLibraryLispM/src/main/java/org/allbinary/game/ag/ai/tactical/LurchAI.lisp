@@ -26,12 +26,17 @@
 (defun LurchAI.jnew_2 (_ownerLayerInterface _gameInput)
   (declare (ignorable _ownerLayerInterface _gameInput))
   (let ((this (make-instance 'LurchAI)))
-    (setf (slot-value this 'f_currentRelativeAngle) 0)
-    
+    (LurchAI.jinit_2 this _ownerLayerInterface _gameInput)
+    this))
+
+(defun LurchAI.jinit_2 (this _ownerLayerInterface _gameInput)
+  (declare (ignorable this _ownerLayerInterface _gameInput))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "BasicAI" 2 this _ownerLayerInterface _gameInput)
+    (setf (slot-value this 'f_currentRelativeAngle) 0)
+     nil)))
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
@@ -108,6 +113,8 @@
             (progn
             (setf _y (JR.i32 (+ _y (JR.i32 (+ (jm_getHeight_0 _ownerLayerInterface) 1)))))))
         (jm_setPosition_3 _ownerLayerInterface (jm_getXP_0 _ownerLayerInterface) _y (jm_getZP_0 _ownerLayerInterface)))))
+(JR.inheritStatics "LurchAI" "BasicAI")
 
 
+(JR.classPackage "LurchAI" "org.allbinary.game.ag.ai.tactical")
 

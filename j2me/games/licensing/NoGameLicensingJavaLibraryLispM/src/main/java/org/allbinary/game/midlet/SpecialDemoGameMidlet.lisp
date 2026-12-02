@@ -25,10 +25,15 @@
 (defun SpecialDemoGameMidlet.jnew_4 (_clientInformationFactory _licenseLoadingType _demoSetupFactory _licenseCheckRunnableFactory)
   (declare (ignorable _clientInformationFactory _licenseLoadingType _demoSetupFactory _licenseCheckRunnableFactory))
   (let ((this (make-instance 'SpecialDemoGameMidlet)))
+    (SpecialDemoGameMidlet.jinit_4 this _clientInformationFactory _licenseLoadingType _demoSetupFactory _licenseCheckRunnableFactory)
+    this))
+
+(defun SpecialDemoGameMidlet.jinit_4 (this _clientInformationFactory _licenseLoadingType _demoSetupFactory _licenseCheckRunnableFactory)
+  (declare (ignorable this _clientInformationFactory _licenseLoadingType _demoSetupFactory _licenseCheckRunnableFactory))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "DemoGameMidlet" 1 this _clientInformationFactory) nil)))
+  this)
 
     
 (unless (fboundp 'jm_initView_0) (defgeneric jm_initView_0 (this)))
@@ -44,6 +49,8 @@
   (let ()
     (block jreturn
         (jm_init_0 (LicenseServerInitFileUtil.jnew_0)))))
+(JR.inheritStatics "SpecialDemoGameMidlet" "DemoGameMidlet")
 
 
+(JR.classPackage "SpecialDemoGameMidlet" "org.allbinary.game.midlet")
 

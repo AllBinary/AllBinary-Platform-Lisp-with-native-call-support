@@ -37,13 +37,18 @@
     
 (defun GameConfigurationSingleton.jnew_0 ()
   (let ((this (make-instance 'GameConfigurationSingleton)))
+    (GameConfigurationSingleton.jinit_0 this)
+    this))
+
+(defun GameConfigurationSingleton.jinit_0 (this)
+  (declare (ignorable this))
     
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
         (setf (slot-value this 'f_hashtable) (jm_createHashtable_0 (StdUtil.jm_getInstance_0)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstanceByName_1) (defgeneric jm_getInstanceByName_1 (this p1)))
@@ -78,4 +83,5 @@
         (return-from jreturn (slot-value this 'f_hashtable)))))
 
 
+(JR.classPackage "GameConfigurationSingleton" "org.allbinary.game.configuration")
 

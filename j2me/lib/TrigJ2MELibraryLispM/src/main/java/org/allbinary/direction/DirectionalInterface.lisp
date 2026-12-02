@@ -23,7 +23,11 @@
 
 (defun DirectionalInterface.jnew_0 ()
   (let ((this (make-instance 'DirectionalInterface)))
+    (DirectionalInterface.jinit_0 this)
     this))
+
+(defun DirectionalInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_setFrameByDirection_1) (defgeneric jm_setFrameByDirection_1 (this p1)))
@@ -50,4 +54,5 @@
   (error (JR.newException "AbstractMethodError" "adjustFrame")))
 
 
+(JR.classPackage "DirectionalInterface" "org.allbinary.direction")
 

@@ -39,9 +39,14 @@
     
 (defun FileStreamFactory.jnew_0 ()
   (let ((this (make-instance 'FileStreamFactory)))
+    (FileStreamFactory.jinit_0 this)
+    this))
+
+(defun FileStreamFactory.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getFileInputStreamInstance_2) (defgeneric jm_getFileInputStreamInstance_2 (this p1 p2)))
@@ -81,4 +86,5 @@
         (jm_delete_0 _file))))
 
 
+(JR.classPackage "FileStreamFactory" "org.allbinary.logic.io")
 

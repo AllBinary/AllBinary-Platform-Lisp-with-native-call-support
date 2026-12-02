@@ -29,7 +29,13 @@
 
 (defun NullGL10.jnew_0 ()
   (let ((this (make-instance 'NullGL10)))
+    (NullGL10.jinit_0 this)
     this))
 
+(defun NullGL10.jinit_0 (this)
+  this)
+(JR.inheritStatics "NullGL10" "GL10")
 
+
+(JR.classPackage "NullGL10" "org.allbinary.device")
 

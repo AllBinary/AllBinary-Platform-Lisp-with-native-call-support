@@ -29,7 +29,11 @@
 
 (defun SpecialMessageUtil.jnew_0 ()
   (let ((this (make-instance 'SpecialMessageUtil)))
+    (SpecialMessageUtil.jinit_0 this)
     this))
+
+(defun SpecialMessageUtil.jinit_0 (this)
+  this)
 
     
 (defun SpecialMessageUtil.jm_getInstance_0 ()
@@ -58,4 +62,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "SpecialMessageUtil" "org.allbinary.canvas")
 

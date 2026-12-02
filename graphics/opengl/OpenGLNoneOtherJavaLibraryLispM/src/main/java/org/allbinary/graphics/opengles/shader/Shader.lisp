@@ -26,11 +26,16 @@
 
 (defun Shader.jnew_0 ()
   (let ((this (make-instance 'Shader)))
+    (Shader.jinit_0 this)
+    this))
+
+(defun Shader.jinit_0 (this)
     (setf (slot-value this 'f_shaderName) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
     (setf (slot-value this 'f_shaderStringList) (jm_getImmutableInstance_0 (BasicArrayListUtil.jm_getInstance_0)))
     (setf (slot-value this 'f_shaderAsString) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
     
-    this))
+  this)
 
 
+(JR.classPackage "Shader" "org.allbinary.graphics.opengles.shader")
 

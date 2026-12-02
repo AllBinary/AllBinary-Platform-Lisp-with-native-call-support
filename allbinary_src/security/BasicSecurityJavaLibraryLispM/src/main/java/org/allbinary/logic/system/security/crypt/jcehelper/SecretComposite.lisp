@@ -28,6 +28,12 @@
 (defun SecretComposite.jnew_3 (_secretKey _cipher _key)
   (declare (ignorable _secretKey _cipher _key))
   (let ((this (make-instance 'SecretComposite)))
+    (SecretComposite.jinit_3 this _secretKey _cipher _key)
+    this))
+
+(defun SecretComposite.jinit_3 (this _secretKey _cipher _key)
+  (declare (ignorable this _secretKey _cipher _key))
+  (JR.superInit "BaseSecretComposite" 0 this)
     (setf (slot-value this 'f_byteUtil) (ByteUtil.jm_getInstance_0))
     
     
@@ -37,7 +43,7 @@
         (setf (slot-value this 'f_secretKey) _secretKey)
         (setf (slot-value this 'f_cipher) _cipher)
         (setf (slot-value this 'f_key) _key)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_encrypt_1) (defgeneric jm_encrypt_1 (this p1)))
@@ -75,6 +81,8 @@
                 (setf _array (jm_xorByte_2 (slot-value this 'f_byteUtil) _array _value)))))
                 (setf _index (JR.i32 (+ _index 1))))))
         (return-from jreturn _array))))
+(JR.inheritStatics "SecretComposite" "BaseSecretComposite")
 
 
+(JR.classPackage "SecretComposite" "org.allbinary.logic.system.security.crypt.jcehelper")
 

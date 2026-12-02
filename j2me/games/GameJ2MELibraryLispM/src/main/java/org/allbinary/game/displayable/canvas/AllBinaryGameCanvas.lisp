@@ -115,6 +115,14 @@
 (defun AllBinaryGameCanvas.jnew_5 (_commandListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
   (declare (ignorable _commandListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered))
   (let ((this (make-instance 'AllBinaryGameCanvas)))
+    (AllBinaryGameCanvas.jinit_5 this _commandListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
+    this))
+
+(defun AllBinaryGameCanvas.jinit_5 (this _commandListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
+  (declare (ignorable this _commandListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "RunnableCanvas" 3 this _commandListener (slot-value (CanvasStrings.jm_getInstance_0) 'f_EMPTY_CHILD_NAME_LIST) t)
     (setf (slot-value this 'f_basicColorFactory) (BasicColorFactory.jm_getInstance_0))
     (setf (slot-value this 'f_basicSetColorUtil) (BasicColorSetUtil.jm_getInstance_0))
     (setf (slot-value this 'f_touchFeatureFactory) (TouchFeatureFactory.jm_getInstance_0))
@@ -193,10 +201,7 @@
     (setf (slot-value this 'f_rawGameInputProcessor) (GameCanvasInputProcessor.jnew_1 this))
     (setf (slot-value this 'f_rawInputProcessor) (FormInputProcessor.jnew_1 this))
     (setf (slot-value this 'f_inputProcessor) (jm_getRawGameInputProcessor_0 this))
-    (setf (slot-value this 'f_YIELD_SLEEP) 100)
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_YIELD_SLEEP) 100) nil)
         (setf (slot-value this 'f_highScoresHelper) (jm_createHighScoresHelper_0 _highScoresFactoryInterface))
         (setf (slot-value this 'f_gameInitializationInterfaceFactoryInterface) _gameInitializationInterfaceFactoryInterface)
         (jm_init_2 this _gameLayerManager _buffered)
@@ -212,7 +217,7 @@
         (jm_initMenu_0 this)
         (jm_initSpecialPaint_0 this)
         (jm_addListenerInterface_1 (DisplayChangeEventHandler.jm_getInstance_0) this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -234,8 +239,8 @@
                 (setf _popupMenuInputProcessor (jm_getPopupMenuInputProcessor_0 this))
                 (jm_init_1 _popupMenuInputProcessor _popupMenuRectangle)))
             (setf (slot-value this 'f_myFontProcessor) (MyFontProcessor.jm_getInstance_0)))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_canvasStrings) 'f_ON_DISPLAY_CHANGE_EVENT) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_canvasStrings) 'f_ON_DISPLAY_CHANGE_EVENT) _e)))))))
 
     
 (unless (fboundp 'jm_getInGameMenuBehavior_0) (defgeneric jm_getInGameMenuBehavior_0 (this)))
@@ -275,8 +280,8 @@
             (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (slot-value this 'f_commonStrings) 'f_START)) (jm_toString_0 (DisplayInfoSingleton.jm_getInstance_0)))) this (slot-value (slot-value this 'f_canvasStrings) 'f_UPDATE_MEASUREMENT))
             (setf (slot-value this 'f_myFontProcessor) (slot-value this 'f_updateMyFontProcessor))
             (jm_onDisplayChangeEvent_2 (slot-value this 'f_menuBehavior) this _displayChangeEvent))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_canvasStrings) 'f_ON_DISPLAY_CHANGE_EVENT) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_canvasStrings) 'f_ON_DISPLAY_CHANGE_EVENT) _e)))))))
 
     
 (unless (fboundp 'jm_updateMenuFromEvent_1) (defgeneric jm_updateMenuFromEvent_1 (this p1)))
@@ -305,7 +310,7 @@
             (if (not (jm_process_0 (slot-value this 'f_primaryPlayerQueue)))
                 (progn
                 (jm_process_0 (slot-value this 'f_secondaryPlayerQueue))))))
-        (if (not (eq (jm_processInputList_0 (slot-value this 'f_menuInputProcessor)) (JR.i32 (- 1))))
+        (if (/= (jm_processInputList_0 (slot-value this 'f_menuInputProcessor)) (JR.i32 (- 1)))
             (progn
             (jm_process_0 (slot-value this 'f_runnableCanvasRefreshHelper)))))))
 
@@ -335,8 +340,8 @@
     (block jreturn
         (handler-case (progn
             (jm_initMenu_1 (slot-value this 'f_menuBehavior) this))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "initMenu" _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "initMenu" _e)))))))
 
     
 (unless (fboundp 'jm_initMenu2_0) (defgeneric jm_initMenu2_0 (this)))
@@ -375,8 +380,8 @@
     (block jreturn
         (handler-case (progn
             (jm_updateMenu_1 (slot-value this 'f_menuBehavior) this))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "initMenu" _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "initMenu" _e)))))))
 
     
 (unless (fboundp 'jm_updateMenu2_0) (defgeneric jm_updateMenu2_0 (this)))
@@ -554,7 +559,7 @@
             (setf _BUFF_MESSAGE "XXX Not Buffering Causes Concurrency Issues XXX")
             (jm_putF_3 (slot-value this 'f_logUtil) _BUFF_MESSAGE this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR)))
             (progn
-            (error (JR.newException "Exception" "Buffering is disabled"))))
+            (JR.throw (JR.newException "Exception" "Buffering is disabled"))))
         (jm_setGameInputProcessor_1 this (Processor.jm_getInstance_0))
         (setf _features (Features.jm_getInstance_0))
         (if (jm_isFeature_1 _features (slot-value (GameFeatureFactory.jm_getInstance_0) 'f_CHEATING))
@@ -683,7 +688,7 @@
         (setf _features (Features.jm_getInstance_0))
         (if (jm_isFeature_1 _features (slot-value (slot-value this 'f_touchFeatureFactory) 'f_AUTO_HIDE_SHOW_SCREEN_BUTTONS))
             (progn
-            (if (eq (JR.i32 (- (jm_getCurrentLevel_0 (jm_getGameInfo_0 (slot-value this 'f_gameLayerManager))) (jm_getStartLevel_0 this))) 1)
+            (if (= (JR.i32 (- (jm_getCurrentLevel_0 (jm_getGameInfo_0 (slot-value this 'f_gameLayerManager))) (jm_getStartLevel_0 this))) 1)
                 (progn
                 (jm_setTouchPaintableP_1 this (NullPaintable.jm_getInstance_0)))))))))
 
@@ -758,8 +763,8 @@
             (jm_updateTouch_0 this)
             (jm_updateScreenButtonPaintable_0 this)
             (jm_sendNotifications_1 (slot-value this 'f_sensorGameUpdateProcessor) (slot-value this 'f_gameLayerManager)))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "itemStateChanged" _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "itemStateChanged" _e)))))))
 
     
 (unless (fboundp 'jm_updateScreenButtonPaintable_0) (defgeneric jm_updateScreenButtonPaintable_0 (this)))
@@ -1378,8 +1383,8 @@
             (jm_setGameIsReady_1 _gameAdState t)
             (jm_run_1 (slot-value this 'f_gameBehavior) this)
             (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_END_RUNNABLE) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN)))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN) _e)))))))
 
     
 (unless (fboundp 'jm_run2_0) (defgeneric jm_run2_0 (this)))
@@ -1448,8 +1453,8 @@
                         (setf _currentDisplayableFactory (CurrentDisplayableFactory.jm_getInstance_0))
                         (jm_clearRunnable_0 _currentDisplayableFactory)))
                     (jm_end_0 this))))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value this 'f_SET_RUNNING) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value this 'f_SET_RUNNING) _e)))))))
 
     
 (unless (fboundp 'jm_end_0) (defgeneric jm_end_0 (this)))
@@ -2014,6 +2019,16 @@
   (let ()
     (block jreturn
         (return-from jreturn (call-next-method this)))))
+(JR.inheritStatics "AllBinaryGameCanvas" "RunnableCanvas")
+(JR.inheritStatics "AllBinaryGameCanvas" "AllBinaryGameCanvasInterface")
+(JR.inheritStatics "AllBinaryGameCanvas" "GameCanvasRunnableInterface")
+(JR.inheritStatics "AllBinaryGameCanvas" "MenuListener")
+(JR.inheritStatics "AllBinaryGameCanvas" "IntermissionCompositeInterface")
+(JR.inheritStatics "AllBinaryGameCanvas" "IntermissionEnableListenerInterface")
+(JR.inheritStatics "AllBinaryGameCanvas" "PopupMenuInterface")
+(JR.inheritStatics "AllBinaryGameCanvas" "DisplayChangeEventListener")
+(JR.inheritStatics "AllBinaryGameCanvas" "UpdateMyFontInterface")
 
 
+(JR.classPackage "AllBinaryGameCanvas" "org.allbinary.game.displayable.canvas")
 

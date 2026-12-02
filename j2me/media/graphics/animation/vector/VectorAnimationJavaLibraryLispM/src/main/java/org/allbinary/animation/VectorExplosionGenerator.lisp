@@ -39,13 +39,18 @@
     
 (defun VectorExplosionGenerator.jnew_0 ()
   (let ((this (make-instance 'VectorExplosionGenerator)))
+    (VectorExplosionGenerator.jinit_0 this)
+    this))
+
+(defun VectorExplosionGenerator.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_RANDOM) (VectorExplosionType.jnew_0))
     (setf (slot-value this 'f_ROTATION) (VectorExplosionType.jnew_0))
     (setf (slot-value this 'f_vectorAnimationUtil) (VectorAnimationUtil.jm_getInstance_0))
     (setf (slot-value this 'f_randomRotationFactory) (RandomRotationFactory.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_createList_3) (defgeneric jm_createList_3 (this p1 p2 p3)))
@@ -102,8 +107,8 @@
                 (progn
                 (jm_removeAt_1 _pointsBasicArrayList 0)))
             (return-from jreturn _pointsBasicArrayList))
-            (error (_e) (declare (ignorable _e))
-            (error _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (JR.throw _e)))))))
 
     
 (unless (fboundp 'jm_createListFromPoints_4) (defgeneric jm_createListFromPoints_4 (this p1 p2 p3 p4)))
@@ -154,7 +159,7 @@
     (block jreturn
         (if (= (length _points) 0)
             (progn
-            (error (JR.newException "Exception" "Not Points Provided"))))
+            (JR.throw (JR.newException "Exception" "Not Points Provided"))))
         (setf _firstPointBasicArrayList (BasicArrayListS.jnew_1 (length _points)))
         (setf _pointFactory (PointFactory.jm_getInstance_0))
         (progn
@@ -166,4 +171,5 @@
         (return-from jreturn _firstPointBasicArrayList))))
 
 
+(JR.classPackage "VectorExplosionGenerator" "org.allbinary.animation")
 

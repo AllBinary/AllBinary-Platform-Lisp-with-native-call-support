@@ -37,6 +37,11 @@
     
 (defun NoGameNotificationHudSingleton.jnew_0 ()
   (let ((this (make-instance 'NoGameNotificationHudSingleton)))
+    (NoGameNotificationHudSingleton.jinit_0 this)
+    this))
+
+(defun NoGameNotificationHudSingleton.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_gameNotificationHud) (GameNotificationHud.jstatic_NULL_GAME_NOTIFICATION))
   (let (_basicHudFactory _commonStrings)
@@ -45,10 +50,10 @@
         (handler-case (progn
             (setf _basicHudFactory (BasicHudFactory.jm_getInstance_0))
             (setf (slot-value this 'f_gameNotificationHud) (NoGameGameNotificationHud.jnew_0)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_CONSTRUCTOR) _e)))))
-    this))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_CONSTRUCTOR) _e))))))
+  this)
 
     
 (unless (fboundp 'jm_getGameNotificationHud_0) (defgeneric jm_getGameNotificationHud_0 (this)))
@@ -59,4 +64,5 @@
         (return-from jreturn (slot-value this 'f_gameNotificationHud)))))
 
 
+(JR.classPackage "NoGameNotificationHudSingleton" "org.allbinary.game.ag.layer.hud.basic.notification")
 

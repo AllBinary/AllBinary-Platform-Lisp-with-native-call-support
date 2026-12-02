@@ -23,7 +23,11 @@
 
 (defun RectangleResourceFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'RectangleResourceFactoryInterface)))
+    (RectangleResourceFactoryInterface.jinit_0 this)
     this))
+
+(defun RectangleResourceFactoryInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getRectangle_1) (defgeneric jm_getRectangle_1 (this p1)))
@@ -38,4 +42,5 @@
   (error (JR.newException "AbstractMethodError" "getRectangleArrayOfArrays")))
 
 
+(JR.classPackage "RectangleResourceFactoryInterface" "org.allbinary.game.resource")
 

@@ -1,46 +1,43 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.view
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2006 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.view
 
-local ViewPositionBase = require("org.allbinary.view.ViewPositionBase")
-local ViewPositionFactoryInterface = require("org.allbinary.view.ViewPositionFactoryInterface")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass StaticTileLayerViewPositionFactory (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun StaticTileLayerViewPositionFactory.jnew_0 ()
+  (let ((this (make-instance 'StaticTileLayerViewPositionFactory)))
+    (StaticTileLayerViewPositionFactory.jinit_0 this)
+    this))
 
-local StaticTileLayerViewPositionFactory = {}
-StaticTileLayerViewPositionFactory.__index = StaticTileLayerViewPositionFactory
-StaticTileLayerViewPositionFactory.className = "StaticTileLayerViewPositionFactory"
+(defun StaticTileLayerViewPositionFactory.jinit_0 (this)
+  this)
 
-function StaticTileLayerViewPositionFactory.new()
-    local self = setmetatable({}, StaticTileLayerViewPositionFactory)
-    return self
-end
+    
+(unless (fboundp 'jm_getInstance_0) (defgeneric jm_getInstance_0 (this)))
+(defmethod jm_getInstance_0 ((this StaticTileLayerViewPositionFactory))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (StaticTileLayerIntoPositionViewPosition.jnew_0)))))
+(JR.inheritStatics "StaticTileLayerViewPositionFactory" "ViewPositionFactoryInterface")
 
 
--- throws Exception
-function StaticTileLayerViewPositionFactory:getInstance()
-        return StaticTileLayerIntoPositionViewPosition.new()
-end
-
-return StaticTileLayerViewPositionFactory
+(JR.classPackage "StaticTileLayerViewPositionFactory" "org.allbinary.game.view")
 

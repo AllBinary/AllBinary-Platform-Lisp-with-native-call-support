@@ -26,13 +26,18 @@
 (defun ImmediateCommandFormInputProcessor.jnew_4 (_gameKeyEventList _playerInputId _gameCommandCanvas _form)
   (declare (ignorable _gameKeyEventList _playerInputId _gameCommandCanvas _form))
   (let ((this (make-instance 'ImmediateCommandFormInputProcessor)))
-    (setf (slot-value this 'f_timeHelper) (TimeDelayHelper.jnew_1 25))
-    
+    (ImmediateCommandFormInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCommandCanvas _form)
+    this))
+
+(defun ImmediateCommandFormInputProcessor.jinit_4 (this _gameKeyEventList _playerInputId _gameCommandCanvas _form)
+  (declare (ignorable this _gameKeyEventList _playerInputId _gameCommandCanvas _form))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "CommandFormInputProcessor" 4 this _gameKeyEventList _playerInputId _gameCommandCanvas _form)
+    (setf (slot-value this 'f_timeHelper) (TimeDelayHelper.jnew_1 25))
+     nil)
         (setf (slot-value this 'f_gameCommandCanvas) _gameCommandCanvas)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_onPressGameKeyEvent_1) (defgeneric jm_onPressGameKeyEvent_1 (this p1)))
@@ -46,8 +51,8 @@
                 (progn
                 (jm_processInputList_0 this)
                 (jm_onChangeRepaint_1 (slot-value (slot-value this 'f_gameCommandCanvas) 'f_repaintBehavior) (jm_getCanvas_0 this)))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_gameInputStrings) 'f_ON_PRESS_GAME_KEY) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_gameInputStrings) 'f_ON_PRESS_GAME_KEY) _e)))))))
 
     
 (unless (fboundp 'jm_onDownGameKeyEvent_1) (defgeneric jm_onDownGameKeyEvent_1 (this p1)))
@@ -61,8 +66,8 @@
                 (progn
                 (jm_processInputList_0 this)
                 (jm_onChangeRepaint_1 (slot-value (slot-value this 'f_gameCommandCanvas) 'f_repaintBehavior) (jm_getCanvas_0 this)))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_gameInputStrings) 'f_ON_DOWN_GAME_KEY) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_gameInputStrings) 'f_ON_DOWN_GAME_KEY) _e)))))))
 
     
 (unless (fboundp 'jm_onUpGameKeyEvent_1) (defgeneric jm_onUpGameKeyEvent_1 (this p1)))
@@ -76,8 +81,8 @@
                 (progn
                 (jm_processInputList_0 this)
                 (jm_onChangeRepaint_1 (slot-value (slot-value this 'f_gameCommandCanvas) 'f_repaintBehavior) (jm_getCanvas_0 this)))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_gameInputStrings) 'f_ON_UP_GAME_KEY) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_gameInputStrings) 'f_ON_UP_GAME_KEY) _e)))))))
 
     
 (unless (fboundp 'jm_onMotionGestureEvent_1) (defgeneric jm_onMotionGestureEvent_1 (this p1)))
@@ -91,8 +96,10 @@
                 (progn
                 (jm_processInputList_0 this)
                 (jm_onChangeRepaint_1 (slot-value (slot-value this 'f_gameCommandCanvas) 'f_repaintBehavior) (jm_getCanvas_0 this)))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "onMotionGestureEvent" _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "onMotionGestureEvent" _e)))))))
+(JR.inheritStatics "ImmediateCommandFormInputProcessor" "CommandFormInputProcessor")
 
 
+(JR.classPackage "ImmediateCommandFormInputProcessor" "org.allbinary.game.displayable.canvas")
 

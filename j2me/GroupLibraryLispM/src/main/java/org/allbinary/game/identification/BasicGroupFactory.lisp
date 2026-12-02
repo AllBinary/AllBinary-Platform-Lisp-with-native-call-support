@@ -38,6 +38,10 @@
 
 (defun BasicGroupFactory.jnew_0 ()
   (let ((this (make-instance 'BasicGroupFactory)))
+    (BasicGroupFactory.jinit_0 this)
+    this))
+
+(defun BasicGroupFactory.jinit_0 (this)
     (setf (slot-value this 'f_NAME) "GROUP_NAME")
     (setf (slot-value this 'f_NO_SUCH_GROUP) "No Such Group: ")
     (setf (slot-value this 'f_GOOD) (Group.jnew_2 "Good Guys" (JR.i16 0)))
@@ -48,7 +52,7 @@
     (setf (slot-value this 'f_ENEMY_ARRAY) (vector (slot-value this 'f_ENEMY)))
     (setf (slot-value this 'f_ENEMY_ON_LEVEL_ARRAY) (vector (slot-value this 'f_ENEMY) (slot-value this 'f_ENEMY_ON_LEVEL)))
     (setf (slot-value this 'f_NONE_ARRAY) (vector (slot-value this 'f_NONE)))
-    this))
+  this)
 
     
 (defun BasicGroupFactory.jm_getInstance_0 ()
@@ -60,4 +64,5 @@
         (return-from jreturn (BasicGroupFactory.jstatic_instance)))))
 
 
+(JR.classPackage "BasicGroupFactory" "org.allbinary.game.identification")
 

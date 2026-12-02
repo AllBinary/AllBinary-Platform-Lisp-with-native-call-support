@@ -1,41 +1,40 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.audio
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2025 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.audio
 
--- local AudioFormat = require("javax.sound.sampled.AudioFormat")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass NullAudioFormat (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar NullAudioFormat.jcell_NULL_AUDIO_FORMAT :jnone)
+(defun NullAudioFormat.jstatic_NULL_AUDIO_FORMAT ()
+  (when (eq NullAudioFormat.jcell_NULL_AUDIO_FORMAT :jnone) (setf NullAudioFormat.jcell_NULL_AUDIO_FORMAT (AudioFormat.jnew_7 (slot-value (AudioFormat.jstatic_Encoding) 'f_PCM_UNSIGNED) 0.0f0 0 0 0 0.0f0 nil)))
+  NullAudioFormat.jcell_NULL_AUDIO_FORMAT)
+(defun (setf NullAudioFormat.jstatic_NULL_AUDIO_FORMAT) (value) (setf NullAudioFormat.jcell_NULL_AUDIO_FORMAT value))
 
-local NullAudioFormat = {}
-NullAudioFormat.__index = NullAudioFormat
-NullAudioFormat.className = "NullAudioFormat"
+(defun NullAudioFormat.jnew_0 ()
+  (let ((this (make-instance 'NullAudioFormat)))
+    (NullAudioFormat.jinit_0 this)
+    this))
 
-function NullAudioFormat.new()
-    local self = setmetatable({}, NullAudioFormat)
-    return self
-end
+(defun NullAudioFormat.jinit_0 (this)
+  this)
 
-NullAudioFormat.NULL_AUDIO_FORMAT = AudioFormat.new(AudioFormat.Encoding.PCM_UNSIGNED, 0.0, 0, 0, 0, 0.0, false)
 
-return NullAudioFormat
+(JR.classPackage "NullAudioFormat" "org.allbinary.media.audio")
 

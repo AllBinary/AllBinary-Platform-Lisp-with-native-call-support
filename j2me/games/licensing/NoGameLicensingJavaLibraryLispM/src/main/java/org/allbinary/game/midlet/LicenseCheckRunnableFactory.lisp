@@ -23,7 +23,11 @@
 
 (defun LicenseCheckRunnableFactory.jnew_0 ()
   (let ((this (make-instance 'LicenseCheckRunnableFactory)))
+    (LicenseCheckRunnableFactory.jinit_0 this)
     this))
+
+(defun LicenseCheckRunnableFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -34,4 +38,5 @@
         (return-from jreturn (NullABRunnable.jm_getInstance_0)))))
 
 
+(JR.classPackage "LicenseCheckRunnableFactory" "org.allbinary.game.midlet")
 

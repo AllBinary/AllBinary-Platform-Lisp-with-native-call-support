@@ -32,11 +32,15 @@
 
 (defun IntermissionFactory.jnew_0 ()
   (let ((this (make-instance 'IntermissionFactory)))
+    (IntermissionFactory.jinit_0 this)
+    this))
+
+(defun IntermissionFactory.jinit_0 (this)
     (setf (slot-value this 'f_START_LEVEL_INTERMISSION_GAME_STATE) (jm_createGameState_1 (GameStateFactory.jm_getInstance_0) "START_LEVEL_INTERMISSION_GAME_STATE"))
     (setf (slot-value this 'f_WAIT_LEVEL_INTERMISSION_GAME_STATE) (jm_createGameState_1 (GameStateFactory.jm_getInstance_0) "WAIT_LEVEL_INTERMISSION_GAME_STATE"))
     (setf (slot-value this 'f_SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE) (jm_createGameState_1 (GameStateFactory.jm_getInstance_0) "SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE"))
     (setf (slot-value this 'f_SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE) (jm_createGameState_1 (GameStateFactory.jm_getInstance_0) "SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE"))
-    this))
+  this)
 
     
 (defun IntermissionFactory.jm_getInstance_0 ()
@@ -45,4 +49,5 @@
         (return-from jreturn (IntermissionFactory.jstatic_instance)))))
 
 
+(JR.classPackage "IntermissionFactory" "org.allbinary.game")
 

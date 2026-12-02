@@ -29,7 +29,11 @@
 
 (defun DamageableBaseBehavior.jnew_0 ()
   (let ((this (make-instance 'DamageableBaseBehavior)))
+    (DamageableBaseBehavior.jinit_0 this)
     this))
+
+(defun DamageableBaseBehavior.jinit_0 (this)
+  this)
 
     
 (defun DamageableBaseBehavior.jm_getInstance_0 ()
@@ -59,6 +63,8 @@
   (let ()
     (block jreturn
         (return-from jreturn 6000))))
+(JR.inheritStatics "DamageableBaseBehavior" "DamageableInterface")
 
 
+(JR.classPackage "DamageableBaseBehavior" "org.allbinary.game.combat.damage")
 

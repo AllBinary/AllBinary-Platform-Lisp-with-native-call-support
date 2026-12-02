@@ -25,11 +25,16 @@
 (defun ReleaseHelper.jnew_1 (_touchButtonRecognizer)
   (declare (ignorable _touchButtonRecognizer))
   (let ((this (make-instance 'ReleaseHelper)))
+    (ReleaseHelper.jinit_1 this _touchButtonRecognizer)
+    this))
+
+(defun ReleaseHelper.jinit_1 (this _touchButtonRecognizer)
+  (declare (ignorable this _touchButtonRecognizer))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_touchButtonRecognizer) _touchButtonRecognizer)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_release_2) (defgeneric jm_release_2 (this p1 p2)))
@@ -52,4 +57,5 @@
                 (setf _index (JR.i32 (- _index 1)))))))))
 
 
+(JR.classPackage "ReleaseHelper" "org.allbinary.input.motion.button")
 

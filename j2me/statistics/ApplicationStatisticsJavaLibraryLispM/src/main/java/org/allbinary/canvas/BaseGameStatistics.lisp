@@ -37,6 +37,11 @@
     
 (defun BaseGameStatistics.jnew_0 ()
   (let ((this (make-instance 'BaseGameStatistics)))
+    (BaseGameStatistics.jinit_0 this)
+    this))
+
+(defun BaseGameStatistics.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_timeDelayHelper) (TimeDelayHelper.jnew_1 (Integer.jstatic_MAX_VALUE)))
     (setf (slot-value this 'f_updateDelayHelper) (TimeDelayHelper.jnew_1 2000))
     
@@ -53,7 +58,7 @@
     (setf (slot-value this 'f_primitiveLongSingleton) (PrimitiveLongSingleton.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -223,4 +228,5 @@
             (return-from jreturn (slot-value this 'f_NOT)))))))
 
 
+(JR.classPackage "BaseGameStatistics" "org.allbinary.canvas")
 

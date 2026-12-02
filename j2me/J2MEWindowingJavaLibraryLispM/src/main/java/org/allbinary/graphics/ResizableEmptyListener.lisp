@@ -23,7 +23,11 @@
 
 (defun ResizableEmptyListener.jnew_0 ()
   (let ((this (make-instance 'ResizableEmptyListener)))
+    (ResizableEmptyListener.jinit_0 this)
     this))
+
+(defun ResizableEmptyListener.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onResizable_1) (defgeneric jm_onResizable_1 (this p1)))
@@ -31,6 +35,8 @@
   (declare (ignorable this _isResizable))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "ResizableEmptyListener" "ResizableListenerInterface")
 
 
+(JR.classPackage "ResizableEmptyListener" "org.allbinary.graphics")
 

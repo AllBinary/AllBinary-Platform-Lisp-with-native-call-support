@@ -37,10 +37,16 @@
 (defun CompositeShaderUpdater.jnew_4 (_uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
   (declare (ignorable _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray))
   (let ((this (make-instance 'CompositeShaderUpdater)))
+    (CompositeShaderUpdater.jinit_4 this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
+    this))
+
+(defun CompositeShaderUpdater.jinit_4 (this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
+  (declare (ignorable this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray))
+  (JR.superInit "ShaderUpdater" 0 this)
     (setf (slot-value this 'f_commonSeps) (CommonSeps.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_onSurfaceCreated_3) (defgeneric jm_onSurfaceCreated_3 (this p1 p2 p3)))
@@ -55,6 +61,8 @@
   (declare (ignorable this _gl))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "CompositeShaderUpdater" "ShaderUpdater")
 
 
+(JR.classPackage "CompositeShaderUpdater" "org.allbinary.graphics.opengles.shader")
 

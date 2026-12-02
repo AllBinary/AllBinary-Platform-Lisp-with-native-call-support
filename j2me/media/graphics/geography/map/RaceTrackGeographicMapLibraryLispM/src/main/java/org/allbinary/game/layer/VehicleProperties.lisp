@@ -1,63 +1,68 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
 
-local VelocityProperties = require("org.allbinary.game.physics.velocity.VelocityProperties")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass VehicleProperties (JObject)
+  ((f_velocityProperties :initform nil)
+   (f_vehicleFrictionProperties :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun VehicleProperties.jnew_2 (_velocityProperties _vehicleFrictionProperties)
+  (declare (ignorable _velocityProperties _vehicleFrictionProperties))
+  (let ((this (make-instance 'VehicleProperties)))
+    (VehicleProperties.jinit_2 this _velocityProperties _vehicleFrictionProperties)
+    this))
 
-local VehicleProperties = {}
-VehicleProperties.__index = VehicleProperties
-VehicleProperties.className = "VehicleProperties"
+(defun VehicleProperties.jinit_2 (this _velocityProperties _vehicleFrictionProperties)
+  (declare (ignorable this _velocityProperties _vehicleFrictionProperties))
+    
+    
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_velocityProperties) _velocityProperties)
+        (setf (slot-value this 'f_vehicleFrictionProperties) _vehicleFrictionProperties)))
+  this)
 
-function VehicleProperties:_init_fields()
-    self.velocityProperties = nil
-    self.vehicleFrictionProperties = nil
-end
+    
+(unless (fboundp 'jm_getVehicleFrictionProperties_0) (defgeneric jm_getVehicleFrictionProperties_0 (this)))
+(defmethod jm_getVehicleFrictionProperties_0 ((this VehicleProperties))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_vehicleFrictionProperties)))))
+
+    
+(unless (fboundp 'jm_setVehicleFrictionProperties_1) (defgeneric jm_setVehicleFrictionProperties_1 (this p1)))
+(defmethod jm_setVehicleFrictionProperties_1 ((this VehicleProperties) _vehicleFrictionProperties)
+  (declare (ignorable this _vehicleFrictionProperties))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_vehicleFrictionProperties) _vehicleFrictionProperties))))
+
+    
+(unless (fboundp 'jm_getVelocityProperties_0) (defgeneric jm_getVelocityProperties_0 (this)))
+(defmethod jm_getVelocityProperties_0 ((this VehicleProperties))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_velocityProperties)))))
 
 
-function VehicleProperties.new(velocityProperties, vehicleFrictionProperties)
-    local self = setmetatable({}, VehicleProperties)
-    self:_init_fields()
-        self.velocityProperties = velocityProperties
-        self.vehicleFrictionProperties = vehicleFrictionProperties
-    return self
-end
-
-
-function VehicleProperties:getVehicleFrictionProperties()
-        return self.vehicleFrictionProperties
-end
-
-
-function VehicleProperties:setVehicleFrictionProperties(vehicleFrictionProperties)
-        self.vehicleFrictionProperties = vehicleFrictionProperties
-end
-
-
-function VehicleProperties:getVelocityProperties()
-        return self.velocityProperties
-end
-
-return VehicleProperties
+(JR.classPackage "VehicleProperties" "org.allbinary.game.layer")
 

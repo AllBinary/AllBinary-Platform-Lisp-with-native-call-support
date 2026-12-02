@@ -43,6 +43,11 @@
     
 (defun GameStateFactory.jnew_0 ()
   (let ((this (make-instance 'GameStateFactory)))
+    (GameStateFactory.jinit_0 this)
+    this))
+
+(defun GameStateFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_index) 0)
     (setf (slot-value this 'f_NO_GAME_STATE) (jm_createGameState_1 this "NO_GAME_STATE"))
     (setf (slot-value this 'f_PLAYING_GAME_STATE) (jm_createGameState_1 this "PLAYING_GAME_STATE"))
@@ -50,7 +55,7 @@
     (setf (slot-value this 'f_SHOW_HIGH_SCORE_GAME_STATE) (jm_createGameState_1 this "SHOW_HIGH_SCORE_GAME_STATE"))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_createGameState_1) (defgeneric jm_createGameState_1 (this p1)))
@@ -61,4 +66,5 @@
         (return-from jreturn (GameState.jnew_2 _name (prog1 (slot-value this 'f_index) (setf (slot-value this 'f_index) (JR.i32 (+ (slot-value this 'f_index) 1)))))))))
 
 
+(JR.classPackage "GameStateFactory" "org.allbinary.game.state")
 

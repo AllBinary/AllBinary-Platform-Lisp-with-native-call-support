@@ -23,7 +23,11 @@
 
 (defun FallingPickupLayerFactory.jnew_0 ()
   (let ((this (make-instance 'FallingPickupLayerFactory)))
+    (FallingPickupLayerFactory.jinit_0 this)
     this))
+
+(defun FallingPickupLayerFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_0) (defgeneric jm_getInstance_0 (this)))
@@ -32,6 +36,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (FallingPickupLayer.jnew_1 (RemoteInfo.jstatic_REMOTE_INFO))))))
+(JR.inheritStatics "FallingPickupLayerFactory" "AllBinaryLayerFactoryInterface")
 
 
+(JR.classPackage "FallingPickupLayerFactory" "org.allbinary.game.ag.layer.pickup")
 

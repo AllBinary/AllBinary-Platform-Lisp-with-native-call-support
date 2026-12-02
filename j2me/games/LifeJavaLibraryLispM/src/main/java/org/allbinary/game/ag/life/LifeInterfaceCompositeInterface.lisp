@@ -23,7 +23,11 @@
 
 (defun LifeInterfaceCompositeInterface.jnew_0 ()
   (let ((this (make-instance 'LifeInterfaceCompositeInterface)))
+    (LifeInterfaceCompositeInterface.jinit_0 this)
     this))
+
+(defun LifeInterfaceCompositeInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getLifeInterface_0) (defgeneric jm_getLifeInterface_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getLifeInterface")))
 
 
+(JR.classPackage "LifeInterfaceCompositeInterface" "org.allbinary.game.ag.life")
 

@@ -25,16 +25,23 @@
 (defun AbFilePath.jnew_1 (_aPath)
   (declare (ignorable _aPath))
   (let ((this (make-instance 'AbFilePath)))
+    (AbFilePath.jinit_1 this _aPath)
+    this))
+
+(defun AbFilePath.jinit_1 (this _aPath)
+  (declare (ignorable this _aPath))
   (let (_pathData _abPathUtil)
   (declare (ignorable _pathData _abPathUtil))
     (block jreturn
-        nil
+        (progn (JR.superInit "AbPath" 2 this (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING)) nil)
         (setf _pathData (AbPathData.jm_getInstance_0))
         (setf _abPathUtil (PathUtil.jm_getInstance_0))
         (setf (slot-value this 'f_schema) (jm_getSchema_1 this _aPath))
         (jm_setName_1 this (jm_getNameFromPath_1 _pathData _aPath))
         (jm_setPath_1 this (jm_adjust_1 _abPathUtil (jm_getPathFromPath_1 this (JR.toString (jm_removeNameFromPath_1 _abPathUtil _aPath)))))))
-    this))
+  this)
+(JR.inheritStatics "AbFilePath" "AbPath")
 
 
+(JR.classPackage "AbFilePath" "org.allbinary.logic.io.path")
 

@@ -23,7 +23,11 @@
 
 (defun PlatformBitmapBase.jnew_0 ()
   (let ((this (make-instance 'PlatformBitmapBase)))
+    (PlatformBitmapBase.jinit_0 this)
     this))
+
+(defun PlatformBitmapBase.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getImage_0) (defgeneric jm_getImage_0 (this)))
@@ -34,4 +38,5 @@
         (return-from jreturn (NullImage.jstatic_NULL_IMAGE)))))
 
 
+(JR.classPackage "PlatformBitmapBase" "org.allbinary.platform.graphics")
 

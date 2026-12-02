@@ -23,7 +23,11 @@
 
 (defun RotationAnimationInterface.jnew_0 ()
   (let ((this (make-instance 'RotationAnimationInterface)))
+    (RotationAnimationInterface.jinit_0 this)
     this))
+
+(defun RotationAnimationInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getAngleInfoP_0) (defgeneric jm_getAngleInfoP_0 (this)))
@@ -42,6 +46,9 @@
 (defmethod jm_previousRotation_0 ((this RotationAnimationInterface))
   (declare (ignorable this))
   (error (JR.newException "AbstractMethodError" "previousRotation")))
+(JR.inheritStatics "RotationAnimationInterface" "IndexedAnimationInterface")
+(JR.inheritStatics "RotationAnimationInterface" "DirectionalInterface")
 
 
+(JR.classPackage "RotationAnimationInterface" "org.allbinary.animation")
 

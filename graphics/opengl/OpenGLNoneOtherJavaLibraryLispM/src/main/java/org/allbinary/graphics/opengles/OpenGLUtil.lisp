@@ -17,7 +17,11 @@
 
 (defun OpenGLUtil.jnew_0 ()
   (let ((this (make-instance 'OpenGLUtil)))
+    (OpenGLUtil.jinit_0 this)
     this))
+
+(defun OpenGLUtil.jinit_0 (this)
+  this)
 
     
 (defun OpenGLUtil.jm_getInstance_0 ()
@@ -48,4 +52,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "OpenGLUtil" "org.allbinary.graphics.opengles")
 

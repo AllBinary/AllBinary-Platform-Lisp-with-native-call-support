@@ -24,10 +24,17 @@
     
 (defun OptimizedGameInputLayerManager.jnew_0 ()
   (let ((this (make-instance 'OptimizedGameInputLayerManager)))
-  (let ()
-    (block jreturn
-        nil))
+    (OptimizedGameInputLayerManager.jinit_0 this)
     this))
 
+(defun OptimizedGameInputLayerManager.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "LayerManager" 1 this (LayerManagerNoDebug.jm_getInstance_0)) nil)))
+  this)
+(JR.inheritStatics "OptimizedGameInputLayerManager" "LayerManager")
 
+
+(JR.classPackage "OptimizedGameInputLayerManager" "org.allbinary.game.input")
 

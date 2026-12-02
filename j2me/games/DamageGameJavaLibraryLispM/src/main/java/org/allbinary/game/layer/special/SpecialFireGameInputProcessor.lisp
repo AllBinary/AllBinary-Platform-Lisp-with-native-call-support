@@ -25,10 +25,15 @@
 (defun SpecialFireGameInputProcessor.jnew_1 (_collidableDestroyableDamageableLayer)
   (declare (ignorable _collidableDestroyableDamageableLayer))
   (let ((this (make-instance 'SpecialFireGameInputProcessor)))
+    (SpecialFireGameInputProcessor.jinit_1 this _collidableDestroyableDamageableLayer)
+    this))
+
+(defun SpecialFireGameInputProcessor.jinit_1 (this _collidableDestroyableDamageableLayer)
+  (declare (ignorable this _collidableDestroyableDamageableLayer))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "SpecialGameInputProcessor" 1 this _collidableDestroyableDamageableLayer) nil)))
+  this)
 
     
 (unless (fboundp 'jm_processEvent_2) (defgeneric jm_processEvent_2 (this p1 p2)))
@@ -37,6 +42,8 @@
   (let ()
     (block jreturn
         (jm_fire_2 (slot-value this 'f_collidableDestroyableDamageableLayer) _allbinaryLayerManager _gameKeyEvent))))
+(JR.inheritStatics "SpecialFireGameInputProcessor" "SpecialGameInputProcessor")
 
 
+(JR.classPackage "SpecialFireGameInputProcessor" "org.allbinary.game.layer.special")
 

@@ -1,66 +1,69 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.capital.event
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2002 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer.capital.event
 
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass CapitalEvent (AllBinaryEventObject)
+  ((f_value :initform 0)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun CapitalEvent.jnew_1 (_anyType)
+  (declare (ignorable _anyType))
+  (let ((this (make-instance 'CapitalEvent)))
+    (CapitalEvent.jinit_1 this _anyType)
+    this))
 
-local CapitalEvent = {}
-CapitalEvent.__index = CapitalEvent
-CapitalEvent.className = "CapitalEvent"
-setmetatable(CapitalEvent, {__index = AllBinaryEventObject})
+(defun CapitalEvent.jinit_1 (this _anyType)
+  (declare (ignorable this _anyType))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "AllBinaryEventObject" 1 this _anyType)
+     nil)))
+  this)
 
-function CapitalEvent:_init_fields()
-    self.value = 0
-end
+    
+(unless (fboundp 'jm_toString_0) (defgeneric jm_toString_0 (this)))
+(defmethod jm_toString_0 ((this CapitalEvent))
+  (declare (ignorable this))
+  (let (_stringBuffer)
+  (declare (ignorable _stringBuffer))
+    (block jreturn
+        (setf _stringBuffer (StringMaker.jnew_0))
+        (jm_append_1 _stringBuffer (JR.unescape "CapitalEvent: Value: \\n"))
+        (jm_appendint_1 _stringBuffer (jm_getValue_0 this))
+        (return-from jreturn (jm_toString_0 _stringBuffer)))))
+
+    
+(unless (fboundp 'jm_getValue_0) (defgeneric jm_getValue_0 (this)))
+(defmethod jm_getValue_0 ((this CapitalEvent))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_value)))))
+
+    
+(unless (fboundp 'jm_setValue_1) (defgeneric jm_setValue_1 (this p1)))
+(defmethod jm_setValue_1 ((this CapitalEvent) _value)
+  (declare (ignorable this _value))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_value) _value))))
+(JR.inheritStatics "CapitalEvent" "AllBinaryEventObject")
 
 
-function CapitalEvent.new(anyType)
-    local self = setmetatable(AllBinaryEventObject.new(anyType), CapitalEvent)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function CapitalEvent:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("CapitalEvent: Value: \n")
-        stringBuffer:appendint(self:getValue())
-        return tostring(stringBuffer)
-end
-CapitalEvent.__tostring = function(self) return self:toString() end
-
-
-function CapitalEvent:getValue()
-        return self.value
-end
-
-
-function CapitalEvent:setValue(value)
-        self.value = value
-end
-
-return CapitalEvent
+(JR.classPackage "CapitalEvent" "org.allbinary.game.layer.capital.event")
 

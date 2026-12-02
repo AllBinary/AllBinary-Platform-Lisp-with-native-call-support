@@ -25,11 +25,17 @@
 (defun SingleAnalogControllerVisitor.jnew_1 (_playerInputId)
   (declare (ignorable _playerInputId))
   (let ((this (make-instance 'SingleAnalogControllerVisitor)))
+    (SingleAnalogControllerVisitor.jinit_1 this _playerInputId)
+    this))
+
+(defun SingleAnalogControllerVisitor.jinit_1 (this _playerInputId)
+  (declare (ignorable this _playerInputId))
+  (JR.superInit "AnalogControllerVisitor" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_playerInputId) _playerInputId)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_2) (defgeneric jm_process_2 (this p1 p2)))
@@ -40,6 +46,8 @@
     (block jreturn
         (setf _analogLocationInput (jm_getInstanceForPlayer_1 (AnalogLocationInputFactory.jm_getInstance_0) (slot-value this 'f_playerInputId)))
         (jm_process_2 _analogLocationInputProcessor _allbinaryLayerManager _analogLocationInput))))
+(JR.inheritStatics "SingleAnalogControllerVisitor" "AnalogControllerVisitor")
 
 
+(JR.classPackage "SingleAnalogControllerVisitor" "org.allbinary.android.input.motion")
 

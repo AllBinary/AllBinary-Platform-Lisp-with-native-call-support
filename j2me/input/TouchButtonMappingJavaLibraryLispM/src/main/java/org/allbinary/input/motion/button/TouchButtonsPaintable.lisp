@@ -28,6 +28,12 @@
 (defun TouchButtonsPaintable.jnew_1 (_basicColor)
   (declare (ignorable _basicColor))
   (let ((this (make-instance 'TouchButtonsPaintable)))
+    (TouchButtonsPaintable.jinit_1 this _basicColor)
+    this))
+
+(defun TouchButtonsPaintable.jinit_1 (this _basicColor)
+  (declare (ignorable this _basicColor))
+  (JR.superInit "Paintable" 0 this)
     
     
     (setf (slot-value this 'f_basicSetColorUtil) (BasicColorSetUtil.jm_getInstance_0))
@@ -36,7 +42,7 @@
     (block jreturn
         (setf (slot-value this 'f_foregroundBasicColor) _basicColor)
         (setf (slot-value this 'f_foregroundColor) (jm_intValue_0 _basicColor))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -60,6 +66,8 @@
                 (block jcontinue
             (setf _touchButton (aref (slot-value _list 'f_objectArray) _index))
             (jm_paintHint_1 _touchButton _graphics))))))))
+(JR.inheritStatics "TouchButtonsPaintable" "Paintable")
 
 
+(JR.classPackage "TouchButtonsPaintable" "org.allbinary.input.motion.button")
 

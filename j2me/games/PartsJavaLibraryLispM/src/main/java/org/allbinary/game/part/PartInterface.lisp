@@ -23,7 +23,14 @@
 
 (defun PartInterface.jnew_0 ()
   (let ((this (make-instance 'PartInterface)))
+    (PartInterface.jinit_0 this)
     this))
 
+(defun PartInterface.jinit_0 (this)
+  this)
+(JR.inheritStatics "PartInterface" "PaintableInterface")
+(JR.inheritStatics "PartInterface" "AnimationInterfaceCompositeInterface")
 
+
+(JR.classPackage "PartInterface" "org.allbinary.game.part")
 

@@ -23,7 +23,11 @@
 
 (defun DemoSetup.jnew_0 ()
   (let ((this (make-instance 'DemoSetup)))
+    (DemoSetup.jinit_0 this)
     this))
+
+(defun DemoSetup.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_init_1) (defgeneric jm_init_1 (this p1)))
@@ -33,4 +37,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "DemoSetup" "org.allbinary.game.midlet")
 

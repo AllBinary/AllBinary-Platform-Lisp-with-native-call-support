@@ -23,7 +23,11 @@
 
 (defun RunnableInterface.jnew_0 ()
   (let ((this (make-instance 'RunnableInterface)))
+    (RunnableInterface.jinit_0 this)
     this))
+
+(defun RunnableInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_isRunning_0) (defgeneric jm_isRunning_0 (this)))
@@ -42,6 +46,8 @@
 (defmethod jm_setThread_1 ((this RunnableInterface) _thread)
   (declare (ignorable this _thread))
   (error (JR.newException "AbstractMethodError" "setThread")))
+(JR.inheritStatics "RunnableInterface" "Runnable")
 
 
+(JR.classPackage "RunnableInterface" "org.allbinary.thread")
 

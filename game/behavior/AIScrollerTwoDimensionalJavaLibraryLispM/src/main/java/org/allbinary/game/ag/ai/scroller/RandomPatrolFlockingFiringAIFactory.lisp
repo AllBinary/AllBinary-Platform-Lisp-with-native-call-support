@@ -23,7 +23,11 @@
 
 (defun RandomPatrolFlockingFiringAIFactory.jnew_0 ()
   (let ((this (make-instance 'RandomPatrolFlockingFiringAIFactory)))
+    (RandomPatrolFlockingFiringAIFactory.jinit_0 this)
     this))
+
+(defun RandomPatrolFlockingFiringAIFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_3) (defgeneric jm_getInstance_3 (this p1 p2 p3)))
@@ -36,6 +40,8 @@
         (setf (aref _artificialIntelligenceInterface 0) (RandomPatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput))
         (setf (aref _artificialIntelligenceInterface 1) (TimedFireAI.jnew_3 1800 _ownerLayerInterface _gameInput))
         (return-from jreturn (ArrayAI.jnew_3 _artificialIntelligenceInterface _ownerLayerInterface _gameInput)))))
+(JR.inheritStatics "RandomPatrolFlockingFiringAIFactory" "ArtificialIntelligenceInterfaceFactoryInterface")
 
 
+(JR.classPackage "RandomPatrolFlockingFiringAIFactory" "org.allbinary.game.ag.ai.scroller")
 

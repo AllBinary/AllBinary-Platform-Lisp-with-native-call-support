@@ -29,8 +29,12 @@
 
 (defun LevelLayersFinder.jnew_0 ()
   (let ((this (make-instance 'LevelLayersFinder)))
-    (setf (slot-value this 'f_enumerationUtil) (EnumerationUtil.jm_getInstance_0))
+    (LevelLayersFinder.jinit_0 this)
     this))
+
+(defun LevelLayersFinder.jinit_0 (this)
+    (setf (slot-value this 'f_enumerationUtil) (EnumerationUtil.jm_getInstance_0))
+  this)
 
     
 (defun LevelLayersFinder.jm_getInstance_0 ()
@@ -62,4 +66,5 @@
         (return-from jreturn _list))))
 
 
+(JR.classPackage "LevelLayersFinder" "org.allbinary.game.layer")
 

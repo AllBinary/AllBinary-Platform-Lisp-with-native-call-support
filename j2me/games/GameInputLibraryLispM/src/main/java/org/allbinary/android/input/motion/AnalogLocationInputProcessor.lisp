@@ -23,7 +23,11 @@
 
 (defun AnalogLocationInputProcessor.jnew_0 ()
   (let ((this (make-instance 'AnalogLocationInputProcessor)))
+    (AnalogLocationInputProcessor.jinit_0 this)
     this))
+
+(defun AnalogLocationInputProcessor.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_process_2) (defgeneric jm_process_2 (this p1 p2)))
@@ -33,4 +37,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "AnalogLocationInputProcessor" "org.allbinary.android.input.motion")
 

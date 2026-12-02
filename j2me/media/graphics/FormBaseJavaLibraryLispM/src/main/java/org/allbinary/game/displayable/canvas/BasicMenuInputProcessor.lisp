@@ -26,13 +26,18 @@
 (defun BasicMenuInputProcessor.jnew_3 (_gameKeyEventList _playerInputId _gameCanvas)
   (declare (ignorable _gameKeyEventList _playerInputId _gameCanvas))
   (let ((this (make-instance 'BasicMenuInputProcessor)))
-    (setf (slot-value this 'f_motionGestureEventList) (BasicArrayListD.jnew_0))
-    (setf (slot-value this 'f_canvas) (NullCanvas.jstatic_NULL_CANVAS))
+    (BasicMenuInputProcessor.jinit_3 this _gameKeyEventList _playerInputId _gameCanvas)
+    this))
+
+(defun BasicMenuInputProcessor.jinit_3 (this _gameKeyEventList _playerInputId _gameCanvas)
+  (declare (ignorable this _gameKeyEventList _playerInputId _gameCanvas))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "PlayerGameInput" 3 this _gameKeyEventList (BasicArrayListD.jnew_0) _playerInputId)
+    (setf (slot-value this 'f_motionGestureEventList) (BasicArrayListD.jnew_0))
+    (setf (slot-value this 'f_canvas) (NullCanvas.jstatic_NULL_CANVAS)) nil)
         (setf (slot-value this 'f_canvas) _gameCanvas)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_onMotionGestureEvent_1) (defgeneric jm_onMotionGestureEvent_1 (this p1)))
@@ -72,6 +77,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (JR.i32 (- 1))))))
+(JR.inheritStatics "BasicMenuInputProcessor" "PlayerGameInput")
+(JR.inheritStatics "BasicMenuInputProcessor" "BaseMotionGestureEventListener")
 
 
+(JR.classPackage "BasicMenuInputProcessor" "org.allbinary.game.displayable.canvas")
 

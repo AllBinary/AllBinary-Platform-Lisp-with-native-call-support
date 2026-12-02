@@ -32,13 +32,18 @@
 (defun TimedFireAI.jnew_3 (_delay _ownerLayerInterface _gameInput)
   (declare (ignorable _delay _ownerLayerInterface _gameInput))
   (let ((this (make-instance 'TimedFireAI)))
-    (setf (slot-value this 'f_maxFireDelayTimeHelper) (TimeDelayHelper.jnew_1 0))
-    
+    (TimedFireAI.jinit_3 this _delay _ownerLayerInterface _gameInput)
+    this))
+
+(defun TimedFireAI.jinit_3 (this _delay _ownerLayerInterface _gameInput)
+  (declare (ignorable this _delay _ownerLayerInterface _gameInput))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "BasicAI" 2 this _ownerLayerInterface _gameInput)
+    (setf (slot-value this 'f_maxFireDelayTimeHelper) (TimeDelayHelper.jnew_1 0))
+     nil)
         (setf (slot-value this 'f_delay) _delay)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
@@ -48,10 +53,12 @@
   (declare (ignorable _timeFiredInterface))
     (block jreturn
         (setf _timeFiredInterface (jm_getOwnerLayerInterface_0 this))
-        (if (and (jm_isTime_1 (slot-value this 'f_maxFireDelayTimeHelper) (slot-value (GameTickTimeDelayHelperFactory.jm_getInstance_0) 'f_startTime)) (< (JR.i32 (+ (jm_getLastFireTime_0 _timeFiredInterface) (slot-value (slot-value this 'f_maxFireDelayTimeHelper) 'f_delay))) (jm_getStartTime_0 (slot-value this 'f_maxFireDelayTimeHelper))))
+        (if (and (jm_isTime_1 (slot-value this 'f_maxFireDelayTimeHelper) (slot-value (GameTickTimeDelayHelperFactory.jm_getInstance_0) 'f_startTime)) (< (JR.i64 (+ (jm_getLastFireTime_0 _timeFiredInterface) (slot-value (slot-value this 'f_maxFireDelayTimeHelper) 'f_delay))) (jm_getStartTime_0 (slot-value this 'f_maxFireDelayTimeHelper))))
             (progn
             (jm_processKeyAI_1 this (Canvas.jstatic_KEY_NUM1))
             (setf (slot-value (slot-value this 'f_maxFireDelayTimeHelper) 'f_delay) (slot-value this 'f_delay)))))))
+(JR.inheritStatics "TimedFireAI" "BasicAI")
 
 
+(JR.classPackage "TimedFireAI" "org.allbinary.game.ag.ai.scroller")
 

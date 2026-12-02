@@ -1,56 +1,66 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2026 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.animation
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2026 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.animation
+
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
+
+(defclass ShapeTypeFactory (JObject)
+  ((f_KEY_LINE :initform nil)
+   (f_KEY_CIRCLE :initform nil)
+   (f_KEY_RECTANGLE :initform nil)
+   (f_KEY_RECT :initform nil)
+   (f_LINE :initform nil)
+   (f_CIRCLE :initform nil)
+   (f_RECTANGLE :initform nil)))
+
+(defvar ShapeTypeFactory.jcell_instance :jnone)
+(defun ShapeTypeFactory.jstatic_instance ()
+  (when (eq ShapeTypeFactory.jcell_instance :jnone) (setf ShapeTypeFactory.jcell_instance (ShapeTypeFactory.jnew_0)))
+  ShapeTypeFactory.jcell_instance)
+(defun (setf ShapeTypeFactory.jstatic_instance) (value) (setf ShapeTypeFactory.jcell_instance value))
+
+    
+(defun ShapeTypeFactory.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (ShapeTypeFactory.jstatic_instance)))))
+
+    
+(defun ShapeTypeFactory.jnew_0 ()
+  (let ((this (make-instance 'ShapeTypeFactory)))
+    (ShapeTypeFactory.jinit_0 this)
+    this))
+
+(defun ShapeTypeFactory.jinit_0 (this)
+  (declare (ignorable this))
+    (setf (slot-value this 'f_KEY_LINE) "line")
+    (setf (slot-value this 'f_KEY_CIRCLE) "circle")
+    (setf (slot-value this 'f_KEY_RECTANGLE) "rectangle")
+    (setf (slot-value this 'f_KEY_RECT) "rect")
+    
+    
+    
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_LINE) (ShapeType.jnew_1 (slot-value this 'f_KEY_LINE)))
+        (setf (slot-value this 'f_CIRCLE) (ShapeType.jnew_1 (slot-value this 'f_KEY_CIRCLE)))
+        (setf (slot-value this 'f_RECTANGLE) (ShapeType.jnew_1 (slot-value this 'f_KEY_RECTANGLE)))))
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ShapeTypeFactory = {}
-ShapeTypeFactory.__index = ShapeTypeFactory
-ShapeTypeFactory.className = "ShapeTypeFactory"
-
-function ShapeTypeFactory:_init_fields()
-    self.KEY_LINE = "line"
-    self.KEY_CIRCLE = "circle"
-    self.KEY_RECTANGLE = "rectangle"
-    self.KEY_RECT = "rect"
-    self.LINE = ShapeType.new(self.KEY_LINE)
-    self.CIRCLE = ShapeType.new(self.KEY_CIRCLE)
-    self.RECTANGLE = ShapeType.new(self.KEY_RECTANGLE)
-end
-
-function ShapeTypeFactory.new()
-    local self = setmetatable({}, ShapeTypeFactory)
-    self:_init_fields()
-    return self
-end
-
-
-function ShapeTypeFactory.getInstance()
-        return ShapeTypeFactory.instance
-end
-
-ShapeTypeFactory.instance = ShapeTypeFactory.new()
-
-return ShapeTypeFactory
+(JR.classPackage "ShapeTypeFactory" "org.allbinary.animation")
 

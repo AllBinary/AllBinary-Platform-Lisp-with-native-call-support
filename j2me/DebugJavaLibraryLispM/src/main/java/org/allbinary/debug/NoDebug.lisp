@@ -29,7 +29,11 @@
 
 (defun NoDebug.jnew_0 ()
   (let ((this (make-instance 'NoDebug)))
+    (NoDebug.jinit_0 this)
     this))
+
+(defun NoDebug.jinit_0 (this)
+  this)
 
     
 (defun NoDebug.jm_getInstance_0 ()
@@ -74,6 +78,8 @@
   (let ()
     (block jreturn
         (return-from jreturn nil))))
+(JR.inheritStatics "NoDebug" "DebugInterface")
 
 
+(JR.classPackage "NoDebug" "org.allbinary.debug")
 

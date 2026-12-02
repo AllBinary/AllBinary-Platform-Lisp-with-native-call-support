@@ -29,6 +29,11 @@
 (defun KeyValueDrawString.jnew_2 (_label _x)
   (declare (ignorable _label _x))
   (let ((this (make-instance 'KeyValueDrawString)))
+    (KeyValueDrawString.jinit_2 this _label _x)
+    this))
+
+(defun KeyValueDrawString.jinit_2 (this _label _x)
+  (declare (ignorable this _label _x))
     (setf (slot-value this 'f_myFontProcessor) (UpdateMyFontProcessor.jnew_1 this))
     
     
@@ -38,7 +43,7 @@
     (block jreturn
         (setf (slot-value this 'f_LABEL) _label)
         (setf (slot-value this 'f_labelX) _x)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -68,6 +73,8 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_value) _value))))
+(JR.inheritStatics "KeyValueDrawString" "UpdateMyFontInterface")
 
 
+(JR.classPackage "KeyValueDrawString" "org.allbinary.graphics.draw")
 

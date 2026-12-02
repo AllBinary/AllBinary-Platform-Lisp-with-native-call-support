@@ -32,16 +32,21 @@
 (defun PaintableForm.jnew_4 (_title _items _backgroundBasicColor _foregroundBasicColor)
   (declare (ignorable _title _items _backgroundBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'PaintableForm)))
+    (PaintableForm.jinit_4 this _title _items _backgroundBasicColor _foregroundBasicColor)
+    this))
+
+(defun PaintableForm.jinit_4 (this _title _items _backgroundBasicColor _foregroundBasicColor)
+  (declare (ignorable this _title _items _backgroundBasicColor _foregroundBasicColor))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "ABCustomForm" 4 this _title _items _backgroundBasicColor _foregroundBasicColor)
     (setf (slot-value this 'f_canvasStrings) (CanvasStrings.jm_getInstance_0))
     (setf (slot-value this 'f_rectangle) (RectangleFactory.jstatic_SINGLETON))
     
     
-    (setf (slot-value this 'f_formType) (slot-value (FormTypeFactory.jm_getInstance_0) 'f_NULL_FORM_TYPE))
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_formType) (slot-value (FormTypeFactory.jm_getInstance_0) 'f_NULL_FORM_TYPE)) nil)
         (jm_setSelectedIndex_1 this 0)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_2) (defgeneric jm_init_2 (this p1 p2)))
@@ -63,6 +68,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_getWidth_0 (slot-value this 'f_rectangle))))))
+(JR.inheritStatics "PaintableForm" "ABCustomForm")
 
 
+(JR.classPackage "PaintableForm" "org.allbinary.graphics.form")
 

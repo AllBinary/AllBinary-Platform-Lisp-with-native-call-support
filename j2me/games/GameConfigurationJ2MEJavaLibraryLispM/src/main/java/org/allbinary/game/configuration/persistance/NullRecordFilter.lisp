@@ -29,7 +29,11 @@
 
 (defun NullRecordFilter.jnew_0 ()
   (let ((this (make-instance 'NullRecordFilter)))
+    (NullRecordFilter.jinit_0 this)
     this))
+
+(defun NullRecordFilter.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_matches_1) (defgeneric jm_matches_1 (this p1)))
@@ -38,6 +42,8 @@
   (let ()
     (block jreturn
         (return-from jreturn t))))
+(JR.inheritStatics "NullRecordFilter" "RecordFilter")
 
 
+(JR.classPackage "NullRecordFilter" "org.allbinary.game.configuration.persistance")
 

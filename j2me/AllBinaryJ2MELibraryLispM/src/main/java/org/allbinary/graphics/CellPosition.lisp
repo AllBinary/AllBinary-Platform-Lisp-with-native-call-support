@@ -27,6 +27,12 @@
 (defun CellPosition.jnew_4 (_column _row _columns _rows)
   (declare (ignorable _column _row _columns _rows))
   (let ((this (make-instance 'CellPosition)))
+    (CellPosition.jinit_4 this _column _row _columns _rows)
+    this))
+
+(defun CellPosition.jinit_4 (this _column _row _columns _rows)
+  (declare (ignorable this _column _row _columns _rows))
+  (JR.superInit "V" 0 this)
     
     
     
@@ -35,7 +41,7 @@
         (setf (slot-value this 'f_column) _column)
         (setf (slot-value this 'f_row) _row)
         (setf (slot-value this 'f_id) (JR.i32 (+ (JR.i32 (* _row _columns)) _column)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getColumn_0) (defgeneric jm_getColumn_0 (this)))
@@ -90,6 +96,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_id)))))
+(JR.inheritStatics "CellPosition" "V")
 
 
+(JR.classPackage "CellPosition" "org.allbinary.graphics")
 

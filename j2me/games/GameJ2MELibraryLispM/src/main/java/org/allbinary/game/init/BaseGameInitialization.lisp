@@ -39,6 +39,11 @@
 (defun BaseGameInitialization.jnew_2 (_resourceInitializationArray _portion)
   (declare (ignorable _resourceInitializationArray _portion))
   (let ((this (make-instance 'BaseGameInitialization)))
+    (BaseGameInitialization.jinit_2 this _resourceInitializationArray _portion)
+    this))
+
+(defun BaseGameInitialization.jinit_2 (this _resourceInitializationArray _portion)
+  (declare (ignorable this _resourceInitializationArray _portion))
     
     
     
@@ -52,7 +57,7 @@
     (block jreturn
         (setf (slot-value this 'f_resourceInitializationArray) _resourceInitializationArray)
         (setf (slot-value this 'f_portion) _portion)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_initKey_1) (defgeneric jm_initKey_1 (this p1)))
@@ -194,6 +199,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_initialized)))))
+(JR.inheritStatics "BaseGameInitialization" "GameInitializationInterface")
 
 
+(JR.classPackage "BaseGameInitialization" "org.allbinary.game.init")
 

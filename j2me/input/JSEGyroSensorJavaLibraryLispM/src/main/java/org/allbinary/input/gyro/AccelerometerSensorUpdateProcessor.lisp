@@ -23,7 +23,12 @@
 
 (defun AccelerometerSensorUpdateProcessor.jnew_0 ()
   (let ((this (make-instance 'AccelerometerSensorUpdateProcessor)))
+    (AccelerometerSensorUpdateProcessor.jinit_0 this)
     this))
+
+(defun AccelerometerSensorUpdateProcessor.jinit_0 (this)
+  (JR.superInit "Processor" 0 this)
+  this)
 
     
 (unless (fboundp 'jm_process_0) (defgeneric jm_process_0 (this)))
@@ -43,7 +48,9 @@
             (progn
             (jm_setCompleteMotionGestureInputEventListener_1 (AccelerometerSensorFactory.jm_getInstance_0) (NoCompleteMotionGestureInputEventListener.jm_getInstance_0)))
             (progn
-            (error (JR.newException "Exception" "Sensor Feature Not Set")))))))))
+            (JR.throw (JR.newException "Exception" "Sensor Feature Not Set")))))))))
+(JR.inheritStatics "AccelerometerSensorUpdateProcessor" "Processor")
 
 
+(JR.classPackage "AccelerometerSensorUpdateProcessor" "org.allbinary.input.gyro")
 

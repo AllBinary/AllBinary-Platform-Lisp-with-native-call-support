@@ -25,11 +25,17 @@
 (defun ScreenRepaintProcessor.jnew_1 (_displayable)
   (declare (ignorable _displayable))
   (let ((this (make-instance 'ScreenRepaintProcessor)))
+    (ScreenRepaintProcessor.jinit_1 this _displayable)
+    this))
+
+(defun ScreenRepaintProcessor.jinit_1 (this _displayable)
+  (declare (ignorable this _displayable))
+  (JR.superInit "Processor" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_displayable) _displayable)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_0) (defgeneric jm_process_0 (this)))
@@ -38,6 +44,8 @@
   (let ()
     (block jreturn
         (ScreenRepaintUtil.jm_repaint_1 (slot-value this 'f_displayable)))))
+(JR.inheritStatics "ScreenRepaintProcessor" "Processor")
 
 
+(JR.classPackage "ScreenRepaintProcessor" "org.allbinary.graphics.displayable.screen")
 

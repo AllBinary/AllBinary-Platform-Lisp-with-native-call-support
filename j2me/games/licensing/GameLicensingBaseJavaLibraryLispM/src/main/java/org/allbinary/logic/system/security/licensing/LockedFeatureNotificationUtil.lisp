@@ -29,8 +29,12 @@
 
 (defun LockedFeatureNotificationUtil.jnew_0 ()
   (let ((this (make-instance 'LockedFeatureNotificationUtil)))
-    (setf (slot-value this 'f_gameNotificationEvent) (GameNotificationEvent.jnew_5 this (slot-value (LicenseStrings.jm_getInstance_0) 'f_LOCKED) (jm_getAt_1 (SmallIntegerSingletonFactory.jm_getInstance_0) 3) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_RED) (slot-value (BooleanFactory.jm_getInstance_0) 'f_FALSE)))
+    (LockedFeatureNotificationUtil.jinit_0 this)
     this))
+
+(defun LockedFeatureNotificationUtil.jinit_0 (this)
+    (setf (slot-value this 'f_gameNotificationEvent) (GameNotificationEvent.jnew_5 this (slot-value (LicenseStrings.jm_getInstance_0) 'f_LOCKED) (jm_getAt_1 (SmallIntegerSingletonFactory.jm_getInstance_0) 3) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_RED) (slot-value (BooleanFactory.jm_getInstance_0) 'f_FALSE)))
+  this)
 
     
 (defun LockedFeatureNotificationUtil.jm_getInstance_0 ()
@@ -58,4 +62,5 @@
         (jm_fireEvent_1 (GameNotificationEventHandler.jm_getInstance_0) (slot-value this 'f_gameNotificationEvent)))))
 
 
+(JR.classPackage "LockedFeatureNotificationUtil" "org.allbinary.logic.system.security.licensing")
 

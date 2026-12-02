@@ -23,8 +23,12 @@
 
 (defun BaseBasicArrayListCache.jnew_0 ()
   (let ((this (make-instance 'BaseBasicArrayListCache)))
-    (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
+    (BaseBasicArrayListCache.jinit_0 this)
     this))
+
+(defun BaseBasicArrayListCache.jinit_0 (this)
+    (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
+  this)
 
     
 (unless (fboundp 'jm_log_0) (defgeneric jm_log_0 (this)))
@@ -39,4 +43,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "BaseBasicArrayListCache" "org.allbinary.logic.util.cache")
 

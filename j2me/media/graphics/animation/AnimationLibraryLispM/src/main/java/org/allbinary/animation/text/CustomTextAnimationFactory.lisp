@@ -44,6 +44,11 @@
 (defun CustomTextAnimationFactory.jnew_3 (_text _fontSize _animationBehaviorFactory)
   (declare (ignorable _text _fontSize _animationBehaviorFactory))
   (let ((this (make-instance 'CustomTextAnimationFactory)))
+    (CustomTextAnimationFactory.jinit_3 this _text _fontSize _animationBehaviorFactory)
+    this))
+
+(defun CustomTextAnimationFactory.jinit_3 (this _text _fontSize _animationBehaviorFactory)
+  (declare (ignorable this _text _fontSize _animationBehaviorFactory))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
     (setf (slot-value this 'f_basicColor) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_BLACK))
@@ -61,7 +66,7 @@
         (setf (slot-value this 'f_initScaleHeight) (slot-value (slot-value this 'f_scaleProperties) 'f_scaleHeight))
         (setf (slot-value this 'f_animationBehaviorFactory) _animationBehaviorFactory)
         (setf (slot-value this 'f_font) (Font.jm_getFont_3 (Font.jstatic_FACE_SYSTEM) (Font.jstatic_STYLE_PLAIN) (slot-value this 'f_initScaleHeight)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -101,6 +106,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_getHeight_0 (slot-value this 'f_font))))))
+(JR.inheritStatics "CustomTextAnimationFactory" "AnimationInterfaceFactoryInterface")
 
 
+(JR.classPackage "CustomTextAnimationFactory" "org.allbinary.animation.text")
 

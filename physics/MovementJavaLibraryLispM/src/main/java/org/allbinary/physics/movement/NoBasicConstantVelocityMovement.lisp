@@ -24,10 +24,15 @@
     
 (defun NoBasicConstantVelocityMovement.jnew_0 ()
   (let ((this (make-instance 'NoBasicConstantVelocityMovement)))
+    (NoBasicConstantVelocityMovement.jinit_0 this)
+    this))
+
+(defun NoBasicConstantVelocityMovement.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "BasicConstantVelocityMovement" 2 this (BasicDecimal.jstatic_ZERO_BIGDECIMAL) (BasicVelocityProperties.jnew_0)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_process_1) (defgeneric jm_process_1 (this p1)))
@@ -35,6 +40,8 @@
   (declare (ignorable this _layer))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NoBasicConstantVelocityMovement" "BasicConstantVelocityMovement")
 
 
+(JR.classPackage "NoBasicConstantVelocityMovement" "org.allbinary.physics.movement")
 

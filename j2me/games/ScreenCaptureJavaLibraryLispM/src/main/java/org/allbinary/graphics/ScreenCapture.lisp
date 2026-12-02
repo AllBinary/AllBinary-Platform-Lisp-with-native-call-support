@@ -23,7 +23,11 @@
 
 (defun ScreenCapture.jnew_0 ()
   (let ((this (make-instance 'ScreenCapture)))
+    (ScreenCapture.jinit_0 this)
     this))
+
+(defun ScreenCapture.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_saveFrame_0) (defgeneric jm_saveFrame_0 (this)))
@@ -47,4 +51,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "ScreenCapture" "org.allbinary.graphics")
 

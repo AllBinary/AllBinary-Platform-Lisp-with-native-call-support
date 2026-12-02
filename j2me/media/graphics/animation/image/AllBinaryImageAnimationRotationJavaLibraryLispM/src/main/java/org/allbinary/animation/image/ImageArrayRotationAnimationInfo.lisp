@@ -29,6 +29,11 @@
 (defun ImageArrayRotationAnimationInfo.jnew_5 (_imageArray _angleIncrement _totalAngle _dx _dy)
   (declare (ignorable _imageArray _angleIncrement _totalAngle _dx _dy))
   (let ((this (make-instance 'ImageArrayRotationAnimationInfo)))
+    (ImageArrayRotationAnimationInfo.jinit_5 this _imageArray _angleIncrement _totalAngle _dx _dy)
+    this))
+
+(defun ImageArrayRotationAnimationInfo.jinit_5 (this _imageArray _angleIncrement _totalAngle _dx _dy)
+  (declare (ignorable this _imageArray _angleIncrement _totalAngle _dx _dy))
     
     
     
@@ -41,7 +46,7 @@
         (setf (slot-value this 'f_totalAngle) _totalAngle)
         (setf (slot-value this 'f_dx) _dx)
         (setf (slot-value this 'f_dy) _dy)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setImageArray_1) (defgeneric jm_setImageArray_1 (this p1)))
@@ -116,4 +121,5 @@
         (return-from jreturn (slot-value this 'f_dy)))))
 
 
+(JR.classPackage "ImageArrayRotationAnimationInfo" "org.allbinary.animation.image")
 

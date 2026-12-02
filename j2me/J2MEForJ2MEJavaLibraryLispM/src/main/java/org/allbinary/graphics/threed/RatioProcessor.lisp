@@ -23,7 +23,11 @@
 
 (defun RatioProcessor.jnew_0 ()
   (let ((this (make-instance 'RatioProcessor)))
+    (RatioProcessor.jinit_0 this)
     this))
+
+(defun RatioProcessor.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_setCustom_3) (defgeneric jm_setCustom_3 (this p1 p2 p3)))
@@ -33,4 +37,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "RatioProcessor" "org.allbinary.graphics.threed")
 

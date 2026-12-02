@@ -1,96 +1,97 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack.drop
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.map.racetrack.drop
 
-local PickedUpLayerInterfaceFactoryInterface = require("org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface")
-local AllBinaryGameLayerManager = require("org.allbinary.game.layer.AllBinaryGameLayerManager")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local DropLayerFactory = require("org.allbinary.game.layer.drop.DropLayerFactory")
-local PickupLayerCircularStaticPool = require("org.allbinary.game.layer.pickup.PickupLayerCircularStaticPool")
-local RaceTrackPickupLayer = require("org.allbinary.game.layer.pickup.RaceTrackPickupLayer")
-local MyRandomFactory = require("org.allbinary.game.rand.MyRandomFactory")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local RaceTrackDropCellPositionGenerator = require("org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackDropCellPositionGenerator")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass RaceTrackRandomDropCellPositionGenerator (RaceTrackDropCellPositionGenerator)
+  ((f_myRandomFactory :initform nil)
+   (f_cellsPerRowOrColumn :initform 0)
+   (f_totalCells :initform 0)
+   (f_rowArray :initform nil)
+   (f_columnArray :initform nil)
+   (f_cellWidth :initform 0)
+   (f_cellHeight :initform 0)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar RaceTrackRandomDropCellPositionGenerator.jcell_SINGLETON :jnone)
+(defun RaceTrackRandomDropCellPositionGenerator.jstatic_SINGLETON ()
+  (when (eq RaceTrackRandomDropCellPositionGenerator.jcell_SINGLETON :jnone) (setf RaceTrackRandomDropCellPositionGenerator.jcell_SINGLETON (RaceTrackRandomDropCellPositionGenerator.jnew_0)))
+  RaceTrackRandomDropCellPositionGenerator.jcell_SINGLETON)
+(defun (setf RaceTrackRandomDropCellPositionGenerator.jstatic_SINGLETON) (value) (setf RaceTrackRandomDropCellPositionGenerator.jcell_SINGLETON value))
 
-local RaceTrackRandomDropCellPositionGenerator = {}
-RaceTrackRandomDropCellPositionGenerator.__index = RaceTrackRandomDropCellPositionGenerator
-RaceTrackRandomDropCellPositionGenerator.className = "RaceTrackRandomDropCellPositionGenerator"
-setmetatable(RaceTrackRandomDropCellPositionGenerator, {__index = RaceTrackDropCellPositionGenerator})
+    
+(defun RaceTrackRandomDropCellPositionGenerator.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (RaceTrackRandomDropCellPositionGenerator.jstatic_SINGLETON)))))
 
-function RaceTrackRandomDropCellPositionGenerator:_init_fields()
-    self.myRandomFactory = MyRandomFactory.getInstance()
-    self.cellsPerRowOrColumn = 3
-    self.totalCells = self.cellsPerRowOrColumn * self.cellsPerRowOrColumn
-    self.rowArray = {0, 1, 2, 0, 1, 2, 0, 1, 2}
-    self.columnArray = {0, 0, 0, 1, 1, 1, 2, 2, 2}
-    self.cellWidth = 0
-    self.cellHeight = 0
-end
+    
+(defun RaceTrackRandomDropCellPositionGenerator.jnew_0 ()
+  (let ((this (make-instance 'RaceTrackRandomDropCellPositionGenerator)))
+    (RaceTrackRandomDropCellPositionGenerator.jinit_0 this)
+    this))
+
+(defun RaceTrackRandomDropCellPositionGenerator.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "RaceTrackDropCellPositionGenerator" 0 this)
+    (setf (slot-value this 'f_myRandomFactory) (MyRandomFactory.jm_getInstance_0))
+    (setf (slot-value this 'f_cellsPerRowOrColumn) 3)
+    (setf (slot-value this 'f_totalCells) (JR.i32 (* (slot-value this 'f_cellsPerRowOrColumn) (slot-value this 'f_cellsPerRowOrColumn))))
+    (setf (slot-value this 'f_rowArray) (vector 0 1 2 0 1 2 0 1 2))
+    (setf (slot-value this 'f_columnArray) (vector 0 0 0 1 1 1 2 2 2))
+    
+    
+  (let ()
+    (block jreturn nil))
+  this)
+
+    
+(unless (fboundp 'jm_update_2) (defgeneric jm_update_2 (this p1 p2)))
+(defmethod jm_update_2 ((this RaceTrackRandomDropCellPositionGenerator) _allBinaryGameLayerManager _geographicMapInterface)
+  (declare (ignorable this _allBinaryGameLayerManager _geographicMapInterface))
+  (let (_tiledLayer)
+  (declare (ignorable _tiledLayer))
+    (block jreturn
+        (call-next-method this _allBinaryGameLayerManager _geographicMapInterface)
+        (setf _tiledLayer (jm_getAllBinaryTiledLayer_0 _geographicMapInterface))
+        (setf (slot-value this 'f_cellWidth) (JR.idiv (jm_getCellWidth_0 _tiledLayer) (slot-value this 'f_cellsPerRowOrColumn)))
+        (setf (slot-value this 'f_cellHeight) (JR.idiv (jm_getCellHeight_0 _tiledLayer) (slot-value this 'f_cellsPerRowOrColumn))))))
+
+    
+(unless (fboundp 'jm_drop_2) (defgeneric jm_drop_2 (this p1 p2)))
+(defmethod jm_drop_2 ((this RaceTrackRandomDropCellPositionGenerator) _allBinaryLayerManager _index)
+  (declare (ignorable this _allBinaryLayerManager _index))
+  (let (_geographicMapCellPosition _point _randomCell _row _column _x _y _pickedUpLayerInterfaceFactory _tiledLayer _pickupLayer)
+  (declare (ignorable _geographicMapCellPosition _point _randomCell _row _column _x _y _pickedUpLayerInterfaceFactory _tiledLayer _pickupLayer))
+    (block jreturn
+        (setf _geographicMapCellPosition (jm_get_1 (slot-value this 'f_list) _index))
+        (setf _point (jm_getPoint_0 _geographicMapCellPosition))
+        (setf _randomCell (jm_getAbsoluteNextInt_1 (slot-value this 'f_myRandomFactory) (slot-value this 'f_totalCells)))
+        (setf _row (aref (slot-value this 'f_rowArray) _randomCell))
+        (setf _column (aref (slot-value this 'f_columnArray) _randomCell))
+        (setf _x (JR.i32 (+ (jm_getX_0 _point) (JR.i32 (* _row (slot-value this 'f_cellWidth))))))
+        (setf _y (JR.i32 (+ (jm_getY_0 _point) (JR.i32 (* _column (slot-value this 'f_cellHeight))))))
+        (setf _pickedUpLayerInterfaceFactory (jm_getRandomInstance_0 (DropLayerFactory.jm_getInstance_0)))
+        (setf _tiledLayer (jm_getAllBinaryTiledLayer_0 (slot-value this 'f_raceTrackGeographicMap)))
+        (setf _pickupLayer (jm_getInstanceXYZ_4 (PickupLayerCircularStaticPool.jm_getInstance_0) _pickedUpLayerInterfaceFactory _x _y (JR.i32 (+ (jm_getZP_0 _tiledLayer) 3))))
+        (jm_setTiledLayer_1 _pickupLayer _tiledLayer)
+        (jm_append_1 _allBinaryLayerManager _pickupLayer))))
+(JR.inheritStatics "RaceTrackRandomDropCellPositionGenerator" "RaceTrackDropCellPositionGenerator")
 
 
-function RaceTrackRandomDropCellPositionGenerator.getInstance()
-        return RaceTrackRandomDropCellPositionGenerator.SINGLETON
-end
-
-
-function RaceTrackRandomDropCellPositionGenerator.new()
-    local self = setmetatable(RaceTrackDropCellPositionGenerator.new(), RaceTrackRandomDropCellPositionGenerator)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function RaceTrackRandomDropCellPositionGenerator:update(allBinaryGameLayerManager, geographicMapInterface)
-        RaceTrackDropCellPositionGenerator.update(self, allBinaryGameLayerManager, geographicMapInterface)
-        local tiledLayer = geographicMapInterface:getAllBinaryTiledLayer()
-        self.cellWidth = tiledLayer:getCellWidth() / self.cellsPerRowOrColumn
-        self.cellHeight = tiledLayer:getCellHeight() / self.cellsPerRowOrColumn
-end
-
-
--- throws Exception
-function RaceTrackRandomDropCellPositionGenerator:drop(allBinaryLayerManager, index)
-        local geographicMapCellPosition = self.list:get(index)
-        local point = geographicMapCellPosition:getPoint()
-        local randomCell = self.myRandomFactory:getAbsoluteNextInt(self.totalCells)
-        local row = self.rowArray[randomCell + 1]
-        local column = self.columnArray[randomCell + 1]
-        local x = point:getX() + (row * self.cellWidth)
-        local y = point:getY() + (column * self.cellHeight)
-        local pickedUpLayerInterfaceFactory = DropLayerFactory.getInstance():getRandomInstance()
-        local tiledLayer = self.raceTrackGeographicMap:getAllBinaryTiledLayer()
-        local pickupLayer = PickupLayerCircularStaticPool.getInstance():getInstanceXYZ(pickedUpLayerInterfaceFactory, x, y, tiledLayer:getZP() + 3)
-        pickupLayer:setTiledLayer(tiledLayer)
-        allBinaryLayerManager:append(pickupLayer)
-end
-
-RaceTrackRandomDropCellPositionGenerator.SINGLETON = RaceTrackRandomDropCellPositionGenerator.new()
-
-return RaceTrackRandomDropCellPositionGenerator
+(JR.classPackage "RaceTrackRandomDropCellPositionGenerator" "org.allbinary.media.graphics.geography.map.racetrack.drop")
 

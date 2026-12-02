@@ -23,7 +23,11 @@
 
 (defun MotionGestureEventListener.jnew_0 ()
   (let ((this (make-instance 'MotionGestureEventListener)))
+    (MotionGestureEventListener.jinit_0 this)
     this))
+
+(defun MotionGestureEventListener.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onPressedMotionGestureEvent_1) (defgeneric jm_onPressedMotionGestureEvent_1 (this p1)))
@@ -84,6 +88,8 @@
 (defmethod jm_released_1 ((this MotionGestureEventListener) _ev)
   (declare (ignorable this _ev))
   (error (JR.newException "AbstractMethodError" "released")))
+(JR.inheritStatics "MotionGestureEventListener" "BaseMotionGestureEventListener")
 
 
+(JR.classPackage "MotionGestureEventListener" "org.allbinary.input.motion.gesture.observer")
 

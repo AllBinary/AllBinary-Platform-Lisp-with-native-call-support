@@ -24,9 +24,14 @@
     
 (defun J2MEUtil.jnew_0 ()
   (let ((this (make-instance 'J2MEUtil)))
+    (J2MEUtil.jinit_0 this)
+    this))
+
+(defun J2MEUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun J2MEUtil.jm_isJ2ME_0 ()
@@ -47,4 +52,5 @@
         (return-from jreturn nil))))
 
 
+(JR.classPackage "J2MEUtil" "org.allbinary")
 

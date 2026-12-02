@@ -27,6 +27,12 @@
 (defun NoZBasicConstantVelocityMovement.jnew_2 (_basicDecimal _velocityProperties)
   (declare (ignorable _basicDecimal _velocityProperties))
   (let ((this (make-instance 'NoZBasicConstantVelocityMovement)))
+    (NoZBasicConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
+    this))
+
+(defun NoZBasicConstantVelocityMovement.jinit_2 (this _basicDecimal _velocityProperties)
+  (declare (ignorable this _basicDecimal _velocityProperties))
+  (JR.superInit "Movement" 0 this)
     
     (setf (slot-value this 'f_speedBasicDecimal) (BasicDecimal.jstatic_ZERO_BIGDECIMAL))
     (setf (slot-value this 'f_axisMathVectorUtil) (AxisMathVectorUtil.jm_getInstance_0))
@@ -34,7 +40,7 @@
     (block jreturn
         (jm_setSpeedBasicDecimal_1 this _basicDecimal)
         (setf (slot-value this 'f_velocityProperties) _velocityProperties)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_3) (defgeneric jm_init_3 (this p1 p2 p3)))
@@ -55,8 +61,8 @@
   (declare (ignorable _scaleFactorValue _xVector _yVector))
     (block jreturn
         (setf _scaleFactorValue (jm_getScaledFactorValue_0 (slot-value this 'f_speedBasicDecimal)))
-        (setf _xVector (JR.idiv (jm_calculateX_2 (slot-value this 'f_axisMathVectorUtil) _radius _angle) _scaleFactorValue))
-        (setf _yVector (JR.idiv (jm_calculateY_2 (slot-value this 'f_axisMathVectorUtil) _radius _angle) _scaleFactorValue))
+        (setf _xVector (JR.i32 (JR.ldiv (jm_calculateX_2 (slot-value this 'f_axisMathVectorUtil) _radius _angle) _scaleFactorValue)))
+        (setf _yVector (JR.i32 (JR.ldiv (jm_calculateY_2 (slot-value this 'f_axisMathVectorUtil) _radius _angle) _scaleFactorValue)))
         (jm_moveDXYZ_3 _layer _xVector _yVector 0))))
 
     
@@ -114,6 +120,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_speedBasicDecimal)))))
+(JR.inheritStatics "NoZBasicConstantVelocityMovement" "Movement")
+(JR.inheritStatics "NoZBasicConstantVelocityMovement" "VelocityInterfaceCompositeInterface")
 
 
+(JR.classPackage "NoZBasicConstantVelocityMovement" "org.allbinary.physics.movement")
 

@@ -29,7 +29,11 @@
 
 (defun NullHealthListener.jnew_0 ()
   (let ((this (make-instance 'NullHealthListener)))
+    (NullHealthListener.jinit_0 this)
     this))
+
+(defun NullHealthListener.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onHealthChange_0) (defgeneric jm_onHealthChange_0 (this)))
@@ -37,6 +41,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NullHealthListener" "HealthListenerInterface")
 
 
+(JR.classPackage "NullHealthListener" "org.allbinary.game.health")
 

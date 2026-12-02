@@ -26,13 +26,18 @@
 (defun AdjustedImageArrayAnimation.jnew_4 (_imageArray _dx _dy _animationBehavior)
   (declare (ignorable _imageArray _dx _dy _animationBehavior))
   (let ((this (make-instance 'AdjustedImageArrayAnimation)))
-    
-    
+    (AdjustedImageArrayAnimation.jinit_4 this _imageArray _dx _dy _animationBehavior)
+    this))
+
+(defun AdjustedImageArrayAnimation.jinit_4 (this _imageArray _dx _dy _animationBehavior)
+  (declare (ignorable this _imageArray _dx _dy _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "ImageArrayAnimation" 2 this _imageArray _animationBehavior)
+    
+     nil)
         (jm_init_2 this _dx _dy)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_2) (defgeneric jm_init_2 (this p1 p2)))
@@ -82,6 +87,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_dy)))))
+(JR.inheritStatics "AdjustedImageArrayAnimation" "ImageArrayAnimation")
 
 
+(JR.classPackage "AdjustedImageArrayAnimation" "org.allbinary.animation.image")
 

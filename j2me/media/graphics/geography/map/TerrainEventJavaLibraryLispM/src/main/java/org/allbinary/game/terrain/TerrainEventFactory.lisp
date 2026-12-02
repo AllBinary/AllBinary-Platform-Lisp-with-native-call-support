@@ -24,9 +24,14 @@
     
 (defun TerrainEventFactory.jnew_0 ()
   (let ((this (make-instance 'TerrainEventFactory)))
+    (TerrainEventFactory.jinit_0 this)
+    this))
+
+(defun TerrainEventFactory.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_0) (defgeneric jm_getInstance_0 (this)))
@@ -35,6 +40,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (TerrainEvent.jnew_1 (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_OBJECT))))))
+(JR.inheritStatics "TerrainEventFactory" "AllBinaryEventObjectFactoryInterface")
 
 
+(JR.classPackage "TerrainEventFactory" "org.allbinary.game.terrain")
 

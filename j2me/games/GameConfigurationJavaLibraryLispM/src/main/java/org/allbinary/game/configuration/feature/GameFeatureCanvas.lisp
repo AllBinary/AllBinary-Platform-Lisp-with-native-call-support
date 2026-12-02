@@ -24,9 +24,15 @@
     
 (defun GameFeatureCanvas.jnew_0 ()
   (let ((this (make-instance 'GameFeatureCanvas)))
+    (GameFeatureCanvas.jinit_0 this)
+    this))
+
+(defun GameFeatureCanvas.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "Canvas" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -34,6 +40,8 @@
   (declare (ignorable this _graphics))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "GameFeatureCanvas" "Canvas")
 
 
+(JR.classPackage "GameFeatureCanvas" "org.allbinary.game.configuration.feature")
 

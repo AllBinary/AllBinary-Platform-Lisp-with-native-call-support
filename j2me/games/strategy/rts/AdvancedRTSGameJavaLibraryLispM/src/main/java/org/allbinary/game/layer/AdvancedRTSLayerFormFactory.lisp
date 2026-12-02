@@ -1,68 +1,61 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2006 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
 
-local RTSLayerFormFactory = require("org.allbinary.game.input.RTSLayerFormFactory")
-local ABCustomItem = require("org.allbinary.graphics.form.item.ABCustomItem")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ScrollSelectionForm = require("org.allbinary.graphics.form.ScrollSelectionForm")
-local ItemArraySingletonFactoryInterface = require("org.allbinary.graphics.form.item.ItemArraySingletonFactoryInterface")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass AdvancedRTSLayerFormFactory (RTSLayerFormFactory)
+  ((f_logUtil :initform nil)
+   (f_scrollSelectionForm :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun AdvancedRTSLayerFormFactory.jnew_2 (_label _itemArrayFactoryInterface)
+  (declare (ignorable _label _itemArrayFactoryInterface))
+  (let ((this (make-instance 'AdvancedRTSLayerFormFactory)))
+    (AdvancedRTSLayerFormFactory.jinit_2 this _label _itemArrayFactoryInterface)
+    this))
 
-local AdvancedRTSLayerFormFactory = {}
-AdvancedRTSLayerFormFactory.__index = AdvancedRTSLayerFormFactory
-AdvancedRTSLayerFormFactory.className = "AdvancedRTSLayerFormFactory"
-setmetatable(AdvancedRTSLayerFormFactory, {__index = RTSLayerFormFactory})
+(defun AdvancedRTSLayerFormFactory.jinit_2 (this _label _itemArrayFactoryInterface)
+  (declare (ignorable this _label _itemArrayFactoryInterface))
+  (JR.superInit "RTSLayerFormFactory" 0 this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    
+  (let (_scrollSelectionForm _items _commonStrings)
+  (declare (ignorable _scrollSelectionForm _items _commonStrings))
+    (block jreturn
+        (setf _scrollSelectionForm (ScrollSelectionForm.jm_getNullScrollSelectionForm_0))
+        (handler-case (progn
+            (setf _items (jm_getItems_0 _itemArrayFactoryInterface))
+            (setf _scrollSelectionForm (RTSScrollSelectionFormFactory.jm_getInstance_2 _label _items)))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (setf _commonStrings (CommonStrings.jm_getInstance_0))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_CONSTRUCTOR) _e))))
+        (setf (slot-value this 'f_scrollSelectionForm) _scrollSelectionForm)))
+  this)
 
-function AdvancedRTSLayerFormFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.scrollSelectionForm = nil
-end
-
-
-function AdvancedRTSLayerFormFactory.new(label, itemArrayFactoryInterface)
-    local self = setmetatable(RTSLayerFormFactory.new(), AdvancedRTSLayerFormFactory)
-    self:_init_fields()
-        local scrollSelectionForm = ScrollSelectionForm.getNullScrollSelectionForm()
-        local try_ok, try_error = pcall(function()
-            local items = itemArrayFactoryInterface:getItems()
-            scrollSelectionForm = RTSScrollSelectionFormFactory.getInstance(label, items)
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)
-        end
-        self.scrollSelectionForm = scrollSelectionForm
-    return self
-end
+    
+(unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
+(defmethod jm_getInstance_1 ((this AdvancedRTSLayerFormFactory) _rtsLayer)
+  (declare (ignorable this _rtsLayer))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_scrollSelectionForm)))))
+(JR.inheritStatics "AdvancedRTSLayerFormFactory" "RTSLayerFormFactory")
 
 
-function AdvancedRTSLayerFormFactory:getInstance(rtsLayer)
-        return self.scrollSelectionForm
-end
-
-return AdvancedRTSLayerFormFactory
+(JR.classPackage "AdvancedRTSLayerFormFactory" "org.allbinary.game.layer")
 

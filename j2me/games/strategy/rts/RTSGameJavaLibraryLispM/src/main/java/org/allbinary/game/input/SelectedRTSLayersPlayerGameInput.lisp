@@ -1,319 +1,355 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.input
 
--- local Canvas = require("javax.microedition.lcdui.Canvas")
-local RTSGameStrings = require("org.allbinary.game.layer.RTSGameStrings")
-local RTSLayer = require("org.allbinary.game.layer.RTSLayer")
-local RTSLayerInfoPaintable = require("org.allbinary.game.layer.RTSLayerInfoPaintable")
-local RTSPlayerLayerInterface = require("org.allbinary.game.layer.RTSPlayerLayerInterface")
-local Capital = require("org.allbinary.game.layer.capital.Capital")
-local DowngradeSound = require("org.allbinary.media.audio.DowngradeSound")
-local UpgradeSound = require("org.allbinary.media.audio.UpgradeSound")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local BasicArrayListUtil = require("org.allbinary.util.BasicArrayListUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local BooleanFactory = require("org.allbinary.logic.java.bool.BooleanFactory")
-local Features = require("org.allbinary.game.configuration.feature.Features")
-local InputFeatureFactory = require("org.allbinary.game.configuration.feature.InputFeatureFactory")
-local GameKeyEvent = require("org.allbinary.game.input.event.GameKeyEvent")
-local AllBinaryGameLayerManager = require("org.allbinary.game.layer.AllBinaryGameLayerManager")
-local GameNotificationEvent = require("org.allbinary.game.layer.hud.event.GameNotificationEvent")
-local GameNotificationEventHandler = require("org.allbinary.game.layer.hud.event.GameNotificationEventHandler")
-local CollidableDestroyableDamageableLayer = require("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local Visitor = require("org.allbinary.logic.util.visitor.Visitor")
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
-local ErrorSound = require("org.allbinary.media.audio.ErrorSound")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCompositeInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface")
-local PlayerGameInput = require("org.allbinary.game.input.PlayerGameInput")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(defclass SelectedRTSLayersPlayerGameInput (PlayerGameInput)
+  ((f_inputProcessorArray :initform nil)
+   (f_list :initform nil)
+   (f_isSingleKeyProcessing :initform nil)
+   (f_selectedRTSLayersList :initform nil)
+   (f_preSelectedRTSLayersList :initform nil)
+   (f_paintSelectedRTSLayersList :initform nil)
+   (f_rtsPlayerLayerInterface :initform nil)
+   (f_selectRTSLayerVisitorInterface :initform nil)
+   (f_upgradeGameNotificationEvent :initform nil)
+   (f_noMoneyGameNotificationEvent :initform nil)
+   (f_downgradeGameNotificationEvent :initform nil)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+    
+(defun SelectedRTSLayersPlayerGameInput.jnew_5 (_towerInfoPaintable _rtsPlayerLayerInterface _list _playerInputId _selectRTSLayerVisitorFactoryInterface)
+  (declare (ignorable _towerInfoPaintable _rtsPlayerLayerInterface _list _playerInputId _selectRTSLayerVisitorFactoryInterface))
+  (let ((this (make-instance 'SelectedRTSLayersPlayerGameInput)))
+    (SelectedRTSLayersPlayerGameInput.jinit_5 this _towerInfoPaintable _rtsPlayerLayerInterface _list _playerInputId _selectRTSLayerVisitorFactoryInterface)
+    this))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun SelectedRTSLayersPlayerGameInput.jinit_5 (this _towerInfoPaintable _rtsPlayerLayerInterface _list _playerInputId _selectRTSLayerVisitorFactoryInterface)
+  (declare (ignorable this _towerInfoPaintable _rtsPlayerLayerInterface _list _playerInputId _selectRTSLayerVisitorFactoryInterface))
+  (let (_smallIntegerSingletonFactory _basicColorFactory)
+  (declare (ignorable _smallIntegerSingletonFactory _basicColorFactory))
+    (block jreturn
+        (progn (JR.superInit "PlayerGameInput" 3 this _list (BasicArrayListD.jnew_0) _playerInputId)
+    (setf (slot-value this 'f_inputProcessorArray) (JR.newArray nil (slot-value (InputFactory.jm_getInstance_0) 'f_MAX)))
+    
+    (setf (slot-value this 'f_isSingleKeyProcessing) (or (jm_isFeature_1 (Features.jm_getInstance_0) (slot-value (InputFeatureFactory.jm_getInstance_0) 'f_SINGLE_KEY_REPEAT_PRESS)) (jm_isFeature_1 (Features.jm_getInstance_0) (slot-value (InputFeatureFactory.jm_getInstance_0) 'f_SINGLE_KEY_PRESS))))
+    (setf (slot-value this 'f_selectedRTSLayersList) (BasicArrayListD.jnew_0))
+    (setf (slot-value this 'f_preSelectedRTSLayersList) (BasicArrayListD.jnew_0))
+    (setf (slot-value this 'f_paintSelectedRTSLayersList) (jm_getImmutableInstance_0 (BasicArrayListUtil.jm_getInstance_0)))
+    
+    
+    
+    
+     nil)
+        (jm_initInputProcessors_0 this)
+        (setf (slot-value this 'f_rtsPlayerLayerInterface) _rtsPlayerLayerInterface)
+        (setf (slot-value this 'f_list) _list)
+        (setf (slot-value this 'f_selectRTSLayerVisitorInterface) (jm_create_1 _selectRTSLayerVisitorFactoryInterface this))
+        (setf _smallIntegerSingletonFactory (SmallIntegerSingletonFactory.jm_getInstance_0))
+        (setf _basicColorFactory (BasicColorFactory.jm_getInstance_0))
+        (setf (slot-value this 'f_upgradeGameNotificationEvent) (GameNotificationEvent.jnew_5 this (slot-value (RTSGameStrings.jm_getInstance_0) 'f_UPGRADE) (jm_getAt_1 _smallIntegerSingletonFactory 2) (slot-value _basicColorFactory 'f_PINK) (slot-value (BooleanFactory.jm_getInstance_0) 'f_FALSE)))
+        (setf (slot-value this 'f_noMoneyGameNotificationEvent) (GameNotificationEvent.jnew_5 this (slot-value (RTSGameStrings.jm_getInstance_0) 'f_NO_MONEY) (jm_getAt_1 _smallIntegerSingletonFactory 2) (slot-value _basicColorFactory 'f_PINK) (slot-value (BooleanFactory.jm_getInstance_0) 'f_FALSE)))
+        (setf (slot-value this 'f_downgradeGameNotificationEvent) (GameNotificationEvent.jnew_5 this (slot-value (RTSGameStrings.jm_getInstance_0) 'f_DOWNGRADE) (jm_getAt_1 _smallIntegerSingletonFactory 2) (slot-value _basicColorFactory 'f_PINK) (slot-value (BooleanFactory.jm_getInstance_0) 'f_FALSE)))))
+  this)
 
-local SelectedRTSLayersPlayerGameInput = {}
-SelectedRTSLayersPlayerGameInput.__index = SelectedRTSLayersPlayerGameInput
-SelectedRTSLayersPlayerGameInput.className = "SelectedRTSLayersPlayerGameInput"
-setmetatable(SelectedRTSLayersPlayerGameInput, {__index = PlayerGameInput})
+    
+(unless (fboundp 'jm_setAllBinaryGameLayerManager_1) (defgeneric jm_setAllBinaryGameLayerManager_1 (this p1)))
+(defmethod jm_setAllBinaryGameLayerManager_1 ((this SelectedRTSLayersPlayerGameInput) _allBinaryGameLayerManager)
+  (declare (ignorable this _allBinaryGameLayerManager))
+  (let (_geographicMapCompositeInterface _geographicMapInterface)
+  (declare (ignorable _geographicMapCompositeInterface _geographicMapInterface))
+    (block jreturn
+        (setf _geographicMapCompositeInterface _allBinaryGameLayerManager)
+        (setf _geographicMapInterface (aref (jm_getGeographicMapInterface_0 _geographicMapCompositeInterface) 0))
+        (jm_setBasicColorP_1 (slot-value this 'f_upgradeGameNotificationEvent) (jm_getForegroundBasicColor_0 _geographicMapInterface))
+        (jm_setBasicColorP_1 (slot-value this 'f_noMoneyGameNotificationEvent) (jm_getForegroundBasicColor_0 _geographicMapInterface))
+        (jm_setBasicColorP_1 (slot-value this 'f_downgradeGameNotificationEvent) (jm_getForegroundBasicColor_0 _geographicMapInterface)))))
 
-function SelectedRTSLayersPlayerGameInput:_init_fields()
-    self.inputProcessorArray = java_new_array(nil, InputFactory.getInstance().MAX)
-    self.list = nil
-    self.isSingleKeyProcessing = Features.getInstance():isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) or Features.getInstance():isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS)
-    self.selectedRTSLayersList = BasicArrayListD.new()
-    self.preSelectedRTSLayersList = BasicArrayListD.new()
-    self.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance():getImmutableInstance()
-    self.rtsPlayerLayerInterface = nil
-    self.selectRTSLayerVisitorInterface = nil
-    self.upgradeGameNotificationEvent = nil
-    self.noMoneyGameNotificationEvent = nil
-    self.downgradeGameNotificationEvent = nil
-end
+    
+(unless (fboundp 'jm_isSelected_1) (defgeneric jm_isSelected_1 (this p1)))
+(defmethod jm_isSelected_1 ((this SelectedRTSLayersPlayerGameInput) _rtsLayer)
+  (declare (ignorable this _rtsLayer))
+  (let ()
+    (block jreturn
+        (if (jm_contains_1 (slot-value this 'f_selectedRTSLayersList) _rtsLayer)
+            (progn
+            (return-from jreturn t))
+            (progn
+            (return-from jreturn nil))))))
+
+    
+(unless (fboundp 'jm_upgrade_0) (defgeneric jm_upgrade_0 (this)))
+(defmethod jm_upgrade_0 ((this SelectedRTSLayersPlayerGameInput))
+  (declare (ignorable this))
+  (let (_anyChanged _rtsLayer _capital _upgradeCost _index _rtsPlayerGameInput)
+  (declare (ignorable _anyChanged _rtsLayer _capital _upgradeCost _index _rtsPlayerGameInput))
+    (block jreturn
+        (setf _anyChanged nil)
+        (progn
+            (setf _index (JR.i32 (- (jm_size_0 (slot-value this 'f_selectedRTSLayersList)) 1)))
+            (block jbreak (loop while (>= _index 0) do
+                (block jcontinue
+            (setf _rtsLayer (jm_get_1 (slot-value this 'f_selectedRTSLayersList) _index))
+            (if (jm_isUpgradeable_0 _rtsLayer)
+                (progn
+                (setf _capital (jm_getCapital_0 (slot-value this 'f_rtsPlayerLayerInterface)))
+                (setf _upgradeCost (jm_getUpgradeCost_0 _rtsLayer))
+                (if (<= _upgradeCost (jm_getTotalMoney_0 _capital))
+                    (progn
+                    (setf _anyChanged t)
+                    (jm_add_1 (slot-value this 'f_rtsPlayerLayerInterface) (UpgradeSound.jm_getInstance_0))
+                    (jm_upgrade_0 _rtsLayer)
+                    (jm_removeMoney_1 _capital _upgradeCost)
+                    (if (not (jm_implmentsArtificialIntelligenceCompositeInterface_0 (slot-value this 'f_rtsPlayerLayerInterface)))
+                        (progn
+                        (jm_fireEvent_1 (GameNotificationEventHandler.jm_getInstance_0) (slot-value this 'f_upgradeGameNotificationEvent)))))
+                    (progn
+                    (jm_add_1 (slot-value this 'f_rtsPlayerLayerInterface) (ErrorSound.jm_getInstance_0))
+                    (if (not (jm_implmentsArtificialIntelligenceCompositeInterface_0 (slot-value this 'f_rtsPlayerLayerInterface)))
+                        (progn
+                        (jm_fireEvent_1 (GameNotificationEventHandler.jm_getInstance_0) (slot-value this 'f_noMoneyGameNotificationEvent)))))))))
+                (setf _index (JR.i32 (- _index 1))))))
+        (if _anyChanged
+            (progn
+            (setf _rtsPlayerGameInput (jm_getPlayerGameInput_0 (slot-value this 'f_rtsPlayerLayerInterface)))
+            (jm_updatePaintable_0 _rtsPlayerGameInput))))))
+
+    
+(unless (fboundp 'jm_downgrade_0) (defgeneric jm_downgrade_0 (this)))
+(defmethod jm_downgrade_0 ((this SelectedRTSLayersPlayerGameInput))
+  (declare (ignorable this))
+  (let (_anyChanged _rtsLayer _downgradeCost _capital _index _rtsPlayerGameInput)
+  (declare (ignorable _anyChanged _rtsLayer _downgradeCost _capital _index _rtsPlayerGameInput))
+    (block jreturn
+        (setf _anyChanged nil)
+        (progn
+            (setf _index (jm_size_0 (slot-value this 'f_selectedRTSLayersList)))
+            (block jbreak (loop while (>= (setf _index (JR.i32 (- _index 1))) 0) do
+                (block jcontinue
+            (setf _rtsLayer (jm_get_1 (slot-value this 'f_selectedRTSLayersList) _index))
+            (if (jm_isDowngradeable_0 _rtsLayer)
+                (progn
+                (setf _anyChanged t)
+                (jm_add_1 (slot-value this 'f_rtsPlayerLayerInterface) (DowngradeSound.jm_getInstance_0))
+                (setf _downgradeCost (jm_getDowngradeCost_0 _rtsLayer))
+                (jm_downgrade_0 _rtsLayer)
+                (setf _capital (jm_getCapital_0 (slot-value this 'f_rtsPlayerLayerInterface)))
+                (jm_addMoney_1 _capital _downgradeCost)
+                (if (not (jm_implmentsArtificialIntelligenceCompositeInterface_0 (slot-value this 'f_rtsPlayerLayerInterface)))
+                    (progn
+                    (jm_fireEvent_1 (GameNotificationEventHandler.jm_getInstance_0) (slot-value this 'f_downgradeGameNotificationEvent))))))))))
+        (if _anyChanged
+            (progn
+            (setf _rtsPlayerGameInput (jm_getPlayerGameInput_0 (slot-value this 'f_rtsPlayerLayerInterface)))
+            (jm_updatePaintable_0 _rtsPlayerGameInput))))))
+
+    
+(unless (fboundp 'jm_initInputProcessors_0) (defgeneric jm_initInputProcessors_0 (this)))
+(defmethod jm_initInputProcessors_0 ((this SelectedRTSLayersPlayerGameInput))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (setf (aref (slot-value this 'f_inputProcessorArray) (Canvas.jstatic_KEY_NUM1)) (SelectedRTSLayersPlayerUpgradeGameInputProcessor.jnew_1 this))
+        (setf (aref (slot-value this 'f_inputProcessorArray) (Canvas.jstatic_KEY_NUM3)) (SelectedRTSLayersPlayerDowngradeGameInputProcessor.jnew_1 this))
+        (GameInputProcessorUtil.jm_init_1 (slot-value this 'f_inputProcessorArray)))))
+
+    
+(unless (fboundp 'jm_processInputKey_1) (defgeneric jm_processInputKey_1 (this p1)))
+(defmethod jm_processInputKey_1 ((this SelectedRTSLayersPlayerGameInput) _key)
+  (declare (ignorable this _key))
+  (let ()
+    (block jreturn
+        (if (not (null (slot-value this 'f_selectedRTSLayersList)))
+            (progn
+            (jm_processEvent_2 (aref (slot-value this 'f_inputProcessorArray) _key) (AllBinaryGameLayerManager.jm_getNullInstance_0) (GameKeyEvent.jstatic_NONE)))))))
+
+    
+(unless (fboundp 'jm_processInput_1) (defgeneric jm_processInput_1 (this p1)))
+(defmethod jm_processInput_1 ((this SelectedRTSLayersPlayerGameInput) _layerManager)
+  (declare (ignorable this _layerManager))
+  (let (_size _key _gameKeyEvent _index)
+  (declare (ignorable _size _key _gameKeyEvent _index))
+    (block jreturn
+        (handler-case (progn
+            (setf _size (jm_size_0 (slot-value this 'f_list)))
+            (setf _key 0)
+            (progn
+                (setf _index 0)
+                (block jbreak (loop while (< _index _size) do
+                    (block jcontinue
+                (setf _gameKeyEvent (jm_get_1 (slot-value this 'f_list) _index))
+                (setf _key (jm_getKey_0 _gameKeyEvent))
+                (jm_processInputKey_1 this _key))
+                    (setf _index (JR.i32 (+ _index 1))))))
+            (if (slot-value this 'f_isSingleKeyProcessing)
+                (progn
+                (jm_clear_0 this))
+                (progn
+                (jm_update_0 this))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_gameInputStrings) 'f_PROCESS_INPUT) _e)))))))
+
+    
+(unless (fboundp 'jm_getSelectedBasicArrayList_0) (defgeneric jm_getSelectedBasicArrayList_0 (this)))
+(defmethod jm_getSelectedBasicArrayList_0 ((this SelectedRTSLayersPlayerGameInput))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_selectedRTSLayersList)))))
+
+    
+(unless (fboundp 'jm_addSelectedRTSLayer_1) (defgeneric jm_addSelectedRTSLayer_1 (this p1)))
+(defmethod jm_addSelectedRTSLayer_1 ((this SelectedRTSLayersPlayerGameInput) _selectedLayer)
+  (declare (ignorable this _selectedLayer))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_paintSelectedRTSLayersList) (jm_getImmutableInstance_0 (BasicArrayListUtil.jm_getInstance_0)))
+        (if (eq _selectedLayer (CollidableDestroyableDamageableLayer.jm_getNullInstance_0))
+            (progn
+            (jm_deselectAll_0 this)
+            (jm_clear_0 (slot-value this 'f_selectedRTSLayersList)))
+            (progn
+            (if (not (jm_contains_1 (slot-value this 'f_selectedRTSLayersList) _selectedLayer))
+                (progn
+                (jm_add_1 (slot-value this 'f_selectedRTSLayersList) _selectedLayer)))))
+        (setf (slot-value this 'f_paintSelectedRTSLayersList) (slot-value this 'f_selectedRTSLayersList)))))
+
+    
+(unless (fboundp 'jm_setSelectedRTSLayer_1) (defgeneric jm_setSelectedRTSLayer_1 (this p1)))
+(defmethod jm_setSelectedRTSLayer_1 ((this SelectedRTSLayersPlayerGameInput) _selectedLayer)
+  (declare (ignorable this _selectedLayer))
+  (let (_stringBuffer _tempList)
+  (declare (ignorable _stringBuffer _tempList))
+    (block jreturn
+        (setf _stringBuffer (StringMaker.jnew_0))
+        (jm_append_1 _stringBuffer "Selected Layer: ")
+        (if (not (null _selectedLayer))
+            (progn
+            (jm_append_1 _stringBuffer (jm_getName_0 _selectedLayer))))
+        (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 _stringBuffer) this "setSelectedRTSLayer")
+        (setf (slot-value this 'f_paintSelectedRTSLayersList) (jm_getImmutableInstance_0 (BasicArrayListUtil.jm_getInstance_0)))
+        (jm_visit_1 (slot-value this 'f_selectRTSLayerVisitorInterface) _selectedLayer)
+        (jm_deselectAll_0 this)
+        (if (> (jm_size_0 (slot-value this 'f_selectedRTSLayersList)) 0)
+            (progn
+            (jm_clear_0 (jm_getPreSelectedRTSLayersList_0 this))
+            (setf _tempList (jm_getPreSelectedRTSLayersList_0 this))
+            (setf (slot-value this 'f_preSelectedRTSLayersList) (slot-value this 'f_selectedRTSLayersList))
+            (setf (slot-value this 'f_selectedRTSLayersList) _tempList)
+            (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "Preselected: ") (jm_toString_0 (slot-value this 'f_preSelectedRTSLayersList)))) this "setSelectedRTSLayer")))
+        (if (not (eq _selectedLayer (CollidableDestroyableDamageableLayer.jm_getNullInstance_0)))
+            (progn
+            (jm_add_1 (slot-value this 'f_selectedRTSLayersList) _selectedLayer)))
+        (setf (slot-value this 'f_paintSelectedRTSLayersList) (slot-value this 'f_selectedRTSLayersList)))))
+
+    
+(unless (fboundp 'jm_getLastSelectedRtsLayer_0) (defgeneric jm_getLastSelectedRtsLayer_0 (this)))
+(defmethod jm_getLastSelectedRtsLayer_0 ((this SelectedRTSLayersPlayerGameInput))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (if (jm_isAnyRTSLayerSelected_0 this)
+            (progn
+            (return-from jreturn (jm_get_1 (slot-value this 'f_selectedRTSLayersList) (JR.i32 (- (jm_size_0 (slot-value this 'f_selectedRTSLayersList)) 1)))))
+            (progn
+            (return-from jreturn (CollidableDestroyableDamageableLayer.jm_getNullInstance_0)))))))
+
+    
+(unless (fboundp 'jm_selectAllPreselected_0) (defgeneric jm_selectAllPreselected_0 (this)))
+(defmethod jm_selectAllPreselected_0 ((this SelectedRTSLayersPlayerGameInput))
+  (declare (ignorable this))
+  (let (_stringBuffer _rtsLayer _index)
+  (declare (ignorable _stringBuffer _rtsLayer _index))
+    (block jreturn
+        (setf _stringBuffer (StringMaker.jnew_0))
+        (jm_append_1 _stringBuffer "Select all Preselected: ")
+        (jm_append_1 _stringBuffer (jm_toString_0 (slot-value this 'f_preSelectedRTSLayersList)))
+        (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 _stringBuffer) this "selectAllPreselected")
+        (progn
+            (setf _index (JR.i32 (- (jm_size_0 (slot-value this 'f_preSelectedRTSLayersList)) 1)))
+            (block jbreak (loop while (>= _index 0) do
+                (block jcontinue
+            (setf _rtsLayer (jm_get_1 (slot-value this 'f_preSelectedRTSLayersList) _index))
+            (jm_select_0 _rtsLayer))
+                (setf _index (JR.i32 (- _index 1)))))))))
+
+    
+(unless (fboundp 'jm_deselectAllPreselected_0) (defgeneric jm_deselectAllPreselected_0 (this)))
+(defmethod jm_deselectAllPreselected_0 ((this SelectedRTSLayersPlayerGameInput))
+  (declare (ignorable this))
+  (let (_stringBuffer _rtsLayer _index)
+  (declare (ignorable _stringBuffer _rtsLayer _index))
+    (block jreturn
+        (setf _stringBuffer (StringMaker.jnew_0))
+        (jm_append_1 _stringBuffer "Deselect all Preselected: ")
+        (jm_append_1 _stringBuffer (jm_toString_0 (slot-value this 'f_preSelectedRTSLayersList)))
+        (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 _stringBuffer) this "deselectAllPreselected")
+        (progn
+            (setf _index (JR.i32 (- (jm_size_0 (slot-value this 'f_preSelectedRTSLayersList)) 1)))
+            (block jbreak (loop while (>= _index 0) do
+                (block jcontinue
+            (setf _rtsLayer (jm_get_1 (slot-value this 'f_preSelectedRTSLayersList) _index))
+            (jm_deselect_0 _rtsLayer))
+                (setf _index (JR.i32 (- _index 1))))))
+        (jm_clear_0 (slot-value this 'f_preSelectedRTSLayersList)))))
+
+    
+(unless (fboundp 'jm_deselectAll_0) (defgeneric jm_deselectAll_0 (this)))
+(defmethod jm_deselectAll_0 ((this SelectedRTSLayersPlayerGameInput))
+  (declare (ignorable this))
+  (let (_rtsLayer _index)
+  (declare (ignorable _rtsLayer _index))
+    (block jreturn
+        (progn
+            (setf _index (JR.i32 (- (jm_size_0 (slot-value this 'f_selectedRTSLayersList)) 1)))
+            (block jbreak (loop while (>= _index 0) do
+                (block jcontinue
+            (setf _rtsLayer (jm_get_1 (slot-value this 'f_selectedRTSLayersList) _index))
+            (jm_deselect_0 _rtsLayer))
+                (setf _index (JR.i32 (- _index 1)))))))))
+
+    
+(unless (fboundp 'jm_isAnyRTSLayerSelected_0) (defgeneric jm_isAnyRTSLayerSelected_0 (this)))
+(defmethod jm_isAnyRTSLayerSelected_0 ((this SelectedRTSLayersPlayerGameInput))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (if (= (jm_size_0 (slot-value this 'f_selectedRTSLayersList)) 0)
+            (progn
+            (return-from jreturn nil)))
+        (return-from jreturn t))))
+
+    
+(unless (fboundp 'jm_getPaintSelectedRTSLayersList_0) (defgeneric jm_getPaintSelectedRTSLayersList_0 (this)))
+(defmethod jm_getPaintSelectedRTSLayersList_0 ((this SelectedRTSLayersPlayerGameInput))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_paintSelectedRTSLayersList)))))
+
+    
+(unless (fboundp 'jm_getPreSelectedRTSLayersList_0) (defgeneric jm_getPreSelectedRTSLayersList_0 (this)))
+(defmethod jm_getPreSelectedRTSLayersList_0 ((this SelectedRTSLayersPlayerGameInput))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_preSelectedRTSLayersList)))))
+(JR.inheritStatics "SelectedRTSLayersPlayerGameInput" "PlayerGameInput")
 
 
-function SelectedRTSLayersPlayerGameInput.new(towerInfoPaintable, rtsPlayerLayerInterface, list, playerInputId, selectRTSLayerVisitorFactoryInterface)
-    local self = setmetatable(PlayerGameInput.new(list, BasicArrayListD.new(), playerInputId), SelectedRTSLayersPlayerGameInput)
-    self:_init_fields()
-        -- super(...) made self above
-        self:initInputProcessors()
-        self.rtsPlayerLayerInterface = rtsPlayerLayerInterface
-        self.list = list
-        self.selectRTSLayerVisitorInterface = selectRTSLayerVisitorFactoryInterface:create(self)
-        local smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-        local basicColorFactory = BasicColorFactory.getInstance()
-        self.upgradeGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().UPGRADE, smallIntegerSingletonFactory:getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        self.noMoneyGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().NO_MONEY, smallIntegerSingletonFactory:getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        self.downgradeGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().DOWNGRADE, smallIntegerSingletonFactory:getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-    return self
-end
-
-
--- throws Exception
-function SelectedRTSLayersPlayerGameInput:setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        local geographicMapCompositeInterface = allBinaryGameLayerManager
-        local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-        self.upgradeGameNotificationEvent:setBasicColorP(geographicMapInterface:getForegroundBasicColor())
-        self.noMoneyGameNotificationEvent:setBasicColorP(geographicMapInterface:getForegroundBasicColor())
-        self.downgradeGameNotificationEvent:setBasicColorP(geographicMapInterface:getForegroundBasicColor())
-end
-
-
-function SelectedRTSLayersPlayerGameInput:isSelected(rtsLayer)
-        if self.selectedRTSLayersList:contains(rtsLayer) then
-            return true
-        else
-            return false
-        end
-end
-
-
--- throws Exception
-function SelectedRTSLayersPlayerGameInput:upgrade()
-        local anyChanged = false
-        for index = self.selectedRTSLayersList:size() - 1, 0, -1 do
-            local rtsLayer = self.selectedRTSLayersList:get(index)
-            if rtsLayer:isUpgradeable() then
-                local capital = self.rtsPlayerLayerInterface:getCapital()
-                local upgradeCost = rtsLayer:getUpgradeCost()
-                if upgradeCost <= capital:getTotalMoney() then
-                    anyChanged = true
-                    self.rtsPlayerLayerInterface:add(UpgradeSound.getInstance())
-                    rtsLayer:upgrade()
-                    capital:removeMoney(upgradeCost)
-                    if not self.rtsPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface() then
-                        GameNotificationEventHandler.getInstance():fireEvent(self.upgradeGameNotificationEvent)
-                    end
-                else
-                    self.rtsPlayerLayerInterface:add(ErrorSound.getInstance())
-                    if not self.rtsPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface() then
-                        GameNotificationEventHandler.getInstance():fireEvent(self.noMoneyGameNotificationEvent)
-                    end
-                end
-            end
-        end
-        if anyChanged then
-            local rtsPlayerGameInput = (self.rtsPlayerLayerInterface:getPlayerGameInput())
-            rtsPlayerGameInput:updatePaintable()
-        end
-end
-
-
--- throws Exception
-function SelectedRTSLayersPlayerGameInput:downgrade()
-        local anyChanged = false
-        do
-            local index = self.selectedRTSLayersList:size()
-            while (function() index = index - 1 return index end)() >= 0 do
-            local rtsLayer = self.selectedRTSLayersList:get(index)
-            if rtsLayer:isDowngradeable() then
-                anyChanged = true
-                self.rtsPlayerLayerInterface:add(DowngradeSound.getInstance())
-                local downgradeCost = rtsLayer:getDowngradeCost()
-                rtsLayer:downgrade()
-                local capital = self.rtsPlayerLayerInterface:getCapital()
-                capital:addMoney(downgradeCost)
-                if not self.rtsPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface() then
-                    GameNotificationEventHandler.getInstance():fireEvent(self.downgradeGameNotificationEvent)
-                end
-            end
-            end
-        end
-        if anyChanged then
-            local rtsPlayerGameInput = (self.rtsPlayerLayerInterface:getPlayerGameInput())
-            rtsPlayerGameInput:updatePaintable()
-        end
-end
-
-
-function SelectedRTSLayersPlayerGameInput:initInputProcessors()
-        self.inputProcessorArray[Canvas.KEY_NUM1 + 1] = SelectedRTSLayersPlayerUpgradeGameInputProcessor.new(self)
-        self.inputProcessorArray[Canvas.KEY_NUM3 + 1] = SelectedRTSLayersPlayerDowngradeGameInputProcessor.new(self)
-        GameInputProcessorUtil.init(self.inputProcessorArray)
-end
-
-
--- throws Exception
-function SelectedRTSLayersPlayerGameInput:processInputKey(key)
-        if self.selectedRTSLayersList ~= nil then
-            self.inputProcessorArray[key + 1]:processEvent(AllBinaryGameLayerManager.getNullInstance(), GameKeyEvent.NONE)
-        end
-end
-
-
--- throws Exception
-function SelectedRTSLayersPlayerGameInput:processInput(layerManager)
-        local try_ok, try_error = pcall(function()
-            local size = self.list:size()
-            local key = 0
-            for index = 0, size - 1 do
-                local gameKeyEvent = self.list:get(index)
-                key = gameKeyEvent:getKey()
-                self:processInputKey(key)
-            end
-            if self.isSingleKeyProcessing then
-                self:clear()
-            else
-                self:update()
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.PROCESS_INPUT, e)
-        end
-end
-
-
-function SelectedRTSLayersPlayerGameInput:getSelectedBasicArrayList()
-        return self.selectedRTSLayersList
-end
-
-
-function SelectedRTSLayersPlayerGameInput:addSelectedRTSLayer(selectedLayer)
-        self.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance():getImmutableInstance()
-        if selectedLayer == CollidableDestroyableDamageableLayer.getNullInstance() then
-            self:deselectAll()
-            self.selectedRTSLayersList:clear()
-        else
-            if not self.selectedRTSLayersList:contains(selectedLayer) then
-                self.selectedRTSLayersList:add(selectedLayer)
-            end
-        end
-        self.paintSelectedRTSLayersList = self.selectedRTSLayersList
-end
-
-
-function SelectedRTSLayersPlayerGameInput:setSelectedRTSLayer(selectedLayer)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("Selected Layer: ")
-        if selectedLayer ~= nil then
-            stringBuffer:append(selectedLayer:getName())
-        end
-        self.logUtil:putF(tostring(stringBuffer), self, "setSelectedRTSLayer")
-        self.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance():getImmutableInstance()
-        self.selectRTSLayerVisitorInterface:visit(selectedLayer)
-        self:deselectAll()
-        if self.selectedRTSLayersList:size() > 0 then
-            self:getPreSelectedRTSLayersList():clear()
-            local tempList = self:getPreSelectedRTSLayersList()
-            self.preSelectedRTSLayersList = self.selectedRTSLayersList
-            self.selectedRTSLayersList = tempList
-            self.logUtil:putF(tostring(StringMaker.new():append("Preselected: "):append(tostring(self.preSelectedRTSLayersList))), self, "setSelectedRTSLayer")
-        end
-        if selectedLayer ~= CollidableDestroyableDamageableLayer.getNullInstance() then
-            self.selectedRTSLayersList:add(selectedLayer)
-        end
-        self.paintSelectedRTSLayersList = self.selectedRTSLayersList
-end
-
-
-function SelectedRTSLayersPlayerGameInput:getLastSelectedRtsLayer()
-        if self:isAnyRTSLayerSelected() then
-            return self.selectedRTSLayersList:get(self.selectedRTSLayersList:size() - 1)
-        else
-            return CollidableDestroyableDamageableLayer.getNullInstance()
-        end
-end
-
-
-function SelectedRTSLayersPlayerGameInput:selectAllPreselected()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("Select all Preselected: ")
-        stringBuffer:append(tostring(self.preSelectedRTSLayersList))
-        self.logUtil:putF(tostring(stringBuffer), self, "selectAllPreselected")
-        for index = self.preSelectedRTSLayersList:size() - 1, 0, -1 do
-            local rtsLayer = self.preSelectedRTSLayersList:get(index)
-            rtsLayer:select()
-        end
-end
-
-
-function SelectedRTSLayersPlayerGameInput:deselectAllPreselected()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("Deselect all Preselected: ")
-        stringBuffer:append(tostring(self.preSelectedRTSLayersList))
-        self.logUtil:putF(tostring(stringBuffer), self, "deselectAllPreselected")
-        for index = self.preSelectedRTSLayersList:size() - 1, 0, -1 do
-            local rtsLayer = self.preSelectedRTSLayersList:get(index)
-            rtsLayer:deselect()
-        end
-        self.preSelectedRTSLayersList:clear()
-end
-
-
-function SelectedRTSLayersPlayerGameInput:deselectAll()
-        for index = self.selectedRTSLayersList:size() - 1, 0, -1 do
-            local rtsLayer = self.selectedRTSLayersList:get(index)
-            rtsLayer:deselect()
-        end
-end
-
-
-function SelectedRTSLayersPlayerGameInput:isAnyRTSLayerSelected()
-        if self.selectedRTSLayersList:size() == 0 then
-            return false
-        end
-        return true
-end
-
-
-function SelectedRTSLayersPlayerGameInput:getPaintSelectedRTSLayersList()
-        return self.paintSelectedRTSLayersList
-end
-
-
-function SelectedRTSLayersPlayerGameInput:getPreSelectedRTSLayersList()
-        return self.preSelectedRTSLayersList
-end
-
-return SelectedRTSLayersPlayerGameInput
+(JR.classPackage "SelectedRTSLayersPlayerGameInput" "org.allbinary.game.input")
 

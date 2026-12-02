@@ -23,13 +23,19 @@
 
 (defun GameNotificationListenerInterface.jnew_0 ()
   (let ((this (make-instance 'GameNotificationListenerInterface)))
+    (GameNotificationListenerInterface.jinit_0 this)
     this))
+
+(defun GameNotificationListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onGameNotificationEvent_1) (defgeneric jm_onGameNotificationEvent_1 (this p1)))
 (defmethod jm_onGameNotificationEvent_1 ((this GameNotificationListenerInterface) _gameNotificationEvent)
   (declare (ignorable this _gameNotificationEvent))
   (error (JR.newException "AbstractMethodError" "onGameNotificationEvent")))
+(JR.inheritStatics "GameNotificationListenerInterface" "EventListenerInterface")
 
 
+(JR.classPackage "GameNotificationListenerInterface" "org.allbinary.game.layer.hud.event")
 

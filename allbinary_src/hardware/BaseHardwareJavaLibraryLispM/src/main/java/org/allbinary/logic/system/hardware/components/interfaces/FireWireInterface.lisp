@@ -23,7 +23,12 @@
 
 (defun FireWireInterface.jnew_0 ()
   (let ((this (make-instance 'FireWireInterface)))
+    (FireWireInterface.jinit_0 this)
     this))
 
+(defun FireWireInterface.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "FireWireInterface" "org.allbinary.logic.system.hardware.components.interfaces")
 

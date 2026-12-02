@@ -23,7 +23,11 @@
 
 (defun DemoGameMidletEventListener.jnew_0 ()
   (let ((this (make-instance 'DemoGameMidletEventListener)))
+    (DemoGameMidletEventListener.jinit_0 this)
     this))
+
+(defun DemoGameMidletEventListener.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onDemoStart_0) (defgeneric jm_onDemoStart_0 (this)))
@@ -42,6 +46,8 @@
 (defmethod jm_onDemoGameMidletEvent_1 ((this DemoGameMidletEventListener) _demoGameMidletEvent)
   (declare (ignorable this _demoGameMidletEvent))
   (error (JR.newException "AbstractMethodError" "onDemoGameMidletEvent")))
+(JR.inheritStatics "DemoGameMidletEventListener" "EventListenerInterface")
 
 
+(JR.classPackage "DemoGameMidletEventListener" "org.allbinary.game.midlet")
 

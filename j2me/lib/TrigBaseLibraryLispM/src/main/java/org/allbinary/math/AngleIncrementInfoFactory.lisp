@@ -29,8 +29,12 @@
 
 (defun AngleIncrementInfoFactory.jnew_0 ()
   (let ((this (make-instance 'AngleIncrementInfoFactory)))
-    (setf (slot-value this 'f_angleIncrementInfo) (JR.newArray nil (slot-value (AngleFactory.jm_getInstance_0) 'f_TOTAL_ANGLE)))
+    (AngleIncrementInfoFactory.jinit_0 this)
     this))
+
+(defun AngleIncrementInfoFactory.jinit_0 (this)
+    (setf (slot-value this 'f_angleIncrementInfo) (JR.newArray nil (slot-value (AngleFactory.jm_getInstance_0) 'f_TOTAL_ANGLE)))
+  this)
 
     
 (defun AngleIncrementInfoFactory.jm_getInstance_0 ()
@@ -58,4 +62,5 @@
         (return-from jreturn _angleIncrementInfo))))
 
 
+(JR.classPackage "AngleIncrementInfoFactory" "org.allbinary.math")
 

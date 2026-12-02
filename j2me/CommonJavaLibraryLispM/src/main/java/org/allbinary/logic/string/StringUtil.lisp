@@ -41,6 +41,11 @@
     
 (defun StringUtil.jnew_0 ()
   (let ((this (make-instance 'StringUtil)))
+    (StringUtil.jinit_0 this)
+    this))
+
+(defun StringUtil.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_INIT_STRING) "")
     (setf (slot-value this 'f_NULL_STRING) "null")
     (setf (slot-value this 'f_EMPTY_STRING) "")
@@ -49,7 +54,7 @@
     (setf (slot-value this 'f_stringArray) (JR.newArray nil 0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getNonNull_1) (defgeneric jm_getNonNull_1 (this p1)))
@@ -99,4 +104,5 @@
             (return-from jreturn (slot-value this 'f_NULL_STRING)))))))
 
 
+(JR.classPackage "StringUtil" "org.allbinary.logic.string")
 

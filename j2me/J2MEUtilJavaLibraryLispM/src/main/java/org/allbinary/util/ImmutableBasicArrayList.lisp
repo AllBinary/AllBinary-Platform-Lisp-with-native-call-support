@@ -25,12 +25,17 @@
 (defun ImmutableBasicArrayList.jnew_2 (_name _size)
   (declare (ignorable _name _size))
   (let ((this (make-instance 'ImmutableBasicArrayList)))
-    
+    (ImmutableBasicArrayList.jinit_2 this _name _size)
+    this))
+
+(defun ImmutableBasicArrayList.jinit_2 (this _name _size)
+  (declare (ignorable this _name _size))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "BasicArrayListS" 1 this _size)
+     nil)
         (setf (slot-value this 'f_name) _name)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_add_1) (defgeneric jm_add_1 (this p1)))
@@ -56,6 +61,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_name)))))
+(JR.inheritStatics "ImmutableBasicArrayList" "BasicArrayListS")
 
 
+(JR.classPackage "ImmutableBasicArrayList" "org.allbinary.util")
 

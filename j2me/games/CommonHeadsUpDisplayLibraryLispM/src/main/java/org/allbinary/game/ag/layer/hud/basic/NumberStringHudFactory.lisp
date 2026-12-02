@@ -29,8 +29,12 @@
 
 (defun NumberStringHudFactory.jnew_0 ()
   (let ((this (make-instance 'NumberStringHudFactory)))
-    (setf (slot-value this 'f_NULL_NUMBER_STRING_HUD) (jm_createHud_0 this))
+    (NumberStringHudFactory.jinit_0 this)
     this))
+
+(defun NumberStringHudFactory.jinit_0 (this)
+    (setf (slot-value this 'f_NULL_NUMBER_STRING_HUD) (jm_createHud_0 this))
+  this)
 
     
 (defun NumberStringHudFactory.jm_getInstance_0 ()
@@ -50,11 +54,12 @@
     (block jreturn
         (handler-case (progn
             (return-from jreturn (NumberStringHud.jnew_6 (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) 9 (slot-value (BasicHudFactory.jm_getInstance_0) 'f_ABSOLUTE) 1 0 (slot-value (BasicColorFactory.jm_getInstance_0) 'f_NULL_COLOR))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _logUtil (LogUtil.jm_getInstance_0))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
             (jm_put_4 _logUtil (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_CONSTRUCTOR) _e)
-            (error (JR.newException "RuntimeException")))))))
+            (JR.throw (JR.newException "RuntimeException"))))))))
 
 
+(JR.classPackage "NumberStringHudFactory" "org.allbinary.game.ag.layer.hud.basic")
 

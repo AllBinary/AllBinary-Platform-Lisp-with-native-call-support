@@ -36,11 +36,16 @@
     
 (defun TrueTypeFontUtil.jnew_0 ()
   (let ((this (make-instance 'TrueTypeFontUtil)))
-    (setf (slot-value this 'f_fontImage) (OpenGLESImage.jstatic_NULL_OPENGL_IMAGE))
+    (TrueTypeFontUtil.jinit_0 this)
+    this))
+
+(defun TrueTypeFontUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "TrueTypeFontUtilBase" 1 this 1)
+    (setf (slot-value this 'f_fontImage) (OpenGLESImage.jstatic_NULL_OPENGL_IMAGE)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_getAsTextureSize_1) (defgeneric jm_getAsTextureSize_1 (this p1)))
@@ -48,7 +53,7 @@
   (declare (ignorable this _textureSize))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getCellSize_1) (defgeneric jm_getCellSize_1 (this p1)))
@@ -56,7 +61,7 @@
   (declare (ignorable this _cellSize))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getFontBitmap_4) (defgeneric jm_getFontBitmap_4 (this p1 p2 p3 p4)))
@@ -64,7 +69,7 @@
   (declare (ignorable this _filename _fontSize _cellSize _basicColor))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_saveFontAtlasAsFile_0) (defgeneric jm_saveFontAtlasAsFile_0 (this)))
@@ -79,7 +84,7 @@
   (declare (ignorable this _gl _filename _cellSize _basicColor))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getFontWidths_2) (defgeneric jm_getFontWidths_2 (this p1 p2)))
@@ -87,7 +92,9 @@
   (declare (ignorable this _filename _fontSize))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
+(JR.inheritStatics "TrueTypeFontUtil" "TrueTypeFontUtilBase")
 
 
+(JR.classPackage "TrueTypeFontUtil" "org.allbinary.emulator.device")
 

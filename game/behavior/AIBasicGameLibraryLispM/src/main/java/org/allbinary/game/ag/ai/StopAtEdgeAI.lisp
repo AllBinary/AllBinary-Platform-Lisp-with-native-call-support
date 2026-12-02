@@ -25,10 +25,15 @@
 (defun StopAtEdgeAI.jnew_2 (_ownerLayerInterface _gameInput)
   (declare (ignorable _ownerLayerInterface _gameInput))
   (let ((this (make-instance 'StopAtEdgeAI)))
+    (StopAtEdgeAI.jinit_2 this _ownerLayerInterface _gameInput)
+    this))
+
+(defun StopAtEdgeAI.jinit_2 (this _ownerLayerInterface _gameInput)
+  (declare (ignorable this _ownerLayerInterface _gameInput))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "BasicAI" 2 this _ownerLayerInterface _gameInput) nil)))
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
@@ -63,6 +68,8 @@
             (progn
             (jm_setPosition_3 _ownerLayerInterface _x 0 (jm_getZP_0 _ownerLayerInterface))
             (jm_setint_1 (jm_getVelocityXBasicDecimalP_0 _velocityProperties) 0))))))
+(JR.inheritStatics "StopAtEdgeAI" "BasicAI")
 
 
+(JR.classPackage "StopAtEdgeAI" "org.allbinary.game.ag.ai")
 

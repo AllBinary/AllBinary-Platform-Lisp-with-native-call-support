@@ -31,11 +31,16 @@
 (defun ViewPosition.jnew_3 (_x _y _z)
   (declare (ignorable _x _y _z))
   (let ((this (make-instance 'ViewPosition)))
-    (setf (slot-value this 'f_allbinaryLayer) (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
+    (ViewPosition.jinit_3 this _x _y _z)
+    this))
+
+(defun ViewPosition.jinit_3 (this _x _y _z)
+  (declare (ignorable this _x _y _z))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "ViewPositionBase" 3 this _x _y _z)
+    (setf (slot-value this 'f_allbinaryLayer) (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_getX_0) (defgeneric jm_getX_0 (this)))
@@ -83,7 +88,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (return-from jreturn (JR.i32 (+ (jm_getZ_0 this) (jm_getDepth_0 (slot-value this 'f_allbinaryLayer))))))))
+        (return-from jreturn (JR.i32 (JR.i64 (+ (jm_getZ_0 this) (jm_getDepth_0 (slot-value this 'f_allbinaryLayer)))))))))
 
     
 (unless (fboundp 'jm_setAllbinaryLayer_1) (defgeneric jm_setAllbinaryLayer_1 (this p1)))
@@ -92,6 +97,8 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_allbinaryLayer) _allbinaryLayer))))
+(JR.inheritStatics "ViewPosition" "ViewPositionBase")
 
 
+(JR.classPackage "ViewPosition" "org.allbinary.view")
 

@@ -1,68 +1,81 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.unit
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2025 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer.unit
 
-local CommonLabels = require("org.allbinary.string.CommonLabels")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass UnitWaypointStrings (JObject)
+  ((f_PATHING :initform nil)
+   (f_WANDERING :initform nil)
+   (f_THINKING :initform nil)
+   (f_THINKING_ABOUT_TARGET :initform nil)
+   (f_TARGET :initform nil)
+   (f_KILL :initform nil)
+   (f_STOP :initform nil)
+   (f_WAYPOINT_DESTROYED_SHORT :initform nil)
+   (f_WAYPOINT_DESTROYED :initform nil)
+   (f_ALL_VISITED_SHORT :initform nil)
+   (f_ALL_VISITED :initform nil)
+   (f_ALREADY_THERE_SHORT :initform nil)
+   (f_ALREADY_THERE :initform nil)
+   (f_NEXT_PATH_NODE :initform nil)
+   (f__ALL_VISITED_SHORT :initform nil)
+   (f__ALREADY_THERE_SHORT :initform nil)
+   (f_VISITED_MOST_OF_THE_PATH :initform nil)
+   (f_RETURNING_AS_WAYPOINT_PATH_LIST :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar UnitWaypointStrings.jcell_instance :jnone)
+(defun UnitWaypointStrings.jstatic_instance ()
+  (when (eq UnitWaypointStrings.jcell_instance :jnone) (setf UnitWaypointStrings.jcell_instance (UnitWaypointStrings.jnew_0)))
+  UnitWaypointStrings.jcell_instance)
+(defun (setf UnitWaypointStrings.jstatic_instance) (value) (setf UnitWaypointStrings.jcell_instance value))
 
-local UnitWaypointStrings = {}
-UnitWaypointStrings.__index = UnitWaypointStrings
-UnitWaypointStrings.className = "UnitWaypointStrings"
+(defun UnitWaypointStrings.jnew_0 ()
+  (let ((this (make-instance 'UnitWaypointStrings)))
+    (UnitWaypointStrings.jinit_0 this)
+    this))
 
-function UnitWaypointStrings:_init_fields()
-    self.PATHING = "Pathing"
-    self.WANDERING = "Order?"
-    self.THINKING = "Thinking"
-    self.THINKING_ABOUT_TARGET = "Hmmm"
-    self.TARGET = "Target"
-    self.KILL = "Kill!"
-    self.STOP = "Stop"
-    self.WAYPOINT_DESTROYED_SHORT = "Uh Oh"
-    self.WAYPOINT_DESTROYED = "Waypoint Destroyed"
-    self.ALL_VISITED_SHORT = "Arrived"
-    self.ALL_VISITED = "All Visited"
-    self.ALREADY_THERE_SHORT = "Again?"
-    self.ALREADY_THERE = "Already There"
-    self.NEXT_PATH_NODE = tostring(CommonLabels.getInstance().NEXT) .. " Path Node"
-    self._ALL_VISITED_SHORT = " Arrived"
-    self._ALREADY_THERE_SHORT = " Again?"
-    self.VISITED_MOST_OF_THE_PATH = " visited most of the path"
-    self.RETURNING_AS_WAYPOINT_PATH_LIST = " returning as waypointPathsList was runningWaypointPathList"
-end
+(defun UnitWaypointStrings.jinit_0 (this)
+    (setf (slot-value this 'f_PATHING) "Pathing")
+    (setf (slot-value this 'f_WANDERING) "Order?")
+    (setf (slot-value this 'f_THINKING) "Thinking")
+    (setf (slot-value this 'f_THINKING_ABOUT_TARGET) "Hmmm")
+    (setf (slot-value this 'f_TARGET) "Target")
+    (setf (slot-value this 'f_KILL) "Kill!")
+    (setf (slot-value this 'f_STOP) "Stop")
+    (setf (slot-value this 'f_WAYPOINT_DESTROYED_SHORT) "Uh Oh")
+    (setf (slot-value this 'f_WAYPOINT_DESTROYED) "Waypoint Destroyed")
+    (setf (slot-value this 'f_ALL_VISITED_SHORT) "Arrived")
+    (setf (slot-value this 'f_ALL_VISITED) "All Visited")
+    (setf (slot-value this 'f_ALREADY_THERE_SHORT) "Again?")
+    (setf (slot-value this 'f_ALREADY_THERE) "Already There")
+    (setf (slot-value this 'f_NEXT_PATH_NODE) (JR.concat (JR.str (slot-value (CommonLabels.jm_getInstance_0) 'f_NEXT)) " Path Node"))
+    (setf (slot-value this 'f__ALL_VISITED_SHORT) " Arrived")
+    (setf (slot-value this 'f__ALREADY_THERE_SHORT) " Again?")
+    (setf (slot-value this 'f_VISITED_MOST_OF_THE_PATH) " visited most of the path")
+    (setf (slot-value this 'f_RETURNING_AS_WAYPOINT_PATH_LIST) " returning as waypointPathsList was runningWaypointPathList")
+  this)
 
-function UnitWaypointStrings.new()
-    local self = setmetatable({}, UnitWaypointStrings)
-    self:_init_fields()
-    return self
-end
+    
+(defun UnitWaypointStrings.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (UnitWaypointStrings.jstatic_instance)))))
 
 
-function UnitWaypointStrings.getInstance()
-        return UnitWaypointStrings.instance
-end
-
-UnitWaypointStrings.instance = UnitWaypointStrings.new()
-
-return UnitWaypointStrings
+(JR.classPackage "UnitWaypointStrings" "org.allbinary.game.layer.unit")
 

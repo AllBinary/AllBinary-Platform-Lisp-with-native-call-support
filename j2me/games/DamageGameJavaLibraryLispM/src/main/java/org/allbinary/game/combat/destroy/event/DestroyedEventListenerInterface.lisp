@@ -23,13 +23,19 @@
 
 (defun DestroyedEventListenerInterface.jnew_0 ()
   (let ((this (make-instance 'DestroyedEventListenerInterface)))
+    (DestroyedEventListenerInterface.jinit_0 this)
     this))
+
+(defun DestroyedEventListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onDestroyed_1) (defgeneric jm_onDestroyed_1 (this p1)))
 (defmethod jm_onDestroyed_1 ((this DestroyedEventListenerInterface) _destroyedEvent)
   (declare (ignorable this _destroyedEvent))
   (error (JR.newException "AbstractMethodError" "onDestroyed")))
+(JR.inheritStatics "DestroyedEventListenerInterface" "EventListenerInterface")
 
 
+(JR.classPackage "DestroyedEventListenerInterface" "org.allbinary.game.combat.destroy.event")
 

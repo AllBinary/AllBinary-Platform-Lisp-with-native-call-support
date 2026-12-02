@@ -29,7 +29,11 @@
 
 (defun NullHighScoresSingletonFactory.jnew_0 ()
   (let ((this (make-instance 'NullHighScoresSingletonFactory)))
+    (NullHighScoresSingletonFactory.jinit_0 this)
     this))
+
+(defun NullHighScoresSingletonFactory.jinit_0 (this)
+  this)
 
     
 (defun NullHighScoresSingletonFactory.jm_getInstance_0 ()
@@ -38,4 +42,5 @@
         (return-from jreturn (NullHighScoresSingletonFactory.jstatic_SINGLETON)))))
 
 
+(JR.classPackage "NullHighScoresSingletonFactory" "org.allbinary.game.score")
 

@@ -31,11 +31,16 @@
 (defun MineLayer.jnew_1 (_viewPosition)
   (declare (ignorable _viewPosition))
   (let ((this (make-instance 'MineLayer)))
-    (setf (slot-value this 'f_viewPositionEventHandler) (ViewPositionEventHandler.jm_getInstance_0))
+    (MineLayer.jinit_1 this _viewPosition)
+    this))
+
+(defun MineLayer.jinit_1 (this _viewPosition)
+  (declare (ignorable this _viewPosition))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "SimpleWeaponLayer" 8 this (MineLayer.jstatic_NAME) (RemoteInfo.jstatic_REMOTE_INFO) (JR.i32 (- 1)) (jm_getMovmentInstance_0 (NoMovementFactory.jm_getInstance_0)) (jm_getInstance_1 (jm_get_1 (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) (slot-value (MineWeaponResources.jm_getInstance_0) 'f_RESOURCE)) 0) (SimpleWeaponLayer.jm_createDestroyed_0) (Rectangle.jnew_3 (slot-value (PointFactory.jm_getInstance_0) 'f_ZERO_ZERO) 10 10) _viewPosition)
+    (setf (slot-value this 'f_viewPositionEventHandler) (ViewPositionEventHandler.jm_getInstance_0)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_initXYZ_3) (defgeneric jm_initXYZ_3 (this p1 p2 p3)))
@@ -74,6 +79,8 @@
         (if (jm_isDestroyed_0 this)
             (progn
             (jm_removeListener_1 (slot-value this 'f_viewPositionEventHandler) this))))))
+(JR.inheritStatics "MineLayer" "SimpleWeaponLayer")
 
 
+(JR.classPackage "MineLayer" "org.allbinary.game.ag.layer.weapon.mine")
 

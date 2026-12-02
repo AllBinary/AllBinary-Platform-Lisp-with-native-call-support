@@ -23,7 +23,11 @@
 
 (defun RotationAnimationInterfaceCompositeInterface.jnew_0 ()
   (let ((this (make-instance 'RotationAnimationInterfaceCompositeInterface)))
+    (RotationAnimationInterfaceCompositeInterface.jinit_0 this)
     this))
+
+(defun RotationAnimationInterfaceCompositeInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getRotationAnimationInterface_0) (defgeneric jm_getRotationAnimationInterface_0 (this)))
@@ -36,6 +40,8 @@
 (defmethod jm_setFrame_1 ((this RotationAnimationInterfaceCompositeInterface) _index)
   (declare (ignorable this _index))
   (error (JR.newException "AbstractMethodError" "setFrame")))
+(JR.inheritStatics "RotationAnimationInterfaceCompositeInterface" "IndexedAnimationInterfaceCompositeInterface")
 
 
+(JR.classPackage "RotationAnimationInterfaceCompositeInterface" "org.allbinary.animation")
 

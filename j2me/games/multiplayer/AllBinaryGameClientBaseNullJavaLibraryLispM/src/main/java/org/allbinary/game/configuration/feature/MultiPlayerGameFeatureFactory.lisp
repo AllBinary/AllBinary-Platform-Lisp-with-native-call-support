@@ -24,9 +24,14 @@
     
 (defun MultiPlayerGameFeatureFactory.jnew_0 ()
   (let ((this (make-instance 'MultiPlayerGameFeatureFactory)))
+    (MultiPlayerGameFeatureFactory.jinit_0 this)
+    this))
+
+(defun MultiPlayerGameFeatureFactory.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_addCommands_1) (defgeneric jm_addCommands_1 (this p1)))
@@ -40,4 +45,5 @@
         (jm_addCommand_1 _canvas (slot-value _gameCommandsFactory 'f_QUIT_COMMAND)))))
 
 
+(JR.classPackage "MultiPlayerGameFeatureFactory" "org.allbinary.game.configuration.feature")
 

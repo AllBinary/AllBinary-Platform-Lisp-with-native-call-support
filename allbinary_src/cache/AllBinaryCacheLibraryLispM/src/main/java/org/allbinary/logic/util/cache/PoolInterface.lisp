@@ -23,13 +23,19 @@
 
 (defun PoolInterface.jnew_0 ()
   (let ((this (make-instance 'PoolInterface)))
+    (PoolInterface.jinit_0 this)
     this))
+
+(defun PoolInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_remove_1) (defgeneric jm_remove_1 (this p1)))
 (defmethod jm_remove_1 ((this PoolInterface) _key)
   (declare (ignorable this _key))
   (error (JR.newException "AbstractMethodError" "remove")))
+(JR.inheritStatics "PoolInterface" "CacheInterface")
 
 
+(JR.classPackage "PoolInterface" "org.allbinary.logic.util.cache")
 

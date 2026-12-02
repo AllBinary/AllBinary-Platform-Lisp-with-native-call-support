@@ -25,10 +25,15 @@
 (defun DemoGameMidlet.jnew_1 (_clientInformationFactory)
   (declare (ignorable _clientInformationFactory))
   (let ((this (make-instance 'DemoGameMidlet)))
+    (DemoGameMidlet.jinit_1 this _clientInformationFactory)
+    this))
+
+(defun DemoGameMidlet.jinit_1 (this _clientInformationFactory)
+  (declare (ignorable this _clientInformationFactory))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "GameMidlet" 1 this _clientInformationFactory) nil)))
+  this)
 
     
 (unless (fboundp 'jm_isContinue_0) (defgeneric jm_isContinue_0 (this)))
@@ -67,7 +72,7 @@
   (declare (ignorable this _allBinaryGameLayerManager))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_createGameCanvasRunnableInterface_0) (defgeneric jm_createGameCanvasRunnableInterface_0 (this)))
@@ -126,6 +131,8 @@
   (let ()
     (block jreturn
         (return-from jreturn t))))
+(JR.inheritStatics "DemoGameMidlet" "GameMidlet")
 
 
+(JR.classPackage "DemoGameMidlet" "org.allbinary.game.midlet")
 

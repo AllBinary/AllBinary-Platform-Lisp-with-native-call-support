@@ -23,7 +23,12 @@
 
 (defun InGameFeatures.jnew_0 ()
   (let ((this (make-instance 'InGameFeatures)))
+    (InGameFeatures.jinit_0 this)
     this))
+
+(defun InGameFeatures.jinit_0 (this)
+  (JR.superInit "Init" 0 this)
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -87,6 +92,8 @@
             (progn
             (return-from jreturn t)))
         (return-from jreturn nil))))
+(JR.inheritStatics "InGameFeatures" "Init")
 
 
+(JR.classPackage "InGameFeatures" "org.allbinary.game.configuration")
 

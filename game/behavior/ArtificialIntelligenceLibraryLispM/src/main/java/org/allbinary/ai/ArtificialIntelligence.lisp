@@ -42,9 +42,14 @@
     
 (defun ArtificialIntelligence.jnew_0 ()
   (let ((this (make-instance 'ArtificialIntelligence)))
+    (ArtificialIntelligence.jinit_0 this)
+    this))
+
+(defun ArtificialIntelligence.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
@@ -60,6 +65,8 @@
   (let ()
     (block jreturn
         (return-from jreturn 1))))
+(JR.inheritStatics "ArtificialIntelligence" "ArtificialIntelligenceInterface")
 
 
+(JR.classPackage "ArtificialIntelligence" "org.allbinary.ai")
 

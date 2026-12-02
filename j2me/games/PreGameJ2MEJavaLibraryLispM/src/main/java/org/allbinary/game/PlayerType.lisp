@@ -26,13 +26,18 @@
 (defun PlayerType.jnew_2 (_name _value)
   (declare (ignorable _name _value))
   (let ((this (make-instance 'PlayerType)))
+    (PlayerType.jinit_2 this _name _value)
+    this))
+
+(defun PlayerType.jinit_2 (this _name _value)
+  (declare (ignorable this _name _value))
     
     (setf (slot-value this 'f_name) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
   (let ()
     (block jreturn
         (setf (slot-value this 'f_name) _name)
         (setf (slot-value this 'f_id) _value)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getId_0) (defgeneric jm_getId_0 (this)))
@@ -59,4 +64,5 @@
         (return-from jreturn (jm_getName_0 this)))))
 
 
+(JR.classPackage "PlayerType" "org.allbinary.game")
 

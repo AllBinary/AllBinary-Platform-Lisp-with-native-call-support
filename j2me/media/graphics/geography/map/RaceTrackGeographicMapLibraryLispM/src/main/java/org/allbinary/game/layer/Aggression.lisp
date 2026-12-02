@@ -1,80 +1,95 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
 
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass Aggression (JObject)
+  ((f_ram :initform nil)
+   (f_projectile :initform nil)
+   (f_drops :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun Aggression.jnew_3 (_ram _projectile _drops)
+  (declare (ignorable _ram _projectile _drops))
+  (let ((this (make-instance 'Aggression)))
+    (Aggression.jinit_3 this _ram _projectile _drops)
+    this))
 
-local Aggression = {}
-Aggression.__index = Aggression
-Aggression.className = "Aggression"
+(defun Aggression.jinit_3 (this _ram _projectile _drops)
+  (declare (ignorable this _ram _projectile _drops))
+    (setf (slot-value this 'f_ram) (jm_getAt_1 (SmallIntegerSingletonFactory.jm_getInstance_0) 0))
+    (setf (slot-value this 'f_projectile) (jm_getAt_1 (SmallIntegerSingletonFactory.jm_getInstance_0) 0))
+    (setf (slot-value this 'f_drops) (jm_getAt_1 (SmallIntegerSingletonFactory.jm_getInstance_0) 0))
+  (let ()
+    (block jreturn
+        (jm_setRam_1 this _ram)
+        (jm_setProjectile_1 this _projectile)
+        (jm_setDrops_1 this _drops)))
+  this)
 
-function Aggression:_init_fields()
-    self.ram = SmallIntegerSingletonFactory.getInstance():getAt(0)
-    self.projectile = SmallIntegerSingletonFactory.getInstance():getAt(0)
-    self.drops = SmallIntegerSingletonFactory.getInstance():getAt(0)
-end
+    
+(unless (fboundp 'jm_getRam_0) (defgeneric jm_getRam_0 (this)))
+(defmethod jm_getRam_0 ((this Aggression))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_ram)))))
+
+    
+(unless (fboundp 'jm_setRam_1) (defgeneric jm_setRam_1 (this p1)))
+(defmethod jm_setRam_1 ((this Aggression) _ram)
+  (declare (ignorable this _ram))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_ram) _ram))))
+
+    
+(unless (fboundp 'jm_getProjectile_0) (defgeneric jm_getProjectile_0 (this)))
+(defmethod jm_getProjectile_0 ((this Aggression))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_projectile)))))
+
+    
+(unless (fboundp 'jm_setProjectile_1) (defgeneric jm_setProjectile_1 (this p1)))
+(defmethod jm_setProjectile_1 ((this Aggression) _projectile)
+  (declare (ignorable this _projectile))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_projectile) _projectile))))
+
+    
+(unless (fboundp 'jm_getDrops_0) (defgeneric jm_getDrops_0 (this)))
+(defmethod jm_getDrops_0 ((this Aggression))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_drops)))))
+
+    
+(unless (fboundp 'jm_setDrops_1) (defgeneric jm_setDrops_1 (this p1)))
+(defmethod jm_setDrops_1 ((this Aggression) _drops)
+  (declare (ignorable this _drops))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_drops) _drops))))
 
 
-function Aggression.new(ram, projectile, drops)
-    local self = setmetatable({}, Aggression)
-    self:_init_fields()
-        self:setRam(ram)
-        self:setProjectile(projectile)
-        self:setDrops(drops)
-    return self
-end
-
-
-function Aggression:getRam()
-        return self.ram
-end
-
-
-function Aggression:setRam(ram)
-        self.ram = ram
-end
-
-
-function Aggression:getProjectile()
-        return self.projectile
-end
-
-
-function Aggression:setProjectile(projectile)
-        self.projectile = projectile
-end
-
-
-function Aggression:getDrops()
-        return self.drops
-end
-
-
-function Aggression:setDrops(drops)
-        self.drops = drops
-end
-
-return Aggression
+(JR.classPackage "Aggression" "org.allbinary.game.layer")
 

@@ -1,58 +1,53 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.geological.resources
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2002 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer.geological.resources
 
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local MyRandomFactory = require("org.allbinary.game.rand.MyRandomFactory")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCellPositionFactoryInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass GeologicalGeographicMapCellPositionFactory (JObject)
+  ((f_resourcePerMapCellType :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun GeologicalGeographicMapCellPositionFactory.jnew_1 (_resourcePerMapCellType)
+  (declare (ignorable _resourcePerMapCellType))
+  (let ((this (make-instance 'GeologicalGeographicMapCellPositionFactory)))
+    (GeologicalGeographicMapCellPositionFactory.jinit_1 this _resourcePerMapCellType)
+    this))
 
-local GeologicalGeographicMapCellPositionFactory = {}
-GeologicalGeographicMapCellPositionFactory.__index = GeologicalGeographicMapCellPositionFactory
-GeologicalGeographicMapCellPositionFactory.className = "GeologicalGeographicMapCellPositionFactory"
+(defun GeologicalGeographicMapCellPositionFactory.jinit_1 (this _resourcePerMapCellType)
+  (declare (ignorable this _resourcePerMapCellType))
+    
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_resourcePerMapCellType) _resourcePerMapCellType)))
+  this)
 
-function GeologicalGeographicMapCellPositionFactory:_init_fields()
-    self.resourcePerMapCellType = nil
-end
+    
+(unless (fboundp 'jm_getInstance_7) (defgeneric jm_getInstance_7 (this p1 p2 p3 p4 p5 p6 p7)))
+(defmethod jm_getInstance_7 ((this GeologicalGeographicMapCellPositionFactory) _geographicMapInterface _i_column _i_row _columns _rows _width _height)
+  (declare (ignorable this _geographicMapInterface _i_column _i_row _columns _rows _width _height))
+  (let (_tiledLayer _resources)
+  (declare (ignorable _tiledLayer _resources))
+    (block jreturn
+        (setf _tiledLayer (jm_getAllBinaryTiledLayer_0 _geographicMapInterface))
+        (setf _resources (JR.i32 (+ (aref (slot-value this 'f_resourcePerMapCellType) (jm_getCell_2 _tiledLayer _i_column _i_row)) (jm_getAbsoluteNextInt_1 (MyRandomFactory.jm_getInstance_0) 1000))))
+        (return-from jreturn (GeologicalGeographicMapCellPosition.jnew_7 _i_column _i_row _columns _rows _width _height (GeologicalResource.jnew_1 _resources))))))
+(JR.inheritStatics "GeologicalGeographicMapCellPositionFactory" "GeographicMapCellPositionFactoryInterface")
 
 
-function GeologicalGeographicMapCellPositionFactory.new(resourcePerMapCellType)
-    local self = setmetatable({}, GeologicalGeographicMapCellPositionFactory)
-    self:_init_fields()
-        self.resourcePerMapCellType = resourcePerMapCellType
-    return self
-end
-
-
--- throws Exception
-function GeologicalGeographicMapCellPositionFactory:getInstance(geographicMapInterface, i_column, i_row, columns, rows, width, height)
-        local tiledLayer = geographicMapInterface:getAllBinaryTiledLayer()
-        local resources = self.resourcePerMapCellType[tiledLayer:getCell(i_column, i_row) + 1] + MyRandomFactory.getInstance():getAbsoluteNextInt(1000)
-        return GeologicalGeographicMapCellPosition.new(i_column, i_row, columns, rows, width, height, GeologicalResource.new(resources))
-end
-
-return GeologicalGeographicMapCellPositionFactory
+(JR.classPackage "GeologicalGeographicMapCellPositionFactory" "org.allbinary.game.layer.geological.resources")
 

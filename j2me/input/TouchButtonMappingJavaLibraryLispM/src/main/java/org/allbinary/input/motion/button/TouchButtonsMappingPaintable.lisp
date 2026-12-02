@@ -28,6 +28,12 @@
 (defun TouchButtonsMappingPaintable.jnew_1 (_basicColor)
   (declare (ignorable _basicColor))
   (let ((this (make-instance 'TouchButtonsMappingPaintable)))
+    (TouchButtonsMappingPaintable.jinit_1 this _basicColor)
+    this))
+
+(defun TouchButtonsMappingPaintable.jinit_1 (this _basicColor)
+  (declare (ignorable this _basicColor))
+  (JR.superInit "Paintable" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
     (setf (slot-value this 'f_paintableTable) (JR.newArray nil 0 0))
@@ -36,7 +42,7 @@
     (block jreturn
         (setf (slot-value this 'f_foregroundColor) (jm_intValue_0 _basicColor))
         (jm_init_0 this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -47,9 +53,9 @@
     (block jreturn
         (handler-case (progn
             (setf (slot-value this 'f_paintableTable) (jm_createPaintableTable_0 this)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "updateRectangle" _e))))))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "updateRectangle" _e)))))))
 
     
 (unless (fboundp 'jm_createPaintableTable_0) (defgeneric jm_createPaintableTable_0 (this)))
@@ -96,6 +102,8 @@
                 (jm_paint_1 (aref (aref (slot-value this 'f_paintableTable) _index) _rowIndex) _graphics))
                     (setf _rowIndex (JR.i32 (- _rowIndex 1)))))))
                 (setf _index (JR.i32 (- _index 1)))))))))
+(JR.inheritStatics "TouchButtonsMappingPaintable" "Paintable")
 
 
+(JR.classPackage "TouchButtonsMappingPaintable" "org.allbinary.input.motion.button")
 

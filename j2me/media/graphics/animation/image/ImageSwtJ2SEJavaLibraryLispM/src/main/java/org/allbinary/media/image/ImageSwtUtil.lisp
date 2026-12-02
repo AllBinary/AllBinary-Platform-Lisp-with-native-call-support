@@ -1,48 +1,46 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.image
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2022 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.image
 
-local Color = require("org.eclipse.swt.graphics.Color")
-local RGB = require("org.eclipse.swt.graphics.RGB")
-local BareMain = require("org.microemu.app.BareMain")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass ImageSwtUtil (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar ImageSwtUtil.jcell_instance :jnone)
+(defun ImageSwtUtil.jstatic_instance ()
+  (when (eq ImageSwtUtil.jcell_instance :jnone) (setf ImageSwtUtil.jcell_instance (ImageSwtUtil.jnew_0)))
+  ImageSwtUtil.jcell_instance)
+(defun (setf ImageSwtUtil.jstatic_instance) (value) (setf ImageSwtUtil.jcell_instance value))
 
-local ImageSwtUtil = {}
-ImageSwtUtil.__index = ImageSwtUtil
-ImageSwtUtil.className = "ImageSwtUtil"
+(defun ImageSwtUtil.jnew_0 ()
+  (let ((this (make-instance 'ImageSwtUtil)))
+    (ImageSwtUtil.jinit_0 this)
+    this))
 
-function ImageSwtUtil.new()
-    local self = setmetatable({}, ImageSwtUtil)
-    return self
-end
+(defun ImageSwtUtil.jinit_0 (this)
+  this)
+
+    
+(defun ImageSwtUtil.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (ImageSwtUtil.jstatic_instance)))))
 
 
-function ImageSwtUtil.getInstance()
-        return ImageSwtUtil.instance
-end
-
-ImageSwtUtil.instance = ImageSwtUtil.new()
-
-return ImageSwtUtil
+(JR.classPackage "ImageSwtUtil" "org.allbinary.media.image")
 

@@ -24,9 +24,14 @@
     
 (defun CenterStaticViewPositionFactory.jnew_0 ()
   (let ((this (make-instance 'CenterStaticViewPositionFactory)))
+    (CenterStaticViewPositionFactory.jinit_0 this)
+    this))
+
+(defun CenterStaticViewPositionFactory.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -39,4 +44,5 @@
         (return-from jreturn (StaticViewPosition.jnew_3 (ash (jm_getLastWidth_0 _displayInfoSingleton) (- (logand 1 31))) (ash (jm_getLastHeight_0 _displayInfoSingleton) (- (logand 1 31))) _z)))))
 
 
+(JR.classPackage "CenterStaticViewPositionFactory" "org.allbinary.view")
 

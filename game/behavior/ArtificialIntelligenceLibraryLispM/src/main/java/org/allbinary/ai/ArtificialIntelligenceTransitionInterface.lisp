@@ -23,7 +23,11 @@
 
 (defun ArtificialIntelligenceTransitionInterface.jnew_0 ()
   (let ((this (make-instance 'ArtificialIntelligenceTransitionInterface)))
+    (ArtificialIntelligenceTransitionInterface.jinit_0 this)
     this))
+
+(defun ArtificialIntelligenceTransitionInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_transition_0) (defgeneric jm_transition_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "transition")))
 
 
+(JR.classPackage "ArtificialIntelligenceTransitionInterface" "org.allbinary.ai")
 

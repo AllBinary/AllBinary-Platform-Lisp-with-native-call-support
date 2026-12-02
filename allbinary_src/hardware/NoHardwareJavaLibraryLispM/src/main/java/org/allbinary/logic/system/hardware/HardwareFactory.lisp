@@ -36,10 +36,15 @@
     
 (defun HardwareFactory.jnew_0 ()
   (let ((this (make-instance 'HardwareFactory)))
+    (HardwareFactory.jinit_0 this)
+    this))
+
+(defun HardwareFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_SINGLETON) (NoHardware.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -49,8 +54,9 @@
     (block jreturn
         (handler-case (progn
             (return-from jreturn (slot-value this 'f_SINGLETON)))
-            (error (_e) (declare (ignorable _e))
-            (error _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (JR.throw _e)))))))
 
 
+(JR.classPackage "HardwareFactory" "org.allbinary.logic.system.hardware")
 

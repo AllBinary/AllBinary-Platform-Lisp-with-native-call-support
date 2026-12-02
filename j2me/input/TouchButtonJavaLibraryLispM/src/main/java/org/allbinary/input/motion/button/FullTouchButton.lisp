@@ -32,10 +32,15 @@
 (defun FullTouchButton.jnew_7 (_touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder)
   (declare (ignorable _touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder))
   (let ((this (make-instance 'FullTouchButton)))
+    (FullTouchButton.jinit_7 this _touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder)
+    this))
+
+(defun FullTouchButton.jinit_7 (this _touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder)
+  (declare (ignorable this _touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "TouchButton" 7 this _touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder) nil)))
+  this)
 
     
 (unless (fboundp 'jm_updateRectangle_0) (defgeneric jm_updateRectangle_0 (this)))
@@ -53,8 +58,10 @@
             (setf (slot-value this 'f_animationX) (JR.i32 (+ (jm_getX_0 _point) (slot-value this 'f_xBorder))))
             (setf (slot-value this 'f_animationY) (JR.i32 (+ (jm_getY_0 _point) (slot-value this 'f_yBorder))))
             (setf (slot-value this 'f_hintAnimationY) (ash (JR.i32 (- (slot-value this 'f_animationY) (jm_getHeight_0 (slot-value this 'f_rectangleP)))) (- (logand 1 31)))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "updateRectangle" _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "updateRectangle" _e)))))))
+(JR.inheritStatics "FullTouchButton" "TouchButton")
 
 
+(JR.classPackage "FullTouchButton" "org.allbinary.input.motion.button")
 

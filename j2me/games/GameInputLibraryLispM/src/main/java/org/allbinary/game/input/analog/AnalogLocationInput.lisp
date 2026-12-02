@@ -23,6 +23,11 @@
 (defun AnalogLocationInput.jnew_1 (_playerId)
   (declare (ignorable _playerId))
   (let ((this (make-instance 'AnalogLocationInput)))
+    (AnalogLocationInput.jinit_1 this _playerId)
+    this))
+
+(defun AnalogLocationInput.jinit_1 (this _playerId)
+  (declare (ignorable this _playerId))
     
     
     
@@ -32,7 +37,7 @@
     (block jreturn
         (setf (slot-value this 'f_playerId) _playerId)
         (setf (slot-value this 'f_customGPoint) (CustomGPoint.jnew_3 0 0 0))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getPlayerId_0) (defgeneric jm_getPlayerId_0 (this)))
@@ -99,4 +104,5 @@
         (setf (slot-value this 'f_leftTrigger) _leftTrigger))))
 
 
+(JR.classPackage "AnalogLocationInput" "org.allbinary.game.input.analog")
 

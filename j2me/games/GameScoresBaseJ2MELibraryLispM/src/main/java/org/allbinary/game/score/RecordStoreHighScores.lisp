@@ -39,6 +39,14 @@
 (defun RecordStoreHighScores.jnew_6 (_abeClientInformation _gameInfo _name _heading _columnTwoHeading _recordComparatorInterface)
   (declare (ignorable _abeClientInformation _gameInfo _name _heading _columnTwoHeading _recordComparatorInterface))
   (let ((this (make-instance 'RecordStoreHighScores)))
+    (RecordStoreHighScores.jinit_6 this _abeClientInformation _gameInfo _name _heading _columnTwoHeading _recordComparatorInterface)
+    this))
+
+(defun RecordStoreHighScores.jinit_6 (this _abeClientInformation _gameInfo _name _heading _columnTwoHeading _recordComparatorInterface)
+  (declare (ignorable this _abeClientInformation _gameInfo _name _heading _columnTwoHeading _recordComparatorInterface))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "HighScores" 3 this _name _heading _columnTwoHeading)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_platformRecordIdUtil) (PlatformRecordIdUtil.jm_getInstance_0))
@@ -47,15 +55,12 @@
     (setf (slot-value this 'f_MAXHIGHSCORES) 100)
     
     
-    
-  (let ()
-    (block jreturn
-        nil
+     nil)
         (setf (slot-value this 'f_abeClientInformation) _abeClientInformation)
         (setf (slot-value this 'f_gameInfo) _gameInfo)
         (setf (slot-value this 'f_recordComparatorInterface) _recordComparatorInterface)
         (jm_load_0 this)))
-    this))
+  this)
 
     
 (defun RecordStoreHighScores.jm_getInstance_6 (_abeClientInformation _gameInfo _highScoreName _heading _columnTwoHeading _recordComparatorInterface)
@@ -97,16 +102,16 @@
             (setf _highScoreBytes (jm_getAsBytes_0 _newHighScore))
             (setf _recordId (jm_addRecord_3 _recordStore _highScoreBytes 0 (length _highScoreBytes)))
             (jm_load_0 this))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_ADD) _e)))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_ADD) _e))))
             (progn
             (handler-case (progn
                 (if (not (null _recordStore))
                     (progn
                     (PreLogUtil.jm_put_3 "Closing RecordStore" this (slot-value (slot-value this 'f_commonStrings) 'f_ADD))
                     (jm_closeRecordStore_0 _recordStore))))
-                (error (_e) (declare (ignorable _e))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_ADD) _e))))))))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_ADD) _e)))))))))
 
     
 (unless (fboundp 'jm_removeLowestHighScore_0) (defgeneric jm_removeLowestHighScore_0 (this)))
@@ -135,23 +140,23 @@
                     (setf _name (jm_readUTF_0 _inputStream))
                     (setf _nextScore (jm_readLong_0 _inputStream))
                     (setf _nextCurrentHighScore (HighScore.jnew_4 _id _name (GameInfo.jstatic_NONE) _nextScore))
-                    (if (eq (jm_compare_2 (slot-value this 'f_recordComparatorInterface) (jm_getAsBytes_0 _nextCurrentHighScore) (jm_getAsBytes_0 _bestHighScore)) (RecordComparator.jstatic_FOLLOWS))
+                    (if (= (jm_compare_2 (slot-value this 'f_recordComparatorInterface) (jm_getAsBytes_0 _nextCurrentHighScore) (jm_getAsBytes_0 _bestHighScore)) (RecordComparator.jstatic_FOLLOWS))
                         (progn
                         (setf _bestHighScore _nextCurrentHighScore))))))))
-            (if (not (eq (jm_getId_0 _bestHighScore) (JR.i32 (- 1))))
+            (if (/= (jm_getId_0 _bestHighScore) (JR.i32 (- 1)))
                 (progn
                 (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_appendlong_1 (jm_append_1 (StringMaker.jnew_0) "Removing Lowest HighScore: ") (jm_getScore_0 _bestHighScore))) this (slot-value (slot-value this 'f_commonStrings) 'f_LOAD))
                 (jm_deleteRecord_1 _recordStore (jm_getId_0 _bestHighScore)))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "removeLowestHighScore" _e)))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "removeLowestHighScore" _e))))
             (progn
             (handler-case (progn
                 (if (not (null _recordStore))
                     (progn
                     (PreLogUtil.jm_put_3 "Closing RecordStore" this "removeLowestHighScore")
                     (jm_closeRecordStore_0 _recordStore))))
-                (error (_e) (declare (ignorable _e))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "removeLowestHighScore" _e))))))))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "removeLowestHighScore" _e)))))))))
 
     
 (unless (fboundp 'jm_load_0) (defgeneric jm_load_0 (this)))
@@ -188,25 +193,25 @@
                             (block jbreak (loop while (< _index _size) do
                                 (block jcontinue
                             (setf _highScore (aref (slot-value _list 'f_objectArray) _index))
-                            (if (eq (jm_compare_2 (slot-value this 'f_recordComparatorInterface) (jm_getAsBytes_0 _newHighScore) (jm_getAsBytes_0 _highScore)) (RecordComparator.jstatic_PRECEDES))
+                            (if (= (jm_compare_2 (slot-value this 'f_recordComparatorInterface) (jm_getAsBytes_0 _newHighScore) (jm_getAsBytes_0 _highScore)) (RecordComparator.jstatic_PRECEDES))
                                 (progn
                                 (setf _lastIndex _index)
                                 (return-from jbreak))))
                                 (setf _index (JR.i32 (+ _index 1))))))
                         (jm_addAt_2 _list _lastIndex _newHighScore))
-                        (error (_e) (declare (ignorable _e))
+                        (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
                         (jm_put_4 (slot-value this 'f_logUtil) "EOF" this (slot-value (slot-value this 'f_commonStrings) 'f_LOAD) _e)
-                        (error _e)))))))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) "No High Scores" this (slot-value (slot-value this 'f_commonStrings) 'f_LOAD) _e)))
+                        (JR.throw _e))))))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) "No High Scores" this (slot-value (slot-value this 'f_commonStrings) 'f_LOAD) _e))))
             (progn
             (handler-case (progn
                 (if (not (null _recordStore))
                     (progn
                     (PreLogUtil.jm_put_3 "Closing RecordStore" this (slot-value (slot-value this 'f_commonStrings) 'f_LOAD))
                     (jm_closeRecordStore_0 _recordStore))))
-                (error (_e) (declare (ignorable _e))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_LOAD) _e))))))))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_LOAD) _e)))))))))
 
     
 (unless (fboundp 'jm_isTooManyHighScores_0) (defgeneric jm_isTooManyHighScores_0 (this)))
@@ -241,16 +246,16 @@
                     (block jbreak (loop while (< _index _size) do
                         (block jcontinue
                     (setf _highScore (aref (slot-value _list 'f_objectArray) _index))
-                    (if (eq (jm_compare_2 (slot-value this 'f_recordComparatorInterface) (jm_getAsBytes_0 _newHighScore) (jm_getAsBytes_0 _highScore)) (RecordComparator.jstatic_FOLLOWS))
+                    (if (= (jm_compare_2 (slot-value this 'f_recordComparatorInterface) (jm_getAsBytes_0 _newHighScore) (jm_getAsBytes_0 _highScore)) (RecordComparator.jstatic_FOLLOWS))
                         (progn
                         (jm_putF_3 (slot-value this 'f_logUtil) "Obtained a High Score" this "isBestScore")
                         (return-from jreturn t))))
                         (setf _index (JR.i32 (+ _index 1))))))))
             (jm_putF_3 (slot-value this 'f_logUtil) "Not a High Score" this "isBestScore")
             (return-from jreturn nil))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_ADD) _e)
-            (error _e))))))
+            (JR.throw _e)))))))
 
     
 (unless (fboundp 'jm_toString_0) (defgeneric jm_toString_0 (this)))
@@ -272,6 +277,8 @@
             (jm_append_1 _stringBuffer (slot-value (CommonSeps.jm_getInstance_0) 'f_COMMA_SEP)))
                 (setf _index (JR.i32 (+ _index 1))))))
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
+(JR.inheritStatics "RecordStoreHighScores" "HighScores")
 
 
+(JR.classPackage "RecordStoreHighScores" "org.allbinary.game.score")
 

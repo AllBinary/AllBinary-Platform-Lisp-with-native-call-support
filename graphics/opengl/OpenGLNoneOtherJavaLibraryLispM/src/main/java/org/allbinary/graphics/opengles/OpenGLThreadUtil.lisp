@@ -17,7 +17,11 @@
 
 (defun OpenGLThreadUtil.jnew_0 ()
   (let ((this (make-instance 'OpenGLThreadUtil)))
+    (OpenGLThreadUtil.jinit_0 this)
     this))
+
+(defun OpenGLThreadUtil.jinit_0 (this)
+  this)
 
     
 (defun OpenGLThreadUtil.jm_getInstance_0 ()
@@ -47,4 +51,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "OpenGLThreadUtil" "org.allbinary.graphics.opengles")
 

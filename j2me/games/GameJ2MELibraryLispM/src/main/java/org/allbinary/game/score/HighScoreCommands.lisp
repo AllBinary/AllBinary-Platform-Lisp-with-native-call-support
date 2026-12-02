@@ -31,10 +31,14 @@
 
 (defun HighScoreCommands.jnew_0 ()
   (let ((this (make-instance 'HighScoreCommands)))
+    (HighScoreCommands.jinit_0 this)
+    this))
+
+(defun HighScoreCommands.jinit_0 (this)
     (setf (slot-value this 'f_DISPLAY) (Command.jnew_4 "Scores" (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (Command.jstatic_SCREEN) 1))
     (setf (slot-value this 'f_PERSONAL) (Command.jnew_4 "Personal" (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (Command.jstatic_SCREEN) 1))
     (setf (slot-value this 'f_WORLD) (Command.jnew_4 "World" (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (Command.jstatic_SCREEN) 1))
-    this))
+  this)
 
     
 (defun HighScoreCommands.jm_getInstance_0 ()
@@ -43,4 +47,5 @@
         (return-from jreturn (HighScoreCommands.jstatic_instance)))))
 
 
+(JR.classPackage "HighScoreCommands" "org.allbinary.game.score")
 

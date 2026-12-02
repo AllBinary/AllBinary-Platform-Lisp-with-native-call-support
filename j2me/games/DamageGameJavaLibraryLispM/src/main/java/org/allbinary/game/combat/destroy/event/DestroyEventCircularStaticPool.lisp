@@ -36,10 +36,15 @@
     
 (defun DestroyEventCircularStaticPool.jnew_0 ()
   (let ((this (make-instance 'DestroyEventCircularStaticPool)))
+    (DestroyEventCircularStaticPool.jinit_0 this)
+    this))
+
+(defun DestroyEventCircularStaticPool.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_EVENT_POOL) (AllBinaryEventCircularPool.jnew_1 20))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_1) (defgeneric jm_init_1 (this p1)))
@@ -61,4 +66,5 @@
         (return-from jreturn _destroyedEvent))))
 
 
+(JR.classPackage "DestroyEventCircularStaticPool" "org.allbinary.game.combat.destroy.event")
 

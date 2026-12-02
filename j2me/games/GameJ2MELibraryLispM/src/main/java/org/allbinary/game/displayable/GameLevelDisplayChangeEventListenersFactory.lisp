@@ -29,8 +29,12 @@
 
 (defun GameLevelDisplayChangeEventListenersFactory.jnew_0 ()
   (let ((this (make-instance 'GameLevelDisplayChangeEventListenersFactory)))
-    (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
+    (GameLevelDisplayChangeEventListenersFactory.jinit_0 this)
     this))
+
+(defun GameLevelDisplayChangeEventListenersFactory.jinit_0 (this)
+    (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
+  this)
 
     
 (defun GameLevelDisplayChangeEventListenersFactory.jm_getInstance_0 ()
@@ -65,4 +69,5 @@
         (jm_clear_0 (slot-value this 'f_list)))))
 
 
+(JR.classPackage "GameLevelDisplayChangeEventListenersFactory" "org.allbinary.game.displayable")
 

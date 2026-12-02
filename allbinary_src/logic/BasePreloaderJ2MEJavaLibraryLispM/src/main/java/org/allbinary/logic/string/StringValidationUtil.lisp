@@ -37,11 +37,16 @@
     
 (defun StringValidationUtil.jnew_0 ()
   (let ((this (make-instance 'StringValidationUtil)))
+    (StringValidationUtil.jinit_0 this)
+    this))
+
+(defun StringValidationUtil.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_stringUtil) (StringUtil.jm_getInstance_0))
     (setf (slot-value this 'f_tsUtil) (TsUtil.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_containsSpaces_1) (defgeneric jm_containsSpaces_1 (this p1)))
@@ -136,7 +141,7 @@
     (block jreturn
         (if (> (length _value) 0)
             (progn
-            (if (or (or (eq (jm_compareTo_2 (slot-value this 'f_tsUtil) _value (slot-value (slot-value this 'f_stringUtil) 'f_NULL_STRING)) 0) (< (length _value) _min)) (> (length _value) _max))
+            (if (or (or (= (jm_compareTo_2 (slot-value this 'f_tsUtil) _value (slot-value (slot-value this 'f_stringUtil) 'f_NULL_STRING)) 0) (< (length _value) _min)) (> (length _value) _max))
                 (progn
                 (return-from jreturn nil)))
             (if (not (jm_isNumber_1 this _value))
@@ -150,11 +155,12 @@
   (declare (ignorable this _string))
   (let ()
     (block jreturn
-        (if (and (not (eq (jm_compareTo_2 (slot-value this 'f_tsUtil) _string (slot-value (slot-value this 'f_stringUtil) 'f_NULL_STRING)) 0)) (not (eq (jm_compareTo_2 (slot-value this 'f_tsUtil) _string (slot-value (slot-value this 'f_stringUtil) 'f_EMPTY_STRING)) 0)))
+        (if (and (/= (jm_compareTo_2 (slot-value this 'f_tsUtil) _string (slot-value (slot-value this 'f_stringUtil) 'f_NULL_STRING)) 0) (/= (jm_compareTo_2 (slot-value this 'f_tsUtil) _string (slot-value (slot-value this 'f_stringUtil) 'f_EMPTY_STRING)) 0))
             (progn
             (return-from jreturn nil))
             (progn
             (return-from jreturn t))))))
 
 
+(JR.classPackage "StringValidationUtil" "org.allbinary.logic.string")
 

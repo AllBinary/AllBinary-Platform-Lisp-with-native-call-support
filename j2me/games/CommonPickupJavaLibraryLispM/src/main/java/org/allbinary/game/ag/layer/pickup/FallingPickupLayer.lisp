@@ -31,10 +31,15 @@
 (defun FallingPickupLayer.jnew_1 (_remoteInfo)
   (declare (ignorable _remoteInfo))
   (let ((this (make-instance 'FallingPickupLayer)))
+    (FallingPickupLayer.jinit_1 this _remoteInfo)
+    this))
+
+(defun FallingPickupLayer.jinit_1 (this _remoteInfo)
+  (declare (ignorable this _remoteInfo))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "PickupLayer" 7 this (FallingPickupLayer.jstatic_NAME) _remoteInfo 0 (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY) (jm_getInstance_1 (NullAnimationFactory.jm_getFactoryInstance_0) 0) (Rectangle.jnew_3 (slot-value (PointFactory.jm_getInstance_0) 'f_ZERO_ZERO) 0 0) (ViewPosition.jm_getInstanceD_0)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_processTick_1) (defgeneric jm_processTick_1 (this p1)))
@@ -51,6 +56,9 @@
   (let ()
     (block jreturn
         (return-from jreturn t))))
+(JR.inheritStatics "FallingPickupLayer" "PickupLayer")
+(JR.inheritStatics "FallingPickupLayer" "TickableInterface")
 
 
+(JR.classPackage "FallingPickupLayer" "org.allbinary.game.ag.layer.pickup")
 

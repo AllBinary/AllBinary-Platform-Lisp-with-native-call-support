@@ -25,11 +25,16 @@
 (defun GameAdState.jnew_1 (_adConfiguration)
   (declare (ignorable _adConfiguration))
   (let ((this (make-instance 'GameAdState)))
+    (GameAdState.jinit_1 this _adConfiguration)
+    this))
+
+(defun GameAdState.jinit_1 (this _adConfiguration)
+  (declare (ignorable this _adConfiguration))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "GameAdStateBase" 1 this _adConfiguration) nil)
         (jm_addListenerInterface_1 (VirtualKeyboardEventHandler.jm_getInstance_0) this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_onVirtualKeyboardEvent_1) (defgeneric jm_onVirtualKeyboardEvent_1 (this p1)))
@@ -45,6 +50,9 @@
   (let ()
     (block jreturn
         (call-next-method this _eventObject))))
+(JR.inheritStatics "GameAdState" "GameAdStateBase")
+(JR.inheritStatics "GameAdState" "VirtualKeyboardEventListenerInterface")
 
 
+(JR.classPackage "GameAdState" "org.allbinary.game")
 

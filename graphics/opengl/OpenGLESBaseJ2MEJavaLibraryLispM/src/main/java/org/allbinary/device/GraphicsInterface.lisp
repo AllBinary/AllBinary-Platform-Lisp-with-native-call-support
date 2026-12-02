@@ -23,7 +23,11 @@
 
 (defun GraphicsInterface.jnew_0 ()
   (let ((this (make-instance 'GraphicsInterface)))
+    (GraphicsInterface.jinit_0 this)
     this))
+
+(defun GraphicsInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_setFontDebug_2) (defgeneric jm_setFontDebug_2 (this p1 p2)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "setFontDebug")))
 
 
+(JR.classPackage "GraphicsInterface" "org.allbinary.device")
 

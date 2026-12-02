@@ -33,12 +33,16 @@
 
 (defun DrawVerticalStringUtil.jnew_0 ()
   (let ((this (make-instance 'DrawVerticalStringUtil)))
+    (DrawVerticalStringUtil.jinit_0 this)
+    this))
+
+(defun DrawVerticalStringUtil.jinit_0 (this)
     (setf (slot-value this 'f_EMPTY_STRING) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
     (setf (slot-value this 'f_anchor) (Anchor.jstatic_TOP_LEFT))
     
     
     (setf (slot-value this 'f_offsetXArray) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_INT_ARRAY))
-    this))
+  this)
 
     
 (defun DrawVerticalStringUtil.jm_getInstance_0 ()
@@ -70,7 +74,7 @@
                 (setf (slot-value this 'f_offsetY) (JR.i32 (+ 2 (JR.idiv (JR.i32 (* (slot-value this 'f_charHeight) 2)) 3)))))))))
         (setf _size (length _string))
         (setf _aChar 0)
-        (setf _offsetXArray (JR.newArray 0 _size))
+        (setf _offsetXArray (JR.tagArray "I" (JR.newArray 0 _size)))
         (progn
             (setf _index (JR.i32 (- _size 1)))
             (block jbreak (loop while (>= _index 0) do
@@ -109,8 +113,8 @@
         (setf _width (ash (jm_substringWidth_3 (jm_getFont_0 _graphics) _string _offset _length) (- (logand 1 31))))
         (handler-case (progn
             (jm_drawSubstring_6 _graphics _string _offset _length (JR.i32 (- _x _width)) _y (slot-value this 'f_anchor)))
-            (error (_e) (declare (ignorable _e))
-            (PreLogUtil.jm_put_3 (jm_toString_0 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) "Exception: stringLength: ") (length _string)) " offset: ") _offset) " currentLength: ") _length)) this "drawCenterString"))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (PreLogUtil.jm_put_3 (jm_toString_0 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) "Exception: stringLength: ") (length _string)) " offset: ") _offset) " currentLength: ") _length)) this "drawCenterString")))))))
 
     
 (unless (fboundp 'jm_drawCenterStrings_5) (defgeneric jm_drawCenterStrings_5 (this p1 p2 p3 p4 p5)))
@@ -156,4 +160,5 @@
                 (setf _index (JR.i32 (+ _index 1)))))))))
 
 
+(JR.classPackage "DrawVerticalStringUtil" "org.allbinary.graphics.draw")
 

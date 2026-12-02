@@ -23,7 +23,11 @@
 
 (defun UpdateMyFontInterface.jnew_0 ()
   (let ((this (make-instance 'UpdateMyFontInterface)))
+    (UpdateMyFontInterface.jinit_0 this)
     this))
+
+(defun UpdateMyFontInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "updateMeasurement")))
 
 
+(JR.classPackage "UpdateMyFontInterface" "org.allbinary.graphics.font")
 

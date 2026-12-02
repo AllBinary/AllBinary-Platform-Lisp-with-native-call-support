@@ -30,8 +30,13 @@
 
 (defun AppUrlGlobals.jnew_0 ()
   (let ((this (make-instance 'AppUrlGlobals)))
-    (setf (slot-value this 'f_path) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
+    (AppUrlGlobals.jinit_0 this)
     this))
+
+(defun AppUrlGlobals.jinit_0 (this)
+  (JR.superInit "UrlGlobalsInterface" 0 this)
+    (setf (slot-value this 'f_path) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
+  this)
 
     
 (unless (fboundp 'jm_isTestingMode_0) (defgeneric jm_isTestingMode_0 (this)))
@@ -75,6 +80,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_path)))))
+(JR.inheritStatics "AppUrlGlobals" "UrlGlobalsInterface")
 
 
+(JR.classPackage "AppUrlGlobals" "org.allbinary.globals")
 

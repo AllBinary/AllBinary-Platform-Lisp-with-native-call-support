@@ -217,6 +217,10 @@
 
 (defun ABKeyEventWrapper.jnew_0 ()
   (let ((this (make-instance 'ABKeyEventWrapper)))
+    (ABKeyEventWrapper.jinit_0 this)
+    this))
+
+(defun ABKeyEventWrapper.jinit_0 (this)
     (setf (slot-value this 'f_VK_ENTER) (KeyEvent.jstatic_VK_ENTER))
     (setf (slot-value this 'f_VK_BACK_SPACE) (KeyEvent.jstatic_VK_BACK_SPACE))
     (setf (slot-value this 'f_VK_TAB) (KeyEvent.jstatic_VK_TAB))
@@ -406,7 +410,7 @@
     (setf (slot-value this 'f_VK_ALT_GRAPH) (KeyEvent.jstatic_VK_ALT_GRAPH))
     (setf (slot-value this 'f_VK_BEGIN) (KeyEvent.jstatic_VK_BEGIN))
     (setf (slot-value this 'f_VK_UNDEFINED) (KeyEvent.jstatic_VK_UNDEFINED))
-    this))
+  this)
 
     
 (defun ABKeyEventWrapper.jm_getInstance_0 ()
@@ -415,4 +419,5 @@
         (return-from jreturn (ABKeyEventWrapper.jstatic_instance)))))
 
 
+(JR.classPackage "ABKeyEventWrapper" "org.allbinary.game.input")
 

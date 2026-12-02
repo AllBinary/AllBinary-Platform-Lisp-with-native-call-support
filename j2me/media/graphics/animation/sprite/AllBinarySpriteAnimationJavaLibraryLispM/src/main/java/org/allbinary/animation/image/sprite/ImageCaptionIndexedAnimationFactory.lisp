@@ -38,6 +38,11 @@
 (defun ImageCaptionIndexedAnimationFactory.jnew_11 (_captionImage _spriteMovieImage _soundInterface _frameWidth _frameHeight _captionDx _captionDy _dx _dy _time _animationBehaviorFactory)
   (declare (ignorable _captionImage _spriteMovieImage _soundInterface _frameWidth _frameHeight _captionDx _captionDy _dx _dy _time _animationBehaviorFactory))
   (let ((this (make-instance 'ImageCaptionIndexedAnimationFactory)))
+    (ImageCaptionIndexedAnimationFactory.jinit_11 this _captionImage _spriteMovieImage _soundInterface _frameWidth _frameHeight _captionDx _captionDy _dx _dy _time _animationBehaviorFactory)
+    this))
+
+(defun ImageCaptionIndexedAnimationFactory.jinit_11 (this _captionImage _spriteMovieImage _soundInterface _frameWidth _frameHeight _captionDx _captionDy _dx _dy _time _animationBehaviorFactory)
+  (declare (ignorable this _captionImage _spriteMovieImage _soundInterface _frameWidth _frameHeight _captionDx _captionDy _dx _dy _time _animationBehaviorFactory))
     (setf (slot-value this 'f_animationFactoryImageScaleUtil) (AnimationFactoryImageScaleUtil.jm_getInstance_0))
     (setf (slot-value this 'f_animationFactorySpriteScaleUtil) (AnimationFactorySpriteScaleUtil.jm_getInstance_0))
     
@@ -68,7 +73,7 @@
         (setf (slot-value this 'f_time) _time)
         (setf (slot-value this 'f_soundInterface) _soundInterface)
         (setf (slot-value this 'f_animationBehaviorFactory) _animationBehaviorFactory)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -84,7 +89,7 @@
         (setf _player (jm_getPlayerP_0 (slot-value this 'f_soundInterface)))
         (if (null _player)
             (progn
-            (error (JR.newException "Exception" "Sound Was not Initialized"))))
+            (JR.throw (JR.newException "Exception" "Sound Was not Initialized"))))
         (return-from jreturn (CaptionIndexedAnimation.jnew_9 _animationInterface _movieIndexedAnimationInterface _player (slot-value this 'f_captionDx) (slot-value this 'f_captionDy) (slot-value this 'f_dx) (slot-value this 'f_dy) (slot-value this 'f_time) (jm_getOrCreateInstance_0 (slot-value this 'f_animationBehaviorFactory)))))))
 
     
@@ -94,6 +99,8 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_scaleProperties) _scaleProperties))))
+(JR.inheritStatics "ImageCaptionIndexedAnimationFactory" "AnimationInterfaceFactoryInterface")
 
 
+(JR.classPackage "ImageCaptionIndexedAnimationFactory" "org.allbinary.animation.image.sprite")
 

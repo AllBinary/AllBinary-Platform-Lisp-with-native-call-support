@@ -34,6 +34,11 @@
 (defun ClientInformation.jnew_4 (_name _version _specialName _shortName)
   (declare (ignorable _name _version _specialName _shortName))
   (let ((this (make-instance 'ClientInformation)))
+    (ClientInformation.jinit_4 this _name _version _specialName _shortName)
+    this))
+
+(defun ClientInformation.jinit_4 (this _name _version _specialName _shortName)
+  (declare (ignorable this _name _version _specialName _shortName))
     (setf (slot-value this 'f_operatingSystemInterface) (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM))
     (setf (slot-value this 'f_tsUtil) (TsUtil.jm_getInstance_0))
     
@@ -50,7 +55,7 @@
         (setf (slot-value this 'f_specialName) _specialName)
         (setf (slot-value this 'f_shortName) (jm_toString_0 (jm_append_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) _shortName) (slot-value (CommonSeps.jm_getInstance_0) 'f_UNDERSCORE)) _version)))
         (jm_init_0 this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -152,7 +157,7 @@
   (declare (ignorable this _alicenseId))
   (let ()
     (block jreturn
-        (if (eq (jm_compareTo_2 (slot-value this 'f_tsUtil) (jm_getLicenseId_0 this) _alicenseId) 0)
+        (if (= (jm_compareTo_2 (slot-value this 'f_tsUtil) (jm_getLicenseId_0 this) _alicenseId) 0)
             (progn
             (return-from jreturn t))
             (progn
@@ -180,7 +185,7 @@
                 (block jbreak (loop while (>= _index2 0) do
                     (block jcontinue
                 (setf _nextOldServerName (aref (slot-value (slot-value this 'f_licenseServers) 'f_objectArray) _index))
-                (if (not (eq (jm_compareTo_2 (slot-value this 'f_tsUtil) _newServerName _nextOldServerName) 0))
+                (if (/= (jm_compareTo_2 (slot-value this 'f_tsUtil) _newServerName _nextOldServerName) 0)
                     (progn
                     (return-from jreturn t))))
                     (setf _index2 (JR.i32 (- _index2 1)))))))
@@ -234,6 +239,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_shortName)))))
+(JR.inheritStatics "ClientInformation" "AbeClientInformationInterface")
 
 
+(JR.classPackage "ClientInformation" "org.allbinary.logic.system.security.licensing")
 

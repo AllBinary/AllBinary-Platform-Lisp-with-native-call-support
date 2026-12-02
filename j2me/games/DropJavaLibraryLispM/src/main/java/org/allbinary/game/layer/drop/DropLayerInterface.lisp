@@ -23,13 +23,19 @@
 
 (defun DropLayerInterface.jnew_0 ()
   (let ((this (make-instance 'DropLayerInterface)))
+    (DropLayerInterface.jinit_0 this)
     this))
+
+(defun DropLayerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getDroppedLayer_0) (defgeneric jm_getDroppedLayer_0 (this)))
 (defmethod jm_getDroppedLayer_0 ((this DropLayerInterface))
   (declare (ignorable this))
   (error (JR.newException "AbstractMethodError" "getDroppedLayer")))
+(JR.inheritStatics "DropLayerInterface" "LayerInterface")
 
 
+(JR.classPackage "DropLayerInterface" "org.allbinary.game.layer.drop")
 

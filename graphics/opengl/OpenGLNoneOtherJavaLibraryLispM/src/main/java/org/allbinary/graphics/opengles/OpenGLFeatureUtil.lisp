@@ -36,9 +36,14 @@
     
 (defun OpenGLFeatureUtil.jnew_0 ()
   (let ((this (make-instance 'OpenGLFeatureUtil)))
+    (OpenGLFeatureUtil.jinit_0 this)
+    this))
+
+(defun OpenGLFeatureUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_isAnyThreed_0) (defgeneric jm_isAnyThreed_0 (this)))
@@ -49,4 +54,5 @@
         (return-from jreturn nil))))
 
 
+(JR.classPackage "OpenGLFeatureUtil" "org.allbinary.graphics.opengles")
 

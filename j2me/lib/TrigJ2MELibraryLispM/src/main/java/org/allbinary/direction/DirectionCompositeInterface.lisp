@@ -23,7 +23,11 @@
 
 (defun DirectionCompositeInterface.jnew_0 ()
   (let ((this (make-instance 'DirectionCompositeInterface)))
+    (DirectionCompositeInterface.jinit_0 this)
     this))
+
+(defun DirectionCompositeInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getDirection_0) (defgeneric jm_getDirection_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getDirection")))
 
 
+(JR.classPackage "DirectionCompositeInterface" "org.allbinary.direction")
 

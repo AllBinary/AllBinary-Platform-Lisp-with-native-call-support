@@ -39,11 +39,17 @@
     
 (defun AllBinaryOrientationSensor.jnew_0 ()
   (let ((this (make-instance 'AllBinaryOrientationSensor)))
+    (AllBinaryOrientationSensor.jinit_0 this)
+    this))
+
+(defun AllBinaryOrientationSensor.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "AllBinarySensor" 0 this)
     (setf (slot-value this 'f_sensorDataFloatArray) (PrimitiveFloatUtil.jm_getArrayInstance_0))
     (setf (slot-value this 'f_listener) (NoCompleteMotionGestureInputEventListener.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getOrientation_0) (defgeneric jm_getOrientation_0 (this)))
@@ -51,7 +57,9 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+(JR.inheritStatics "AllBinaryOrientationSensor" "AllBinarySensor")
 
 
+(JR.classPackage "AllBinaryOrientationSensor" "org.allbinary.input.gyro")
 

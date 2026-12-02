@@ -23,7 +23,11 @@
 
 (defun ArtificialIntelligenceFactory.jnew_0 ()
   (let ((this (make-instance 'ArtificialIntelligenceFactory)))
+    (ArtificialIntelligenceFactory.jinit_0 this)
     this))
+
+(defun ArtificialIntelligenceFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -31,7 +35,9 @@
   (declare (ignorable this _anyType))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
+(JR.inheritStatics "ArtificialIntelligenceFactory" "ArtificialIntelligenceFactoryInterface")
 
 
+(JR.classPackage "ArtificialIntelligenceFactory" "org.allbinary.ai")
 

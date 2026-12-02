@@ -23,13 +23,19 @@
 
 (defun ArtificialIntelligenceInterface.jnew_0 ()
   (let ((this (make-instance 'ArtificialIntelligenceInterface)))
+    (ArtificialIntelligenceInterface.jinit_0 this)
     this))
+
+(defun ArtificialIntelligenceInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
 (defmethod jm_processAI_1 ((this ArtificialIntelligenceInterface) _layerManager)
   (declare (ignorable this _layerManager))
   (error (JR.newException "AbstractMethodError" "processAI")))
+(JR.inheritStatics "ArtificialIntelligenceInterface" "IdentifierInterface")
 
 
+(JR.classPackage "ArtificialIntelligenceInterface" "org.allbinary.ai")
 

@@ -13,11 +13,17 @@
 (defun OpenGLBitmap.jnew_1 (_bitmap)
   (declare (ignorable _bitmap))
   (let ((this (make-instance 'OpenGLBitmap)))
+    (OpenGLBitmap.jinit_1 this _bitmap)
+    this))
+
+(defun OpenGLBitmap.jinit_1 (this _bitmap)
+  (declare (ignorable this _bitmap))
+  (JR.superInit "PlatformBitmapBase" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_bitmap) _bitmap)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getPixels_7) (defgeneric jm_getPixels_7 (this p1 p2 p3 p4 p5 p6 p7)))
@@ -39,6 +45,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "OpenGLBitmap" "PlatformBitmapBase")
 
 
+(JR.classPackage "OpenGLBitmap" "org.allbinary.graphics")
 

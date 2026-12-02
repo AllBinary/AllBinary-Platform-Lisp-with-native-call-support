@@ -23,7 +23,11 @@
 
 (defun KeyPressesAIFactory.jnew_0 ()
   (let ((this (make-instance 'KeyPressesAIFactory)))
+    (KeyPressesAIFactory.jinit_0 this)
     this))
+
+(defun KeyPressesAIFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_3) (defgeneric jm_getInstance_3 (this p1 p2 p3)))
@@ -38,6 +42,8 @@
             (return-from jreturn (KeyPressesAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)))
             (progn
             (return-from jreturn (MultiKeyPressesAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)))))))
+(JR.inheritStatics "KeyPressesAIFactory" "ArtificialIntelligenceInterfaceFactoryInterface")
 
 
+(JR.classPackage "KeyPressesAIFactory" "org.allbinary.game.ag.ai")
 

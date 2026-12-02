@@ -37,6 +37,11 @@
 (defun BaseImageAnimationFactory.jnew_7 (_image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
   (declare (ignorable _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory))
   (let ((this (make-instance 'BaseImageAnimationFactory)))
+    (BaseImageAnimationFactory.jinit_7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
+    this))
+
+(defun BaseImageAnimationFactory.jinit_7 (this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
+  (declare (ignorable this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory))
     (setf (slot-value this 'f_animationFactoryImageScaleUtil) (AnimationFactoryImageScaleUtil.jm_getInstance_0))
     
     
@@ -53,7 +58,7 @@
         (setf (slot-value this 'f_sequenceArray) _sequenceArray)
         (setf (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dx) _dx)
         (setf (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dy) _dy)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -88,8 +93,8 @@
         (setf (slot-value this 'f_scaleProperties) _scaleProperties)
         (if (slot-value (slot-value this 'f_scaleProperties) 'f_shouldScale)
             (progn
-            (setf (slot-value (slot-value this 'f_scaleProperties) 'f_scaleWidth) (JR.i32 (* (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_width) (slot-value (slot-value this 'f_scaleProperties) 'f_scaleX))))
-            (setf (slot-value (slot-value this 'f_scaleProperties) 'f_scaleHeight) (JR.i32 (* (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_height) (slot-value (slot-value this 'f_scaleProperties) 'f_scaleY)))))
+            (setf (slot-value (slot-value this 'f_scaleProperties) 'f_scaleWidth) (JR.d2i (* (coerce (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_width) 'single-float) (slot-value (slot-value this 'f_scaleProperties) 'f_scaleX))))
+            (setf (slot-value (slot-value this 'f_scaleProperties) 'f_scaleHeight) (JR.d2i (* (coerce (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_height) 'single-float) (slot-value (slot-value this 'f_scaleProperties) 'f_scaleY)))))
             (progn
             nil)))))
 
@@ -125,6 +130,8 @@
         (jm_append_1 _stringBuffer (slot-value _commonSeps 'f_SPACE))
         (jm_append_1 _stringBuffer (jm_toString_0 (slot-value this 'f_animationFactoryInitializationVisitor)))
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
+(JR.inheritStatics "BaseImageAnimationFactory" "AnimationInterfaceFactoryInterface")
 
 
+(JR.classPackage "BaseImageAnimationFactory" "org.allbinary.animation.image")
 

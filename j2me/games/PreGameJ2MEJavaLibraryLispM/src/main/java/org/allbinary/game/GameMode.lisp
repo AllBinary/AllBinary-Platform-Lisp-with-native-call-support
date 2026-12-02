@@ -43,11 +43,16 @@
 (defun GameMode.jnew_1 (_name)
   (declare (ignorable _name))
   (let ((this (make-instance 'GameMode)))
+    (GameMode.jinit_1 this _name)
+    this))
+
+(defun GameMode.jinit_1 (this _name)
+  (declare (ignorable this _name))
     (setf (slot-value this 'f_name) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
   (let ()
     (block jreturn
         (jm_setName_1 this _name)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setName_1) (defgeneric jm_setName_1 (this p1)))
@@ -74,4 +79,5 @@
         (return-from jreturn (jm_getName_0 this)))))
 
 
+(JR.classPackage "GameMode" "org.allbinary.game")
 

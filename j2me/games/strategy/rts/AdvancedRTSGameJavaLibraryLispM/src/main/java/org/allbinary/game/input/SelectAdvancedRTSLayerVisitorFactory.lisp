@@ -1,53 +1,59 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2006 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.input
 
-local Visitor = require("org.allbinary.logic.util.visitor.Visitor")
-local SelectRTSLayerVisitorFactoryInterface = require("org.allbinary.game.input.SelectRTSLayerVisitorFactoryInterface")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass SelectAdvancedRTSLayerVisitorFactory (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar SelectAdvancedRTSLayerVisitorFactory.jcell_instance :jnone)
+(defun SelectAdvancedRTSLayerVisitorFactory.jstatic_instance ()
+  (when (eq SelectAdvancedRTSLayerVisitorFactory.jcell_instance :jnone) (setf SelectAdvancedRTSLayerVisitorFactory.jcell_instance (SelectAdvancedRTSLayerVisitorFactory.jnew_0)))
+  SelectAdvancedRTSLayerVisitorFactory.jcell_instance)
+(defun (setf SelectAdvancedRTSLayerVisitorFactory.jstatic_instance) (value) (setf SelectAdvancedRTSLayerVisitorFactory.jcell_instance value))
 
-local SelectAdvancedRTSLayerVisitorFactory = {}
-SelectAdvancedRTSLayerVisitorFactory.__index = SelectAdvancedRTSLayerVisitorFactory
-SelectAdvancedRTSLayerVisitorFactory.className = "SelectAdvancedRTSLayerVisitorFactory"
+    
+(defun SelectAdvancedRTSLayerVisitorFactory.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (SelectAdvancedRTSLayerVisitorFactory.jstatic_instance)))))
+
+    
+(defun SelectAdvancedRTSLayerVisitorFactory.jnew_0 ()
+  (let ((this (make-instance 'SelectAdvancedRTSLayerVisitorFactory)))
+    (SelectAdvancedRTSLayerVisitorFactory.jinit_0 this)
+    this))
+
+(defun SelectAdvancedRTSLayerVisitorFactory.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn nil))
+  this)
+
+    
+(unless (fboundp 'jm_create_1) (defgeneric jm_create_1 (this p1)))
+(defmethod jm_create_1 ((this SelectAdvancedRTSLayerVisitorFactory) _selectedRTSLayersPlayerGameInput)
+  (declare (ignorable this _selectedRTSLayersPlayerGameInput))
+  (let ()
+    (block jreturn
+        (return-from jreturn (SelectAdvancedRTSLayerVisitor.jnew_1 _selectedRTSLayersPlayerGameInput)))))
+(JR.inheritStatics "SelectAdvancedRTSLayerVisitorFactory" "SelectRTSLayerVisitorFactoryInterface")
 
 
-function SelectAdvancedRTSLayerVisitorFactory.getInstance()
-        return SelectAdvancedRTSLayerVisitorFactory.instance
-end
-
-
-function SelectAdvancedRTSLayerVisitorFactory.new()
-    local self = setmetatable({}, SelectAdvancedRTSLayerVisitorFactory)
-    return self
-end
-
-
-function SelectAdvancedRTSLayerVisitorFactory:create(selectedRTSLayersPlayerGameInput)
-        return SelectAdvancedRTSLayerVisitor.new(selectedRTSLayersPlayerGameInput)
-end
-
-SelectAdvancedRTSLayerVisitorFactory.instance = SelectAdvancedRTSLayerVisitorFactory.new()
-
-return SelectAdvancedRTSLayerVisitorFactory
+(JR.classPackage "SelectAdvancedRTSLayerVisitorFactory" "org.allbinary.game.input")
 

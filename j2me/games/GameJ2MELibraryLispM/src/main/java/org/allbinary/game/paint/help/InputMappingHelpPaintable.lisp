@@ -55,6 +55,14 @@
 (defun InputMappingHelpPaintable.jnew_3 (_gameInputMappingArray _backgroundBasicColor _basicColor)
   (declare (ignorable _gameInputMappingArray _backgroundBasicColor _basicColor))
   (let ((this (make-instance 'InputMappingHelpPaintable)))
+    (InputMappingHelpPaintable.jinit_3 this _gameInputMappingArray _backgroundBasicColor _basicColor)
+    this))
+
+(defun InputMappingHelpPaintable.jinit_3 (this _gameInputMappingArray _backgroundBasicColor _basicColor)
+  (declare (ignorable this _gameInputMappingArray _backgroundBasicColor _basicColor))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "HelpPaintable" 3 this "Input Mapping" _backgroundBasicColor _basicColor)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_commonSeps) (CommonSeps.jm_getInstance_0))
@@ -67,10 +75,7 @@
     (setf (slot-value this 'f_actionBasicColor) (slot-value (BasicColorUtil.jm_getInstance_0) 'f_ZERO_ARRAY))
     (setf (slot-value this 'f_inputBasicColorArray) (JR.newArray nil 0 0))
     
-    (setf (slot-value this 'f_updateMyFontProperties) (UpdateMyFontProperties.jnew_0))
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_updateMyFontProperties) (UpdateMyFontProperties.jnew_0)) nil)
         (setf (slot-value this 'f_gameInputMappingArray) _gameInputMappingArray)
         (jm_update_2 this (slot-value this 'f_NONE) (slot-value this 'f_NONE))
         (if (or (eq _backgroundBasicColor (slot-value (slot-value this 'f_basicColorFactory) 'f_WHITE)) (eq _basicColor (slot-value (slot-value this 'f_basicColorFactory) 'f_WHITE)))
@@ -78,7 +83,7 @@
             (setf (slot-value this 'f_selectedBasicColor) (slot-value (slot-value this 'f_basicColorFactory) 'f_RED)))
             (progn
             (setf (slot-value this 'f_selectedBasicColor) (slot-value (slot-value this 'f_basicColorFactory) 'f_WHITE))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -94,8 +99,8 @@
         (setf _inputInfo (slot-value this 'f_inputInfo))
         (setf _size (length _inputInfo))
         (setf (slot-value _updateMyFontProperties 'f_actionStringArray) (JR.newArray nil _size))
-        (setf (slot-value _updateMyFontProperties 'f_keymappingBeginWidthArray) (JR.newArray 0 _size))
-        (setf (slot-value _updateMyFontProperties 'f_actionStringDeltaXArray) (JR.newArray 0 _size))
+        (setf (slot-value _updateMyFontProperties 'f_keymappingBeginWidthArray) (JR.tagArray "I" (JR.newArray 0 _size)))
+        (setf (slot-value _updateMyFontProperties 'f_actionStringDeltaXArray) (JR.tagArray "I" (JR.newArray 0 _size)))
         (setf (slot-value _updateMyFontProperties 'f_inputDeltaXArray) (JR.newArray 0 _size 0))
         (setf (slot-value _updateMyFontProperties 'f_sepArray) (JR.newArray nil _size 0))
         (setf (slot-value _updateMyFontProperties 'f_sepWidthArray) (JR.newArray 0 _size 0))
@@ -117,9 +122,9 @@
             (setf (aref (slot-value _updateMyFontProperties 'f_keymappingBeginWidthArray) _index) (ash (jm_stringWidth_1 _font (jm_toString_0 (jm_append_1 (jm_append_1 _stringMaker (aref (slot-value _updateMyFontProperties 'f_actionStringArray) _index)) _keyMappings))) (- (logand 1 31))))
             (setf (aref (slot-value _updateMyFontProperties 'f_actionStringDeltaXArray) _index) (jm_stringWidth_1 _font _actionString))
             (setf _size2 (jm_size_0 _list))
-            (setf (aref (slot-value _updateMyFontProperties 'f_inputDeltaXArray) _index) (JR.newArray 0 _size2))
+            (setf (aref (slot-value _updateMyFontProperties 'f_inputDeltaXArray) _index) (JR.tagArray "I" (JR.newArray 0 _size2)))
             (setf (aref (slot-value _updateMyFontProperties 'f_sepArray) _index) (JR.newArray nil _size2))
-            (setf (aref (slot-value _updateMyFontProperties 'f_sepWidthArray) _index) (JR.newArray 0 _size2))
+            (setf (aref (slot-value _updateMyFontProperties 'f_sepWidthArray) _index) (JR.tagArray "I" (JR.newArray 0 _size2)))
             (progn
                 (setf _index2 0)
                 (block jbreak (loop while (< _index2 _size2) do
@@ -279,6 +284,8 @@
                 (setf _deltaX (JR.i32 (+ _deltaX (aref (aref (slot-value (slot-value this 'f_updateMyFontProperties) 'f_sepWidthArray) _index) _index2)))))
                     (setf _index2 (JR.i32 (+ _index2 1)))))))
                 (setf _index (JR.i32 (+ _index 1)))))))))
+(JR.inheritStatics "InputMappingHelpPaintable" "HelpPaintable")
 
 
+(JR.classPackage "InputMappingHelpPaintable" "org.allbinary.game.paint.help")
 

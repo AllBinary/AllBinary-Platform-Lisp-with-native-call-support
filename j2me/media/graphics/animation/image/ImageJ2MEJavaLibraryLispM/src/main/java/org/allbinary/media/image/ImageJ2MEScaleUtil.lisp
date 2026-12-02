@@ -36,9 +36,14 @@
     
 (defun ImageJ2MEScaleUtil.jnew_0 ()
   (let ((this (make-instance 'ImageJ2MEScaleUtil)))
+    (ImageJ2MEScaleUtil.jinit_0 this)
+    this))
+
+(defun ImageJ2MEScaleUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_scaleArray_3) (defgeneric jm_scaleArray_3 (this p1 p2 p3)))
@@ -64,9 +69,9 @@
     (block jreturn
         (setf _sourceWidth (jm_getWidth_0 _image))
         (setf _sourceHeight (jm_getHeight_0 _image))
-        (setf _originalData (JR.newArray 0 (JR.i32 (* (jm_getWidth_0 _image) (jm_getHeight_0 _image)))))
+        (setf _originalData (JR.tagArray "I" (JR.newArray 0 (JR.i32 (* (jm_getWidth_0 _image) (jm_getHeight_0 _image))))))
         (jm_getRGB_7 _image _originalData 0 (jm_getWidth_0 _image) 0 0 (jm_getWidth_0 _image) (jm_getHeight_0 _image))
-        (setf _scaledData (JR.newArray 0 (JR.i32 (* _width _height))))
+        (setf _scaledData (JR.tagArray "I" (JR.newArray 0 (JR.i32 (* _width _height)))))
         (setf _heightRatioFactor (JR.idiv (JR.i32 (* 8 _sourceHeight)) _height))
         (setf _widthRatioFactor (JR.idiv (JR.i32 (* 8 _sourceWidth)) _width))
         (setf _scaledIndex (JR.i32 (- (length _scaledData) 1)))
@@ -87,4 +92,5 @@
         (return-from jreturn _scaledImage))))
 
 
+(JR.classPackage "ImageJ2MEScaleUtil" "org.allbinary.media.image")
 

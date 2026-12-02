@@ -23,7 +23,12 @@
 
 (defun ProcessPaintable.jnew_0 ()
   (let ((this (make-instance 'ProcessPaintable)))
+    (ProcessPaintable.jinit_0 this)
     this))
+
+(defun ProcessPaintable.jinit_0 (this)
+  (JR.superInit "Paintable" 0 this)
+  this)
 
     
 (unless (fboundp 'jm_process_0) (defgeneric jm_process_0 (this)))
@@ -31,6 +36,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "ProcessPaintable" "Paintable")
 
 
+(JR.classPackage "ProcessPaintable" "org.allbinary.graphics.paint")
 

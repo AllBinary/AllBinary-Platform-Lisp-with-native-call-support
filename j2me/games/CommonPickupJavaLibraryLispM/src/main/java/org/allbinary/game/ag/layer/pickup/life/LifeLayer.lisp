@@ -24,10 +24,15 @@
     
 (defun LifeLayer.jnew_0 ()
   (let ((this (make-instance 'LifeLayer)))
+    (LifeLayer.jinit_0 this)
+    this))
+
+(defun LifeLayer.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "AllBinaryLayer" 3 this (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (Rectangle.jnew_3 (slot-value (PointFactory.jm_getInstance_0) 'f_ZERO_ZERO) 0 0) (ViewPosition.jm_getInstanceD_0)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -43,6 +48,9 @@
   (let ()
     (block jreturn
         (jm_add_1 _lifeInterface (JR.i16 1)))))
+(JR.inheritStatics "LifeLayer" "AllBinaryLayer")
+(JR.inheritStatics "LifeLayer" "LifeVisitorInterface")
 
 
+(JR.classPackage "LifeLayer" "org.allbinary.game.ag.layer.pickup.life")
 

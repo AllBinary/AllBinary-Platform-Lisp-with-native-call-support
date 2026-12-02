@@ -24,9 +24,14 @@
 
 (defun HighScoresHelper2.jnew_0 ()
   (let ((this (make-instance 'HighScoresHelper2)))
+    (HighScoresHelper2.jinit_0 this)
+    this))
+
+(defun HighScoresHelper2.jinit_0 (this)
+  (JR.superInit "HighScoresHelperBase" 0 this)
     (setf (slot-value this 'f_circularIndexUtil) (CircularIndexUtil.jm_createInstanceAt_2 0 0))
     (setf (slot-value this 'f_selectedHighScores) (NullHighScoresSingletonFactory.jm_getInstance_0))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setSelectedHighScores_1) (defgeneric jm_setSelectedHighScores_1 (this p1)))
@@ -73,6 +78,8 @@
             (setf _highScores (aref (slot-value this 'f_highScoresArrayP) (jm_next_0 (slot-value this 'f_circularIndexUtil))))
             (setf _index (JR.i32 (+ _index 1))))))
         (jm_setSelectedHighScores_1 this _highScores))))
+(JR.inheritStatics "HighScoresHelper2" "HighScoresHelperBase")
 
 
+(JR.classPackage "HighScoresHelper2" "org.allbinary.game.score")
 

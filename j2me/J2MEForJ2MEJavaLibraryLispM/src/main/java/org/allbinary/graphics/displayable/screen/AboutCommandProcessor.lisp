@@ -29,7 +29,11 @@
 
 (defun AboutCommandProcessor.jnew_0 ()
   (let ((this (make-instance 'AboutCommandProcessor)))
+    (AboutCommandProcessor.jinit_0 this)
     this))
+
+(defun AboutCommandProcessor.jinit_0 (this)
+  this)
 
     
 (defun AboutCommandProcessor.jm_getInstance_0 ()
@@ -46,4 +50,5 @@
         (jm_commandAction_2 _midletCommandListener _command _canvas))))
 
 
+(JR.classPackage "AboutCommandProcessor" "org.allbinary.graphics.displayable.screen")
 

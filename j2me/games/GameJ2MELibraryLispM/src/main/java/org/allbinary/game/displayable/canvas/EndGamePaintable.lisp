@@ -25,11 +25,17 @@
 (defun EndGamePaintable.jnew_1 (_gameCanvas)
   (declare (ignorable _gameCanvas))
   (let ((this (make-instance 'EndGamePaintable)))
+    (EndGamePaintable.jinit_1 this _gameCanvas)
+    this))
+
+(defun EndGamePaintable.jinit_1 (this _gameCanvas)
+  (declare (ignorable this _gameCanvas))
+  (JR.superInit "Paintable" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_gameCanvas) _gameCanvas)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -38,6 +44,8 @@
   (let ()
     (block jreturn
         (jm_paintGameOver_1 (slot-value this 'f_gameCanvas) _graphics))))
+(JR.inheritStatics "EndGamePaintable" "Paintable")
 
 
+(JR.classPackage "EndGamePaintable" "org.allbinary.game.displayable.canvas")
 

@@ -23,7 +23,11 @@
 
 (defun EclipseDisplay.jnew_0 ()
   (let ((this (make-instance 'EclipseDisplay)))
+    (EclipseDisplay.jinit_0 this)
     this))
+
+(defun EclipseDisplay.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_sleep_0) (defgeneric jm_sleep_0 (this)))
@@ -33,4 +37,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "EclipseDisplay" "org.eclipse.swt.widgets")
 

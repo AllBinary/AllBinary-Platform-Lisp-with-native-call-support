@@ -32,6 +32,10 @@
 
 (defun OpenGLESImageProperties.jnew_0 ()
   (let ((this (make-instance 'OpenGLESImageProperties)))
+    (OpenGLESImageProperties.jinit_0 this)
+    this))
+
+(defun OpenGLESImageProperties.jinit_0 (this)
     (setf (slot-value this 'f_textureID) (JR.i32 (- 1)))
     (setf (slot-value this 'f_scaleX) 1.0f0)
     (setf (slot-value this 'f_scaleY) 1.0f0)
@@ -42,7 +46,8 @@
     (setf (slot-value this 'f_greenf) 1.0f0)
     (setf (slot-value this 'f_bluef) 1.0f0)
     (setf (slot-value this 'f_alphaf) 1.0f0)
-    this))
+  this)
 
 
+(JR.classPackage "OpenGLESImageProperties" "org.allbinary.image.opengles")
 

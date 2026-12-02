@@ -23,7 +23,12 @@
 
 (defun MachineAccessControlAddressInterface.jnew_0 ()
   (let ((this (make-instance 'MachineAccessControlAddressInterface)))
+    (MachineAccessControlAddressInterface.jinit_0 this)
     this))
 
+(defun MachineAccessControlAddressInterface.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "MachineAccessControlAddressInterface" "org.allbinary.logic.system.hardware.components.interfaces")
 

@@ -1,49 +1,51 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.media.audio
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2002 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.audio
 
-local CompositeSound = require("org.allbinary.media.audio.CompositeSound")
-local Sound = require("org.allbinary.media.audio.Sound")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass BuildingSound (CompositeSound)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar BuildingSound.jcell_soundInterface :jnone)
+(defun BuildingSound.jstatic_soundInterface ()
+  (when (eq BuildingSound.jcell_soundInterface :jnone) (setf BuildingSound.jcell_soundInterface (BuildingSound.jnew_0)))
+  BuildingSound.jcell_soundInterface)
+(defun (setf BuildingSound.jstatic_soundInterface) (value) (setf BuildingSound.jcell_soundInterface value))
 
-local BuildingSound = {}
-BuildingSound.__index = BuildingSound
-BuildingSound.className = "BuildingSound"
-setmetatable(BuildingSound, {__index = CompositeSound})
+    
+(defun BuildingSound.jnew_0 ()
+  (let ((this (make-instance 'BuildingSound)))
+    (BuildingSound.jinit_0 this)
+    this))
+
+(defun BuildingSound.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "CompositeSound" 1 this "resource:/wav/building.wav") nil)))
+  this)
+
+    
+(defun BuildingSound.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (BuildingSound.jstatic_soundInterface)))))
+(JR.inheritStatics "BuildingSound" "CompositeSound")
 
 
-function BuildingSound.new()
-    local self = setmetatable(CompositeSound.new("resource:/wav/building.wav"), BuildingSound)
-        -- super(...) made self above
-    return self
-end
-
-
-function BuildingSound.getInstance()
-        return BuildingSound.soundInterface
-end
-
-BuildingSound.soundInterface = BuildingSound.new()
-
-return BuildingSound
+(JR.classPackage "BuildingSound" "org.allbinary.media.audio")
 

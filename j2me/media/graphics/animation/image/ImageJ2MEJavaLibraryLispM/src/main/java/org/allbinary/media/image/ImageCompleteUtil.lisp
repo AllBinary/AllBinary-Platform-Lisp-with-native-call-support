@@ -29,7 +29,11 @@
 
 (defun ImageCompleteUtil.jnew_0 ()
   (let ((this (make-instance 'ImageCompleteUtil)))
+    (ImageCompleteUtil.jinit_0 this)
     this))
+
+(defun ImageCompleteUtil.jinit_0 (this)
+  this)
 
     
 (defun ImageCompleteUtil.jm_getInstance_0 ()
@@ -45,4 +49,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "ImageCompleteUtil" "org.allbinary.media.image")
 

@@ -25,12 +25,17 @@
 (defun NumberOnOwnGroupSequenceAI.jnew_4 (_numberOnSameTeam _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
   (declare (ignorable _numberOnSameTeam _artificialIntelligenceInterface _ownerLayerInterface _gameInput))
   (let ((this (make-instance 'NumberOnOwnGroupSequenceAI)))
-    
+    (NumberOnOwnGroupSequenceAI.jinit_4 this _numberOnSameTeam _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
+    this))
+
+(defun NumberOnOwnGroupSequenceAI.jinit_4 (this _numberOnSameTeam _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
+  (declare (ignorable this _numberOnSameTeam _artificialIntelligenceInterface _ownerLayerInterface _gameInput))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "SequenceAI" 3 this _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
+     nil)
         (setf (slot-value this 'f_numberOnSameTeam) _numberOnSameTeam)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
@@ -48,6 +53,8 @@
                 (progn
                 (jm_next_0 this)))))
         (call-next-method this _allBinaryLayerManager))))
+(JR.inheritStatics "NumberOnOwnGroupSequenceAI" "SequenceAI")
 
 
+(JR.classPackage "NumberOnOwnGroupSequenceAI" "org.allbinary.game.ag.ai")
 

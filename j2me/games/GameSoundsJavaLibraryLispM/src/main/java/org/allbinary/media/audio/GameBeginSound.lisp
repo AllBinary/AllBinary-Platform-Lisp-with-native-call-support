@@ -31,16 +31,23 @@
     
 (defun GameBeginSound.jnew_0 ()
   (let ((this (make-instance 'GameBeginSound)))
+    (GameBeginSound.jinit_0 this)
+    this))
+
+(defun GameBeginSound.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "CompositeSound" 1 this "resource:/wav/begin.wav") nil)))
+  this)
 
     
 (defun GameBeginSound.jm_getInstance_0 ()
   (let ()
     (block jreturn
         (return-from jreturn (GameBeginSound.jstatic_soundInterface)))))
+(JR.inheritStatics "GameBeginSound" "CompositeSound")
 
 
+(JR.classPackage "GameBeginSound" "org.allbinary.media.audio")
 

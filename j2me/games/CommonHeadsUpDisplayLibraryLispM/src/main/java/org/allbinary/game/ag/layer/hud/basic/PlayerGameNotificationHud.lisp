@@ -39,6 +39,15 @@
 (defun PlayerGameNotificationHud.jnew_4 (_location _direction _bufferZone _basicColor)
   (declare (ignorable _location _direction _bufferZone _basicColor))
   (let ((this (make-instance 'PlayerGameNotificationHud)))
+    (PlayerGameNotificationHud.jinit_4 this _location _direction _bufferZone _basicColor)
+    this))
+
+(defun PlayerGameNotificationHud.jinit_4 (this _location _direction _bufferZone _basicColor)
+  (declare (ignorable this _location _direction _bufferZone _basicColor))
+  (let (_gameNotificationEventHandler)
+  (declare (ignorable _gameNotificationEventHandler))
+    (block jreturn
+        (progn (JR.superInit "GameNotificationHud" 4 this _location _direction _bufferZone _basicColor)
     (setf (slot-value this 'f_gameTickTimeDelayHelper) (GameTickTimeDelayHelperFactory.jm_getInstance_0))
     (setf (slot-value this 'f_EMPTY_STRING) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
     (setf (slot-value this 'f_displayInfo) (DisplayInfoSingleton.jm_getInstance_0))
@@ -53,16 +62,12 @@
     (setf (slot-value this 'f_lastString) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
     (setf (slot-value this 'f_string) (slot-value this 'f_EMPTY_STRING))
     (setf (slot-value this 'f_point) (CustomGPoint.jstatic_NULL_CUSTOM_POINT))
-    
-  (let (_gameNotificationEventHandler)
-  (declare (ignorable _gameNotificationEventHandler))
-    (block jreturn
-        nil
+     nil)
         (setf (slot-value this 'f_circularIndexUtil) (CircularIndexUtil.jm_createInstance_1 0))
         (setf _gameNotificationEventHandler (GameNotificationEventHandler.jm_getInstance_0))
         (jm_removeAllListeners_0 _gameNotificationEventHandler)
         (jm_addListenerInterface_1 _gameNotificationEventHandler this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -77,10 +82,10 @@
             (setf (slot-value this 'f_width) (jm_stringWidth_1 _font (slot-value this 'f_string)))
             (jm_process_0 (slot-value this 'f_processor))
             (setf (slot-value this 'f_processor) (Processor.jm_getInstance_0)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _logUtil (LogUtil.jm_getInstance_0))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 _logUtil (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_UPDATE) _e))))))
+            (jm_put_4 _logUtil (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_UPDATE) _e)))))))
 
     
 (unless (fboundp 'jm_getPoint_2) (defgeneric jm_getPoint_2 (this p1 p2)))
@@ -205,6 +210,9 @@
     (block jreturn
         (jm_process_1 (slot-value this 'f_myFontProcessor) _graphics)
         (jm_paintString_2 this _graphics (slot-value this 'f_string)))))
+(JR.inheritStatics "PlayerGameNotificationHud" "GameNotificationHud")
+(JR.inheritStatics "PlayerGameNotificationHud" "UpdateMyFontInterface")
 
 
+(JR.classPackage "PlayerGameNotificationHud" "org.allbinary.game.ag.layer.hud.basic")
 

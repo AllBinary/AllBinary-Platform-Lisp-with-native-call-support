@@ -1,94 +1,106 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
+
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
+
+(defclass RTSInterface (JObject)
+  ())
+
+(defun RTSInterface.jnew_0 ()
+  (let ((this (make-instance 'RTSInterface)))
+    (RTSInterface.jinit_0 this)
+    this))
+
+(defun RTSInterface.jinit_0 (this)
+  this)
+
+    
+(unless (fboundp 'jm_isSelfUpgradeable_0) (defgeneric jm_isSelfUpgradeable_0 (this)))
+(defmethod jm_isSelfUpgradeable_0 ((this RTSInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "isSelfUpgradeable")))
+
+    
+(unless (fboundp 'jm_isCompleted_0) (defgeneric jm_isCompleted_0 (this)))
+(defmethod jm_isCompleted_0 ((this RTSInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "isCompleted")))
+
+    
+(unless (fboundp 'jm_getPercentComplete_0) (defgeneric jm_getPercentComplete_0 (this)))
+(defmethod jm_getPercentComplete_0 ((this RTSInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getPercentComplete")))
+
+    
+(unless (fboundp 'jm_getLevel_0) (defgeneric jm_getLevel_0 (this)))
+(defmethod jm_getLevel_0 ((this RTSInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getLevel")))
+
+    
+(unless (fboundp 'jm_getMaxLevel_0) (defgeneric jm_getMaxLevel_0 (this)))
+(defmethod jm_getMaxLevel_0 ((this RTSInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getMaxLevel")))
+
+    
+(unless (fboundp 'jm_getCost_0) (defgeneric jm_getCost_0 (this)))
+(defmethod jm_getCost_0 ((this RTSInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getCost")))
+
+    
+(unless (fboundp 'jm_downgrade_0) (defgeneric jm_downgrade_0 (this)))
+(defmethod jm_downgrade_0 ((this RTSInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "downgrade")))
+
+    
+(unless (fboundp 'jm_getDowngradeCost_0) (defgeneric jm_getDowngradeCost_0 (this)))
+(defmethod jm_getDowngradeCost_0 ((this RTSInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getDowngradeCost")))
+
+    
+(unless (fboundp 'jm_isDowngradeable_0) (defgeneric jm_isDowngradeable_0 (this)))
+(defmethod jm_isDowngradeable_0 ((this RTSInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "isDowngradeable")))
+
+    
+(unless (fboundp 'jm_getUpgradeCost_0) (defgeneric jm_getUpgradeCost_0 (this)))
+(defmethod jm_getUpgradeCost_0 ((this RTSInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getUpgradeCost")))
+
+    
+(unless (fboundp 'jm_isUpgradeable_0) (defgeneric jm_isUpgradeable_0 (this)))
+(defmethod jm_isUpgradeable_0 ((this RTSInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "isUpgradeable")))
+
+    
+(unless (fboundp 'jm_upgrade_0) (defgeneric jm_upgrade_0 (this)))
+(defmethod jm_upgrade_0 ((this RTSInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "upgrade")))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local RTSInterface = {}
-RTSInterface.__index = RTSInterface
-RTSInterface.className = "RTSInterface"
-
-
-function RTSInterface:isSelfUpgradeable()
-    error("abstract method isSelfUpgradeable")
-end
-
-
-function RTSInterface:isCompleted()
-    error("abstract method isCompleted")
-end
-
-
-function RTSInterface:getPercentComplete()
-    error("abstract method getPercentComplete")
-end
-
-
-function RTSInterface:getLevel()
-    error("abstract method getLevel")
-end
-
-
-function RTSInterface:getMaxLevel()
-    error("abstract method getMaxLevel")
-end
-
-
-function RTSInterface:getCost()
-    error("abstract method getCost")
-end
-
-
-function RTSInterface:downgrade()
-    error("abstract method downgrade")
-end
-
-
-function RTSInterface:getDowngradeCost()
-    error("abstract method getDowngradeCost")
-end
-
-
-function RTSInterface:isDowngradeable()
-    error("abstract method isDowngradeable")
-end
-
-
-function RTSInterface:getUpgradeCost()
-    error("abstract method getUpgradeCost")
-end
-
-
-function RTSInterface:isUpgradeable()
-    error("abstract method isUpgradeable")
-end
-
-
-function RTSInterface:upgrade()
-    error("abstract method upgrade")
-end
-
-return RTSInterface
+(JR.classPackage "RTSInterface" "org.allbinary.game.layer")
 

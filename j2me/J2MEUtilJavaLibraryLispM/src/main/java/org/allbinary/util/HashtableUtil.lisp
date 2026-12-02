@@ -29,8 +29,12 @@
 
 (defun HashtableUtil.jnew_0 ()
   (let ((this (make-instance 'HashtableUtil)))
-    (setf (slot-value this 'f_enumerationUtil) (EnumerationUtil.jm_getInstance_0))
+    (HashtableUtil.jinit_0 this)
     this))
+
+(defun HashtableUtil.jinit_0 (this)
+    (setf (slot-value this 'f_enumerationUtil) (EnumerationUtil.jm_getInstance_0))
+  this)
 
     
 (defun HashtableUtil.jm_getInstance_0 ()
@@ -88,4 +92,5 @@
         (return-from jreturn _list))))
 
 
+(JR.classPackage "HashtableUtil" "org.allbinary.util")
 

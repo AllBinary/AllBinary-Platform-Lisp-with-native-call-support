@@ -59,18 +59,25 @@ find . -type f -name '*.lisp' ! -name 'allbinary_java.lisp' ! -name 'jcheck_*' !
     echo '(handler-bind ((warning (lambda (w) (incf *jwarnings*) (format t "WARNING: ~a~%" w) (muffle-warning w))))'
     echo '  (with-compilation-unit ()'
     # A java.* class of this project (java/lang/Override of J2MEOnlyJavaLibrary) is loaded once with the project below
-    find java -type f -name '*.lisp' 2>/dev/null | sort | while IFS= read -r file; do
-        grep -qxF "$file" "$object_dir/project-files.txt" || echo "    (load \"./$file\")"
-    done
+    # (one awk with the project's files instead of a grep per file, which was slow on Windows)
+    find java -type f -name '*.lisp' 2>/dev/null | sort | awk -v projectFiles="$object_dir/project-files.txt" '
+        BEGIN { while ((getline line < projectFiles) > 0) project[line] = 1 }
+        !($0 in project) { print "    (load \"./" $0 "\")" }'
     echo '))'
     # The dependencies: like Java a dependency is not checked again here since its own optional dependencies (TsUtil of
     # NoneOnlyJavaLibrary for LogJ2MEJavaLibrary) are not transitive so they are missing
     echo '(handler-bind ((warning (lambda (w) (muffle-warning w))))'
     echo '  (with-compilation-unit ()'
-    while IFS= read -r file; do
-        # A dependency class with the name of a project class (one Lisp package for every Java package) is replaced by it
-        grep -qxF "$file" "$object_dir/project-files.txt" || grep -qxF "$(basename "$file")" "$object_dir/project-names.txt" || echo "    (load \"./$file\")"
-    done < "$object_dir/dependency-files.txt"
+    # A dependency class with the name of a project class (one Lisp package for every Java package) is replaced by it
+    awk -v projectFiles="$object_dir/project-files.txt" -v projectNames="$object_dir/project-names.txt" '
+        BEGIN {
+            while ((getline line < projectFiles) > 0) project[line] = 1
+            while ((getline line < projectNames) > 0) names[line] = 1
+        }
+        {
+            count = split($0, parts, "/")
+            if (!($0 in project) && !(parts[count] in names)) print "    (load \"./" $0 "\")"
+        }' "$object_dir/dependency-files.txt"
     echo '))'
     # This project (warnings count)
     echo '(handler-bind ((warning (lambda (w) (incf *jwarnings*) (format t "WARNING: ~a~%" w) (muffle-warning w))))'

@@ -23,7 +23,11 @@
 
 (defun LoadTextures.jnew_0 ()
   (let ((this (make-instance 'LoadTextures)))
+    (LoadTextures.jinit_0 this)
     this))
+
+(defun LoadTextures.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_load_1) (defgeneric jm_load_1 (this p1)))
@@ -33,4 +37,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "LoadTextures" "org.allbinary.device")
 

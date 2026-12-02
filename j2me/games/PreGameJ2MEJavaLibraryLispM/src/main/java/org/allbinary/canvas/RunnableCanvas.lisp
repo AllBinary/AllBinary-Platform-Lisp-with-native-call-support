@@ -45,6 +45,14 @@
 (defun RunnableCanvas.jnew_3 (_commandListener _childNameList _hasParam)
   (declare (ignorable _commandListener _childNameList _hasParam))
   (let ((this (make-instance 'RunnableCanvas)))
+    (RunnableCanvas.jinit_3 this _commandListener _childNameList _hasParam)
+    this))
+
+(defun RunnableCanvas.jinit_3 (this _commandListener _childNameList _hasParam)
+  (declare (ignorable this _commandListener _childNameList _hasParam))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "MyCanvas" 2 this (slot-value (CommonStrings.jm_getInstance_0) 'f_UNKNOWN) _childNameList)
     (setf (slot-value this 'f_nullUtil) (NullUtil.jm_getInstance_0))
     (setf (slot-value this 'f_stdUtil) (StdUtil.jm_getInstance_0))
     (setf (slot-value this 'f_systemWrapper) (ABSystemWrapper.jm_getInstance_0))
@@ -65,10 +73,7 @@
     (setf (slot-value this 'f_END_PAUSE) "end pause - game thread sleep at: ")
     (setf (slot-value this 'f_PROCESS_LOOP_SLEEP) "processLoopSleep")
     (setf (slot-value this 'f_pauseWait) 0)
-    (setf (slot-value this 'f_notified) nil)
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_notified) nil) nil)
         (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) "RunnableCanvas delay: ") (slot-value (slot-value this 'f_loopTimeHelper) 'f_delay))) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))
         (setf (slot-value this 'f_runnableCanvasRefreshHelper) (RunnableCanvasRefreshHelper.jnew_1 this))
         (if (not (null _commandListener))
@@ -77,7 +82,7 @@
             (if _hasParam
             (progn
             (jm_putF_3 (slot-value this 'f_logUtil) "commandListener was null" this "initCommands"))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_initCommands_1) (defgeneric jm_initCommands_1 (this p1)))
@@ -194,8 +199,8 @@
     (block jreturn
         (handler-case (progn
             (jm_stopWaiting_0 this))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "showNotify" _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "showNotify" _e)))))))
 
     
 (unless (fboundp 'jm_stopWaiting_0) (defgeneric jm_stopWaiting_0 (this)))
@@ -308,6 +313,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (JR.i32 (- 1))))))
+(JR.inheritStatics "RunnableCanvas" "MyCanvas")
+(JR.inheritStatics "RunnableCanvas" "RunnableInterface")
 
 
+(JR.classPackage "RunnableCanvas" "org.allbinary.canvas")
 

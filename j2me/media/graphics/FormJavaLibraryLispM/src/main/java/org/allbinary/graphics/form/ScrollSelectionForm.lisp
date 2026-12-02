@@ -73,11 +73,11 @@
                 (setf _logUtil (LogUtil.jm_getInstance_0))
                 (jm_putF_3 _logUtil (slot-value _commonStrings 'f_EXCEPTION) _logUtil (slot-value _commonStrings 'f_EXCEPTION))
                 (return-from jreturn (PaintableForm.jm_getNullPaintableForm_0)))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
             (setf _logUtil (LogUtil.jm_getInstance_0))
             (jm_put_4 _logUtil (slot-value _commonStrings 'f_EXCEPTION) _logUtil (slot-value _commonStrings 'f_EXCEPTION) _e)
-            (return-from jreturn (PaintableForm.jm_getNullPaintableForm_0)))))))
+            (return-from jreturn (PaintableForm.jm_getNullPaintableForm_0))))))))
 
     
 (defun ScrollSelectionForm.jm_getNullScrollSelectionForm_0 ()
@@ -101,6 +101,14 @@
 (defun ScrollSelectionForm.jnew_7 (_title _items _formPaintableFactory _border _adjustedExtraBorder _backgroundBasicColor _foregroundBasicColor)
   (declare (ignorable _title _items _formPaintableFactory _border _adjustedExtraBorder _backgroundBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'ScrollSelectionForm)))
+    (ScrollSelectionForm.jinit_7 this _title _items _formPaintableFactory _border _adjustedExtraBorder _backgroundBasicColor _foregroundBasicColor)
+    this))
+
+(defun ScrollSelectionForm.jinit_7 (this _title _items _formPaintableFactory _border _adjustedExtraBorder _backgroundBasicColor _foregroundBasicColor)
+  (declare (ignorable this _title _items _formPaintableFactory _border _adjustedExtraBorder _backgroundBasicColor _foregroundBasicColor))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "PaintableForm" 4 this _title _items _backgroundBasicColor _foregroundBasicColor)
     (setf (slot-value this 'f_rectangleCollisionUtil) (RectangleCollisionUtil.jm_getInstance_0))
     
     
@@ -108,16 +116,13 @@
     (setf (slot-value this 'f_scrollSelectionFormFormTypeItemIndexPaintable) (ItemIndexPaintable.jm_getInstance_0))
     (setf (slot-value this 'f_formTypeItemIndexDx) (ItemIndexDx.jm_getInstance_0))
     (setf (slot-value this 'f_paintable) (ItemPaintableFactory.jm_getInstance_0))
-    
-  (let ()
-    (block jreturn
-        nil
+     nil)
         (setf (slot-value this 'f_adjustedExtraBorder) _adjustedExtraBorder)
         (setf (slot-value this 'f_buttonBasicColor) _foregroundBasicColor)
         (setf (slot-value this 'f_border) _border)
         (setf (slot-value this 'f_halfBorder) (ash _border (- (logand 1 31))))
         (setf (slot-value this 'f_paintable) (jm_getInstanceItemPaintable_1 _formPaintableFactory this))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_2) (defgeneric jm_init_2 (this p1 p2)))
@@ -144,7 +149,7 @@
             (progn
             nil)
             (progn
-            (error (JR.newException "Exception" (slot-value _formTypeFactory 'f_UNK)))))))))))
+            (JR.throw (JR.newException "Exception" (slot-value _formTypeFactory 'f_UNK)))))))))))
 
     
 (unless (fboundp 'jm_paintItemHorizontal_5) (defgeneric jm_paintItemHorizontal_5 (this p1 p2 p3 p4 p5)))
@@ -306,7 +311,7 @@
                 (progn
                 nil)
                 (progn
-                (error (JR.newException "Exception" (slot-value _formTypeFactory 'f_UNK))))))))
+                (JR.throw (JR.newException "Exception" (slot-value _formTypeFactory 'f_UNK))))))))
                 (setf _index (JR.i32 (+ _index 1))))))
         (return-from jreturn (JR.i32 (- 1))))))
 
@@ -342,7 +347,7 @@
             (progn
             nil)
             (progn
-            (error (JR.newException "Exception" (slot-value _formTypeFactory 'f_UNK)))))))
+            (JR.throw (JR.newException "Exception" (slot-value _formTypeFactory 'f_UNK)))))))
         (setf _max (JR.i32 (- (jm_size_0 this) 1)))
         (if (< _index 0)
             (progn
@@ -430,6 +435,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_buttonBasicColor)))))
+(JR.inheritStatics "ScrollSelectionForm" "PaintableForm")
 
 
+(JR.classPackage "ScrollSelectionForm" "org.allbinary.graphics.form")
 

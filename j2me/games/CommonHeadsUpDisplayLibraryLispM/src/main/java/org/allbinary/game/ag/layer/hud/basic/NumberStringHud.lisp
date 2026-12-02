@@ -32,17 +32,22 @@
 (defun NumberStringHud.jnew_6 (_prependString _max _location _direction _bufferZone _basicColor)
   (declare (ignorable _prependString _max _location _direction _bufferZone _basicColor))
   (let ((this (make-instance 'NumberStringHud)))
-    
-    
-    
-    
-    
-    
-    
-    
+    (NumberStringHud.jinit_6 this _prependString _max _location _direction _bufferZone _basicColor)
+    this))
+
+(defun NumberStringHud.jinit_6 (this _prependString _max _location _direction _bufferZone _basicColor)
+  (declare (ignorable this _prependString _max _location _direction _bufferZone _basicColor))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "BasicHud" 4 this _location _direction _bufferZone _basicColor)
+    
+    
+    
+    
+    
+    
+    
+     nil)
         (setf (slot-value this 'f_prependString) _prependString)
         (setf (slot-value this 'f_PREPEND_STRING) (JR.toCharArray _prependString))
         (setf (slot-value this 'f_valueString) (aref (slot-value (PrimitiveLongSingleton.jm_getInstance_0) 'f_NUMBER_CHAR_ARRAYS) 0))
@@ -51,8 +56,8 @@
         (setf (slot-value this 'f_value) 0)
         (if (= _direction 0)
             (progn
-            (error (JR.newException "RuntimeException" (slot-value (BasicHudFactory.jm_getInstance_0) 'f_DIRECTION_EXCEPTION)))))))
-    this))
+            (JR.throw (JR.newException "RuntimeException" (slot-value (BasicHudFactory.jm_getInstance_0) 'f_DIRECTION_EXCEPTION)))))))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -132,6 +137,9 @@
   (declare (ignorable this _graphics))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NumberStringHud" "BasicHud")
+(JR.inheritStatics "NumberStringHud" "PaintableInterface")
 
 
+(JR.classPackage "NumberStringHud" "org.allbinary.game.ag.layer.hud.basic")
 

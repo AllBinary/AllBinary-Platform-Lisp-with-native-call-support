@@ -1,50 +1,47 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.map
+
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
+
+(defclass PathData (JObject)
+  ((f_OFFSET :initform 0)))
+
+(defvar PathData.jcell_instance :jnone)
+(defun PathData.jstatic_instance ()
+  (when (eq PathData.jcell_instance :jnone) (setf PathData.jcell_instance (PathData.jnew_0)))
+  PathData.jcell_instance)
+(defun (setf PathData.jstatic_instance) (value) (setf PathData.jcell_instance value))
+
+(defun PathData.jnew_0 ()
+  (let ((this (make-instance 'PathData)))
+    (PathData.jinit_0 this)
+    this))
+
+(defun PathData.jinit_0 (this)
+    (setf (slot-value this 'f_OFFSET) 400)
+  this)
+
+    
+(defun PathData.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (PathData.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local PathData = {}
-PathData.__index = PathData
-PathData.className = "PathData"
-
-function PathData:_init_fields()
-    self.OFFSET = 400
-end
-
-function PathData.new()
-    local self = setmetatable({}, PathData)
-    self:_init_fields()
-    return self
-end
-
-
-function PathData.getInstance()
-        return PathData.instance
-end
-
-PathData.instance = PathData.new()
-
-return PathData
+(JR.classPackage "PathData" "org.allbinary.media.graphics.geography.map")
 

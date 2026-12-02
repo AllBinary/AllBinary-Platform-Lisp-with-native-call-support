@@ -23,7 +23,11 @@
 
 (defun DebugInterface.jnew_0 ()
   (let ((this (make-instance 'DebugInterface)))
+    (DebugInterface.jinit_0 this)
     this))
+
+(defun DebugInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_start_0) (defgeneric jm_start_0 (this)))
@@ -56,4 +60,5 @@
   (error (JR.newException "AbstractMethodError" "isRunning")))
 
 
+(JR.classPackage "DebugInterface" "org.allbinary.debug")
 

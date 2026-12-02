@@ -23,7 +23,11 @@
 
 (defun SalvoInterface.jnew_0 ()
   (let ((this (make-instance 'SalvoInterface)))
+    (SalvoInterface.jinit_0 this)
     this))
+
+(defun SalvoInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_process_3) (defgeneric jm_process_3 (this p1 p2 p3)))
@@ -38,4 +42,5 @@
   (error (JR.newException "AbstractMethodError" "processScore")))
 
 
+(JR.classPackage "SalvoInterface" "org.allbinary.game.part.weapon")
 

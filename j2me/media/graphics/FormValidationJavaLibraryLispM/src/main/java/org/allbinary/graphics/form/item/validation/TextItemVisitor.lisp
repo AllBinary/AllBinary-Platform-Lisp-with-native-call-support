@@ -24,9 +24,15 @@
     
 (defun TextItemVisitor.jnew_0 ()
   (let ((this (make-instance 'TextItemVisitor)))
+    (TextItemVisitor.jinit_0 this)
+    this))
+
+(defun TextItemVisitor.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "Visitor" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_visit_1) (defgeneric jm_visit_1 (this p1)))
@@ -41,6 +47,8 @@
             (return-from jreturn (slot-value (BooleanFactory.jm_getInstance_0) 'f_TRUE)))
             (progn
             (return-from jreturn (slot-value (BooleanFactory.jm_getInstance_0) 'f_FALSE)))))))
+(JR.inheritStatics "TextItemVisitor" "Visitor")
 
 
+(JR.classPackage "TextItemVisitor" "org.allbinary.graphics.form.item.validation")
 

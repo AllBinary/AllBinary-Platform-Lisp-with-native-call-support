@@ -36,10 +36,15 @@
     
 (defun Globals.jnew_0 ()
   (let ((this (make-instance 'Globals)))
+    (Globals.jinit_0 this)
+    this))
+
+(defun Globals.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_2) (defgeneric jm_init_2 (this p1 p2)))
@@ -76,4 +81,5 @@
         (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 _stringBuffer) this (slot-value _commonStrings 'f_INIT)))))
 
 
+(JR.classPackage "Globals" "org.allbinary.globals")
 

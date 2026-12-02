@@ -23,7 +23,11 @@
 
 (defun VectorAnimationFactory.jnew_0 ()
   (let ((this (make-instance 'VectorAnimationFactory)))
+    (VectorAnimationFactory.jinit_0 this)
     this))
+
+(defun VectorAnimationFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_2) (defgeneric jm_getInstance_2 (this p1 p2)))
@@ -32,6 +36,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (VectorAnimation.jnew_3 _points _basicColor (AnimationBehavior.jm_getInstance_0))))))
+(JR.inheritStatics "VectorAnimationFactory" "VectorAnimationFactoryInterface")
 
 
+(JR.classPackage "VectorAnimationFactory" "org.allbinary.animation")
 

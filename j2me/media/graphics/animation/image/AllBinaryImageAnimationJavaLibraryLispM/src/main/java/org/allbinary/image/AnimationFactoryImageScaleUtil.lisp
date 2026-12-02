@@ -29,8 +29,12 @@
 
 (defun AnimationFactoryImageScaleUtil.jnew_0 ()
   (let ((this (make-instance 'AnimationFactoryImageScaleUtil)))
-    (setf (slot-value this 'f_imageScaleUtil) (ImageJ2MEScaleUtil.jm_getInstance_0))
+    (AnimationFactoryImageScaleUtil.jinit_0 this)
     this))
+
+(defun AnimationFactoryImageScaleUtil.jinit_0 (this)
+    (setf (slot-value this 'f_imageScaleUtil) (ImageJ2MEScaleUtil.jm_getInstance_0))
+  this)
 
     
 (defun AnimationFactoryImageScaleUtil.jm_getInstance_0 ()
@@ -69,7 +73,7 @@
   (declare (ignorable _scaleProperties _animationFactoryInitializationVisitor _scaleX _scaleY))
     (block jreturn
         (setf _scaleProperties (jm_getScalePropertiesP_0 _baseImageAnimationFactory))
-        (if (and (not (eq (slot-value _scaleProperties 'f_scaleWidth) 0)) (not (eq (slot-value _scaleProperties 'f_scaleHeight) 0)))
+        (if (and (/= (slot-value _scaleProperties 'f_scaleWidth) 0) (/= (slot-value _scaleProperties 'f_scaleHeight) 0))
             (progn
             (setf _animationFactoryInitializationVisitor (jm_getAnimationFactoryInitializationVisitorP_0 _baseImageAnimationFactory))
             (setf _scaleX (/ (coerce (slot-value _scaleProperties 'f_scaleWidth) 'single-float) (coerce (slot-value _animationFactoryInitializationVisitor 'f_width) 'single-float)))
@@ -78,10 +82,11 @@
                 (progn
                 nil)
                 (progn
-                (setf (slot-value _animationFactoryInitializationVisitor 'f_dx) (* (slot-value _animationFactoryInitializationVisitor 'f_originalDx) _scaleX))
-                (setf (slot-value _animationFactoryInitializationVisitor 'f_dy) (* (slot-value _animationFactoryInitializationVisitor 'f_originalDy) _scaleY)))))
+                (setf (slot-value _animationFactoryInitializationVisitor 'f_dx) (JR.d2i (* (coerce (slot-value _animationFactoryInitializationVisitor 'f_originalDx) 'single-float) _scaleX)))
+                (setf (slot-value _animationFactoryInitializationVisitor 'f_dy) (JR.d2i (* (coerce (slot-value _animationFactoryInitializationVisitor 'f_originalDy) 'single-float) _scaleY))))))
             (progn
             nil)))))
 
 
+(JR.classPackage "AnimationFactoryImageScaleUtil" "org.allbinary.image")
 

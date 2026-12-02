@@ -18,9 +18,15 @@
     
 (defun NullCanvas.jnew_0 ()
   (let ((this (make-instance 'NullCanvas)))
+    (NullCanvas.jinit_0 this)
+    this))
+
+(defun NullCanvas.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "Canvas" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setFullScreenMode_1) (defgeneric jm_setFullScreenMode_1 (this p1)))
@@ -42,7 +48,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_isCommand_1) (defgeneric jm_isCommand_1 (this p1)))
@@ -50,7 +56,7 @@
   (declare (ignorable this _command))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_addCommand_1) (defgeneric jm_addCommand_1 (this p1)))
@@ -86,7 +92,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_isPaused_0) (defgeneric jm_isPaused_0 (this)))
@@ -94,7 +100,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_removePauseCommand_0) (defgeneric jm_removePauseCommand_0 (this)))
@@ -144,7 +150,7 @@
   (declare (ignorable this _isPaused))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_pointerDragged_2) (defgeneric jm_pointerDragged_2 (this p1 p2)))
@@ -166,6 +172,8 @@
   (declare (ignorable this _x _y))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NullCanvas" "Canvas")
 
 
+(JR.classPackage "NullCanvas" "javax.microedition.lcdui")
 

@@ -42,6 +42,11 @@
     
 (defun GameGraphicsResourceUtil.jnew_0 ()
   (let ((this (make-instance 'GameGraphicsResourceUtil)))
+    (GameGraphicsResourceUtil.jinit_0 this)
+    this))
+
+(defun GameGraphicsResourceUtil.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_SPRITE) "_sprite")
     (setf (slot-value this 'f_QUARTER) "_quarter")
@@ -51,10 +56,10 @@
     (block jreturn
         (handler-case (progn
             (setf (slot-value this 'f_name) (jm_getString_0 this)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_CONSTRUCTOR) _e)))))
-    this))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_CONSTRUCTOR) _e))))))
+  this)
 
     
 (unless (fboundp 'jm_getString_0) (defgeneric jm_getString_0 (this)))
@@ -107,12 +112,12 @@
                 (jm_append_1 _stringBuffer (slot-value this 'f_QUARTER))
                 (jm_append_1 _stringBuffer (slot-value this 'f_SPRITE)))
                 (progn
-                (error (JR.newException "Exception" "None/Unknown Sub Image Resource Type Specified")))))))
+                (JR.throw (JR.newException "Exception" "None/Unknown Sub Image Resource Type Specified")))))))
             (if (jm_isAnyThreed_0 (OpenGLFeatureUtil.jm_getInstance_0))
             (progn
             (jm_append_1 _stringBuffer (slot-value (CanvasStrings.jm_getInstance_0) 'f_OBJ_MODEL)))
             (progn
-            (error (JR.newException "Exception" "None/Unknown Main Image Resource Type Specified"))))))
+            (JR.throw (JR.newException "Exception" "None/Unknown Main Image Resource Type Specified"))))))
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
     
@@ -124,4 +129,5 @@
         (return-from jreturn (slot-value this 'f_name)))))
 
 
+(JR.classPackage "GameGraphicsResourceUtil" "org.allbinary.game.layer.resources")
 

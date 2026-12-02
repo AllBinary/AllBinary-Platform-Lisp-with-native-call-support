@@ -25,11 +25,17 @@
 (defun HighScoreRunnable.jnew_1 (_highScoresCanvas)
   (declare (ignorable _highScoresCanvas))
   (let ((this (make-instance 'HighScoreRunnable)))
+    (HighScoreRunnable.jinit_1 this _highScoresCanvas)
+    this))
+
+(defun HighScoreRunnable.jinit_1 (this _highScoresCanvas)
+  (declare (ignorable this _highScoresCanvas))
+  (JR.superInit "ARunnable" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_highScoresCanvas) _highScoresCanvas)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_run_0) (defgeneric jm_run_0 (this)))
@@ -62,8 +68,10 @@
             (jm_delete_2 _stringMaker 0 (jm_length_0 _stringMaker))
             (jm_putF_3 _logUtil (jm_toString_0 (jm_appendlong_1 (jm_append_1 _stringMaker "HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ") _currentTimeMillis)) this (slot-value _commonStrings 'f_RUN))
             (jm_executeUpdate_0 _highScoresCanvas))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 _logUtil (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_RUN) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 _logUtil (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_RUN) _e)))))))
+(JR.inheritStatics "HighScoreRunnable" "ARunnable")
 
 
+(JR.classPackage "HighScoreRunnable" "org.allbinary.game.score.displayable")
 

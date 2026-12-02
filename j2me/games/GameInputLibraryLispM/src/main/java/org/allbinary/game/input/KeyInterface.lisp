@@ -23,7 +23,11 @@
 
 (defun KeyInterface.jnew_0 ()
   (let ((this (make-instance 'KeyInterface)))
+    (KeyInterface.jinit_0 this)
     this))
+
+(defun KeyInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_keyPressed_1) (defgeneric jm_keyPressed_1 (this p1)))
@@ -50,4 +54,5 @@
   (error (JR.newException "AbstractMethodError" "keyReleasedByDevice")))
 
 
+(JR.classPackage "KeyInterface" "org.allbinary.game.input")
 

@@ -23,7 +23,11 @@
 
 (defun TimeBaseInterface.jnew_0 ()
   (let ((this (make-instance 'TimeBaseInterface)))
+    (TimeBaseInterface.jinit_0 this)
     this))
+
+(defun TimeBaseInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getTimeBase_0) (defgeneric jm_getTimeBase_0 (this)))
@@ -38,4 +42,5 @@
   (error (JR.newException "AbstractMethodError" "setTimeBase")))
 
 
+(JR.classPackage "TimeBaseInterface" "org.allbinary.media.audio")
 

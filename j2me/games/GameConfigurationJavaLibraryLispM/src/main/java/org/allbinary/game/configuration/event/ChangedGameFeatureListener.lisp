@@ -29,7 +29,12 @@
 
 (defun ChangedGameFeatureListener.jnew_0 ()
   (let ((this (make-instance 'ChangedGameFeatureListener)))
+    (ChangedGameFeatureListener.jinit_0 this)
     this))
+
+(defun ChangedGameFeatureListener.jinit_0 (this)
+  (JR.superInit "BaseChangedGameFeatureListener" 0 this)
+  this)
 
     
 (defun ChangedGameFeatureListener.jm_getInstance_0 ()
@@ -44,6 +49,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_contains_1 (slot-value this 'f_list) _gameConfiguration)))))
+(JR.inheritStatics "ChangedGameFeatureListener" "BaseChangedGameFeatureListener")
 
 
+(JR.classPackage "ChangedGameFeatureListener" "org.allbinary.game.configuration.event")
 

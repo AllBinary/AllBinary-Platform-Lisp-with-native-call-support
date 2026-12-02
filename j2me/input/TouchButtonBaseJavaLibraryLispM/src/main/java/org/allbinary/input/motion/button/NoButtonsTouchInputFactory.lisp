@@ -29,7 +29,11 @@
 
 (defun NoButtonsTouchInputFactory.jnew_0 ()
   (let ((this (make-instance 'NoButtonsTouchInputFactory)))
+    (NoButtonsTouchInputFactory.jinit_0 this)
     this))
+
+(defun NoButtonsTouchInputFactory.jinit_0 (this)
+  this)
 
     
 (defun NoButtonsTouchInputFactory.jm_getInstance_0 ()
@@ -38,4 +42,5 @@
         (return-from jreturn (NoButtonsTouchInputFactory.jstatic_instance)))))
 
 
+(JR.classPackage "NoButtonsTouchInputFactory" "org.allbinary.input.motion.button")
 

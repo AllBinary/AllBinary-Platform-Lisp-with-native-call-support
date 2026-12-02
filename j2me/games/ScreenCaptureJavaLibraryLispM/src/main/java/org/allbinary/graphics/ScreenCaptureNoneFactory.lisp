@@ -29,7 +29,11 @@
 
 (defun ScreenCaptureNoneFactory.jnew_0 ()
   (let ((this (make-instance 'ScreenCaptureNoneFactory)))
+    (ScreenCaptureNoneFactory.jinit_0 this)
     this))
+
+(defun ScreenCaptureNoneFactory.jinit_0 (this)
+  this)
 
     
 (defun ScreenCaptureNoneFactory.jm_getInstance_0 ()
@@ -38,4 +42,5 @@
         (return-from jreturn (ScreenCaptureNoneFactory.jstatic_instance)))))
 
 
+(JR.classPackage "ScreenCaptureNoneFactory" "org.allbinary.graphics")
 

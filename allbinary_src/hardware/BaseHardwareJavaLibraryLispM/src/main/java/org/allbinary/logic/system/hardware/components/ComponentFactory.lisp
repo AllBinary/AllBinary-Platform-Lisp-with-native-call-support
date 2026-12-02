@@ -41,6 +41,10 @@
 
 (defun ComponentFactory.jnew_0 ()
   (let ((this (make-instance 'ComponentFactory)))
+    (ComponentFactory.jinit_0 this)
+    this))
+
+(defun ComponentFactory.jinit_0 (this)
     (setf (slot-value this 'f_VGA) (Component.jnew_1 "VGA"))
     (setf (slot-value this 'f_IDE) (Component.jnew_1 "IDE"))
     (setf (slot-value this 'f_SCSI) (Component.jnew_1 "SCSI"))
@@ -54,7 +58,7 @@
     (setf (slot-value this 'f_PIC) (Component.jnew_1 "PIC"))
     (setf (slot-value this 'f_Class) (Component.jnew_1 "Class"))
     (setf (slot-value this 'f_UNKNOWN) (Component.jnew_1 (slot-value (CommonStrings.jm_getInstance_0) 'f_UNKNOWN)))
-    this))
+  this)
 
     
 (defun ComponentFactory.jm_getInstance_0 ()
@@ -63,4 +67,5 @@
         (return-from jreturn (ComponentFactory.jstatic_instance)))))
 
 
+(JR.classPackage "ComponentFactory" "org.allbinary.logic.system.hardware.components")
 

@@ -23,7 +23,11 @@
 
 (defun BasicColorCompositeSetterInterface.jnew_0 ()
   (let ((this (make-instance 'BasicColorCompositeSetterInterface)))
+    (BasicColorCompositeSetterInterface.jinit_0 this)
     this))
+
+(defun BasicColorCompositeSetterInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_setBasicColorP_1) (defgeneric jm_setBasicColorP_1 (this p1)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "setBasicColorP")))
 
 
+(JR.classPackage "BasicColorCompositeSetterInterface" "org.allbinary.graphics.color")
 

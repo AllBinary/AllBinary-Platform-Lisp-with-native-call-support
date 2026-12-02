@@ -41,6 +41,11 @@
     
 (defun CharacterSetData.jnew_0 ()
   (let ((this (make-instance 'CharacterSetData)))
+    (CharacterSetData.jinit_0 this)
+    this))
+
+(defun CharacterSetData.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_US_ASCII) "US-ASCII")
     (setf (slot-value this 'f_ISO_8859_1) "ISO-8859-1")
     (setf (slot-value this 'f_UTF_8) "UTF-8")
@@ -49,7 +54,8 @@
     (setf (slot-value this 'f_UTF_16LE) "UTF-16LE")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
 
+(JR.classPackage "CharacterSetData" "org.allbinary.logic.java.characters")
 

@@ -34,13 +34,17 @@
 
 (defun SoundStrings.jnew_0 ()
   (let ((this (make-instance 'SoundStrings)))
+    (SoundStrings.jinit_0 this)
+    this))
+
+(defun SoundStrings.jinit_0 (this)
     (setf (slot-value this 'f_STOP_ALL) "stopAll")
     (setf (slot-value this 'f_CLOSE_ALL) "closeAll")
     (setf (slot-value this 'f_SOUND) " Sound: ")
     (setf (slot-value this 'f_INIT_SOUND) "Initializing Sound: ")
     (setf (slot-value this 'f_STOPPING_SOUND) "Stopping Sound: ")
     (setf (slot-value this 'f_CLOSING_SOUND) "Closing Sound: ")
-    this))
+  this)
 
     
 (defun SoundStrings.jm_getInstance_0 ()
@@ -49,4 +53,5 @@
         (return-from jreturn (SoundStrings.jstatic_instance)))))
 
 
+(JR.classPackage "SoundStrings" "org.allbinary.media.audio")
 

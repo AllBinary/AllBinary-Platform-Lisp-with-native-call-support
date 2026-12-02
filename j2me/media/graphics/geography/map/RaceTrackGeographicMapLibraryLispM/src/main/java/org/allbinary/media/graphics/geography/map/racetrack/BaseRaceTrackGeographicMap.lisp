@@ -1,161 +1,178 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.map.racetrack
 
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPositionBaseFactory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory")
-local GeographicMapCellPositionFactoryInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface")
-local GeographicMapCellTypeFactory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCellType = require("org.allbinary.media.graphics.geography.map.GeographicMapCellType")
-local RaceTrackGeographicMapInterface = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapInterface")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(defclass BaseRaceTrackGeographicMap (BasicGeographicMap)
+  ((f_logUtil :initform nil)
+   (f_raceTrackInfo :initform nil)
+   (f_raceTrackData :initform nil)
+   (f_miniGeographicMap :initform nil)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+    
+(defun BaseRaceTrackGeographicMap.jnew_7 (_raceTrackInfo _raceTrackData _tiledLayer _miniGeographicMap _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory)
+  (declare (ignorable _raceTrackInfo _raceTrackData _tiledLayer _miniGeographicMap _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory))
+  (let ((this (make-instance 'BaseRaceTrackGeographicMap)))
+    (BaseRaceTrackGeographicMap.jinit_7 this _raceTrackInfo _raceTrackData _tiledLayer _miniGeographicMap _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory)
+    this))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun BaseRaceTrackGeographicMap.jinit_7 (this _raceTrackInfo _raceTrackData _tiledLayer _miniGeographicMap _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory)
+  (declare (ignorable this _raceTrackInfo _raceTrackData _tiledLayer _miniGeographicMap _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory))
+  (let (_miniTiledLayer _error _commonStrings)
+  (declare (ignorable _miniTiledLayer _error _commonStrings))
+    (block jreturn
+        (progn (JR.superInit "BasicGeographicMap" 9 this (jm_getId_0 _raceTrackInfo) (jm_getName_0 _raceTrackInfo) (jm_getCellTypeIdToGeographicMapCellTypeArray_0 _raceTrackData) _tiledLayer (jm_getForegroundBasicColor_0 _raceTrackInfo) (jm_getBackgroundBasicColor_0 _raceTrackInfo) _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    
+    
+     nil)
+        (setf (slot-value this 'f_raceTrackInfo) _raceTrackInfo)
+        (setf (slot-value this 'f_raceTrackData) _raceTrackData)
+        (setf (slot-value this 'f_miniGeographicMap) _miniGeographicMap)
+        (setf _miniTiledLayer (jm_getAllBinaryTiledLayer_0 (slot-value this 'f_miniGeographicMap)))
+        (if (/= (jm_getColumns_0 _miniTiledLayer) (jm_getColumns_0 (jm_getGeographicMapCellPositionFactory_0 this)))
+            (progn
+            (setf _error (jm_toString_0 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) "RaceTrackMap has incorrect Mini Map columns: ") (jm_getColumns_0 _miniTiledLayer)) " != ") (jm_getColumns_0 (jm_getGeographicMapCellPositionFactory_0 this)))))
+            (setf _commonStrings (CommonStrings.jm_getInstance_0))
+            (jm_putF_3 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_CONSTRUCTOR))
+            (JR.throw (JR.newException "Exception" _error))))
+        (if (/= (jm_getRows_0 _miniTiledLayer) (jm_getRows_0 (jm_getGeographicMapCellPositionFactory_0 this)))
+            (progn
+            (setf _error "RaceTrackMap has incorrect Mini Map rows")
+            (setf _commonStrings (CommonStrings.jm_getInstance_0))
+            (jm_putF_3 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_CONSTRUCTOR))
+            (JR.throw (JR.newException "Exception" _error))))))
+  this)
 
-local BaseRaceTrackGeographicMap = {}
-BaseRaceTrackGeographicMap.__index = BaseRaceTrackGeographicMap
-BaseRaceTrackGeographicMap.className = "BaseRaceTrackGeographicMap"
-setmetatable(BaseRaceTrackGeographicMap, {__index = BasicGeographicMap})
+    
+(unless (fboundp 'jm_getRaceTrackInfo_0) (defgeneric jm_getRaceTrackInfo_0 (this)))
+(defmethod jm_getRaceTrackInfo_0 ((this BaseRaceTrackGeographicMap))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_raceTrackInfo)))))
 
-function BaseRaceTrackGeographicMap:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.raceTrackInfo = nil
-    self.raceTrackData = nil
-    self.miniGeographicMap = nil
-end
+    
+(unless (fboundp 'jm_setRaceTrackInfo_1) (defgeneric jm_setRaceTrackInfo_1 (this p1)))
+(defmethod jm_setRaceTrackInfo_1 ((this BaseRaceTrackGeographicMap) _aRaceTrackInfo)
+  (declare (ignorable this _aRaceTrackInfo))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_raceTrackInfo) _aRaceTrackInfo))))
+
+    
+(unless (fboundp 'jm_setMiniBasicGeographicMap_1) (defgeneric jm_setMiniBasicGeographicMap_1 (this p1)))
+(defmethod jm_setMiniBasicGeographicMap_1 ((this BaseRaceTrackGeographicMap) _miniBasicGeographicMap)
+  (declare (ignorable this _miniBasicGeographicMap))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_miniGeographicMap) _miniBasicGeographicMap))))
+
+    
+(unless (fboundp 'jm_getMiniBasicGeographicMap_0) (defgeneric jm_getMiniBasicGeographicMap_0 (this)))
+(defmethod jm_getMiniBasicGeographicMap_0 ((this BaseRaceTrackGeographicMap))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_miniGeographicMap)))))
+
+    
+(unless (fboundp 'jm_getRaceTrackData_0) (defgeneric jm_getRaceTrackData_0 (this)))
+(defmethod jm_getRaceTrackData_0 ((this BaseRaceTrackGeographicMap))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_raceTrackData)))))
+
+    
+(unless (fboundp 'jm_setRaceTrackData_1) (defgeneric jm_setRaceTrackData_1 (this p1)))
+(defmethod jm_setRaceTrackData_1 ((this BaseRaceTrackGeographicMap) _raceTrackData)
+  (declare (ignorable this _raceTrackData))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_raceTrackData) _raceTrackData))))
+
+    
+(unless (fboundp 'jm_getId_0) (defgeneric jm_getId_0 (this)))
+(defmethod jm_getId_0 ((this BaseRaceTrackGeographicMap))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (call-next-method this)))))
+
+    
+(unless (fboundp 'jm_getName_0) (defgeneric jm_getName_0 (this)))
+(defmethod jm_getName_0 ((this BaseRaceTrackGeographicMap))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (call-next-method this)))))
+
+    
+(unless (fboundp 'jm_reset_0) (defgeneric jm_reset_0 (this)))
+(defmethod jm_reset_0 ((this BaseRaceTrackGeographicMap))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (call-next-method this))))
+
+    
+(unless (fboundp 'jm_getAllBinaryTiledLayer_0) (defgeneric jm_getAllBinaryTiledLayer_0 (this)))
+(defmethod jm_getAllBinaryTiledLayer_0 ((this BaseRaceTrackGeographicMap))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (call-next-method this)))))
+
+    
+(unless (fboundp 'jm_getCellTypeFromMapCellTypeInt_1) (defgeneric jm_getCellTypeFromMapCellTypeInt_1 (this p1)))
+(defmethod jm_getCellTypeFromMapCellTypeInt_1 ((this BaseRaceTrackGeographicMap) _cellTypeId)
+  (declare (ignorable this _cellTypeId))
+  (let ()
+    (block jreturn
+        (return-from jreturn (call-next-method this _cellTypeId)))))
+
+    
+(unless (fboundp 'jm_getCellTypeAt_1) (defgeneric jm_getCellTypeAt_1 (this p1)))
+(defmethod jm_getCellTypeAt_1 ((this BaseRaceTrackGeographicMap) _cellPosition)
+  (declare (ignorable this _cellPosition))
+  (let ()
+    (block jreturn
+        (return-from jreturn (call-next-method this _cellPosition)))))
+
+    
+(unless (fboundp 'jm_getForegroundBasicColor_0) (defgeneric jm_getForegroundBasicColor_0 (this)))
+(defmethod jm_getForegroundBasicColor_0 ((this BaseRaceTrackGeographicMap))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (call-next-method this)))))
+
+    
+(unless (fboundp 'jm_getBackgroundBasicColor_0) (defgeneric jm_getBackgroundBasicColor_0 (this)))
+(defmethod jm_getBackgroundBasicColor_0 ((this BaseRaceTrackGeographicMap))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (call-next-method this)))))
+(JR.inheritStatics "BaseRaceTrackGeographicMap" "BasicGeographicMap")
+(JR.inheritStatics "BaseRaceTrackGeographicMap" "RaceTrackGeographicMapInterface")
 
 
-function BaseRaceTrackGeographicMap.new(raceTrackInfo, raceTrackData, tiledLayer, miniGeographicMap, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
-    local self = setmetatable(BasicGeographicMap.new(raceTrackInfo:getId(), raceTrackInfo:getName(), raceTrackData:getCellTypeIdToGeographicMapCellTypeArray(), tiledLayer, raceTrackInfo:getForegroundBasicColor(), raceTrackInfo:getBackgroundBasicColor(), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory), BaseRaceTrackGeographicMap)
-    self:_init_fields()
-        -- super(...) made self above
-        self.raceTrackInfo = raceTrackInfo
-        self.raceTrackData = raceTrackData
-        self.miniGeographicMap = miniGeographicMap
-        local miniTiledLayer = self.miniGeographicMap:getAllBinaryTiledLayer()
-        if miniTiledLayer:getColumns() ~= self:getGeographicMapCellPositionFactory():getColumns() then
-            local error = tostring(StringMaker.new():append("RaceTrackMap has incorrect Mini Map columns: "):appendint(java_int(miniTiledLayer:getColumns())):append(" != "):appendint(java_int(self:getGeographicMapCellPositionFactory():getColumns())))
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:putF(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR)
-            error(java_exception("Exception", error), 0)
-        end
-        if miniTiledLayer:getRows() ~= self:getGeographicMapCellPositionFactory():getRows() then
-            local error = "RaceTrackMap has incorrect Mini Map rows"
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:putF(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR)
-            error(java_exception("Exception", error), 0)
-        end
-    return self
-end
-
-
-function BaseRaceTrackGeographicMap:getRaceTrackInfo()
-        return self.raceTrackInfo
-end
-
-
-function BaseRaceTrackGeographicMap:setRaceTrackInfo(aRaceTrackInfo)
-        self.raceTrackInfo = aRaceTrackInfo
-end
-
-
-function BaseRaceTrackGeographicMap:setMiniBasicGeographicMap(miniBasicGeographicMap)
-        self.miniGeographicMap = miniBasicGeographicMap
-end
-
-
-function BaseRaceTrackGeographicMap:getMiniBasicGeographicMap()
-        return self.miniGeographicMap
-end
-
-
-function BaseRaceTrackGeographicMap:getRaceTrackData()
-        return self.raceTrackData
-end
-
-
-function BaseRaceTrackGeographicMap:setRaceTrackData(raceTrackData)
-        self.raceTrackData = raceTrackData
-end
-
-
-function BaseRaceTrackGeographicMap:getId()
-        return BasicGeographicMap.getId(self)
-end
-
-
-function BaseRaceTrackGeographicMap:getName()
-        return BasicGeographicMap.getName(self)
-end
-
-
-function BaseRaceTrackGeographicMap:reset()
-        BasicGeographicMap.reset(self)
-end
-
-
-function BaseRaceTrackGeographicMap:getAllBinaryTiledLayer()
-        return BasicGeographicMap.getAllBinaryTiledLayer(self)
-end
-
-
-function BaseRaceTrackGeographicMap:getCellTypeFromMapCellTypeInt(cellTypeId)
-        return BasicGeographicMap.getCellTypeFromMapCellTypeInt(self, cellTypeId)
-end
-
-
--- throws Exception
-function BaseRaceTrackGeographicMap:getCellTypeAt(cellPosition)
-        return BasicGeographicMap.getCellTypeAt(self, cellPosition)
-end
-
-
-function BaseRaceTrackGeographicMap:getForegroundBasicColor()
-        return BasicGeographicMap.getForegroundBasicColor(self)
-end
-
-
-function BaseRaceTrackGeographicMap:getBackgroundBasicColor()
-        return BasicGeographicMap.getBackgroundBasicColor(self)
-end
-
-return BaseRaceTrackGeographicMap
+(JR.classPackage "BaseRaceTrackGeographicMap" "org.allbinary.media.graphics.geography.map.racetrack")
 

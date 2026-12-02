@@ -37,9 +37,14 @@
     
 (defun TimeStampUtil.jnew_0 ()
   (let ((this (make-instance 'TimeStampUtil)))
+    (TimeStampUtil.jinit_0 this)
+    this))
+
+(defun TimeStampUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getAsString_0) (defgeneric jm_getAsString_0 (this)))
@@ -47,7 +52,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
 
+(JR.classPackage "TimeStampUtil" "org.allbinary.time")
 

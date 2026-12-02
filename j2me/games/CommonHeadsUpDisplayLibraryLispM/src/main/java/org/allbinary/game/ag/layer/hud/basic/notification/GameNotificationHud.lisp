@@ -32,12 +32,17 @@
 (defun GameNotificationHud.jnew_4 (_location _direction _bufferZone _basicColor)
   (declare (ignorable _location _direction _bufferZone _basicColor))
   (let ((this (make-instance 'GameNotificationHud)))
-    (setf (slot-value this 'f_METHOD_NAME) "onGameNotificationEvent")
-    (setf (slot-value this 'f_lastGameNotificationEvent) (GameNotification.jstatic_NULL_GAME_NOTIFICATION_EVENT))
+    (GameNotificationHud.jinit_4 this _location _direction _bufferZone _basicColor)
+    this))
+
+(defun GameNotificationHud.jinit_4 (this _location _direction _bufferZone _basicColor)
+  (declare (ignorable this _location _direction _bufferZone _basicColor))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "BasicHud" 4 this _location _direction _bufferZone _basicColor)
+    (setf (slot-value this 'f_METHOD_NAME) "onGameNotificationEvent")
+    (setf (slot-value this 'f_lastGameNotificationEvent) (GameNotification.jstatic_NULL_GAME_NOTIFICATION_EVENT)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_onEvent_1) (defgeneric jm_onEvent_1 (this p1)))
@@ -86,6 +91,9 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "GameNotificationHud" "BasicHud")
+(JR.inheritStatics "GameNotificationHud" "GameNotificationListenerInterface")
 
 
+(JR.classPackage "GameNotificationHud" "org.allbinary.game.ag.layer.hud.basic.notification")
 

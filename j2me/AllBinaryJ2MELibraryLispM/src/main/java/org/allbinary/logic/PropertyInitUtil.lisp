@@ -29,7 +29,11 @@
 
 (defun PropertyInitUtil.jnew_0 ()
   (let ((this (make-instance 'PropertyInitUtil)))
+    (PropertyInitUtil.jinit_0 this)
     this))
+
+(defun PropertyInitUtil.jinit_0 (this)
+  this)
 
     
 (defun PropertyInitUtil.jm_getInstance_1 (_value)
@@ -43,4 +47,5 @@
         (return-from jreturn (PropertyInitUtil.jstatic_instance)))))
 
 
+(JR.classPackage "PropertyInitUtil" "org.allbinary.logic")
 

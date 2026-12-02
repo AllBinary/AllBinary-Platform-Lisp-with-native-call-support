@@ -43,6 +43,12 @@
 (defun AboutPaintable.jnew_2 (_info _developers)
   (declare (ignorable _info _developers))
   (let ((this (make-instance 'AboutPaintable)))
+    (AboutPaintable.jinit_2 this _info _developers)
+    this))
+
+(defun AboutPaintable.jinit_2 (this _info _developers)
+  (declare (ignorable this _info _developers))
+  (JR.superInit "Paintable" 0 this)
     (setf (slot-value this 'f_displayInfoSingleton) (DisplayInfoSingleton.jm_getInstance_0))
     (setf (slot-value this 'f_ABOUT) (slot-value (CanvasStrings.jm_getInstance_0) 'f_ABOUT))
     
@@ -57,10 +63,10 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_info) _info)
-        (setf (slot-value this 'f_infoBeginWidth) (JR.newArray 0 (length (slot-value this 'f_info))))
+        (setf (slot-value this 'f_infoBeginWidth) (JR.tagArray "I" (JR.newArray 0 (length (slot-value this 'f_info)))))
         (setf (slot-value this 'f_developers) _developers)
-        (setf (slot-value this 'f_developersBeginWidth) (JR.newArray 0 (length (slot-value this 'f_developers))))))
-    this))
+        (setf (slot-value this 'f_developersBeginWidth) (JR.tagArray "I" (JR.newArray 0 (length (slot-value this 'f_developers)))))))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -120,6 +126,9 @@
                 (block jcontinue
             (jm_drawString_4 _graphics (aref (slot-value this 'f_developers) _index) (JR.i32 (- _halfWidth (aref (slot-value this 'f_developersBeginWidth) _index))) (JR.i32 (* (JR.i32 (+ (JR.i32 (+ 5 _infoSize)) _index)) (slot-value this 'f_charHeight))) (slot-value this 'f_anchor)))
                 (setf _index (JR.i32 (+ _index 1)))))))))
+(JR.inheritStatics "AboutPaintable" "Paintable")
+(JR.inheritStatics "AboutPaintable" "UpdateMyFontInterface")
 
 
+(JR.classPackage "AboutPaintable" "org.allbinary.game.paint")
 

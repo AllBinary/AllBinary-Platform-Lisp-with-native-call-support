@@ -23,7 +23,11 @@
 
 (defun BasicCompositeEventHandlerInterface.jnew_0 ()
   (let ((this (make-instance 'BasicCompositeEventHandlerInterface)))
+    (BasicCompositeEventHandlerInterface.jinit_0 this)
     this))
+
+(defun BasicCompositeEventHandlerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getEventHandler_0) (defgeneric jm_getEventHandler_0 (this)))
@@ -38,4 +42,5 @@
   (error (JR.newException "AbstractMethodError" "setEventHandler")))
 
 
+(JR.classPackage "BasicCompositeEventHandlerInterface" "org.allbinary.logic.util.event.handler")
 

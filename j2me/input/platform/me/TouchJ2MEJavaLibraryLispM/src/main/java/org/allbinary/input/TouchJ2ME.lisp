@@ -27,6 +27,11 @@
     
 (defun TouchJ2ME.jnew_0 ()
   (let ((this (make-instance 'TouchJ2ME)))
+    (TouchJ2ME.jinit_0 this)
+    this))
+
+(defun TouchJ2ME.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_DEVICE_ID) 0)
     (setf (slot-value this 'f_motionRecognizer) (AllMotionRecognizer.jnew_0))
@@ -35,7 +40,7 @@
     (block jreturn
         (setf _motionGesturesHandler (jm_getMotionGesturesHandler_0 (jm_getMotionGestureRecognizer_0 (slot-value this 'f_motionRecognizer))))
         (jm_addListenerInterface_1 _motionGesturesHandler (GameMotionGestureListener.jnew_1 (MotionGestureReceiveInterfaceFactory.jm_getInstance_0)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_pointerDragged_2) (defgeneric jm_pointerDragged_2 (this p1 p2)))
@@ -46,9 +51,9 @@
     (block jreturn
         (handler-case (progn
             (jm_processDraggedMotionEvent_4 (slot-value this 'f_motionRecognizer) _x _y (slot-value this 'f_DEVICE_ID) 0))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "pointerDragged" _e))))))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "pointerDragged" _e)))))))
 
     
 (unless (fboundp 'jm_pointerPressed_2) (defgeneric jm_pointerPressed_2 (this p1 p2)))
@@ -59,9 +64,9 @@
     (block jreturn
         (handler-case (progn
             (jm_processStartMotionEvent_4 (slot-value this 'f_motionRecognizer) _x _y (slot-value this 'f_DEVICE_ID) 0))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "pointerPressed" _e))))))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "pointerPressed" _e)))))))
 
     
 (unless (fboundp 'jm_pointerReleased_2) (defgeneric jm_pointerReleased_2 (this p1 p2)))
@@ -72,9 +77,10 @@
     (block jreturn
         (handler-case (progn
             (jm_processEndMotionEvent_4 (slot-value this 'f_motionRecognizer) _x _y (slot-value this 'f_DEVICE_ID) 0))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "pointerReleased" _e))))))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "pointerReleased" _e)))))))
 
 
+(JR.classPackage "TouchJ2ME" "org.allbinary.input")
 

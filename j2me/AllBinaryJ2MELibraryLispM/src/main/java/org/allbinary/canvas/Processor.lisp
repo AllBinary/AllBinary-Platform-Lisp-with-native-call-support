@@ -29,7 +29,11 @@
 
 (defun Processor.jnew_0 ()
   (let ((this (make-instance 'Processor)))
+    (Processor.jinit_0 this)
     this))
+
+(defun Processor.jinit_0 (this)
+  this)
 
     
 (defun Processor.jm_getInstance_0 ()
@@ -52,4 +56,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "Processor" "org.allbinary.canvas")
 

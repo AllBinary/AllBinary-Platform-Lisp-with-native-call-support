@@ -34,13 +34,18 @@
 (defun RotationAnimationFactory.jnew_2 (_totalAngle _angleIncrement)
   (declare (ignorable _totalAngle _angleIncrement))
   (let ((this (make-instance 'RotationAnimationFactory)))
+    (RotationAnimationFactory.jinit_2 this _totalAngle _angleIncrement)
+    this))
+
+(defun RotationAnimationFactory.jinit_2 (this _totalAngle _angleIncrement)
+  (declare (ignorable this _totalAngle _angleIncrement))
     
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_totalAngle) _totalAngle)
         (setf (slot-value this 'f_angleIncrement) _angleIncrement)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -64,6 +69,9 @@
   (declare (ignorable this _scaleProperties))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "RotationAnimationFactory" "AnimationInterfaceFactoryInterface")
+(JR.inheritStatics "RotationAnimationFactory" "ProceduralAnimationInterfaceFactoryInterface")
 
 
+(JR.classPackage "RotationAnimationFactory" "org.allbinary.animation")
 

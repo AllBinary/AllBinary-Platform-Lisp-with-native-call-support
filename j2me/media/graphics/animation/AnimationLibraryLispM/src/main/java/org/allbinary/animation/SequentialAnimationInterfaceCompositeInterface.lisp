@@ -23,7 +23,13 @@
 
 (defun SequentialAnimationInterfaceCompositeInterface.jnew_0 ()
   (let ((this (make-instance 'SequentialAnimationInterfaceCompositeInterface)))
+    (SequentialAnimationInterfaceCompositeInterface.jinit_0 this)
     this))
 
+(defun SequentialAnimationInterfaceCompositeInterface.jinit_0 (this)
+  this)
+(JR.inheritStatics "SequentialAnimationInterfaceCompositeInterface" "IndexedAnimationInterfaceCompositeInterface")
 
+
+(JR.classPackage "SequentialAnimationInterfaceCompositeInterface" "org.allbinary.animation")
 

@@ -23,7 +23,11 @@
 
 (defun ResourceAnimationInterfaceFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'ResourceAnimationInterfaceFactoryInterface)))
+    (ResourceAnimationInterfaceFactoryInterface.jinit_0 this)
     this))
+
+(defun ResourceAnimationInterfaceFactoryInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getBasicAnimationInterfaceFactoryInstance_1) (defgeneric jm_getBasicAnimationInterfaceFactoryInstance_1 (this p1)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getBasicAnimationInterfaceFactoryInstance")))
 
 
+(JR.classPackage "ResourceAnimationInterfaceFactoryInterface" "org.allbinary.animation.resource")
 

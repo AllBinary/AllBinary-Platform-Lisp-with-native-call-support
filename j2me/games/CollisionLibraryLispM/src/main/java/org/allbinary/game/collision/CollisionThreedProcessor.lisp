@@ -11,7 +11,12 @@
 
 (defun CollisionThreedProcessor.jnew_0 ()
   (let ((this (make-instance 'CollisionThreedProcessor)))
+    (CollisionThreedProcessor.jinit_0 this)
     this))
+
+(defun CollisionThreedProcessor.jinit_0 (this)
+  (JR.superInit "CollisionProcessor" 0 this)
+  this)
 
     
 (unless (fboundp 'jm_isCollision_2) (defgeneric jm_isCollision_2 (this p1 p2)))
@@ -24,6 +29,8 @@
             (return-from jreturn nil))
             (progn
             (return-from jreturn t))))))
+(JR.inheritStatics "CollisionThreedProcessor" "CollisionProcessor")
 
 
+(JR.classPackage "CollisionThreedProcessor" "org.allbinary.game.collision")
 

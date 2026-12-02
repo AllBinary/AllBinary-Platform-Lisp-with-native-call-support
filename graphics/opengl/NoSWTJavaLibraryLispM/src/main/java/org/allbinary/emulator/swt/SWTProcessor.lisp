@@ -29,8 +29,12 @@
 
 (defun SWTProcessor.jnew_0 ()
   (let ((this (make-instance 'SWTProcessor)))
-    (setf (slot-value this 'f_runnable) (NullRunnable.jm_getInstance_0))
+    (SWTProcessor.jinit_0 this)
     this))
+
+(defun SWTProcessor.jinit_0 (this)
+    (setf (slot-value this 'f_runnable) (NullRunnable.jm_getInstance_0))
+  this)
 
     
 (defun SWTProcessor.jm_getInstance_0 ()
@@ -47,4 +51,5 @@
         (jm_sleep_0 _display))))
 
 
+(JR.classPackage "SWTProcessor" "org.allbinary.emulator.swt")
 

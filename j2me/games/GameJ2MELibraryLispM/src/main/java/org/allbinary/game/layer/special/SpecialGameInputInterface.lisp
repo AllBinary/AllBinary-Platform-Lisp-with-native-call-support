@@ -23,7 +23,11 @@
 
 (defun SpecialGameInputInterface.jnew_0 ()
   (let ((this (make-instance 'SpecialGameInputInterface)))
+    (SpecialGameInputInterface.jinit_0 this)
     this))
+
+(defun SpecialGameInputInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_up_0) (defgeneric jm_up_0 (this)))
@@ -96,6 +100,8 @@
 (defmethod jm_special5_2 ((this SpecialGameInputInterface) _layerManager _gameKeyEvent)
   (declare (ignorable this _layerManager _gameKeyEvent))
   (error (JR.newException "AbstractMethodError" "special5")))
+(JR.inheritStatics "SpecialGameInputInterface" "PaintableInterface")
 
 
+(JR.classPackage "SpecialGameInputInterface" "org.allbinary.game.layer.special")
 

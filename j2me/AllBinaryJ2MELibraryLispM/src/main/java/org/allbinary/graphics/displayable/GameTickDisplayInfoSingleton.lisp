@@ -33,12 +33,16 @@
 
 (defun GameTickDisplayInfoSingleton.jnew_0 ()
   (let ((this (make-instance 'GameTickDisplayInfoSingleton)))
+    (GameTickDisplayInfoSingleton.jinit_0 this)
+    this))
+
+(defun GameTickDisplayInfoSingleton.jinit_0 (this)
     (setf (slot-value this 'f_displayInfoSingleton) (DisplayInfoSingleton.jm_getInstance_0))
     (setf (slot-value this 'f_lastWidth) (jm_getLastWidth_0 (slot-value this 'f_displayInfoSingleton)))
     (setf (slot-value this 'f_lastHeight) (jm_getLastHeight_0 (slot-value this 'f_displayInfoSingleton)))
     (setf (slot-value this 'f_lastHalfWidth) (jm_getLastHalfWidth_0 (slot-value this 'f_displayInfoSingleton)))
     (setf (slot-value this 'f_lastHalfHeight) (jm_getLastHalfHeight_0 (slot-value this 'f_displayInfoSingleton)))
-    this))
+  this)
 
     
 (defun GameTickDisplayInfoSingleton.jm_getInstance_0 ()
@@ -90,4 +94,5 @@
         (return-from jreturn (slot-value this 'f_lastHalfHeight)))))
 
 
+(JR.classPackage "GameTickDisplayInfoSingleton" "org.allbinary.graphics.displayable")
 

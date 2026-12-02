@@ -23,7 +23,12 @@
 
 (defun SingleSensorGameUpdateProcessor.jnew_0 ()
   (let ((this (make-instance 'SingleSensorGameUpdateProcessor)))
+    (SingleSensorGameUpdateProcessor.jinit_0 this)
     this))
+
+(defun SingleSensorGameUpdateProcessor.jinit_0 (this)
+  (JR.superInit "SensorGameUpdateProcessor" 0 this)
+  this)
 
     
 (unless (fboundp 'jm_process_1) (defgeneric jm_process_1 (this p1)))
@@ -38,6 +43,8 @@
   (declare (ignorable this _anyType))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "SingleSensorGameUpdateProcessor" "SensorGameUpdateProcessor")
 
 
+(JR.classPackage "SingleSensorGameUpdateProcessor" "org.allbinary.input.gyro")
 

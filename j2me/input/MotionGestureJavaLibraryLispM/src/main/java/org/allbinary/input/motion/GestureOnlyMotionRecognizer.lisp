@@ -37,13 +37,19 @@
     
 (defun GestureOnlyMotionRecognizer.jnew_0 ()
   (let ((this (make-instance 'GestureOnlyMotionRecognizer)))
+    (GestureOnlyMotionRecognizer.jinit_0 this)
+    this))
+
+(defun GestureOnlyMotionRecognizer.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "MotionRecognizer" 0 this)
     
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_id) (prog1 (GestureOnlyMotionRecognizer.jstatic_index) (setf (GestureOnlyMotionRecognizer.jstatic_index) (JR.i32 (+ (GestureOnlyMotionRecognizer.jstatic_index) 1)))))
         (setf (slot-value this 'f_motionGestureRecognizer) (MotionGestureRecognizer.jnew_1 (slot-value this 'f_id)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processStartMotionEvent_4) (defgeneric jm_processStartMotionEvent_4 (this p1 p2 p3 p4)))
@@ -80,6 +86,8 @@
         (jm_setX_1 _point _x)
         (jm_setY_1 _point _y)
         (jm_processDraggedMotionEvent_3 (slot-value this 'f_motionGestureRecognizer) _point _deviceId _modifiers))))
+(JR.inheritStatics "GestureOnlyMotionRecognizer" "MotionRecognizer")
 
 
+(JR.classPackage "GestureOnlyMotionRecognizer" "org.allbinary.input.motion")
 

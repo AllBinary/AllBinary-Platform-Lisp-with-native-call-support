@@ -25,10 +25,15 @@
 (defun ColorLessVectorAnimation.jnew_2 (_currentPoints _animationBehavior)
   (declare (ignorable _currentPoints _animationBehavior))
   (let ((this (make-instance 'ColorLessVectorAnimation)))
+    (ColorLessVectorAnimation.jinit_2 this _currentPoints _animationBehavior)
+    this))
+
+(defun ColorLessVectorAnimation.jinit_2 (this _currentPoints _animationBehavior)
+  (declare (ignorable this _currentPoints _animationBehavior))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "VectorAnimation" 3 this _currentPoints (slot-value (BasicColorFactory.jm_getInstance_0) 'f_WHITE) _animationBehavior) nil)))
+  this)
 
     
 (unless (fboundp 'jm_paintXY_3) (defgeneric jm_paintXY_3 (this p1 p2 p3)))
@@ -37,6 +42,8 @@
   (let ()
     (block jreturn
         (jm_paintVectors_3 this _graphics _x _y))))
+(JR.inheritStatics "ColorLessVectorAnimation" "VectorAnimation")
 
 
+(JR.classPackage "ColorLessVectorAnimation" "org.allbinary.animation")
 

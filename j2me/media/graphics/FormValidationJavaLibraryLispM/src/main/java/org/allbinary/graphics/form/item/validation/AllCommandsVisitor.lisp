@@ -24,9 +24,15 @@
     
 (defun AllCommandsVisitor.jnew_0 ()
   (let ((this (make-instance 'AllCommandsVisitor)))
+    (AllCommandsVisitor.jinit_0 this)
+    this))
+
+(defun AllCommandsVisitor.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "Visitor" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_visit_1) (defgeneric jm_visit_1 (this p1)))
@@ -35,6 +41,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value (BooleanFactory.jm_getInstance_0) 'f_TRUE)))))
+(JR.inheritStatics "AllCommandsVisitor" "Visitor")
 
 
+(JR.classPackage "AllCommandsVisitor" "org.allbinary.graphics.form.item.validation")
 

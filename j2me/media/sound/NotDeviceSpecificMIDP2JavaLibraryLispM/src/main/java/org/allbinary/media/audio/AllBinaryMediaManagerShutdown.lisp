@@ -29,7 +29,11 @@
 
 (defun AllBinaryMediaManagerShutdown.jnew_0 ()
   (let ((this (make-instance 'AllBinaryMediaManagerShutdown)))
+    (AllBinaryMediaManagerShutdown.jinit_0 this)
     this))
+
+(defun AllBinaryMediaManagerShutdown.jinit_0 (this)
+  this)
 
     
 (defun AllBinaryMediaManagerShutdown.jm_shutdown_1 (_soundsFactoryInterface)
@@ -43,4 +47,5 @@
         (AllBinaryMediaManager.jm_shutdown_1 _soundsFactoryInterface))))
 
 
+(JR.classPackage "AllBinaryMediaManagerShutdown" "org.allbinary.media.audio")
 

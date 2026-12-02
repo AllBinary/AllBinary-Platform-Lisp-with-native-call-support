@@ -31,16 +31,23 @@
     
 (defun FireworksSound.jnew_0 ()
   (let ((this (make-instance 'FireworksSound)))
+    (FireworksSound.jinit_0 this)
+    this))
+
+(defun FireworksSound.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "CompositeSound" 1 this "resource:/wav/fireworks.wav") nil)))
+  this)
 
     
 (defun FireworksSound.jm_getInstance_0 ()
   (let ()
     (block jreturn
         (return-from jreturn (FireworksSound.jstatic_soundInterface)))))
+(JR.inheritStatics "FireworksSound" "CompositeSound")
 
 
+(JR.classPackage "FireworksSound" "org.allbinary.media.audio")
 

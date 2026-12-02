@@ -1,69 +1,70 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
 
-local GameNotificationHudCompositeInterface = require("org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHudCompositeInterface")
-local BuildMenuCompositeInterface = require("org.allbinary.game.input.BuildMenuCompositeInterface")
-local RTSFormInput = require("org.allbinary.game.input.form.RTSFormInput")
-local Capital = require("org.allbinary.game.layer.capital.Capital")
-local DestroyedEventListenerInterface = require("org.allbinary.game.combat.destroy.event.DestroyedEventListenerInterface")
-local PlayerGameInputCompositeInterface = require("org.allbinary.game.input.PlayerGameInputCompositeInterface")
-local TickableInterface = require("org.allbinary.game.tick.TickableInterface")
-local Sound = require("org.allbinary.media.audio.Sound")
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass RTSPlayerLayerInterface (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun RTSPlayerLayerInterface.jnew_0 ()
+  (let ((this (make-instance 'RTSPlayerLayerInterface)))
+    (RTSPlayerLayerInterface.jinit_0 this)
+    this))
 
--- Java interface
-local RTSPlayerLayerInterface = {}
-RTSPlayerLayerInterface.__index = RTSPlayerLayerInterface
-RTSPlayerLayerInterface.className = "RTSPlayerLayerInterface"
-setmetatable(RTSPlayerLayerInterface, {__index = GameNotificationHudCompositeInterface})
+(defun RTSPlayerLayerInterface.jinit_0 (this)
+  this)
+
+    
+(unless (fboundp 'jm_getCapital_0) (defgeneric jm_getCapital_0 (this)))
+(defmethod jm_getCapital_0 ((this RTSPlayerLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getCapital")))
+
+    
+(unless (fboundp 'jm_getRTSFormInput_0) (defgeneric jm_getRTSFormInput_0 (this)))
+(defmethod jm_getRTSFormInput_0 ((this RTSPlayerLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getRTSFormInput")))
+
+    
+(unless (fboundp 'jm_add_1) (defgeneric jm_add_1 (this p1)))
+(defmethod jm_add_1 ((this RTSPlayerLayerInterface) _sound)
+  (declare (ignorable this _sound))
+  (error (JR.newException "AbstractMethodError" "add")))
+
+    
+(unless (fboundp 'jm_getPlayerOwnedRTSLayers_0) (defgeneric jm_getPlayerOwnedRTSLayers_0 (this)))
+(defmethod jm_getPlayerOwnedRTSLayers_0 ((this RTSPlayerLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getPlayerOwnedRTSLayers")))
+
+    
+(unless (fboundp 'jm_implmentsArtificialIntelligenceCompositeInterface_0) (defgeneric jm_implmentsArtificialIntelligenceCompositeInterface_0 (this)))
+(defmethod jm_implmentsArtificialIntelligenceCompositeInterface_0 ((this RTSPlayerLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "implmentsArtificialIntelligenceCompositeInterface")))
+(JR.inheritStatics "RTSPlayerLayerInterface" "GameNotificationHudCompositeInterface")
+(JR.inheritStatics "RTSPlayerLayerInterface" "BuildMenuCompositeInterface")
+(JR.inheritStatics "RTSPlayerLayerInterface" "PlayerGameInputCompositeInterface")
+(JR.inheritStatics "RTSPlayerLayerInterface" "DestroyedEventListenerInterface")
+(JR.inheritStatics "RTSPlayerLayerInterface" "TickableInterface")
+(JR.inheritStatics "RTSPlayerLayerInterface" "PathFindingLayerInterface")
 
 
-function RTSPlayerLayerInterface:getCapital()
-    error("abstract method getCapital")
-end
-
-
-function RTSPlayerLayerInterface:getRTSFormInput()
-    error("abstract method getRTSFormInput")
-end
-
-
-function RTSPlayerLayerInterface:add(sound)
-    error("abstract method add")
-end
-
-
-function RTSPlayerLayerInterface:getPlayerOwnedRTSLayers()
-    error("abstract method getPlayerOwnedRTSLayers")
-end
-
-
-function RTSPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface()
-    error("abstract method implmentsArtificialIntelligenceCompositeInterface")
-end
-
-return RTSPlayerLayerInterface
+(JR.classPackage "RTSPlayerLayerInterface" "org.allbinary.game.layer")
 

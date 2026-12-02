@@ -24,10 +24,15 @@
     
 (defun MotionJ2MEDefaultGameInputMapping.jnew_0 ()
   (let ((this (make-instance 'MotionJ2MEDefaultGameInputMapping)))
+    (MotionJ2MEDefaultGameInputMapping.jinit_0 this)
+    this))
+
+(defun MotionJ2MEDefaultGameInputMapping.jinit_0 (this)
+  (declare (ignorable this))
   (let (_inputToGameKeyMapping _gameKeyFactory _basicTouchInputFactory)
   (declare (ignorable _inputToGameKeyMapping _gameKeyFactory _basicTouchInputFactory))
     (block jreturn
-        nil
+        (progn (JR.superInit "PersistentInputMapping" 1 this (slot-value (GamePersistanceStrings.jm_getInstance_0) 'f_DEFAULT_INPUT_MAPPING_RECORD_ID)) nil)
         (setf _inputToGameKeyMapping (jm_getInputMapping_0 this))
         (setf _gameKeyFactory (GameKeyFactory.jm_getInstance_0))
         (jm_add_2 _inputToGameKeyMapping (slot-value _gameKeyFactory 'f_UP) (slot-value _gameKeyFactory 'f_KEY_NUM2))
@@ -68,7 +73,9 @@
         (jm_add_2 _inputToGameKeyMapping (slot-value _gameKeyFactory 'f_KEY_NUM1) (slot-value _basicTouchInputFactory 'f_SPECIAL_BUTTON_TWO))
         (jm_add_2 _inputToGameKeyMapping (slot-value _gameKeyFactory 'f_KEY_NUM3) (slot-value _basicTouchInputFactory 'f_SPECIAL_BUTTON_ONE))
         (jm_add_2 _inputToGameKeyMapping (slot-value _gameKeyFactory 'f_KEY_NUM2) (slot-value _basicTouchInputFactory 'f_SPECIAL_BUTTON_SIX))))
-    this))
+  this)
+(JR.inheritStatics "MotionJ2MEDefaultGameInputMapping" "PersistentInputMapping")
 
 
+(JR.classPackage "MotionJ2MEDefaultGameInputMapping" "org.allbinary.game.input")
 

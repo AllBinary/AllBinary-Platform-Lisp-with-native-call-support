@@ -29,7 +29,11 @@
 
 (defun GameKeyUtil.jnew_0 ()
   (let ((this (make-instance 'GameKeyUtil)))
+    (GameKeyUtil.jinit_0 this)
     this))
+
+(defun GameKeyUtil.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_isDirectionKey_1) (defgeneric jm_isDirectionKey_1 (this p1)))
@@ -50,4 +54,5 @@
         (return-from jreturn (GameKeyUtil.jstatic_instance)))))
 
 
+(JR.classPackage "GameKeyUtil" "org.allbinary.game.input")
 

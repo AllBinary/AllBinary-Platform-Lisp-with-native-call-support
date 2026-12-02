@@ -36,9 +36,17 @@
     
 (defun NullRunnable.jnew_0 ()
   (let ((this (make-instance 'NullRunnable)))
-  (let ()
-    (block jreturn nil))
+    (NullRunnable.jinit_0 this)
     this))
 
+(defun NullRunnable.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "ARunnable" 0 this)
+  (let ()
+    (block jreturn nil))
+  this)
+(JR.inheritStatics "NullRunnable" "ARunnable")
 
+
+(JR.classPackage "NullRunnable" "org.allbinary.thread")
 

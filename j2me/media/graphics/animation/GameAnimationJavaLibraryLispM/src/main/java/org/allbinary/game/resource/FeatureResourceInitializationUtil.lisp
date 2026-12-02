@@ -29,8 +29,12 @@
 
 (defun FeatureResourceInitializationUtil.jnew_0 ()
   (let ((this (make-instance 'FeatureResourceInitializationUtil)))
-    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (FeatureResourceInitializationUtil.jinit_0 this)
     this))
+
+(defun FeatureResourceInitializationUtil.jinit_0 (this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+  this)
 
     
 (defun FeatureResourceInitializationUtil.jm_getInstance_0 ()
@@ -52,4 +56,5 @@
         (jm_init_1 (FeaturedResourceRelativeRelationshipFactory.jm_getInstance_0) _level))))
 
 
+(JR.classPackage "FeatureResourceInitializationUtil" "org.allbinary.game.resource")
 

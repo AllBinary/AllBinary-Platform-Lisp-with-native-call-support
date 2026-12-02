@@ -41,6 +41,12 @@
 (defun StartIntermissionPaintable.jnew_4 (_gameCanvas _stringArray _basicColor _font)
   (declare (ignorable _gameCanvas _stringArray _basicColor _font))
   (let ((this (make-instance 'StartIntermissionPaintable)))
+    (StartIntermissionPaintable.jinit_4 this _gameCanvas _stringArray _basicColor _font)
+    this))
+
+(defun StartIntermissionPaintable.jinit_4 (this _gameCanvas _stringArray _basicColor _font)
+  (declare (ignorable this _gameCanvas _stringArray _basicColor _font))
+  (JR.superInit "InitUpdatePaintable" 0 this)
     (setf (slot-value this 'f_fontDebugFactory) (FontDebugFactory.jm_getInstance_0))
     (setf (slot-value this 'f_basicSetColorUtil) (BasicColorSetUtil.jm_getInstance_0))
     
@@ -62,12 +68,12 @@
     (block jreturn
         (setf (slot-value this 'f_gameCanvas) _gameCanvas)
         (setf (slot-value this 'f_stringArray) _stringArray)
-        (setf (slot-value this 'f_lastWidth) (JR.newArray 0 (length (slot-value this 'f_stringArray))))
+        (setf (slot-value this 'f_lastWidth) (JR.tagArray "I" (JR.newArray 0 (length (slot-value this 'f_stringArray)))))
         (jm_setBasicColorP_1 this _basicColor)
         (setf (slot-value this 'f_color) (jm_intValue_0 _basicColor))
         (setf (slot-value this 'f_fontSize) (jm_getSize_0 _font))
         (setf (slot-value this 'f_font) _font)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -137,6 +143,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_basicColor)))))
+(JR.inheritStatics "StartIntermissionPaintable" "InitUpdatePaintable")
+(JR.inheritStatics "StartIntermissionPaintable" "UpdateMyFontInterface")
 
 
+(JR.classPackage "StartIntermissionPaintable" "org.allbinary.game.displayable.canvas")
 

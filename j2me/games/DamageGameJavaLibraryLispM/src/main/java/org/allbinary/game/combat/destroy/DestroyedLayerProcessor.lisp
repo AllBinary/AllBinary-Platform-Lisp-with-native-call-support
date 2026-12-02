@@ -30,9 +30,15 @@
     
 (defun DestroyedLayerProcessor.jnew_0 ()
   (let ((this (make-instance 'DestroyedLayerProcessor)))
+    (DestroyedLayerProcessor.jinit_0 this)
+    this))
+
+(defun DestroyedLayerProcessor.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicLayerProcessor" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun DestroyedLayerProcessor.jm_init_0 ()
@@ -74,6 +80,8 @@
                 (setf _commonStrings (CommonStrings.jm_getInstance_0)))))
                 (setf _index (JR.i32 (+ _index 1))))))
         (jm_clear_0 _list))))
+(JR.inheritStatics "DestroyedLayerProcessor" "BasicLayerProcessor")
 
 
+(JR.classPackage "DestroyedLayerProcessor" "org.allbinary.game.combat.destroy")
 

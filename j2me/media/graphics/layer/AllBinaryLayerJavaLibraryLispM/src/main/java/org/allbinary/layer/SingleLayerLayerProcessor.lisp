@@ -24,10 +24,15 @@
     
 (defun SingleLayerLayerProcessor.jnew_0 ()
   (let ((this (make-instance 'SingleLayerLayerProcessor)))
+    (SingleLayerLayerProcessor.jinit_0 this)
+    this))
+
+(defun SingleLayerLayerProcessor.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "LayerProcessor" 1 this (SingleLayerLayerManager.jnew_0)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_process_1) (defgeneric jm_process_1 (this p1)))
@@ -38,6 +43,8 @@
     (block jreturn
         (setf _layerManager (jm_getLayerManager_0 this))
         (jm_processAt_3 this _allBinaryLayerManager (jm_getLayerAt_1 _layerManager 0) 0))))
+(JR.inheritStatics "SingleLayerLayerProcessor" "LayerProcessor")
 
 
+(JR.classPackage "SingleLayerLayerProcessor" "org.allbinary.layer")
 

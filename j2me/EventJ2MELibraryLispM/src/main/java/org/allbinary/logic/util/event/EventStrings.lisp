@@ -32,11 +32,15 @@
 
 (defun EventStrings.jnew_0 ()
   (let ((this (make-instance 'EventStrings)))
+    (EventStrings.jinit_0 this)
+    this))
+
+(defun EventStrings.jinit_0 (this)
     (setf (slot-value this 'f_PERFORMANCE_MESSAGE) "Use Custom onEvent Methods for needed optimization")
     (setf (slot-value this 'f_TOTAL_LISTENERS) "Total Listeners: ")
     (setf (slot-value this 'f_LISTENER_LABEL) " Listener: ")
     (setf (slot-value this 'f_FIRE_EVENT) "fireEvent")
-    this))
+  this)
 
     
 (defun EventStrings.jm_getInstance_0 ()
@@ -45,4 +49,5 @@
         (return-from jreturn (EventStrings.jstatic_instance)))))
 
 
+(JR.classPackage "EventStrings" "org.allbinary.logic.util.event")
 

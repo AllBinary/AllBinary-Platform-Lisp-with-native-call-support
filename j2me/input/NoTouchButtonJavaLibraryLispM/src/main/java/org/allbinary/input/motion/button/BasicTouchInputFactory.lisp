@@ -42,6 +42,10 @@
 
 (defun BasicTouchInputFactory.jnew_0 ()
   (let ((this (make-instance 'BasicTouchInputFactory)))
+    (BasicTouchInputFactory.jinit_0 this)
+    this))
+
+(defun BasicTouchInputFactory.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_SPECIAL_BUTTON_SIX) (TouchButtonInput.jnew_2 (JR.i32 (- (slot-value (InputFactory.jm_getInstance_0) 'f_MAX) 30)) "Button 6"))
     (setf (slot-value this 'f_SPECIAL_BUTTON_FIVE) (TouchButtonInput.jnew_2 (JR.i32 (- (slot-value (InputFactory.jm_getInstance_0) 'f_MAX) 31)) "Button 5"))
@@ -56,7 +60,7 @@
     (setf (slot-value this 'f_NONE) (TouchButtonInput.jnew_2 (JR.i32 (- (slot-value (InputFactory.jm_getInstance_0) 'f_MAX) 40)) "No Button"))
     (setf (slot-value this 'f_initialized) nil)
     (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
-    this))
+  this)
 
     
 (defun BasicTouchInputFactory.jm_getInstance_0 ()
@@ -121,4 +125,5 @@
         (return-from jreturn (slot-value this 'f_list)))))
 
 
+(JR.classPackage "BasicTouchInputFactory" "org.allbinary.input.motion.button")
 

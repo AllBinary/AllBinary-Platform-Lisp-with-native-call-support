@@ -30,7 +30,11 @@
 
 (defun EnumerationUtil.jnew_0 ()
   (let ((this (make-instance 'EnumerationUtil)))
+    (EnumerationUtil.jinit_0 this)
     this))
+
+(defun EnumerationUtil.jinit_0 (this)
+  this)
 
     
 (defun EnumerationUtil.jm_getInstance_0 ()
@@ -68,4 +72,5 @@
         (return-from jreturn (jm_toArray_0 _basicArrayList)))))
 
 
+(JR.classPackage "EnumerationUtil" "org.allbinary.util")
 

@@ -23,7 +23,11 @@
 
 (defun TimedVectorAnimationFactory.jnew_0 ()
   (let ((this (make-instance 'TimedVectorAnimationFactory)))
+    (TimedVectorAnimationFactory.jinit_0 this)
     this))
+
+(defun TimedVectorAnimationFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_2) (defgeneric jm_getInstance_2 (this p1 p2)))
@@ -32,6 +36,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (TimedVectorAnimation.jnew_3 _points _basicColor (AnimationBehavior.jm_getInstance_0))))))
+(JR.inheritStatics "TimedVectorAnimationFactory" "VectorAnimationFactoryInterface")
 
 
+(JR.classPackage "TimedVectorAnimationFactory" "org.allbinary.animation")
 

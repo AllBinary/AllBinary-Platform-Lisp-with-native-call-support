@@ -34,12 +34,17 @@
 (defun ImageArrayRotationAnimation.jnew_4 (_imageArray _angleInfo _totalAngle _animationBehavior)
   (declare (ignorable _imageArray _angleInfo _totalAngle _animationBehavior))
   (let ((this (make-instance 'ImageArrayRotationAnimation)))
-    
+    (ImageArrayRotationAnimation.jinit_4 this _imageArray _angleInfo _totalAngle _animationBehavior)
+    this))
+
+(defun ImageArrayRotationAnimation.jinit_4 (this _imageArray _angleInfo _totalAngle _animationBehavior)
+  (declare (ignorable this _imageArray _angleInfo _totalAngle _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "ImageArrayBaseRotationAnimation" 3 this _imageArray _angleInfo _animationBehavior)
+     nil)
         (jm_initImageArray_3 this _imageArray _angleInfo _totalAngle)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_initImageArray_3) (defgeneric jm_initImageArray_3 (this p1 p2 p3)))
@@ -51,7 +56,7 @@
         (jm_adjustAngle_1 (slot-value this 'f_angleInfo) 0)
         (if (/= (slot-value this 'f_expectedTotalFrames) (jm_getSize_0 this))
             (progn
-            (error (JR.newException "Exception" "Wrong Number of Frames")))))))
+            (JR.throw (JR.newException "Exception" "Wrong Number of Frames")))))))
 
     
 (unless (fboundp 'jm_setImageArray_1) (defgeneric jm_setImageArray_1 (this p1)))
@@ -61,6 +66,8 @@
     (block jreturn
         (call-next-method this _imageArray)
         (jm_adjustAngle_1 (slot-value this 'f_angleInfo) 0))))
+(JR.inheritStatics "ImageArrayRotationAnimation" "ImageArrayBaseRotationAnimation")
 
 
+(JR.classPackage "ImageArrayRotationAnimation" "org.allbinary.animation.image")
 

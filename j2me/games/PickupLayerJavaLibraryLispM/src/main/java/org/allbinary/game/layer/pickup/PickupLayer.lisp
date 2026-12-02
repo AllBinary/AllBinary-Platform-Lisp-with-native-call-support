@@ -27,17 +27,22 @@
 (defun PickupLayer.jnew_7 (_name _remoteInfo _total _pickedUpLayerInterfaceFactoryInterface _animationInterface _rectangle _viewPosition)
   (declare (ignorable _name _remoteInfo _total _pickedUpLayerInterfaceFactoryInterface _animationInterface _rectangle _viewPosition))
   (let ((this (make-instance 'PickupLayer)))
-    (setf (slot-value this 'f_pickedUpLayerInterfaceFactoryInterface) (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY))
-    
-    (setf (slot-value this 'f_animationInterface) (jm_getInstance_1 (NullAnimationFactory.jm_getFactoryInstance_0) 0))
+    (PickupLayer.jinit_7 this _name _remoteInfo _total _pickedUpLayerInterfaceFactoryInterface _animationInterface _rectangle _viewPosition)
+    this))
+
+(defun PickupLayer.jinit_7 (this _name _remoteInfo _total _pickedUpLayerInterfaceFactoryInterface _animationInterface _rectangle _viewPosition)
+  (declare (ignorable this _name _remoteInfo _total _pickedUpLayerInterfaceFactoryInterface _animationInterface _rectangle _viewPosition))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "MultiPlayerGameLayer" 5 this _remoteInfo (slot-value (BasicGroupFactory.jm_getInstance_0) 'f_NONE_ARRAY) _name _rectangle _viewPosition)
+    (setf (slot-value this 'f_pickedUpLayerInterfaceFactoryInterface) (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY))
+    
+    (setf (slot-value this 'f_animationInterface) (jm_getInstance_1 (NullAnimationFactory.jm_getFactoryInstance_0) 0)) nil)
         (jm_setCollidableInferface_1 this (jm_createBehavior_0 (CollidableAlwaysPickupNeverCollideBehaviorFactory.jm_getInstance_0)))
         (jm_setLayerWidth_1 this 10)
         (jm_setLayerHeight_1 this 10)
         (jm_init_2 this _pickedUpLayerInterfaceFactoryInterface _animationInterface)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_2) (defgeneric jm_init_2 (this p1 p2)))
@@ -140,6 +145,10 @@
     (block jreturn
         (setf _openGLSurfaceChangedInterface (slot-value this 'f_animationInterface))
         (jm_set_1 _openGLSurfaceChangedInterface _gl))))
+(JR.inheritStatics "PickupLayer" "MultiPlayerGameLayer")
+(JR.inheritStatics "PickupLayer" "PickedUpLayerInterface")
+(JR.inheritStatics "PickupLayer" "PickupableInterface")
 
 
+(JR.classPackage "PickupLayer" "org.allbinary.game.layer.pickup")
 

@@ -25,9 +25,14 @@
     
 (defun TouchJ2ME.jnew_0 ()
   (let ((this (make-instance 'TouchJ2ME)))
+    (TouchJ2ME.jinit_0 this)
+    this))
+
+(defun TouchJ2ME.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_pointerDragged_2) (defgeneric jm_pointerDragged_2 (this p1 p2)))
@@ -51,4 +56,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "TouchJ2ME" "org.allbinary.input")
 

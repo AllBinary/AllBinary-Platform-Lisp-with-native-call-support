@@ -1,61 +1,49 @@
--- Generated Code Do Not Modify
--- package org.platform.opengl
+;;;; Generated Code Do Not Modify
+;;;; package org.platform.opengl
 
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
--- local Image = require("javax.microedition.lcdui.Image")
-local PlatformTextureBaseFactory = require("org.allbinary.platform.opengles.PlatformTextureBaseFactory")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(defclass OpenGLTextureFactory (PlatformTextureBaseFactory)
+  ((f_gluUtils :initform nil)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defvar OpenGLTextureFactory.jcell_instance :jnone)
+(defun OpenGLTextureFactory.jstatic_instance ()
+  (when (eq OpenGLTextureFactory.jcell_instance :jnone) (setf OpenGLTextureFactory.jcell_instance (OpenGLTextureFactory.jnew_0)))
+  OpenGLTextureFactory.jcell_instance)
+(defun (setf OpenGLTextureFactory.jstatic_instance) (value) (setf OpenGLTextureFactory.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun OpenGLTextureFactory.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (OpenGLTextureFactory.jstatic_instance)))))
 
-local OpenGLTextureFactory = {}
-OpenGLTextureFactory.__index = OpenGLTextureFactory
-OpenGLTextureFactory.className = "OpenGLTextureFactory"
-setmetatable(OpenGLTextureFactory, {__index = PlatformTextureBaseFactory})
+    
+(defun OpenGLTextureFactory.jnew_0 ()
+  (let ((this (make-instance 'OpenGLTextureFactory)))
+    (OpenGLTextureFactory.jinit_0 this)
+    this))
 
-function OpenGLTextureFactory:_init_fields()
-    self.gluUtils = OpenGLGLUUtils.getInstance()
-end
+(defun OpenGLTextureFactory.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "PlatformTextureBaseFactory" 0 this)
+    (setf (slot-value this 'f_gluUtils) (OpenGLGLUUtils.jm_getInstance_0))
+  (let ()
+    (block jreturn nil))
+  this)
 
-
-function OpenGLTextureFactory.getInstance()
-        return OpenGLTextureFactory.instance
-end
-
-
-function OpenGLTextureFactory.new()
-    local self = setmetatable(PlatformTextureBaseFactory.new(), OpenGLTextureFactory)
-    self:_init_fields()
-    return self
-end
+    
+(unless (fboundp 'jm_load_6) (defgeneric jm_load_6 (this p1 p2 p3 p4 p5 p6)))
+(defmethod jm_load_6 ((this OpenGLTextureFactory) _gl _target _level _image _border _flip)
+  (declare (ignorable this _gl _target _level _image _border _flip))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
+(JR.inheritStatics "OpenGLTextureFactory" "PlatformTextureBaseFactory")
 
 
-function OpenGLTextureFactory:load(gl, target, level, image, border, flip)
-        error(java_exception("RuntimeException"), 0)
-end
-
-OpenGLTextureFactory.instance = OpenGLTextureFactory.new()
-
-return OpenGLTextureFactory
+(JR.classPackage "OpenGLTextureFactory" "org.platform.opengl")
 

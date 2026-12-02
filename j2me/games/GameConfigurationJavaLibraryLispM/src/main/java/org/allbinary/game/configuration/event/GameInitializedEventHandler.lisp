@@ -30,9 +30,15 @@
     
 (defun GameInitializedEventHandler.jnew_0 ()
   (let ((this (make-instance 'GameInitializedEventHandler)))
+    (GameInitializedEventHandler.jinit_0 this)
+    this))
+
+(defun GameInitializedEventHandler.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicEventHandler" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun GameInitializedEventHandler.jm_getInstance_0 ()
@@ -49,6 +55,8 @@
     (block jreturn
         (setf _gameInitializedListenerInterface _eventListenerInterface)
         (jm_onGameInitialized_1 _gameInitializedListenerInterface _eventObject))))
+(JR.inheritStatics "GameInitializedEventHandler" "BasicEventHandler")
 
 
+(JR.classPackage "GameInitializedEventHandler" "org.allbinary.game.configuration.event")
 

@@ -35,6 +35,11 @@
     
 (defun FeaturedResourceFactory.jnew_0 ()
   (let ((this (make-instance 'FeaturedResourceFactory)))
+    (FeaturedResourceFactory.jinit_0 this)
+    this))
+
+(defun FeaturedResourceFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
@@ -49,7 +54,7 @@
     (setf (slot-value this 'f_GAME_FEATURE_CONTROLLED) "GameFeatureControlledInterface: ")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_1) (defgeneric jm_init_1 (this p1)))
@@ -118,4 +123,5 @@
         (return-from jreturn (slot-value this 'f_list)))))
 
 
+(JR.classPackage "FeaturedResourceFactory" "org.allbinary.game.resource")
 

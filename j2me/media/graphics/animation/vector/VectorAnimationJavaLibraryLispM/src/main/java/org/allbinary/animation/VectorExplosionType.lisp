@@ -23,7 +23,12 @@
 
 (defun VectorExplosionType.jnew_0 ()
   (let ((this (make-instance 'VectorExplosionType)))
+    (VectorExplosionType.jinit_0 this)
     this))
 
+(defun VectorExplosionType.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "VectorExplosionType" "org.allbinary.animation")
 

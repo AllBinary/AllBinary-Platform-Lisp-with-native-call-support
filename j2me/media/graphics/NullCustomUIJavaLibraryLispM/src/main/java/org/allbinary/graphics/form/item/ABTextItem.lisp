@@ -6,17 +6,22 @@
   (setf *readtable* (copy-readtable))
   (setf (readtable-case *readtable*) :invert))
 
-(defclass ABTextItem (CustomCustomItem)
+(defclass ABTextItem (AllBinaryCustomCustomItem)
   ())
 
     
 (defun ABTextItem.jnew_5 (_label _layout _altText _backgroundBasicColor _foregroundBasicColor)
   (declare (ignorable _label _layout _altText _backgroundBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'ABTextItem)))
+    (ABTextItem.jinit_5 this _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
+    this))
+
+(defun ABTextItem.jinit_5 (this _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
+  (declare (ignorable this _label _layout _altText _backgroundBasicColor _foregroundBasicColor))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "AllBinaryCustomCustomItem" 3 this _label _backgroundBasicColor _foregroundBasicColor) nil)))
+  this)
 
     
 (unless (fboundp 'jm_keyPressed_1) (defgeneric jm_keyPressed_1 (this p1)))
@@ -71,6 +76,9 @@
   (let ()
     (block jreturn
         (call-next-method this _graphics _x _y))))
+(JR.inheritStatics "ABTextItem" "AllBinaryCustomCustomItem")
+(JR.inheritStatics "ABTextItem" "ABCustomItemInterface")
 
 
+(JR.classPackage "ABTextItem" "org.allbinary.graphics.form.item")
 

@@ -36,10 +36,15 @@
     
 (defun NoPlayerGameInput.jnew_0 ()
   (let ((this (make-instance 'NoPlayerGameInput)))
+    (NoPlayerGameInput.jinit_0 this)
+    this))
+
+(defun NoPlayerGameInput.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "PlayerGameInput" 3 this (BasicArrayListD.jnew_0) (BasicArrayListD.jnew_0) (JR.i32 (- 1))) nil)))
+  this)
 
     
 (unless (fboundp 'jm_onDownGameKeyEvent_1) (defgeneric jm_onDownGameKeyEvent_1 (this p1)))
@@ -54,6 +59,8 @@
   (declare (ignorable this _gameKeyEvent))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NoPlayerGameInput" "PlayerGameInput")
 
 
+(JR.classPackage "NoPlayerGameInput" "org.allbinary.game.input")
 

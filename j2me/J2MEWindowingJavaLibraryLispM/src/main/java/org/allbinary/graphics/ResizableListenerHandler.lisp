@@ -29,7 +29,11 @@
 
 (defun ResizableListenerHandler.jnew_0 ()
   (let ((this (make-instance 'ResizableListenerHandler)))
+    (ResizableListenerHandler.jinit_0 this)
     this))
+
+(defun ResizableListenerHandler.jinit_0 (this)
+  this)
 
     
 (defun ResizableListenerHandler.jm_getInstance_0 ()
@@ -59,4 +63,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "ResizableListenerHandler" "org.allbinary.graphics")
 

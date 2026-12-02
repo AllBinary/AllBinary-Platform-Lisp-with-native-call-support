@@ -23,7 +23,11 @@
 
 (defun AnimationInterfaceFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'AnimationInterfaceFactoryInterface)))
+    (AnimationInterfaceFactoryInterface.jinit_0 this)
     this))
+
+(defun AnimationInterfaceFactoryInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -36,6 +40,8 @@
 (defmethod jm_setInitialScale_1 ((this AnimationInterfaceFactoryInterface) _scaleProperties)
   (declare (ignorable this _scaleProperties))
   (error (JR.newException "AbstractMethodError" "setInitialScale")))
+(JR.inheritStatics "AnimationInterfaceFactoryInterface" "BasicAnimationInterfaceFactoryInterface")
 
 
+(JR.classPackage "AnimationInterfaceFactoryInterface" "org.allbinary.animation")
 

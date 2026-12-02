@@ -28,6 +28,11 @@
 (defun DemoRunnable.jnew_1 (_demoGameMidlet)
   (declare (ignorable _demoGameMidlet))
   (let ((this (make-instance 'DemoRunnable)))
+    (DemoRunnable.jinit_1 this _demoGameMidlet)
+    this))
+
+(defun DemoRunnable.jinit_1 (this _demoGameMidlet)
+  (declare (ignorable this _demoGameMidlet))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     
@@ -36,7 +41,7 @@
     (block jreturn
         (setf (slot-value this 'f_demoGameMidlet) _demoGameMidlet)
         (setf (slot-value this 'f_startDemoGameMidletEvent) (DemoGameMidletEvent.jnew_2 (slot-value this 'f_demoGameMidlet) (slot-value (DemoGameMidletStateFactory.jm_getInstance_0) 'f_START_DEMO)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_run_0) (defgeneric jm_run_0 (this)))
@@ -53,8 +58,10 @@
             (jm_startGameCanvasRunnableInterface_0 (slot-value this 'f_demoGameMidlet))
             (jm_postDemoSetup_0 (slot-value this 'f_demoGameMidlet))
             (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_END_RUNNABLE) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN)))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN) _e)))))))
+(JR.inheritStatics "DemoRunnable" "Runnable")
 
 
+(JR.classPackage "DemoRunnable" "org.allbinary.game.midlet")
 

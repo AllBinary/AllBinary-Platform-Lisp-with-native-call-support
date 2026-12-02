@@ -29,8 +29,12 @@
 
 (defun CharArrayFactory.jnew_0 ()
   (let ((this (make-instance 'CharArrayFactory)))
-    (setf (slot-value this 'f_zeroCharArray) (JR.newArray 0 0))
+    (CharArrayFactory.jinit_0 this)
     this))
+
+(defun CharArrayFactory.jinit_0 (this)
+    (setf (slot-value this 'f_zeroCharArray) (JR.tagArray "C" (JR.newArray 0 0)))
+  this)
 
     
 (defun CharArrayFactory.jm_getInstance_0 ()
@@ -47,4 +51,5 @@
         (return-from jreturn (slot-value this 'f_zeroCharArray)))))
 
 
+(JR.classPackage "CharArrayFactory" "org.allbinary.logic.java.character")
 

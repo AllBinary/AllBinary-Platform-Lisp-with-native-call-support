@@ -24,9 +24,14 @@
     
 (defun TrackingEventFactory.jnew_0 ()
   (let ((this (make-instance 'TrackingEventFactory)))
+    (TrackingEventFactory.jinit_0 this)
+    this))
+
+(defun TrackingEventFactory.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_0) (defgeneric jm_getInstance_0 (this)))
@@ -35,6 +40,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (TrackingEvent.jnew_1 (TrackingEventHandler.jm_getInstance_0))))))
+(JR.inheritStatics "TrackingEventFactory" "AllBinaryEventObjectFactoryInterface")
 
 
+(JR.classPackage "TrackingEventFactory" "org.allbinary.game.tracking")
 

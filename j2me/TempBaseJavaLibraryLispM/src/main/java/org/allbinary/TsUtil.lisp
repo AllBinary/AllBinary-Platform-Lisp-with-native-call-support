@@ -30,7 +30,11 @@
 
 (defun TsUtil.jnew_0 ()
   (let ((this (make-instance 'TsUtil)))
+    (TsUtil.jinit_0 this)
     this))
+
+(defun TsUtil.jinit_0 (this)
+  this)
 
     
 (defun TsUtil.jm_getInstance_0 ()
@@ -81,4 +85,5 @@
         (return-from jreturn (JR.compareTo _a _b)))))
 
 
+(JR.classPackage "TsUtil" "org.allbinary")
 

@@ -31,10 +31,14 @@
 
 (defun TextNotificationUtil.jnew_0 ()
   (let ((this (make-instance 'TextNotificationUtil)))
+    (TextNotificationUtil.jinit_0 this)
+    this))
+
+(defun TextNotificationUtil.jinit_0 (this)
     (setf (slot-value this 'f_TWO) (jm_getAt_1 (SmallIntegerSingletonFactory.jm_getInstance_0) 2))
     (setf (slot-value this 'f_FALSE) (slot-value (BooleanFactory.jm_getInstance_0) 'f_FALSE))
     (setf (slot-value this 'f_gameNotificationEventHandler) (GameNotificationEventHandler.jm_getInstance_0))
-    this))
+  this)
 
     
 (defun TextNotificationUtil.jm_getInstance_0 ()
@@ -80,4 +84,5 @@
         (jm_fireEvent_1 (slot-value this 'f_gameNotificationEventHandler) _gameNotificationEvent))))
 
 
+(JR.classPackage "TextNotificationUtil" "org.allbinary.game.input")
 

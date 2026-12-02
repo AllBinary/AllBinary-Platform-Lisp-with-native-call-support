@@ -1,115 +1,107 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.pathfinding
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
-local CellPosition = require("org.allbinary.graphics.CellPosition")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local BasicGeographicMapCellPositionFactory = require("org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory")
-local GeographicMapCellHistory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellHistory")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local PathData = require("org.allbinary.media.graphics.geography.map.PathData")
-local BasicArrayListUtil = require("org.allbinary.util.BasicArrayListUtil")
-local PathGeneratorInterface = require("org.allbinary.media.graphics.geography.pathfinding.PathGeneratorInterface")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass StaticPathGenerator (JObject)
+  ((f_logUtil :initform nil)
+   (f_basicArrayListUtil :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun StaticPathGenerator.jnew_0 ()
+  (let ((this (make-instance 'StaticPathGenerator)))
+    (StaticPathGenerator.jinit_0 this)
+    this))
 
-local StaticPathGenerator = {}
-StaticPathGenerator.__index = StaticPathGenerator
-StaticPathGenerator.className = "StaticPathGenerator"
+(defun StaticPathGenerator.jinit_0 (this)
+  (declare (ignorable this))
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (setf (slot-value this 'f_basicArrayListUtil) (BasicArrayListUtil.jm_getInstance_0))
+  (let ()
+    (block jreturn
+        (PreLogUtil.jm_put_3 "Using Static Path Finding" this (slot-value (CommonStrings.jm_getInstance_0) 'f_CONSTRUCTOR))))
+  this)
 
-function StaticPathGenerator:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.basicArrayListUtil = BasicArrayListUtil.getInstance()
-end
+    
+(unless (fboundp 'jm_init_2) (defgeneric jm_init_2 (this p1 p2)))
+(defmethod jm_init_2 ((this StaticPathGenerator) _geographicMapInterface _totalPaths)
+  (declare (ignorable this _geographicMapInterface _totalPaths))
+  (let ()
+    (block jreturn nil)))
+
+    
+(unless (fboundp 'jm_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2) (defgeneric jm_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2 (this p1 p2)))
+(defmethod jm_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2 ((this StaticPathGenerator) _geographicMapCellPositionFactory _pathList)
+  (declare (ignorable this _geographicMapCellPositionFactory _pathList))
+  (let (_list _size _basicGeographicMapCellPosition _geographicMapCellPosition _index)
+  (declare (ignorable _list _size _basicGeographicMapCellPosition _geographicMapCellPosition _index))
+    (block jreturn
+        (setf _list (BasicArrayListD.jnew_0))
+        (setf _size (jm_size_0 _pathList))
+        (setf _basicGeographicMapCellPosition nil)
+        (setf _geographicMapCellPosition nil)
+        (progn
+            (setf _index 0)
+            (block jbreak (loop while (< _index _size) do
+                (block jcontinue
+            (setf _basicGeographicMapCellPosition (jm_get_1 _pathList _index))
+            (setf _geographicMapCellPosition (jm_getAt_2 _geographicMapCellPositionFactory (jm_getColumn_0 _basicGeographicMapCellPosition) (jm_getRow_0 _basicGeographicMapCellPosition)))
+            (jm_add_1 _list _geographicMapCellPosition))
+                (setf _index (JR.i32 (+ _index 1))))))
+        (return-from jreturn _list))))
+
+    
+(unless (fboundp 'jm_createList_4) (defgeneric jm_createList_4 (this p1 p2 p3 p4)))
+(defmethod jm_createList_4 ((this StaticPathGenerator) _geographicMapInterface _geographicMapCellHistory _pathFindingInfo _totalPaths)
+  (declare (ignorable this _geographicMapInterface _geographicMapCellHistory _pathFindingInfo _totalPaths))
+  (let (_commonStrings _pathCacheFactory _mapIdInteger _list _smallIntegerSingletonFactory _geographicMapCellPositionFactory _id _basicList _size _pathList _index)
+  (declare (ignorable _commonStrings _pathCacheFactory _mapIdInteger _list _smallIntegerSingletonFactory _geographicMapCellPositionFactory _id _basicList _size _pathList _index))
+    (block jreturn
+        (setf _commonStrings (CommonStrings.jm_getInstance_0))
+        (handler-case (progn
+            (setf _pathCacheFactory (PathCacheFactory.jm_getInstance_0))
+            (setf _mapIdInteger (jm_getDataId_0 (jm_getAllBinaryTiledLayer_0 _geographicMapInterface)))
+            (setf _list (jm_getOrCreate_1 _pathCacheFactory _mapIdInteger))
+            (if (eq _list (jm_getImmutableInstance_0 (slot-value this 'f_basicArrayListUtil)))
+                (progn
+                (setf _list (BasicArrayListD.jnew_0))
+                (setf _smallIntegerSingletonFactory (SmallIntegerSingletonFactory.jm_getInstance_0))
+                (setf _geographicMapCellPositionFactory (jm_getGeographicMapCellPositionFactory_0 _geographicMapInterface))
+                (setf _id (JR.i32 (+ (slot-value (PathData.jm_getInstance_0) 'f_OFFSET) (jm_intValue_0 _mapIdInteger))))
+                (setf _basicList (jm_getOrCreate_1 _pathCacheFactory (jm_getAt_1 _smallIntegerSingletonFactory _id)))
+                (setf _size (jm_size_0 _basicList))
+                (setf _pathList nil)
+                (progn
+                    (setf _index 0)
+                    (block jbreak (loop while (< _index _size) do
+                        (block jcontinue
+                    (setf _pathList (jm_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2 this _geographicMapCellPositionFactory (jm_get_1 _basicList _index)))
+                    (jm_add_1 _list _pathList))
+                        (setf _index (JR.i32 (+ _index 1))))))
+                (jm_add_2 _pathCacheFactory _mapIdInteger _list)
+                (jm_remove_1 _pathCacheFactory (jm_getAt_1 _smallIntegerSingletonFactory _id))))
+            (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "Using Cached Path(s): ") (jm_toString_1 (StringUtil.jm_getInstance_0) _list))) this (slot-value _commonStrings 'f_GET_INSTANCE))
+            (return-from jreturn _list))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_GET_INSTANCE) _e)
+            (return-from jreturn (BasicArrayListD.jnew_0))))))))
+(JR.inheritStatics "StaticPathGenerator" "PathGeneratorInterface")
 
 
-function StaticPathGenerator.new()
-    local self = setmetatable({}, StaticPathGenerator)
-    self:_init_fields()
-        PreLogUtil.put("Using Static Path Finding", self, CommonStrings.getInstance().CONSTRUCTOR)
-    return self
-end
-
-
--- throws Exception
-function StaticPathGenerator:init(geographicMapInterface, totalPaths)
-end
-
-
--- throws Exception
-function StaticPathGenerator:getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(geographicMapCellPositionFactory, pathList)
-        local list = BasicArrayListD.new()
-        local size = pathList:size()
-        local basicGeographicMapCellPosition = nil
-        local geographicMapCellPosition = nil
-        for index = 0, size - 1 do
-            basicGeographicMapCellPosition = pathList:get(index)
-            geographicMapCellPosition = geographicMapCellPositionFactory:getAt(basicGeographicMapCellPosition:getColumn(), basicGeographicMapCellPosition:getRow())
-            list:add(geographicMapCellPosition)
-        end
-        return list
-end
-
-
--- throws Exception
-function StaticPathGenerator:createList(geographicMapInterface, geographicMapCellHistory, pathFindingInfo, totalPaths)
-        local commonStrings = CommonStrings.getInstance()
-        local try_ok, try_error = pcall(function()
-            local pathCacheFactory = PathCacheFactory.getInstance()
-            local mapIdInteger = geographicMapInterface:getAllBinaryTiledLayer():getDataId()
-            local list = pathCacheFactory:getOrCreate(mapIdInteger)
-            if list == self.basicArrayListUtil:getImmutableInstance() then
-                list = BasicArrayListD.new()
-                local smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-                local geographicMapCellPositionFactory = geographicMapInterface:getGeographicMapCellPositionFactory()
-                local id = PathData.getInstance().OFFSET + math.tointeger(mapIdInteger // 1)
-                local basicList = pathCacheFactory:getOrCreate(smallIntegerSingletonFactory:getAt(id))
-                local size = basicList:size()
-                local pathList = nil
-                for index = 0, size - 1 do
-                    pathList = self:getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(geographicMapCellPositionFactory, basicList:get(index))
-                    list:add(pathList)
-                end
-                pathCacheFactory:add(mapIdInteger, list)
-                pathCacheFactory:remove(smallIntegerSingletonFactory:getAt(id))
-            end
-            self.logUtil:putF(tostring(StringMaker.new():append("Using Cached Path(s): "):append(StringUtil.getInstance():toString(list))), self, commonStrings.GET_INSTANCE)
-            return list
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-            return BasicArrayListD.new()
-        end
-end
-
-return StaticPathGenerator
+(JR.classPackage "StaticPathGenerator" "org.allbinary.media.graphics.geography.pathfinding")
 

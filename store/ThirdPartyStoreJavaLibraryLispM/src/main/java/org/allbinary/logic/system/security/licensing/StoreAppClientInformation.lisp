@@ -25,12 +25,17 @@
 (defun StoreAppClientInformation.jnew_5 (_name _version _specialName _shortName _longArrayIdentifier)
   (declare (ignorable _name _version _specialName _shortName _longArrayIdentifier))
   (let ((this (make-instance 'StoreAppClientInformation)))
-    
+    (StoreAppClientInformation.jinit_5 this _name _version _specialName _shortName _longArrayIdentifier)
+    this))
+
+(defun StoreAppClientInformation.jinit_5 (this _name _version _specialName _shortName _longArrayIdentifier)
+  (declare (ignorable this _name _version _specialName _shortName _longArrayIdentifier))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "AbeClientInformation" 4 this _name _version _specialName _shortName)
+     nil)
         (setf (slot-value this 'f_longArrayIdentifier) _longArrayIdentifier)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getLongArrayIdentifier_0) (defgeneric jm_getLongArrayIdentifier_0 (this)))
@@ -39,6 +44,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_longArrayIdentifier)))))
+(JR.inheritStatics "StoreAppClientInformation" "AbeClientInformation")
+(JR.inheritStatics "StoreAppClientInformation" "LongArrayIdentifierInterface")
 
 
+(JR.classPackage "StoreAppClientInformation" "org.allbinary.logic.system.security.licensing")
 

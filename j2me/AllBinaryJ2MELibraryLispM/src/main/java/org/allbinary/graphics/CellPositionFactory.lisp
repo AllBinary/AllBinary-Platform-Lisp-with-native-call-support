@@ -40,6 +40,11 @@
     
 (defun CellPositionFactory.jnew_0 ()
   (let ((this (make-instance 'CellPositionFactory)))
+    (CellPositionFactory.jinit_0 this)
+    this))
+
+(defun CellPositionFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_NONE) (CellPosition.jnew_4 (JR.i32 (- 1)) (JR.i32 (- 1)) (JR.i32 (- 1)) (JR.i32 (- 1))))
     (setf (slot-value this 'f_cellPositionArray) (JR.newArray nil 0 0))
@@ -47,7 +52,7 @@
     
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_2) (defgeneric jm_init_2 (this p1 p2)))
@@ -87,10 +92,10 @@
     (block jreturn
         (handler-case (progn
             (return-from jreturn (aref (aref (slot-value this 'f_cellPositionArray) _i_column) _i_row)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
             (jm_put_4 (slot-value this 'f_logUtil) (jm_toString_0 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) "columns: ") (jm_getColumns_0 this)) " rows: ") (jm_getRows_0 this)) " col: ") _i_column) " row: ") _i_row)) this (slot-value _commonStrings 'f_GET_INSTANCE) _e)
-            (return-from jreturn (slot-value this 'f_NONE)))))))
+            (return-from jreturn (slot-value this 'f_NONE))))))))
 
     
 (unless (fboundp 'jm_createInstance_2) (defgeneric jm_createInstance_2 (this p1 p2)))
@@ -123,4 +128,5 @@
         (return-from jreturn (slot-value this 'f_rows)))))
 
 
+(JR.classPackage "CellPositionFactory" "org.allbinary.graphics")
 

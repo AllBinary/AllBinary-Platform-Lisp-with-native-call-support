@@ -36,10 +36,15 @@
     
 (defun NullLayer.jnew_0 ()
   (let ((this (make-instance 'NullLayer)))
+    (NullLayer.jinit_0 this)
+    this))
+
+(defun NullLayer.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "Layer" 2 this 0 0) nil)))
+  this)
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -47,6 +52,8 @@
   (declare (ignorable this _graphics))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NullLayer" "Layer")
 
 
+(JR.classPackage "NullLayer" "org.allbinary.layer")
 

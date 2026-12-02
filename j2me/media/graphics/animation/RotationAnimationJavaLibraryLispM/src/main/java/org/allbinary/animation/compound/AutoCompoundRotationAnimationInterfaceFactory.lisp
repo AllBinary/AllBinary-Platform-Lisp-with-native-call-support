@@ -25,10 +25,15 @@
 (defun AutoCompoundRotationAnimationInterfaceFactory.jnew_2 (_basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
   (declare (ignorable _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory))
   (let ((this (make-instance 'AutoCompoundRotationAnimationInterfaceFactory)))
+    (AutoCompoundRotationAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
+    this))
+
+(defun AutoCompoundRotationAnimationInterfaceFactory.jinit_2 (this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
+  (declare (ignorable this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "CompoundAnimationInterfaceFactory" 2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory) nil)))
+  this)
 
     
 (unless (fboundp 'jm_createArray_1) (defgeneric jm_createArray_1 (this p1)))
@@ -45,6 +50,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (AutoCompoundRotationAnimation.jnew_2 _animationInterfaceArray (jm_getOrCreateInstance_0 (slot-value this 'f_animationBehaviorFactory)))))))
+(JR.inheritStatics "AutoCompoundRotationAnimationInterfaceFactory" "CompoundAnimationInterfaceFactory")
 
 
+(JR.classPackage "AutoCompoundRotationAnimationInterfaceFactory" "org.allbinary.animation.compound")
 

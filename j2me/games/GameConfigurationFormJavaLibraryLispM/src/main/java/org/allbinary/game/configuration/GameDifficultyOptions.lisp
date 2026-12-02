@@ -26,19 +26,24 @@
 (defun GameDifficultyOptions.jnew_5 (_commandListener _title _list _backgrounBasicColor _foregroundBasicColor)
   (declare (ignorable _commandListener _title _list _backgrounBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'GameDifficultyOptions)))
-    (setf (slot-value this 'f_meUtil) (MIDPUtil.jm_getInstance_0))
-    
+    (GameDifficultyOptions.jinit_5 this _commandListener _title _list _backgrounBasicColor _foregroundBasicColor)
+    this))
+
+(defun GameDifficultyOptions.jinit_5 (this _commandListener _title _list _backgrounBasicColor _foregroundBasicColor)
+  (declare (ignorable this _commandListener _title _list _backgrounBasicColor _foregroundBasicColor))
   (let (_gameDifficultyFactory)
   (declare (ignorable _gameDifficultyFactory))
     (block jreturn
-        nil
+        (progn (JR.superInit "CommandForm" 4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
+    (setf (slot-value this 'f_meUtil) (MIDPUtil.jm_getInstance_0))
+     nil)
         (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))
         (setf (slot-value this 'f_list) _list)
         (jm_update_0 this)
         (jm_initCommands_1 this _commandListener)
         (setf _gameDifficultyFactory (GameDifficultyFactory.jm_getInstance_0))
         (jm_setSelectedId_1 this (jm_getLevel_0 _gameDifficultyFactory))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_open_0) (defgeneric jm_open_0 (this)))
@@ -154,6 +159,8 @@
         (setf _choiceGroup (jm_get_1 this 0))
         (setf _value (jm_intValue_0 (JR.str (jm_getString_1 _choiceGroup (jm_getSelectedIndex_0 _choiceGroup)))))
         (return-from jreturn _value))))
+(JR.inheritStatics "GameDifficultyOptions" "CommandForm")
 
 
+(JR.classPackage "GameDifficultyOptions" "org.allbinary.game.configuration")
 

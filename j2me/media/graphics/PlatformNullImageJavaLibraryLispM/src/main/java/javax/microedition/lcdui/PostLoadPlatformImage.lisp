@@ -30,13 +30,20 @@
 
 (defun PostLoadPlatformImage.jnew_0 ()
   (let ((this (make-instance 'PostLoadPlatformImage)))
+    (PostLoadPlatformImage.jinit_0 this)
     this))
+
+(defun PostLoadPlatformImage.jinit_0 (this)
+  (JR.superInit "PlatformImage" 0 this)
+  this)
 
     
 (defun PostLoadPlatformImage.jm_getInstance_0 ()
   (let ()
     (block jreturn
         (return-from jreturn (PostLoadPlatformImage.jstatic_instance)))))
+(JR.inheritStatics "PostLoadPlatformImage" "PlatformImage")
 
 
+(JR.classPackage "PostLoadPlatformImage" "javax.microedition.lcdui")
 

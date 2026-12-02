@@ -40,6 +40,11 @@
     
 (defun MyCommandsFactory.jnew_0 ()
   (let ((this (make-instance 'MyCommandsFactory)))
+    (MyCommandsFactory.jinit_0 this)
+    this))
+
+(defun MyCommandsFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_NO_COMMAND) (Command.jnew_4 (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (JR.i32 (- 1)) (JR.i32 (- 1))))
     (setf (slot-value this 'f_GAUGE_CHANGE) (Command.jnew_4 "GAUGE_CHANGE" (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (Command.jstatic_ITEM) 1))
     (setf (slot-value this 'f_SET_DISPLAYABLE) (Command.jnew_4 "Display" (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (Command.jstatic_SCREEN) 2))
@@ -47,7 +52,8 @@
     (setf (slot-value this 'f_RESUME_COMMAND) (Command.jnew_4 "Resume" (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (Command.jstatic_SCREEN) 0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
 
+(JR.classPackage "MyCommandsFactory" "org.allbinary.graphics.displayable.command")
 

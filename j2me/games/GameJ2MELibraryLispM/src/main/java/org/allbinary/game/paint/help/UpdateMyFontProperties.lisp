@@ -29,6 +29,10 @@
 
 (defun UpdateMyFontProperties.jnew_0 ()
   (let ((this (make-instance 'UpdateMyFontProperties)))
+    (UpdateMyFontProperties.jinit_0 this)
+    this))
+
+(defun UpdateMyFontProperties.jinit_0 (this)
     (setf (slot-value this 'f_actionStringArray) (jm_getArrayInstance_0 (StringUtil.jm_getInstance_0)))
     (setf (slot-value this 'f_keymappingBeginWidthArray) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_INT_ARRAY))
     (setf (slot-value this 'f_actionStringDeltaXArray) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_INT_ARRAY))
@@ -36,7 +40,8 @@
     (setf (slot-value this 'f_sepArray) (slot-value (StringUtil.jm_getInstance_0) 'f_ONE_EMPTY_STRING_ARRAY_OF_ARRAYS))
     (setf (slot-value this 'f_sepWidthArray) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_INT_ARRAY_ARRAY))
     
-    this))
+  this)
 
 
+(JR.classPackage "UpdateMyFontProperties" "org.allbinary.game.paint.help")
 

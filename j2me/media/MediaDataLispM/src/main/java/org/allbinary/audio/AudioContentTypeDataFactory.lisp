@@ -41,6 +41,11 @@
     
 (defun AudioContentTypeDataFactory.jnew_0 ()
   (let ((this (make-instance 'AudioContentTypeDataFactory)))
+    (AudioContentTypeDataFactory.jinit_0 this)
+    this))
+
+(defun AudioContentTypeDataFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_MIME_AUDIO_TONE) (AudioContentTypeData.jnew_1 "audio/x-tone-seq"))
     (setf (slot-value this 'f_MIME_AUDIO_AMR) (AudioContentTypeData.jnew_1 "audio/amr"))
     (setf (slot-value this 'f_MIME_AUDIO_AMR_WB) (AudioContentTypeData.jnew_1 "audio/amr-wb"))
@@ -49,7 +54,8 @@
     (setf (slot-value this 'f_MIME_AUDIO_SP_MIDI) (AudioContentTypeData.jnew_1 "audio/sp-midi"))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
 
+(JR.classPackage "AudioContentTypeDataFactory" "org.allbinary.audio")
 

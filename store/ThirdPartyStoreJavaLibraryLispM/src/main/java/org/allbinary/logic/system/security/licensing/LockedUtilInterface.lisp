@@ -23,7 +23,11 @@
 
 (defun LockedUtilInterface.jnew_0 ()
   (let ((this (make-instance 'LockedUtilInterface)))
+    (LockedUtilInterface.jinit_0 this)
     this))
+
+(defun LockedUtilInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_isLocked_0) (defgeneric jm_isLocked_0 (this)))
@@ -38,4 +42,5 @@
   (error (JR.newException "AbstractMethodError" "isLockedFeature")))
 
 
+(JR.classPackage "LockedUtilInterface" "org.allbinary.logic.system.security.licensing")
 

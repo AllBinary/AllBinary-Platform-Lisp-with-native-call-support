@@ -33,12 +33,16 @@
 
 (defun GroupCommonFactory.jnew_0 ()
   (let ((this (make-instance 'GroupCommonFactory)))
+    (GroupCommonFactory.jinit_0 this)
+    this))
+
+(defun GroupCommonFactory.jinit_0 (this)
     (setf (slot-value this 'f_ID) (jm_getAt_1 (SmallIntegerSingletonFactory.jm_getInstance_0) 10))
     (setf (slot-value this 'f_GROUP_NAME_LABEL) "Group Name: ")
     (setf (slot-value this 'f_ID_LABEL) " Id: ")
     (setf (slot-value this 'f_ADDING_LABEL) "Adding: ")
     (setf (slot-value this 'f_TO_LABEL) " to: ")
-    this))
+  this)
 
     
 (defun GroupCommonFactory.jm_getInstance_0 ()
@@ -50,4 +54,5 @@
         (return-from jreturn (GroupCommonFactory.jstatic_instance)))))
 
 
+(JR.classPackage "GroupCommonFactory" "org.allbinary.game.identification")
 

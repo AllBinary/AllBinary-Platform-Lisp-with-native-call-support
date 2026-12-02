@@ -23,7 +23,11 @@
 
 (defun LifeInterface.jnew_0 ()
   (let ((this (make-instance 'LifeInterface)))
+    (LifeInterface.jinit_0 this)
     this))
+
+(defun LifeInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_get_0) (defgeneric jm_get_0 (this)))
@@ -68,4 +72,5 @@
   (error (JR.newException "AbstractMethodError" "isAlive")))
 
 
+(JR.classPackage "LifeInterface" "org.allbinary.game.ag.life")
 

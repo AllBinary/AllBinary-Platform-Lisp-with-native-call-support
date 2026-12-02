@@ -24,10 +24,15 @@
     
 (defun HealLayer.jnew_0 ()
   (let ((this (make-instance 'HealLayer)))
+    (HealLayer.jinit_0 this)
+    this))
+
+(defun HealLayer.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "AllBinaryLayer" 3 this (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (Rectangle.jnew_3 (slot-value (PointFactory.jm_getInstance_0) 'f_ZERO_ZERO) 0 0) (ViewPosition.jm_getInstanceD_0)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -47,6 +52,9 @@
             (jm_healMax_0 _healthInterface))
             (progn
             (jm_putF_3 (slot-value this 'f_logUtil) "Heal attempt on dead: Does not currently occur" this "visit"))))))
+(JR.inheritStatics "HealLayer" "AllBinaryLayer")
+(JR.inheritStatics "HealLayer" "HealthVisitorInterface")
 
 
+(JR.classPackage "HealLayer" "org.allbinary.game.ag.layer.pickup.health")
 

@@ -30,9 +30,15 @@
     
 (defun GameMidletEventHandler.jnew_0 ()
   (let ((this (make-instance 'GameMidletEventHandler)))
+    (GameMidletEventHandler.jinit_0 this)
+    this))
+
+(defun GameMidletEventHandler.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicEventHandler" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun GameMidletEventHandler.jm_getInstance_0 ()
@@ -49,6 +55,8 @@
     (block jreturn
         (setf _gameMidletEventListener _eventListenerInterface)
         (jm_onGameEnd_1 _gameMidletEventListener _eventObject))))
+(JR.inheritStatics "GameMidletEventHandler" "BasicEventHandler")
 
 
+(JR.classPackage "GameMidletEventHandler" "org.allbinary.game.midlet")
 

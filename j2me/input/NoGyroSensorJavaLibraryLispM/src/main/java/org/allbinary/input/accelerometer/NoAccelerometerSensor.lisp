@@ -24,9 +24,15 @@
     
 (defun NoAccelerometerSensor.jnew_0 ()
   (let ((this (make-instance 'NoAccelerometerSensor)))
+    (NoAccelerometerSensor.jinit_0 this)
+    this))
+
+(defun NoAccelerometerSensor.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "AllBinaryOrientationSensor" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getOrientation_0) (defgeneric jm_getOrientation_0 (this)))
@@ -42,6 +48,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NoAccelerometerSensor" "AllBinaryOrientationSensor")
 
 
+(JR.classPackage "NoAccelerometerSensor" "org.allbinary.input.accelerometer")
 

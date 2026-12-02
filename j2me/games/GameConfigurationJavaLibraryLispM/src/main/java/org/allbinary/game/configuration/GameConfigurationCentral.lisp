@@ -55,6 +55,11 @@
     
 (defun GameConfigurationCentral.jnew_0 ()
   (let ((this (make-instance 'GameConfigurationCentral)))
+    (GameConfigurationCentral.jinit_0 this)
+    this))
+
+(defun GameConfigurationCentral.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
     
@@ -91,7 +96,7 @@
         (setf (slot-value this 'f_SOUND_VOLUME) (GameConfiguration.jnew_4 "Sound Volume" (jm_getAt_1 _smallIntegerSingletonFactory 6) (jm_getAt_1 _smallIntegerSingletonFactory 0) (jm_getAt_1 _smallIntegerSingletonFactory 10)))
         (setf (slot-value this 'f_MAX_GAME_OBJECTS) (GameConfiguration.jnew_4 "Max Game Objects" (jm_getAt_1 _smallIntegerSingletonFactory 20) (jm_getAt_1 _smallIntegerSingletonFactory 1) (jm_getAt_1 _smallIntegerSingletonFactory 50)))
         (setf (slot-value this 'f_MAX_LAYERS) (GameConfiguration.jnew_4 "Max Layers" (jm_getAt_1 _smallIntegerSingletonFactory 20) (jm_getAt_1 _smallIntegerSingletonFactory 1) (jm_getAt_1 _smallIntegerSingletonFactory 50)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_load_1) (defgeneric jm_load_1 (this p1)))
@@ -115,8 +120,8 @@
                 (jm_setValue_1 (slot-value this 'f_SCALE) (jm_getAt_1 _smallIntegerSingletonFactory (jm_intValue_0 _value))))
                 (progn
                 (jm_putF_3 (slot-value this 'f_logUtil) "No Game Configuration To Load" this (slot-value _commonStrings 'f_LOAD)))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_LOAD) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_LOAD) _e)))))))
 
     
 (unless (fboundp 'jm_setGameControlFidelity_1) (defgeneric jm_setGameControlFidelity_1 (this p1)))
@@ -198,4 +203,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "GameConfigurationCentral" "org.allbinary.game.configuration")
 

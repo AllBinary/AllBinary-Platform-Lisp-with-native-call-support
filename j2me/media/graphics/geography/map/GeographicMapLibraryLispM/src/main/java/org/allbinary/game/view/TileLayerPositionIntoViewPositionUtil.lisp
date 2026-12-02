@@ -1,51 +1,45 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.view
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.view
 
-local TileLayerPositionIntoViewPosition = require("org.allbinary.game.view.TileLayerPositionIntoViewPosition")
-local AllBinaryGameCanvas = require("org.allbinary.game.displayable.canvas.AllBinaryGameCanvas")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCompositeInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass TileLayerPositionIntoViewPositionUtil (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun TileLayerPositionIntoViewPositionUtil.jnew_0 ()
+  (let ((this (make-instance 'TileLayerPositionIntoViewPositionUtil)))
+    (TileLayerPositionIntoViewPositionUtil.jinit_0 this)
+    this))
 
-local TileLayerPositionIntoViewPositionUtil = {}
-TileLayerPositionIntoViewPositionUtil.__index = TileLayerPositionIntoViewPositionUtil
-TileLayerPositionIntoViewPositionUtil.className = "TileLayerPositionIntoViewPositionUtil"
+(defun TileLayerPositionIntoViewPositionUtil.jinit_0 (this)
+  this)
 
-function TileLayerPositionIntoViewPositionUtil.new()
-    local self = setmetatable({}, TileLayerPositionIntoViewPositionUtil)
-    return self
-end
+    
+(defun TileLayerPositionIntoViewPositionUtil.jm_init_2 (_gameCanvasInterface _viewPosition)
+  (declare (ignorable _gameCanvasInterface _viewPosition))
+  (let (_geographicMapCompositeInterface _geographicMapInterface _tiledLayer)
+  (declare (ignorable _geographicMapCompositeInterface _geographicMapInterface _tiledLayer))
+    (block jreturn
+        (setf _geographicMapCompositeInterface (jm_getLayerManager_0 _gameCanvasInterface))
+        (setf _geographicMapInterface (aref (jm_getGeographicMapInterface_0 _geographicMapCompositeInterface) 0))
+        (setf _tiledLayer (jm_getAllBinaryTiledLayer_0 _geographicMapInterface))
+        (jm_setTiledLayer_1 _viewPosition _tiledLayer))))
 
 
-function TileLayerPositionIntoViewPositionUtil.init(gameCanvasInterface, viewPosition)
-        local geographicMapCompositeInterface = gameCanvasInterface:getLayerManager()
-        local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-        local tiledLayer = geographicMapInterface:getAllBinaryTiledLayer()
-        viewPosition:setTiledLayer(tiledLayer)
-end
-
-return TileLayerPositionIntoViewPositionUtil
+(JR.classPackage "TileLayerPositionIntoViewPositionUtil" "org.allbinary.game.view")
 

@@ -23,7 +23,11 @@
 
 (defun AnimationListenerInterface.jnew_0 ()
   (let ((this (make-instance 'AnimationListenerInterface)))
+    (AnimationListenerInterface.jinit_0 this)
     this))
+
+(defun AnimationListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onPlatformAnimationStart_0) (defgeneric jm_onPlatformAnimationStart_0 (this)))
@@ -44,4 +48,5 @@
   (error (JR.newException "AbstractMethodError" "onPlatformAnimationRepeat")))
 
 
+(JR.classPackage "AnimationListenerInterface" "org.allbinary.animation.transition")
 

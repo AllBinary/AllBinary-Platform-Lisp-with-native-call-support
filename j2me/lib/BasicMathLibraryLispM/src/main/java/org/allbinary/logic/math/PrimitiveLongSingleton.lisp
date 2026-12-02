@@ -33,12 +33,16 @@
 
 (defun PrimitiveLongSingleton.jnew_0 ()
   (let ((this (make-instance 'PrimitiveLongSingleton)))
+    (PrimitiveLongSingleton.jinit_0 this)
+    this))
+
+(defun PrimitiveLongSingleton.jinit_0 (this)
     (setf (slot-value this 'f_UNK) (vector (char-code #\U) (char-code #\n) (char-code #\k)))
     (setf (slot-value this 'f_NUMBER_ARRAY) (vector 0 1 2 3 4 5 6 7 8 9))
     (setf (slot-value this 'f_NUMBER_CHAR_ARRAY) (vector (char-code #\0) (char-code #\1) (char-code #\2) (char-code #\3) (char-code #\4) (char-code #\5) (char-code #\6) (char-code #\7) (char-code #\8) (char-code #\9)))
     (setf (slot-value this 'f_NUMBER_CHAR_ARRAYS) (vector (vector (char-code #\0)) (vector (char-code #\1)) (vector (char-code #\2)) (vector (char-code #\3)) (vector (char-code #\4)) (vector (char-code #\5)) (vector (char-code #\6)) (vector (char-code #\7)) (vector (char-code #\8)) (vector (char-code #\9))))
     (setf (slot-value this 'f_ZERO) (vector (aref (slot-value this 'f_NUMBER_CHAR_ARRAY) 0)))
-    this))
+  this)
 
     
 (defun PrimitiveLongSingleton.jm_getInstance_0 ()
@@ -62,7 +66,8 @@
                 (progn
                 (return-from jreturn (aref (slot-value this 'f_NUMBER_ARRAY) _index)))))
                 (setf _index (JR.i32 (+ _index 1))))))
-        (error (JR.newException "Exception" (jm_toString_0 (jm_appendchar_1 (jm_append_1 (StringMaker.jnew_0) "numberAsChar was not in array: ") _numberAsChar)))))))
+        (JR.throw (JR.newException "Exception" (jm_toString_0 (jm_appendchar_1 (jm_append_1 (StringMaker.jnew_0) "numberAsChar was not in array: ") _numberAsChar)))))))
 
 
+(JR.classPackage "PrimitiveLongSingleton" "org.allbinary.logic.math")
 

@@ -25,10 +25,15 @@
 (defun MultiPlayerGameLayer.jnew_5 (_remoteInfo _groupInterface _name _layerInfo _viewPosition)
   (declare (ignorable _remoteInfo _groupInterface _name _layerInfo _viewPosition))
   (let ((this (make-instance 'MultiPlayerGameLayer)))
+    (MultiPlayerGameLayer.jinit_5 this _remoteInfo _groupInterface _name _layerInfo _viewPosition)
+    this))
+
+(defun MultiPlayerGameLayer.jinit_5 (this _remoteInfo _groupInterface _name _layerInfo _viewPosition)
+  (declare (ignorable this _remoteInfo _groupInterface _name _layerInfo _viewPosition))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "CollidableDestroyableDamageableLayer" 4 this _groupInterface _name _layerInfo _viewPosition) nil)))
+  this)
 
     
 (unless (fboundp 'jm_getMultiplayerBehavior_0) (defgeneric jm_getMultiplayerBehavior_0 (this)))
@@ -59,6 +64,9 @@
   (let ()
     (block jreturn
         (return-from jreturn 0))))
+(JR.inheritStatics "MultiPlayerGameLayer" "CollidableDestroyableDamageableLayer")
+(JR.inheritStatics "MultiPlayerGameLayer" "MultiPlayerGameLayerInterface")
 
 
+(JR.classPackage "MultiPlayerGameLayer" "org.allbinary.game.multiplayer.layer")
 

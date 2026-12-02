@@ -29,8 +29,12 @@
 
 (defun ThreadFactoryUtil.jnew_0 ()
   (let ((this (make-instance 'ThreadFactoryUtil)))
-    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (ThreadFactoryUtil.jinit_0 this)
     this))
+
+(defun ThreadFactoryUtil.jinit_0 (this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+  this)
 
     
 (defun ThreadFactoryUtil.jm_getInstance_0 ()
@@ -87,4 +91,5 @@
         (jm_start_0 _thread))))
 
 
+(JR.classPackage "ThreadFactoryUtil" "org.allbinary.thread")
 

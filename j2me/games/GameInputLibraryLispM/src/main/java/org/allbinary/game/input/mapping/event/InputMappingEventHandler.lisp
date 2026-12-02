@@ -30,9 +30,15 @@
     
 (defun InputMappingEventHandler.jnew_0 ()
   (let ((this (make-instance 'InputMappingEventHandler)))
+    (InputMappingEventHandler.jinit_0 this)
+    this))
+
+(defun InputMappingEventHandler.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicEventHandler" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun InputMappingEventHandler.jm_getInstance_0 ()
@@ -49,6 +55,8 @@
     (block jreturn
         (setf _inputMappingEventListenerInterface _eventListenerInterface)
         (jm_onInputMappingEvent_1 _inputMappingEventListenerInterface _eventObject))))
+(JR.inheritStatics "InputMappingEventHandler" "BasicEventHandler")
 
 
+(JR.classPackage "InputMappingEventHandler" "org.allbinary.game.input.mapping.event")
 

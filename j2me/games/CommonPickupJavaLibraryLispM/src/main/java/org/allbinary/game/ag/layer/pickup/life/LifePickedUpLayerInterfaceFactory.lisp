@@ -36,11 +36,16 @@
     
 (defun LifePickedUpLayerInterfaceFactory.jnew_0 ()
   (let ((this (make-instance 'LifePickedUpLayerInterfaceFactory)))
-    (setf (slot-value this 'f_pool) (LifeLayerCircularStaticPool.jnew_2 (LifeLayerFactory.jnew_0) 1))
+    (LifePickedUpLayerInterfaceFactory.jinit_0 this)
+    this))
+
+(defun LifePickedUpLayerInterfaceFactory.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "PickedUpLayerInterfaceFactory" 3 this (slot-value (PickedUpLayerTypeFactory.jm_getInstance_0) 'f_LIFE) (IconLayerFactory.jm_getInstance_3 (jm_getInstance_1 (jm_get_1 (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) (slot-value (LifeResources.jm_getInstance_0) 'f_RESOURCE)) 0) 10 10) (jm_getInstance_1 (jm_get_1 (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) (slot-value (LifeResources.jm_getInstance_0) 'f_RESOURCE)) 0))
+    (setf (slot-value this 'f_pool) (LifeLayerCircularStaticPool.jnew_2 (LifeLayerFactory.jnew_0) 1)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_getTotal_0) (defgeneric jm_getTotal_0 (this)))
@@ -63,6 +68,9 @@
   (let ()
     (block jreturn
         (jm_visit_1 (slot-value this 'f_pool) _sourceLayerInterface))))
+(JR.inheritStatics "LifePickedUpLayerInterfaceFactory" "PickedUpLayerInterfaceFactory")
+(JR.inheritStatics "LifePickedUpLayerInterfaceFactory" "PickupProcessorInterface")
 
 
+(JR.classPackage "LifePickedUpLayerInterfaceFactory" "org.allbinary.game.ag.layer.pickup.life")
 

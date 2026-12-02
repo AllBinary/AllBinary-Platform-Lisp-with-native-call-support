@@ -38,10 +38,15 @@
 (defun PathFindingThreadPool.jnew_3 (_poolName _numThreads _priority)
   (declare (ignorable _poolName _numThreads _priority))
   (let ((this (make-instance 'PathFindingThreadPool)))
+    (PathFindingThreadPool.jinit_3 this _poolName _numThreads _priority)
+    this))
+
+(defun PathFindingThreadPool.jinit_3 (this _poolName _numThreads _priority)
+  (declare (ignorable this _poolName _numThreads _priority))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "ThreadPool" 3 this _poolName _numThreads (ThreadPool.jstatic_NORMAL_PRIORITY)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_runTaskWithPriority_1) (defgeneric jm_runTaskWithPriority_1 (this p1)))
@@ -72,6 +77,8 @@
   (declare (ignorable this _task))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "PathFindingThreadPool" "ThreadPool")
 
 
+(JR.classPackage "PathFindingThreadPool" "org.allbinary.thread")
 

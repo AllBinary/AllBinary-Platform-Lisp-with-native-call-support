@@ -30,9 +30,13 @@
 
 (defun PlatformInputMappingFactory.jnew_0 ()
   (let ((this (make-instance 'PlatformInputMappingFactory)))
+    (PlatformInputMappingFactory.jinit_0 this)
+    this))
+
+(defun PlatformInputMappingFactory.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_inputToGameKeyMapping) (PersistentInputMapping.jm_getNullInstance_0))
-    this))
+  this)
 
     
 (defun PlatformInputMappingFactory.jm_getInstance_0 ()
@@ -51,10 +55,11 @@
             (if (eq (slot-value this 'f_inputToGameKeyMapping) (PersistentInputMapping.jm_getNullInstance_0))
                 (progn
                 (setf (slot-value this 'f_inputToGameKeyMapping) (NormalJ2MEGameInputMapping.jnew_0)))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_GET_INSTANCE) _e)))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_GET_INSTANCE) _e))))
         (return-from jreturn (slot-value this 'f_inputToGameKeyMapping)))))
 
 
+(JR.classPackage "PlatformInputMappingFactory" "org.allbinary.game.input")
 

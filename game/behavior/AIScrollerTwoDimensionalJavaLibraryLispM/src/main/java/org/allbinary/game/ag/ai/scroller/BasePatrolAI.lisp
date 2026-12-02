@@ -53,17 +53,22 @@
 (defun BasePatrolAI.jnew_3 (_hashtable _ownerLayerInterface _gameInput)
   (declare (ignorable _hashtable _ownerLayerInterface _gameInput))
   (let ((this (make-instance 'BasePatrolAI)))
+    (BasePatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
+    this))
+
+(defun BasePatrolAI.jinit_3 (this _hashtable _ownerLayerInterface _gameInput)
+  (declare (ignorable this _hashtable _ownerLayerInterface _gameInput))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "BasicAI" 2 this _ownerLayerInterface _gameInput)
     
     
     
     (setf (slot-value this 'f_lastKeyDirection) (Canvas.jstatic_RIGHT))
-    (setf (slot-value this 'f_keyDirection) (Canvas.jstatic_RIGHT))
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_keyDirection) (Canvas.jstatic_RIGHT)) nil)
         (setf (slot-value this 'f_maxDistance) (jm_get_1 _hashtable (BasePatrolAI.jstatic_MAX_DISTANCE)))
         (setf (slot-value this 'f_currentDistance) (jm_intValue_0 (slot-value this 'f_maxDistance)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_update_0) (defgeneric jm_update_0 (this)))
@@ -121,6 +126,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "BasePatrolAI" "BasicAI")
 
 
+(JR.classPackage "BasePatrolAI" "org.allbinary.game.ag.ai.scroller")
 

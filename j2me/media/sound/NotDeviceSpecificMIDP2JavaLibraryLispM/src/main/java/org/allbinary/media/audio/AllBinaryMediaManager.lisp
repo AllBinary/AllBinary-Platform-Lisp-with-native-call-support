@@ -31,9 +31,14 @@
     
 (defun AllBinaryMediaManager.jnew_0 ()
   (let ((this (make-instance 'AllBinaryMediaManager)))
+    (AllBinaryMediaManager.jinit_0 this)
+    this))
+
+(defun AllBinaryMediaManager.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun AllBinaryMediaManager.jm_isMuted_0 ()
@@ -82,7 +87,7 @@
     (block jreturn
         (if (jm_isFeature_1 (Features.jm_getInstance_0) (slot-value (GameFeatureFactory.jm_getInstance_0) 'f_SOUND))
             (progn
-            (if (eq (jm_compareTo_2 (TsUtil.jm_getInstance_0) _resource (Manager.jstatic_TONE_DEVICE_LOCATOR)) 0)
+            (if (= (jm_compareTo_2 (TsUtil.jm_getInstance_0) _resource (Manager.jstatic_TONE_DEVICE_LOCATOR)) 0)
                 (progn
                 (return-from jreturn (Manager.jm_createPlayer_1 _resource)))
                 (progn
@@ -101,4 +106,5 @@
             (Manager.jm_playTone_3 _frequency _time _volume))))))
 
 
+(JR.classPackage "AllBinaryMediaManager" "org.allbinary.media.audio")
 

@@ -36,10 +36,17 @@
     
 (defun GamePersistanceSingleton.jnew_0 ()
   (let ((this (make-instance 'GamePersistanceSingleton)))
-  (let ()
-    (block jreturn
-        nil))
+    (GamePersistanceSingleton.jinit_0 this)
     this))
 
+(defun GamePersistanceSingleton.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "KeyValuePersistance" 1 this (slot-value (GamePersistanceStrings.jm_getInstance_0) 'f_SAVED_GAME_RECORD_ID)) nil)))
+  this)
+(JR.inheritStatics "GamePersistanceSingleton" "KeyValuePersistance")
 
+
+(JR.classPackage "GamePersistanceSingleton" "org.allbinary.game.configuration.persistance")
 

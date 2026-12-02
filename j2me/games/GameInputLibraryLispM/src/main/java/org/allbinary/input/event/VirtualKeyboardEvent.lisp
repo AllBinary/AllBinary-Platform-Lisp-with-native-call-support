@@ -25,10 +25,17 @@
 (defun VirtualKeyboardEvent.jnew_1 (_anyType)
   (declare (ignorable _anyType))
   (let ((this (make-instance 'VirtualKeyboardEvent)))
-  (let ()
-    (block jreturn
-        nil))
+    (VirtualKeyboardEvent.jinit_1 this _anyType)
     this))
 
+(defun VirtualKeyboardEvent.jinit_1 (this _anyType)
+  (declare (ignorable this _anyType))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "AllBinaryEventObject" 1 this _anyType) nil)))
+  this)
+(JR.inheritStatics "VirtualKeyboardEvent" "AllBinaryEventObject")
 
+
+(JR.classPackage "VirtualKeyboardEvent" "org.allbinary.input.event")
 

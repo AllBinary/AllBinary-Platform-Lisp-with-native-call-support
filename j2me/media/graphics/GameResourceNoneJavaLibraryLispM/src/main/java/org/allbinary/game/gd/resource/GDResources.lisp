@@ -30,9 +30,13 @@
 
 (defun GDResources.jnew_0 ()
   (let ((this (make-instance 'GDResources)))
+    (GDResources.jinit_0 this)
+    this))
+
+(defun GDResources.jinit_0 (this)
     (setf (slot-value this 'f_resourceStringArray) (vector))
     
-    this))
+  this)
 
     
 (defun GDResources.jm_getInstance_0 ()
@@ -41,4 +45,5 @@
         (return-from jreturn (GDResources.jstatic_instance)))))
 
 
+(JR.classPackage "GDResources" "org.allbinary.game.gd.resource")
 

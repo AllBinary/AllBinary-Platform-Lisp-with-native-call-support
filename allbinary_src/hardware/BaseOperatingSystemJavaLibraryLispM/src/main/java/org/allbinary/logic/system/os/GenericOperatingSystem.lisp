@@ -28,6 +28,11 @@
     
 (defun GenericOperatingSystem.jnew_0 ()
   (let ((this (make-instance 'GenericOperatingSystem)))
+    (GenericOperatingSystem.jinit_0 this)
+    this))
+
+(defun GenericOperatingSystem.jinit_0 (this)
+  (declare (ignorable this))
     
     
     
@@ -54,7 +59,7 @@
             (setf (slot-value this 'f_osVersion) _EMPTY_STRING))
             (progn
             (setf (slot-value this 'f_osVersion) (jm_getVersion_0 _systemProperties))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getName_0) (defgeneric jm_getName_0 (this)))
@@ -147,6 +152,8 @@
         (jm_append_1 _osBuffer (jm_toString_1 (StringUtil.jm_getInstance_0) (jm_getCharacterSet_0 this)))
         (jm_append_1 _osBuffer _NEW_LINE)
         (return-from jreturn (jm_toString_0 _osBuffer)))))
+(JR.inheritStatics "GenericOperatingSystem" "OperatingSystemInterface")
 
 
+(JR.classPackage "GenericOperatingSystem" "org.allbinary.logic.system.os")
 

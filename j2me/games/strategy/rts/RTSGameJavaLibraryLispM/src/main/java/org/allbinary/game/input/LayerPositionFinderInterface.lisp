@@ -1,41 +1,40 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.input
 
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass LayerPositionFinderInterface (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun LayerPositionFinderInterface.jnew_0 ()
+  (let ((this (make-instance 'LayerPositionFinderInterface)))
+    (LayerPositionFinderInterface.jinit_0 this)
+    this))
 
--- Java interface
-local LayerPositionFinderInterface = {}
-LayerPositionFinderInterface.__index = LayerPositionFinderInterface
-LayerPositionFinderInterface.className = "LayerPositionFinderInterface"
+(defun LayerPositionFinderInterface.jinit_0 (this)
+  this)
+
+    
+(unless (fboundp 'jm_getLayerInterface_1) (defgeneric jm_getLayerInterface_1 (this p1)))
+(defmethod jm_getLayerInterface_1 ((this LayerPositionFinderInterface) _geographicMapCellPosition)
+  (declare (ignorable this _geographicMapCellPosition))
+  (error (JR.newException "AbstractMethodError" "getLayerInterface")))
 
 
-function LayerPositionFinderInterface:getLayerInterface(geographicMapCellPosition)
-    error("abstract method getLayerInterface")
-end
-
-return LayerPositionFinderInterface
+(JR.classPackage "LayerPositionFinderInterface" "org.allbinary.game.input")
 

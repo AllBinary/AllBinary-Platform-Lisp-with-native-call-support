@@ -25,11 +25,16 @@
 (defun VectorRotationAnimation.jnew_3 (_currentPoints _basicColor _animationBehavior)
   (declare (ignorable _currentPoints _basicColor _animationBehavior))
   (let ((this (make-instance 'VectorRotationAnimation)))
+    (VectorRotationAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
+    this))
+
+(defun VectorRotationAnimation.jinit_3 (this _currentPoints _basicColor _animationBehavior)
+  (declare (ignorable this _currentPoints _basicColor _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "VectorBaseRotationAnimation" 4 this (AngleInfo.jm_getInstance_1 (JR.i16 (JR.idiv (slot-value (AngleFactory.jm_getInstance_0) 'f_TOTAL_ANGLE) (length _currentPoints)))) _currentPoints _basicColor _animationBehavior) nil)
         (jm_adjustAngle_1 (slot-value this 'f_angleInfo) (jm_getFrame_0 this))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setFrameByDirection_1) (defgeneric jm_setFrameByDirection_1 (this p1)))
@@ -73,6 +78,8 @@
   (let ()
     (block jreturn
         (jm_adjustFrame_1 this (jm_getValue_0 _newAngle)))))
+(JR.inheritStatics "VectorRotationAnimation" "VectorBaseRotationAnimation")
 
 
+(JR.classPackage "VectorRotationAnimation" "org.allbinary.animation")
 

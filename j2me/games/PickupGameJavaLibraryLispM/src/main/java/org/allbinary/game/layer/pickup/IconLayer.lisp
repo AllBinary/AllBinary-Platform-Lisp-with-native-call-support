@@ -31,12 +31,17 @@
 (defun IconLayer.jnew_3 (_animationInterface _width _height)
   (declare (ignorable _animationInterface _width _height))
   (let ((this (make-instance 'IconLayer)))
-    
+    (IconLayer.jinit_3 this _animationInterface _width _height)
+    this))
+
+(defun IconLayer.jinit_3 (this _animationInterface _width _height)
+  (declare (ignorable this _animationInterface _width _height))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "AllBinaryLayer" 3 this (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (Rectangle.jnew_3 (slot-value (PointFactory.jm_getInstance_0) 'f_ZERO_ZERO) _width _height) (ViewPosition.jm_getInstanceD_0))
+     nil)
         (setf (slot-value this 'f_animationInterface) _animationInterface)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -61,6 +66,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_animationInterface)))))
+(JR.inheritStatics "IconLayer" "AllBinaryLayer")
 
 
+(JR.classPackage "IconLayer" "org.allbinary.game.layer.pickup")
 

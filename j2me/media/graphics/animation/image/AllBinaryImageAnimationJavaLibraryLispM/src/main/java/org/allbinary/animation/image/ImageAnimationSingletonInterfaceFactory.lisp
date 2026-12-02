@@ -25,10 +25,17 @@
 (defun ImageAnimationSingletonInterfaceFactory.jnew_3 (_animationInterface _width _height)
   (declare (ignorable _animationInterface _width _height))
   (let ((this (make-instance 'ImageAnimationSingletonInterfaceFactory)))
-  (let ()
-    (block jreturn
-        nil))
+    (ImageAnimationSingletonInterfaceFactory.jinit_3 this _animationInterface _width _height)
     this))
 
+(defun ImageAnimationSingletonInterfaceFactory.jinit_3 (this _animationInterface _width _height)
+  (declare (ignorable this _animationInterface _width _height))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "SingletonAnimationInterfaceFactory" 1 this (ImageAnimation.jnew_2 (jm_getInstanceWH_3 (AnimationFrameToImageUtil.jm_getInstance_0) _width _height _animationInterface) (AnimationBehavior.jm_getInstance_0))) nil)))
+  this)
+(JR.inheritStatics "ImageAnimationSingletonInterfaceFactory" "SingletonAnimationInterfaceFactory")
 
+
+(JR.classPackage "ImageAnimationSingletonInterfaceFactory" "org.allbinary.animation.image")
 

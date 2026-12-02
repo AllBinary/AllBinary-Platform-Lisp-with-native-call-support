@@ -36,9 +36,14 @@
     
 (defun GameInputProcessor.jnew_0 ()
   (let ((this (make-instance 'GameInputProcessor)))
+    (GameInputProcessor.jinit_0 this)
+    this))
+
+(defun GameInputProcessor.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processEvent_2) (defgeneric jm_processEvent_2 (this p1 p2)))
@@ -76,4 +81,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "GameInputProcessor" "org.allbinary.game.input")
 

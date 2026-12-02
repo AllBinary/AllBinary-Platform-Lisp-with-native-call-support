@@ -29,8 +29,12 @@
 
 (defun Visitor.jnew_0 ()
   (let ((this (make-instance 'Visitor)))
-    (setf (slot-value this 'f_nullUtil) (NullUtil.jm_getInstance_0))
+    (Visitor.jinit_0 this)
     this))
+
+(defun Visitor.jinit_0 (this)
+    (setf (slot-value this 'f_nullUtil) (NullUtil.jm_getInstance_0))
+  this)
 
     
 (unless (fboundp 'jm_visit_1) (defgeneric jm_visit_1 (this p1)))
@@ -45,6 +49,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (Visitor.jstatic_instance)))))
+(JR.inheritStatics "Visitor" "VisitorInterface")
 
 
+(JR.classPackage "Visitor" "org.allbinary.logic.util.visitor")
 

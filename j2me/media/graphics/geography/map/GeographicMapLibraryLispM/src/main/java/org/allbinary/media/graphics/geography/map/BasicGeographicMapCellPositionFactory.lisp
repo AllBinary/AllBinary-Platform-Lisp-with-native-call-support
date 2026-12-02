@@ -1,140 +1,158 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.map
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(defclass BasicGeographicMapCellPositionFactory (JObject)
+  ((f_logUtil :initform nil)
+   (f_geographicMapCellPositionArray :initform nil)
+   (f_geographicMapInterface :initform nil)
+   (f_geographicMapCellPositionFactoryInterface :initform nil)
+   (f_columns :initform 0)
+   (f_rows :initform 0)
+   (f_tiledLayer :initform nil)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+    
+(defun BasicGeographicMapCellPositionFactory.jnew_1 (_geographicMapInterface)
+  (declare (ignorable _geographicMapInterface))
+  (let ((this (make-instance 'BasicGeographicMapCellPositionFactory)))
+    (BasicGeographicMapCellPositionFactory.jinit_1 this _geographicMapInterface)
+    this))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun BasicGeographicMapCellPositionFactory.jinit_1 (this _geographicMapInterface)
+  (declare (ignorable this _geographicMapInterface))
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    
+    
+    
+    
+    
+    
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_geographicMapInterface) _geographicMapInterface)
+        (setf (slot-value this 'f_geographicMapCellPositionFactoryInterface) (jm_getGeographicMapCellPositionFactoryInterface_0 (slot-value this 'f_geographicMapInterface)))
+        (setf (slot-value this 'f_tiledLayer) (jm_getAllBinaryTiledLayer_0 (slot-value this 'f_geographicMapInterface)))
+        (setf (slot-value this 'f_columns) (jm_getColumns_0 (slot-value this 'f_tiledLayer)))
+        (setf (slot-value this 'f_rows) (jm_getRows_0 (slot-value this 'f_tiledLayer)))
+        (setf (slot-value this 'f_geographicMapCellPositionArray) (JR.newArray nil (slot-value this 'f_rows) (slot-value this 'f_columns)))
+        (jm_init_0 this)))
+  this)
 
-local BasicGeographicMapCellPositionFactory = {}
-BasicGeographicMapCellPositionFactory.__index = BasicGeographicMapCellPositionFactory
-BasicGeographicMapCellPositionFactory.className = "BasicGeographicMapCellPositionFactory"
+    
+(unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
+(defmethod jm_init_0 ((this BasicGeographicMapCellPositionFactory))
+  (declare (ignorable this))
+  (let (_tiledLayer _columns _rows _width _height _row _column)
+  (declare (ignorable _tiledLayer _columns _rows _width _height _row _column))
+    (block jreturn
+        (setf _tiledLayer (slot-value this 'f_tiledLayer))
+        (setf _columns (jm_getColumns_0 this))
+        (setf _rows (jm_getRows_0 this))
+        (setf _width (jm_getCellWidth_0 _tiledLayer))
+        (setf _height (jm_getCellHeight_0 _tiledLayer))
+        (progn
+            (setf _column 0)
+            (block jbreak (loop while (< _column _columns) do
+                (block jcontinue
+            (progn
+                (setf _row 0)
+                (block jbreak (loop while (< _row _rows) do
+                    (block jcontinue
+                (jm_createInstance_4 this _column _row _width _height))
+                    (setf _row (JR.i32 (+ _row 1)))))))
+                (setf _column (JR.i32 (+ _column 1)))))))))
 
-function BasicGeographicMapCellPositionFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.geographicMapCellPositionArray = nil
-    self.geographicMapInterface = nil
-    self.geographicMapCellPositionFactoryInterface = nil
-    self.columns = nil
-    self.rows = nil
-    self.tiledLayer = nil
-end
+    
+(unless (fboundp 'jm_visit_1) (defgeneric jm_visit_1 (this p1)))
+(defmethod jm_visit_1 ((this BasicGeographicMapCellPositionFactory) _geographicMapCelPositionFactoryInitVisitorInterface)
+  (declare (ignorable this _geographicMapCelPositionFactoryInitVisitorInterface))
+  (let (_tiledLayer _columns _rows _cellPosition _row _column _commonSeps)
+  (declare (ignorable _tiledLayer _columns _rows _cellPosition _row _column _commonSeps))
+    (block jreturn
+        (setf _tiledLayer (slot-value this 'f_tiledLayer))
+        (setf _columns (jm_getColumns_0 this))
+        (setf _rows (jm_getRows_0 this))
+        (handler-case (progn
+            (setf _cellPosition nil)
+            (progn
+                (setf _column 0)
+                (block jbreak (loop while (< _column _columns) do
+                    (block jcontinue
+                (progn
+                    (setf _row 0)
+                    (block jbreak (loop while (< _row _rows) do
+                        (block jcontinue
+                    (setf _cellPosition (jm_getAt_2 this _column _row))
+                    (jm_visit_2 _geographicMapCelPositionFactoryInitVisitorInterface _tiledLayer _cellPosition))
+                        (setf _row (JR.i32 (+ _row 1)))))))
+                    (setf _column (JR.i32 (+ _column 1)))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (setf _commonSeps (CommonSeps.jm_getInstance_0))
+            (jm_put_4 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) (slot-value _commonSeps 'f_BRACKET_OPEN)) _rows) (slot-value _commonSeps 'f_BRACKET_CLOSE)) (slot-value _commonSeps 'f_BRACKET_OPEN)) _columns) (slot-value _commonSeps 'f_BRACKET_CLOSE))) this "visit" _e)
+            (JR.throw _e)))))))
+
+    
+(unless (fboundp 'jm_getAt_2) (defgeneric jm_getAt_2 (this p1 p2)))
+(defmethod jm_getAt_2 ((this BasicGeographicMapCellPositionFactory) _i_column _i_row)
+  (declare (ignorable this _i_column _i_row))
+  (let ()
+    (block jreturn
+        (return-from jreturn (aref (aref (slot-value this 'f_geographicMapCellPositionArray) _i_row) _i_column)))))
+
+    
+(unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
+(defmethod jm_getInstance_1 ((this BasicGeographicMapCellPositionFactory) _anotherMapGeographicMapCellPosition)
+  (declare (ignorable this _anotherMapGeographicMapCellPosition))
+  (let ()
+    (block jreturn
+        (return-from jreturn (jm_getAt_2 this (jm_getColumn_0 _anotherMapGeographicMapCellPosition) (jm_getRow_0 _anotherMapGeographicMapCellPosition))))))
+
+    
+(unless (fboundp 'jm_createInstance_4) (defgeneric jm_createInstance_4 (this p1 p2 p3 p4)))
+(defmethod jm_createInstance_4 ((this BasicGeographicMapCellPositionFactory) _i_column _i_row _width _height)
+  (declare (ignorable this _i_column _i_row _width _height))
+  (let (_cellPositionCanBeNull)
+  (declare (ignorable _cellPositionCanBeNull))
+    (block jreturn
+        (setf _cellPositionCanBeNull (aref (aref (slot-value this 'f_geographicMapCellPositionArray) _i_row) _i_column))
+        (if (null _cellPositionCanBeNull)
+            (progn
+            (setf _cellPositionCanBeNull (jm_getInstance_7 (slot-value this 'f_geographicMapCellPositionFactoryInterface) (slot-value this 'f_geographicMapInterface) _i_column _i_row (slot-value this 'f_columns) (slot-value this 'f_rows) _width _height))
+            (setf (aref (aref (slot-value this 'f_geographicMapCellPositionArray) _i_row) _i_column) _cellPositionCanBeNull)))
+        (return-from jreturn _cellPositionCanBeNull))))
+
+    
+(unless (fboundp 'jm_getColumns_0) (defgeneric jm_getColumns_0 (this)))
+(defmethod jm_getColumns_0 ((this BasicGeographicMapCellPositionFactory))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_columns)))))
+
+    
+(unless (fboundp 'jm_getRows_0) (defgeneric jm_getRows_0 (this)))
+(defmethod jm_getRows_0 ((this BasicGeographicMapCellPositionFactory))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_rows)))))
 
 
-function BasicGeographicMapCellPositionFactory.new(geographicMapInterface)
-    local self = setmetatable({}, BasicGeographicMapCellPositionFactory)
-    self:_init_fields()
-        self.geographicMapInterface = geographicMapInterface
-        self.geographicMapCellPositionFactoryInterface = self.geographicMapInterface:getGeographicMapCellPositionFactoryInterface()
-        self.tiledLayer = self.geographicMapInterface:getAllBinaryTiledLayer()
-        self.columns = self.tiledLayer:getColumns()
-        self.rows = self.tiledLayer:getRows()
-        self.geographicMapCellPositionArray = java_new_array(nil, self.rows, self.columns)
-        self:init()
-    return self
-end
-
-
--- throws Exception
-function BasicGeographicMapCellPositionFactory:init()
-        local tiledLayer = self.tiledLayer
-        local columns = self:getColumns()
-        local rows = self:getRows()
-        local width = tiledLayer:getCellWidth()
-        local height = tiledLayer:getCellHeight()
-        for column = 0, columns - 1 do
-            for row = 0, rows - 1 do
-                self:createInstance(column, row, width, height)
-            end
-        end
-end
-
-
--- throws Exception
-function BasicGeographicMapCellPositionFactory:visit(geographicMapCelPositionFactoryInitVisitorInterface)
-        local tiledLayer = self.tiledLayer
-        local columns = self:getColumns()
-        local rows = self:getRows()
-        local try_ok, try_error = pcall(function()
-            local cellPosition = nil
-            for column = 0, columns - 1 do
-                for row = 0, rows - 1 do
-                    cellPosition = self:getAt(column, row)
-                    geographicMapCelPositionFactoryInitVisitorInterface:visit(tiledLayer, cellPosition)
-                end
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonSeps = CommonSeps.getInstance()
-            self.logUtil:put(tostring(StringMaker.new():append(commonSeps.BRACKET_OPEN):appendint(rows):append(commonSeps.BRACKET_CLOSE):append(commonSeps.BRACKET_OPEN):appendint(columns):append(commonSeps.BRACKET_CLOSE)), self, "visit", e)
-            error(e, 0)
-        end
-end
-
-
--- throws Exception
-function BasicGeographicMapCellPositionFactory:getAt(i_column, i_row)
-        return self.geographicMapCellPositionArray[i_row + 1][i_column + 1]
-end
-
-
--- throws Exception
-function BasicGeographicMapCellPositionFactory:getInstance(anotherMapGeographicMapCellPosition)
-        return self:getAt(anotherMapGeographicMapCellPosition:getColumn(), anotherMapGeographicMapCellPosition:getRow())
-end
-
-
--- throws Exception
-function BasicGeographicMapCellPositionFactory:createInstance(i_column, i_row, width, height)
-        local cellPositionCanBeNull = self.geographicMapCellPositionArray[i_row + 1][i_column + 1]
-        if cellPositionCanBeNull == nil then
-            cellPositionCanBeNull = self.geographicMapCellPositionFactoryInterface:getInstance(self.geographicMapInterface, i_column, i_row, self.columns, self.rows, width, height)
-            self.geographicMapCellPositionArray[i_row + 1][i_column + 1] = cellPositionCanBeNull
-        end
-        return cellPositionCanBeNull
-end
-
-
-function BasicGeographicMapCellPositionFactory:getColumns()
-        return self.columns
-end
-
-
-function BasicGeographicMapCellPositionFactory:getRows()
-        return self.rows
-end
-
-return BasicGeographicMapCellPositionFactory
+(JR.classPackage "BasicGeographicMapCellPositionFactory" "org.allbinary.media.graphics.geography.map")
 

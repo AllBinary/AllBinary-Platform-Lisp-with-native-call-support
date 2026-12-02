@@ -1,53 +1,59 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.input
 
-local Visitor = require("org.allbinary.logic.util.visitor.Visitor")
-local SelectRTSLayerVisitorFactoryInterface = require("org.allbinary.game.input.SelectRTSLayerVisitorFactoryInterface")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass SelectRTSLayerVisitorFactory (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar SelectRTSLayerVisitorFactory.jcell_instance :jnone)
+(defun SelectRTSLayerVisitorFactory.jstatic_instance ()
+  (when (eq SelectRTSLayerVisitorFactory.jcell_instance :jnone) (setf SelectRTSLayerVisitorFactory.jcell_instance (SelectRTSLayerVisitorFactory.jnew_0)))
+  SelectRTSLayerVisitorFactory.jcell_instance)
+(defun (setf SelectRTSLayerVisitorFactory.jstatic_instance) (value) (setf SelectRTSLayerVisitorFactory.jcell_instance value))
 
-local SelectRTSLayerVisitorFactory = {}
-SelectRTSLayerVisitorFactory.__index = SelectRTSLayerVisitorFactory
-SelectRTSLayerVisitorFactory.className = "SelectRTSLayerVisitorFactory"
+    
+(defun SelectRTSLayerVisitorFactory.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (SelectRTSLayerVisitorFactory.jstatic_instance)))))
+
+    
+(defun SelectRTSLayerVisitorFactory.jnew_0 ()
+  (let ((this (make-instance 'SelectRTSLayerVisitorFactory)))
+    (SelectRTSLayerVisitorFactory.jinit_0 this)
+    this))
+
+(defun SelectRTSLayerVisitorFactory.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn nil))
+  this)
+
+    
+(unless (fboundp 'jm_create_1) (defgeneric jm_create_1 (this p1)))
+(defmethod jm_create_1 ((this SelectRTSLayerVisitorFactory) _selectedRTSLayersPlayerGameInput)
+  (declare (ignorable this _selectedRTSLayersPlayerGameInput))
+  (let ()
+    (block jreturn
+        (return-from jreturn (SelectRTSLayerVisitor.jnew_0)))))
+(JR.inheritStatics "SelectRTSLayerVisitorFactory" "SelectRTSLayerVisitorFactoryInterface")
 
 
-function SelectRTSLayerVisitorFactory.getInstance()
-        return SelectRTSLayerVisitorFactory.instance
-end
-
-
-function SelectRTSLayerVisitorFactory.new()
-    local self = setmetatable({}, SelectRTSLayerVisitorFactory)
-    return self
-end
-
-
-function SelectRTSLayerVisitorFactory:create(selectedRTSLayersPlayerGameInput)
-        return SelectRTSLayerVisitor.new()
-end
-
-SelectRTSLayerVisitorFactory.instance = SelectRTSLayerVisitorFactory.new()
-
-return SelectRTSLayerVisitorFactory
+(JR.classPackage "SelectRTSLayerVisitorFactory" "org.allbinary.game.input")
 

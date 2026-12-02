@@ -41,6 +41,11 @@
     
 (defun GameInfoData.jnew_0 ()
   (let ((this (make-instance 'GameInfoData)))
+    (GameInfoData.jinit_0 this)
+    this))
+
+(defun GameInfoData.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_GAME_TYPE) "GAME_TYPE")
     (setf (slot-value this 'f_GAME_MODE) "GAME_MODE")
     (setf (slot-value this 'f_PLAYER_TYPE) "PLAYER_TYPE")
@@ -49,7 +54,8 @@
     (setf (slot-value this 'f_SOFTWARE_INFORMATION) "SOFTWARE_INFORMATION")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
 
+(JR.classPackage "GameInfoData" "org.allbinary.game")
 

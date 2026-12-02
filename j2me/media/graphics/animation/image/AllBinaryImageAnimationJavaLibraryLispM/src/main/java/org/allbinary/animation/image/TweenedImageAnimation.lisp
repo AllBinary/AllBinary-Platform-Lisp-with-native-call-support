@@ -30,21 +30,26 @@
 (defun TweenedImageAnimation.jnew_5 (_image _dx _dy _totalFrames _animationBehavior)
   (declare (ignorable _image _dx _dy _totalFrames _animationBehavior))
   (let ((this (make-instance 'TweenedImageAnimation)))
-    
-    
-    
-    
-    
-    (setf (slot-value this 'f_anchor) (Anchor.jstatic_TOP_LEFT))
+    (TweenedImageAnimation.jinit_5 this _image _dx _dy _totalFrames _animationBehavior)
+    this))
+
+(defun TweenedImageAnimation.jinit_5 (this _image _dx _dy _totalFrames _animationBehavior)
+  (declare (ignorable this _image _dx _dy _totalFrames _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "IndexedAnimation" 1 this _animationBehavior)
+    
+    
+    
+    
+    
+    (setf (slot-value this 'f_anchor) (Anchor.jstatic_TOP_LEFT)) nil)
         (setf (slot-value this 'f_image) _image)
         (setf (slot-value this 'f_dx) _dx)
         (setf (slot-value this 'f_dy) _dy)
         (setf (slot-value this 'f_totalFrames) _totalFrames)
         (setf (slot-value this 'f_circularIndexUtil) (CircularIndexUtil.jm_createInstance_1 (slot-value this 'f_totalFrames)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getAnimationSize_0) (defgeneric jm_getAnimationSize_0 (this)))
@@ -136,6 +141,8 @@
   (let ()
     (block jreturn
         (jm_disposeImage_1 (DisposalUtil.jm_getInstance_0) (slot-value this 'f_image)))))
+(JR.inheritStatics "TweenedImageAnimation" "IndexedAnimation")
 
 
+(JR.classPackage "TweenedImageAnimation" "org.allbinary.animation.image")
 

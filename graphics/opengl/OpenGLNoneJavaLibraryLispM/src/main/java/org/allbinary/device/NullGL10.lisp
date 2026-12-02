@@ -29,7 +29,11 @@
 
 (defun NullGL10.jnew_0 ()
   (let ((this (make-instance 'NullGL10)))
+    (NullGL10.jinit_0 this)
     this))
+
+(defun NullGL10.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_glActiveTexture_1) (defgeneric jm_glActiveTexture_1 (this p1)))
@@ -782,6 +786,8 @@
   (let ()
     (block jreturn
         (return-from jreturn))))
+(JR.inheritStatics "NullGL10" "GL10")
 
 
+(JR.classPackage "NullGL10" "org.allbinary.device")
 

@@ -27,12 +27,16 @@
 
 (defun EndGameInfo.jnew_0 ()
   (let ((this (make-instance 'EndGameInfo)))
+    (EndGameInfo.jinit_0 this)
+    this))
+
+(defun EndGameInfo.jinit_0 (this)
     (setf (slot-value this 'f_NORMAL_GAME_OVER_WIN) "You Won")
     (setf (slot-value this 'f_TEASER_DEMO_GAME_END_LAST_LEVEL) "End of Demo.")
     (setf (slot-value this 'f_TEASER_DEMO_GAME_END) "Demo Game Over.")
     (setf (slot-value this 'f_gameOverStr) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
     (setf (slot-value this 'f_winStr) (slot-value this 'f_gameOverStr))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_update_2) (defgeneric jm_update_2 (this p1 p2)))
@@ -81,4 +85,5 @@
         (setf (slot-value this 'f_winStr) _winStr))))
 
 
+(JR.classPackage "EndGameInfo" "org.allbinary.game.displayable.canvas")
 

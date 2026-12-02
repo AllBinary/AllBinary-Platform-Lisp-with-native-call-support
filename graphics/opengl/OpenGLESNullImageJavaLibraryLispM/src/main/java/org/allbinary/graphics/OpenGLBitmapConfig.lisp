@@ -25,11 +25,17 @@
 (defun OpenGLBitmapConfig.jnew_1 (_bitmapConfig)
   (declare (ignorable _bitmapConfig))
   (let ((this (make-instance 'OpenGLBitmapConfig)))
+    (OpenGLBitmapConfig.jinit_1 this _bitmapConfig)
+    this))
+
+(defun OpenGLBitmapConfig.jinit_1 (this _bitmapConfig)
+  (declare (ignorable this _bitmapConfig))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_bitmapConfig) _bitmapConfig)))
-    this))
+  this)
 
 
+(JR.classPackage "OpenGLBitmapConfig" "org.allbinary.graphics")
 

@@ -29,7 +29,11 @@
 
 (defun OpenGLESImageProcessor.jnew_0 ()
   (let ((this (make-instance 'OpenGLESImageProcessor)))
+    (OpenGLESImageProcessor.jinit_0 this)
     this))
+
+(defun OpenGLESImageProcessor.jinit_0 (this)
+  this)
 
     
 (defun OpenGLESImageProcessor.jm_getInstance_0 ()
@@ -66,4 +70,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "OpenGLESImageProcessor" "org.allbinary.image.opengles")
 

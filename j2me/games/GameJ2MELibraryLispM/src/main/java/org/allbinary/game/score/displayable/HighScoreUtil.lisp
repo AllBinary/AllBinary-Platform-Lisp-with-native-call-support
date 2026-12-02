@@ -39,6 +39,11 @@
 (defun HighScoreUtil.jnew_7 (_highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore)
   (declare (ignorable _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore))
   (let ((this (make-instance 'HighScoreUtil)))
+    (HighScoreUtil.jinit_7 this _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore)
+    this))
+
+(defun HighScoreUtil.jinit_7 (this _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore)
+  (declare (ignorable this _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     
@@ -56,7 +61,7 @@
         (setf (slot-value this 'f_highScore) _highScore)
         (setf (slot-value this 'f_abeClientInformation) _abeClientInformation)
         (setf (slot-value this 'f_gameInfo) _gameInfo)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setHighScoresArray_1) (defgeneric jm_setHighScoresArray_1 (this p1)))
@@ -113,6 +118,8 @@
     (block jreturn
         (setf _commandListener (jm_getCustomCommandListener_0 _myCanvas))
         (jm_commandAction_2 _commandListener (HighScoreUtil.jstatic_SUBMIT_TEXTBOX_COMMAND) _myCanvas))))
+(JR.inheritStatics "HighScoreUtil" "HighScoresResultsListener")
 
 
+(JR.classPackage "HighScoreUtil" "org.allbinary.game.score.displayable")
 

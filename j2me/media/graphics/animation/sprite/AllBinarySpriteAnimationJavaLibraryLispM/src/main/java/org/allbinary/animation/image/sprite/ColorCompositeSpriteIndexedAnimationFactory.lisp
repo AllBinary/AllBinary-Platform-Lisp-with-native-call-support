@@ -26,13 +26,18 @@
 (defun ColorCompositeSpriteIndexedAnimationFactory.jnew_5 (_image _basicColorArray _width _height _animationBehaviorFactory)
   (declare (ignorable _image _basicColorArray _width _height _animationBehaviorFactory))
   (let ((this (make-instance 'ColorCompositeSpriteIndexedAnimationFactory)))
-    (setf (slot-value this 'f_animationFactorySpriteScaleUtil) (AnimationFactorySpriteScaleUtil.jm_getInstance_0))
-    
+    (ColorCompositeSpriteIndexedAnimationFactory.jinit_5 this _image _basicColorArray _width _height _animationBehaviorFactory)
+    this))
+
+(defun ColorCompositeSpriteIndexedAnimationFactory.jinit_5 (this _image _basicColorArray _width _height _animationBehaviorFactory)
+  (declare (ignorable this _image _basicColorArray _width _height _animationBehaviorFactory))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "BaseImageAnimationFactory" 7 this _image (PrimitiveIntUtil.jm_getArrayInstance_0) _width _height 0 0 _animationBehaviorFactory)
+    (setf (slot-value this 'f_animationFactorySpriteScaleUtil) (AnimationFactorySpriteScaleUtil.jm_getInstance_0))
+     nil)
         (setf (slot-value this 'f_basicColorArray) _basicColorArray)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -51,6 +56,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_getInstance_1 this 0)))))
+(JR.inheritStatics "ColorCompositeSpriteIndexedAnimationFactory" "BaseImageAnimationFactory")
+(JR.inheritStatics "ColorCompositeSpriteIndexedAnimationFactory" "ProceduralAnimationInterfaceFactoryInterface")
 
 
+(JR.classPackage "ColorCompositeSpriteIndexedAnimationFactory" "org.allbinary.animation.image.sprite")
 

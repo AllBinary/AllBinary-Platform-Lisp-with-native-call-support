@@ -32,11 +32,15 @@
 
 (defun CollisionTypeFactory.jnew_0 ()
   (let ((this (make-instance 'CollisionTypeFactory)))
+    (CollisionTypeFactory.jinit_0 this)
+    this))
+
+(defun CollisionTypeFactory.jinit_0 (this)
     (setf (slot-value this 'f_NONE) (CollisionType.jnew_1 "None"))
     (setf (slot-value this 'f_DAMAGE) (CollisionType.jnew_1 "Damage"))
     (setf (slot-value this 'f_PICKUP) (CollisionType.jnew_1 "Pickup"))
     (setf (slot-value this 'f_COLLISION) (CollisionType.jnew_1 "Collision"))
-    this))
+  this)
 
     
 (defun CollisionTypeFactory.jm_getInstance_0 ()
@@ -45,4 +49,5 @@
         (return-from jreturn (CollisionTypeFactory.jstatic_SINGLETON)))))
 
 
+(JR.classPackage "CollisionTypeFactory" "org.allbinary.game.collision")
 

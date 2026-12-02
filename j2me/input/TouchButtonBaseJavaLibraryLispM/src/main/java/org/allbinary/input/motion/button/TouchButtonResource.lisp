@@ -18,13 +18,19 @@
 (defun TouchButtonResource.jnew_2 (_resource _hint)
   (declare (ignorable _resource _hint))
   (let ((this (make-instance 'TouchButtonResource)))
+    (TouchButtonResource.jinit_2 this _resource _hint)
+    this))
+
+(defun TouchButtonResource.jinit_2 (this _resource _hint)
+  (declare (ignorable this _resource _hint))
     
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_RESOURCE) _resource)
         (setf (slot-value this 'f_HINT) _hint)))
-    this))
+  this)
 
 
+(JR.classPackage "TouchButtonResource" "org.allbinary.input.motion.button")
 

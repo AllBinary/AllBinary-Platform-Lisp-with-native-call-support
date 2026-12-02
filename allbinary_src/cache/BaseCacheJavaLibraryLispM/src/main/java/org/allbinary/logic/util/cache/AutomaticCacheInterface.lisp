@@ -23,13 +23,19 @@
 
 (defun AutomaticCacheInterface.jnew_0 ()
   (let ((this (make-instance 'AutomaticCacheInterface)))
+    (AutomaticCacheInterface.jinit_0 this)
     this))
+
+(defun AutomaticCacheInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_get_1) (defgeneric jm_get_1 (this p1)))
 (defmethod jm_get_1 ((this AutomaticCacheInterface) _key)
   (declare (ignorable this _key))
   (error (JR.newException "AbstractMethodError" "get")))
+(JR.inheritStatics "AutomaticCacheInterface" "CacheInterface")
 
 
+(JR.classPackage "AutomaticCacheInterface" "org.allbinary.logic.util.cache")
 

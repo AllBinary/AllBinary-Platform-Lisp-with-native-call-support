@@ -1,74 +1,75 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2022 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary
 
--- local Image = require("javax.microedition.lcdui.Image")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local Resource = require("org.eclipse.swt.graphics.Resource")
-local SwtMutableImage = require("org.microemu.device.swt.SwtMutableImage")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass DisposalUtil (JObject)
+  ((f_commonStrings :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar DisposalUtil.jcell_instance :jnone)
+(defun DisposalUtil.jstatic_instance ()
+  (when (eq DisposalUtil.jcell_instance :jnone) (setf DisposalUtil.jcell_instance (DisposalUtil.jnew_0)))
+  DisposalUtil.jcell_instance)
+(defun (setf DisposalUtil.jstatic_instance) (value) (setf DisposalUtil.jcell_instance value))
 
-local DisposalUtil = {}
-DisposalUtil.__index = DisposalUtil
-DisposalUtil.className = "DisposalUtil"
+(defun DisposalUtil.jnew_0 ()
+  (let ((this (make-instance 'DisposalUtil)))
+    (DisposalUtil.jinit_0 this)
+    this))
 
-function DisposalUtil:_init_fields()
-    self.commonStrings = CommonStrings.getInstance()
-end
+(defun DisposalUtil.jinit_0 (this)
+    (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
+  this)
 
-function DisposalUtil.new()
-    local self = setmetatable({}, DisposalUtil)
-    self:_init_fields()
-    return self
-end
+    
+(defun DisposalUtil.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (DisposalUtil.jstatic_instance)))))
+
+    
+(unless (fboundp 'jm_disposeImage_1) (defgeneric jm_disposeImage_1 (this p1)))
+(defmethod jm_disposeImage_1 ((this DisposalUtil) _image)
+  (declare (ignorable this _image))
+  (let (_mutableImage)
+  (declare (ignorable _mutableImage))
+    (block jreturn
+        (if (null _image)
+            (progn
+            (return-from jreturn)))
+        (if (jm_isMutable_0 _image)
+            (progn
+            (setf _mutableImage _image)
+            (jm_disposeResource_1 this (jm_getImage_0 _mutableImage)))
+            (progn
+            nil)))))
+
+    
+(unless (fboundp 'jm_disposeResource_1) (defgeneric jm_disposeResource_1 (this p1)))
+(defmethod jm_disposeResource_1 ((this DisposalUtil) _resource)
+  (declare (ignorable this _resource))
+  (let ()
+    (block jreturn
+        (if (not (jm_isDisposed_0 _resource))
+            (progn
+            (JR.println (JR.str (slot-value (slot-value this 'f_commonStrings) 'f_CLOSE)))
+            (jm_dispose_0 _resource))))))
 
 
-function DisposalUtil.getInstance()
-        return DisposalUtil.instance
-end
-
-
-function DisposalUtil:disposeImage(image)
-        if image == nil then
-            return
-        end
-        if image:isMutable() then
-            local mutableImage = image
-            self:disposeResource(mutableImage:getImage())
-        else
-        end
-end
-
-
-function DisposalUtil:disposeResource(resource)
-        if not resource:isDisposed() then
-            print(self.commonStrings.CLOSE)
-            resource:dispose()
-        end
-end
-
-DisposalUtil.instance = DisposalUtil.new()
-
-return DisposalUtil
+(JR.classPackage "DisposalUtil" "org.allbinary")
 

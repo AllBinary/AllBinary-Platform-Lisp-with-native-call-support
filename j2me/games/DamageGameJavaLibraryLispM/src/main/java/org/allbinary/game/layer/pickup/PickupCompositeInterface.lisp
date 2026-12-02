@@ -23,7 +23,11 @@
 
 (defun PickupCompositeInterface.jnew_0 ()
   (let ((this (make-instance 'PickupCompositeInterface)))
+    (PickupCompositeInterface.jinit_0 this)
     this))
+
+(defun PickupCompositeInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getPickupBehavior_0) (defgeneric jm_getPickupBehavior_0 (this)))
@@ -38,4 +42,5 @@
   (error (JR.newException "AbstractMethodError" "setPickupBehavior")))
 
 
+(JR.classPackage "PickupCompositeInterface" "org.allbinary.game.layer.pickup")
 

@@ -1,81 +1,94 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.geological.resources
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2006 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer.geological.resources
+
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
+
+(defclass GeologicalResource (JObject)
+  ((f_total :initform 0)
+   (f_initTotal :initform 0)))
+
+    
+(defun GeologicalResource.jnew_1 (_initTotal)
+  (declare (ignorable _initTotal))
+  (let ((this (make-instance 'GeologicalResource)))
+    (GeologicalResource.jinit_1 this _initTotal)
+    this))
+
+(defun GeologicalResource.jinit_1 (this _initTotal)
+  (declare (ignorable this _initTotal))
+    
+    
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_initTotal) _initTotal)
+        (jm_init_0 this)))
+  this)
+
+    
+(unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
+(defmethod jm_init_0 ((this GeologicalResource))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (jm_setTotal_1 this (slot-value this 'f_initTotal)))))
+
+    
+(unless (fboundp 'jm_add_1) (defgeneric jm_add_1 (this p1)))
+(defmethod jm_add_1 ((this GeologicalResource) _value)
+  (declare (ignorable this _value))
+  (let (_max)
+  (declare (ignorable _max))
+    (block jreturn
+        (setf _max (Integer.jstatic_MAX_VALUE))
+        (if (> (JR.i32 (+ (jm_getTotal_0 this) _value)) _max)
+            (progn
+            (jm_setTotal_1 this _max))
+            (progn
+            (jm_setTotal_1 this (JR.i32 (+ (jm_getTotal_0 this) _value))))))))
+
+    
+(unless (fboundp 'jm_remove_1) (defgeneric jm_remove_1 (this p1)))
+(defmethod jm_remove_1 ((this GeologicalResource) _value)
+  (declare (ignorable this _value))
+  (let ()
+    (block jreturn
+        (if (< (JR.i32 (- (jm_getTotal_0 this) _value)) 0)
+            (progn
+            (jm_setTotal_1 this 0))
+            (progn
+            (jm_setTotal_1 this (JR.i32 (- (jm_getTotal_0 this) _value))))))))
+
+    
+(unless (fboundp 'jm_getTotal_0) (defgeneric jm_getTotal_0 (this)))
+(defmethod jm_getTotal_0 ((this GeologicalResource))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_total)))))
+
+    
+(unless (fboundp 'jm_setTotal_1) (defgeneric jm_setTotal_1 (this p1)))
+(defmethod jm_setTotal_1 ((this GeologicalResource) _total)
+  (declare (ignorable this _total))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_total) _total))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local GeologicalResource = {}
-GeologicalResource.__index = GeologicalResource
-GeologicalResource.className = "GeologicalResource"
-
-function GeologicalResource:_init_fields()
-    self.total = 0
-    self.initTotal = nil
-end
-
-
-function GeologicalResource.new(initTotal)
-    local self = setmetatable({}, GeologicalResource)
-    self:_init_fields()
-        self.initTotal = initTotal
-        self:init()
-    return self
-end
-
-
-function GeologicalResource:init()
-        self:setTotal(self.initTotal)
-end
-
-
-function GeologicalResource:add(value)
-        local max = Integer.MAX_VALUE
-        if self:getTotal() + value > max then
-            self:setTotal(max)
-        else
-            self:setTotal(self:getTotal() + value)
-        end
-end
-
-
-function GeologicalResource:remove(value)
-        if self:getTotal() - value < 0 then
-            self:setTotal(0)
-        else
-            self:setTotal(self:getTotal() - value)
-        end
-end
-
-
-function GeologicalResource:getTotal()
-        return self.total
-end
-
-
-function GeologicalResource:setTotal(total)
-        self.total = total
-end
-
-return GeologicalResource
+(JR.classPackage "GeologicalResource" "org.allbinary.game.layer.geological.resources")
 

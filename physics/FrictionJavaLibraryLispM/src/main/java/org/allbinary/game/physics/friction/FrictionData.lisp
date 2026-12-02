@@ -30,9 +30,14 @@
     
 (defun FrictionData.jnew_0 ()
   (let ((this (make-instance 'FrictionData)))
+    (FrictionData.jinit_0 this)
+    this))
+
+(defun FrictionData.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun FrictionData.jm_getFrictionDenominator_0 ()
@@ -41,4 +46,5 @@
         (return-from jreturn (FrictionData.jstatic_FRICTION_DENOMINATOR)))))
 
 
+(JR.classPackage "FrictionData" "org.allbinary.game.physics.friction")
 

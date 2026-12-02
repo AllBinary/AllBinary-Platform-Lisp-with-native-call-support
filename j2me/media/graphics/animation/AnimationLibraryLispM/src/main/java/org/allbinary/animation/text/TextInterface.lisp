@@ -23,7 +23,11 @@
 
 (defun TextInterface.jnew_0 ()
   (let ((this (make-instance 'TextInterface)))
+    (TextInterface.jinit_0 this)
     this))
+
+(defun TextInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_setTextWithOnMeasure_2) (defgeneric jm_setTextWithOnMeasure_2 (this p1 p2)))
@@ -56,4 +60,5 @@
   (error (JR.newException "AbstractMethodError" "getWidth")))
 
 
+(JR.classPackage "TextInterface" "org.allbinary.animation.text")
 

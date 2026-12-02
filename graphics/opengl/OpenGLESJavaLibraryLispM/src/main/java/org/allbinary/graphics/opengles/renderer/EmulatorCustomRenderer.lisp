@@ -1,75 +1,59 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles.renderer
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.graphics.opengles.renderer
 
--- local EGLConfig = require("javax.microedition.khronos.egl.EGLConfig")
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
-local InitEmulatorFactory = require("org.allbinary.emulator.InitEmulatorFactory")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass EmulatorCustomRenderer (JObject)
+  ((f_logUtil :initform nil)
+   (f_commonStrings :initform nil)
+   (f_renderStrings :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun EmulatorCustomRenderer.jnew_0 ()
+  (let ((this (make-instance 'EmulatorCustomRenderer)))
+    (EmulatorCustomRenderer.jinit_0 this)
+    this))
 
-local function java_sleep(milliseconds)
-    local finish = os.clock() + milliseconds / 1000
-    while os.clock() < finish do end
-end
+(defun EmulatorCustomRenderer.jinit_0 (this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
+    (setf (slot-value this 'f_renderStrings) (RendererStrings.jm_getInstance_0))
+  this)
 
-local EmulatorCustomRenderer = {}
-EmulatorCustomRenderer.__index = EmulatorCustomRenderer
-EmulatorCustomRenderer.className = "EmulatorCustomRenderer"
+    
+(unless (fboundp 'jm_onSurfaceCreated_2) (defgeneric jm_onSurfaceCreated_2 (this p1 p2)))
+(defmethod jm_onSurfaceCreated_2 ((this EmulatorCustomRenderer) _gl _eglConfig)
+  (declare (ignorable this _gl _eglConfig))
+  (let (_initEmulatorFactory _WAIT_FOR_EMULATOR)
+  (declare (ignorable _initEmulatorFactory _WAIT_FOR_EMULATOR))
+    (block jreturn
+        (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this (slot-value (slot-value this 'f_renderStrings) 'f_ON_SURFACE_CREATED))
+        (setf _initEmulatorFactory (InitEmulatorFactory.jm_getInstance_0))
+        (if (not (jm_isInitEmulator_0 _initEmulatorFactory))
+            (progn
+            (handler-case (progn
+                (setf _WAIT_FOR_EMULATOR "Waiting on Emulator Initialization")
+                (block jbreak (loop while (not (jm_isInitEmulator_0 _initEmulatorFactory)) do
+                        (block jcontinue
+                    (PreLogUtil.jm_put_3 _WAIT_FOR_EMULATOR this (slot-value (slot-value this 'f_renderStrings) 'f_ON_SURFACE_CREATED))
+                    (Thread.jm_sleep_1 180)))))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_renderStrings) 'f_ON_SURFACE_CREATED) _e)))))))))
 
-function EmulatorCustomRenderer:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.renderStrings = RendererStrings.getInstance()
-end
 
-function EmulatorCustomRenderer.new()
-    local self = setmetatable({}, EmulatorCustomRenderer)
-    self:_init_fields()
-    return self
-end
-
-
-function EmulatorCustomRenderer:onSurfaceCreated(gl, eglConfig)
-        self.logUtil:putF(self.commonStrings.START, self, self.renderStrings.ON_SURFACE_CREATED)
-        local initEmulatorFactory = InitEmulatorFactory.getInstance()
-        if not initEmulatorFactory:isInitEmulator() then
-            local try_ok, try_error = pcall(function()
-                local WAIT_FOR_EMULATOR = "Waiting on Emulator Initialization"
-                while not initEmulatorFactory:isInitEmulator() do
-                    PreLogUtil.put(WAIT_FOR_EMULATOR, self, self.renderStrings.ON_SURFACE_CREATED)
-                    java_sleep(180)
-                end
-            end)
-            if not try_ok then
-                local e = try_error
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, self.renderStrings.ON_SURFACE_CREATED, e)
-            end
-        end
-end
-
-return EmulatorCustomRenderer
+(JR.classPackage "EmulatorCustomRenderer" "org.allbinary.graphics.opengles.renderer")
 

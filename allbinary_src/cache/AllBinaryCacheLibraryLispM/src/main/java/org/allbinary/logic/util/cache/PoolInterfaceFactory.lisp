@@ -24,16 +24,22 @@
     
 (defun PoolInterfaceFactory.jnew_0 ()
   (let ((this (make-instance 'PoolInterfaceFactory)))
+    (PoolInterfaceFactory.jinit_0 this)
+    this))
+
+(defun PoolInterfaceFactory.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun PoolInterfaceFactory.jm_getInstance_3 (_cacheableInterfaceFactoryInterface _poolType _cachePolicy)
   (declare (ignorable _cacheableInterfaceFactoryInterface _poolType _cachePolicy))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (JR.concat "No Such PoolType: " (jm_toString_0 _poolType)))))))
+        (JR.throw (JR.newException "Exception" (JR.concat "No Such PoolType: " (jm_toString_0 _poolType)))))))
 
 
+(JR.classPackage "PoolInterfaceFactory" "org.allbinary.logic.util.cache")
 

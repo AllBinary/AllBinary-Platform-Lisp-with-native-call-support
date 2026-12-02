@@ -29,8 +29,12 @@
 
 (defun DistanceUtil.jnew_0 ()
   (let ((this (make-instance 'DistanceUtil)))
-    (setf (slot-value this 'f_mathUtil) (MathUtil.jm_getInstance_0))
+    (DistanceUtil.jinit_0 this)
     this))
+
+(defun DistanceUtil.jinit_0 (this)
+    (setf (slot-value this 'f_mathUtil) (MathUtil.jm_getInstance_0))
+  this)
 
     
 (defun DistanceUtil.jm_getInstance_0 ()
@@ -50,4 +54,5 @@
         (return-from jreturn (jm_sqrt_1 (slot-value this 'f_mathUtil) (JR.i32 (+ (JR.i32 (* _dx _dx)) (JR.i32 (* _dy _dy)))))))))
 
 
+(JR.classPackage "DistanceUtil" "org.allbinary.math")
 

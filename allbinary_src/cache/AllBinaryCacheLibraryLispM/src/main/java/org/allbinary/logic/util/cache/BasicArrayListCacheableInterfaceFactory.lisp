@@ -23,7 +23,11 @@
 
 (defun BasicArrayListCacheableInterfaceFactory.jnew_0 ()
   (let ((this (make-instance 'BasicArrayListCacheableInterfaceFactory)))
+    (BasicArrayListCacheableInterfaceFactory.jinit_0 this)
     this))
+
+(defun BasicArrayListCacheableInterfaceFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -32,6 +36,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (BasicArrayListCacheable.jnew_0)))))
+(JR.inheritStatics "BasicArrayListCacheableInterfaceFactory" "CacheableInterfaceFactoryInterface")
 
 
+(JR.classPackage "BasicArrayListCacheableInterfaceFactory" "org.allbinary.logic.util.cache")
 

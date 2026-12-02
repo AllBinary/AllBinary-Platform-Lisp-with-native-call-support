@@ -1,47 +1,48 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2025 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.graphics.opengles
 
-local OpenGLVUtilBase = require("org.allbinary.graphics.opengles.OpenGLVUtilBase")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass OpenGLVUtil (OpenGLVUtilBase)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar OpenGLVUtil.jcell_instance :jnone)
+(defun OpenGLVUtil.jstatic_instance ()
+  (when (eq OpenGLVUtil.jcell_instance :jnone) (setf OpenGLVUtil.jcell_instance (OpenGLVUtil.jnew_0)))
+  OpenGLVUtil.jcell_instance)
+(defun (setf OpenGLVUtil.jstatic_instance) (value) (setf OpenGLVUtil.jcell_instance value))
 
-local OpenGLVUtil = {}
-OpenGLVUtil.__index = OpenGLVUtil
-OpenGLVUtil.className = "OpenGLVUtil"
-setmetatable(OpenGLVUtil, {__index = OpenGLVUtilBase})
+(defun OpenGLVUtil.jnew_0 ()
+  (let ((this (make-instance 'OpenGLVUtil)))
+    (OpenGLVUtil.jinit_0 this)
+    this))
 
-function OpenGLVUtil.new()
-    local self = setmetatable(OpenGLVUtilBase.new(), OpenGLVUtil)
-    return self
-end
+(defun OpenGLVUtil.jinit_0 (this)
+  (JR.superInit "OpenGLVUtilBase" 0 this)
+  this)
+
+    
+(defun OpenGLVUtil.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (OpenGLVUtil.jstatic_instance)))))
+(JR.inheritStatics "OpenGLVUtil" "OpenGLVUtilBase")
 
 
-function OpenGLVUtil.getInstance()
-        return OpenGLVUtil.instance
-end
-
-OpenGLVUtil.instance = OpenGLVUtil.new()
-
-return OpenGLVUtil
+(JR.classPackage "OpenGLVUtil" "org.allbinary.graphics.opengles")
 

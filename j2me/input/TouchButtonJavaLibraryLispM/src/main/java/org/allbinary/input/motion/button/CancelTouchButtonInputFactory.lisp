@@ -39,6 +39,11 @@
     
 (defun CancelTouchButtonInputFactory.jnew_0 ()
   (let ((this (make-instance 'CancelTouchButtonInputFactory)))
+    (CancelTouchButtonInputFactory.jinit_0 this)
+    this))
+
+(defun CancelTouchButtonInputFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_cancelInputArray) (JR.newArray nil (slot-value (InputFactory.jm_getInstance_0) 'f_MAX)))
   (let (_basicTouchInputFactory _index)
   (declare (ignorable _basicTouchInputFactory _index))
@@ -54,7 +59,7 @@
         (setf (aref (slot-value this 'f_cancelInputArray) (jm_getSourceId_0 (slot-value _basicTouchInputFactory 'f_DOWN))) (slot-value _basicTouchInputFactory 'f_UP))
         (setf (aref (slot-value this 'f_cancelInputArray) (jm_getSourceId_0 (slot-value _basicTouchInputFactory 'f_LEFT))) (slot-value _basicTouchInputFactory 'f_RIGHT))
         (setf (aref (slot-value this 'f_cancelInputArray) (jm_getSourceId_0 (slot-value _basicTouchInputFactory 'f_RIGHT))) (slot-value _basicTouchInputFactory 'f_LEFT))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getCancel_1) (defgeneric jm_getCancel_1 (this p1)))
@@ -65,4 +70,5 @@
         (return-from jreturn (aref (slot-value this 'f_cancelInputArray) (jm_getSourceId_0 _touchButtonInput))))))
 
 
+(JR.classPackage "CancelTouchButtonInputFactory" "org.allbinary.input.motion.button")
 

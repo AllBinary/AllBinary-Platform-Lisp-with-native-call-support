@@ -26,12 +26,17 @@
     
 (defun Vertex.jnew_0 ()
   (let ((this (make-instance 'Vertex)))
+    (Vertex.jinit_0 this)
+    this))
+
+(defun Vertex.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_x) (BasicDecimal.jnew_1 0))
     (setf (slot-value this 'f_y) (BasicDecimal.jnew_1 0))
     (setf (slot-value this 'f_z) (BasicDecimal.jnew_1 0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_toString_0) (defgeneric jm_toString_0 (this)))
@@ -53,4 +58,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "Vertex" "org.allbinary.logic.math.vector")
 

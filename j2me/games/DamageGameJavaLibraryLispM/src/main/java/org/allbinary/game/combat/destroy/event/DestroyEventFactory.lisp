@@ -25,11 +25,16 @@
 (defun DestroyEventFactory.jnew_1 (_combatGameCanvas)
   (declare (ignorable _combatGameCanvas))
   (let ((this (make-instance 'DestroyEventFactory)))
+    (DestroyEventFactory.jinit_1 this _combatGameCanvas)
+    this))
+
+(defun DestroyEventFactory.jinit_1 (this _combatGameCanvas)
+  (declare (ignorable this _combatGameCanvas))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_combatGameCanvas) _combatGameCanvas)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_0) (defgeneric jm_getInstance_0 (this)))
@@ -38,6 +43,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (DestroyedEvent.jnew_1 (slot-value this 'f_combatGameCanvas))))))
+(JR.inheritStatics "DestroyEventFactory" "AllBinaryEventObjectFactoryInterface")
 
 
+(JR.classPackage "DestroyEventFactory" "org.allbinary.game.combat.destroy.event")
 

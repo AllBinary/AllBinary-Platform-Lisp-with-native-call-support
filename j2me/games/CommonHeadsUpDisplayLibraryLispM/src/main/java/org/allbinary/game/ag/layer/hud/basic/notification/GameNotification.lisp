@@ -31,10 +31,14 @@
 
 (defun GameNotification.jnew_0 ()
   (let ((this (make-instance 'GameNotification)))
+    (GameNotification.jinit_0 this)
+    this))
+
+(defun GameNotification.jinit_0 (this)
     (setf (slot-value this 'f_stringList) (BasicArrayListD.jnew_0))
     (setf (slot-value this 'f_timeList) (BasicArrayListD.jnew_0))
     (setf (slot-value this 'f_colorList) (BasicArrayListD.jnew_0))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_add_3) (defgeneric jm_add_3 (this p1 p2 p3)))
@@ -67,4 +71,5 @@
         (return-from jreturn (jm_size_0 (slot-value this 'f_stringList))))))
 
 
+(JR.classPackage "GameNotification" "org.allbinary.game.ag.layer.hud.basic.notification")
 

@@ -28,6 +28,12 @@
 (defun RectangleAdjustedAnimation.jnew_5 (_width _height _offsetX _offsetY _basicColor)
   (declare (ignorable _width _height _offsetX _offsetY _basicColor))
   (let ((this (make-instance 'RectangleAdjustedAnimation)))
+    (RectangleAdjustedAnimation.jinit_5 this _width _height _offsetX _offsetY _basicColor)
+    this))
+
+(defun RectangleAdjustedAnimation.jinit_5 (this _width _height _offsetX _offsetY _basicColor)
+  (declare (ignorable this _width _height _offsetX _offsetY _basicColor))
+  (JR.superInit "Animation" 0 this)
     
     
     
@@ -39,7 +45,7 @@
         (setf (slot-value this 'f_offsetX) _offsetX)
         (setf (slot-value this 'f_offsetY) _offsetY)
         (jm_setBasicColorP_1 this _basicColor)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_nextFrame_0) (defgeneric jm_nextFrame_0 (this)))
@@ -104,6 +110,9 @@
   (let ()
     (block jreturn
         (call-next-method this _basicColor))))
+(JR.inheritStatics "RectangleAdjustedAnimation" "Animation")
+(JR.inheritStatics "RectangleAdjustedAnimation" "ColorCompositeInterface")
 
 
+(JR.classPackage "RectangleAdjustedAnimation" "org.allbinary.animation.vector")
 

@@ -26,12 +26,17 @@
 (defun ScrollMapEvent.jnew_1 (_anyType)
   (declare (ignorable _anyType))
   (let ((this (make-instance 'ScrollMapEvent)))
-    
-    
+    (ScrollMapEvent.jinit_1 this _anyType)
+    this))
+
+(defun ScrollMapEvent.jinit_1 (this _anyType)
+  (declare (ignorable this _anyType))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "AllBinaryEventObject" 1 this _anyType)
+    
+     nil)))
+  this)
 
     
 (unless (fboundp 'jm_setDx_1) (defgeneric jm_setDx_1 (this p1)))
@@ -73,6 +78,8 @@
     (block jreturn
         (setf (slot-value this 'f_dx) _dx)
         (setf (slot-value this 'f_dy) _dy))))
+(JR.inheritStatics "ScrollMapEvent" "AllBinaryEventObject")
 
 
+(JR.classPackage "ScrollMapEvent" "org.allbinary.layer.event")
 

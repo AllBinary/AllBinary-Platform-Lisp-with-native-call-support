@@ -1,170 +1,180 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.input
 
--- local Canvas = require("javax.microedition.lcdui.Canvas")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local LockedFeatureNotificationUtil = require("org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil")
-local LockedUtil = require("org.allbinary.logic.system.security.licensing.LockedUtil")
-local Processor = require("org.allbinary.canvas.Processor")
-local AllBinaryGameCanvas = require("org.allbinary.game.displayable.canvas.AllBinaryGameCanvas")
-local PreGameSelectorPaintable = require("org.allbinary.game.displayable.canvas.PreGameSelectorPaintable")
-local GameKeyEventHandler = require("org.allbinary.game.input.event.GameKeyEventHandler")
-local GameKeyEventUtil = require("org.allbinary.game.input.event.GameKeyEventUtil")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local SecondaryPlayerQueueFactory = require("org.allbinary.media.audio.SecondaryPlayerQueueFactory")
-local SelectSound = require("org.allbinary.media.audio.SelectSound")
-local MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface = require("org.allbinary.media.graphics.geography.map.racetrack.MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface")
-local ABRunnable = require("org.allbinary.thread.ABRunnable")
-local ThreadObjectUtil = require("org.allbinary.thread.ThreadObjectUtil")
-local TimeDelayHelper = require("org.allbinary.time.TimeDelayHelper")
-local GameInputProcessorInterface = require("org.allbinary.game.input.GameInputProcessorInterface")
-local PlayerGameInputCompositeInterface = require("org.allbinary.game.input.PlayerGameInputCompositeInterface")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass MapSelectionGameInputProcessor (Processor)
+  ((f_logUtil :initform nil)
+   (f_gameCanvas :initform nil)
+   (f_raceTrackGeographicMapInterfaceFactoryInterface :initform nil)
+   (f_preGameSelectorPaintable :initform nil)
+   (f_inputTimeHelper :initform nil)
+   (f_playerGameInput :initform nil)
+   (f_lockedIndex :initform 0)
+   (f_abRunnable :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defclass MapSelectionGameInputProcessor_MapSelectionRunnable (ABRunnable)
+  ((f_inputProcessor :initform nil)))
 
-local MapSelectionGameInputProcessor = {}
-MapSelectionGameInputProcessor.__index = MapSelectionGameInputProcessor
-MapSelectionGameInputProcessor.className = "MapSelectionGameInputProcessor"
-setmetatable(MapSelectionGameInputProcessor, {__index = Processor})
-local MapSelectionRunnable = {}
-    MapSelectionRunnable.__index = MapSelectionRunnable
-    MapSelectionRunnable.className = "MapSelectionRunnable"
-    setmetatable(MapSelectionRunnable, {__index = ABRunnable})
-    MapSelectionGameInputProcessor.MapSelectionRunnable = MapSelectionRunnable
+        
+(defun MapSelectionGameInputProcessor_MapSelectionRunnable.jnew_1 (_inputProcessor)
+  (declare (ignorable _inputProcessor))
+  (let ((this (make-instance 'MapSelectionGameInputProcessor_MapSelectionRunnable)))
+    (MapSelectionGameInputProcessor_MapSelectionRunnable.jinit_1 this _inputProcessor)
+    this))
 
-    function MapSelectionRunnable:_init_fields()
-        self.inputProcessor = nil
-    end
+(defun MapSelectionGameInputProcessor_MapSelectionRunnable.jinit_1 (this _inputProcessor)
+  (declare (ignorable this _inputProcessor))
+  (JR.superInit "ABRunnable" 0 this)
+        
+  (let ()
+    (block jreturn
+            (setf (slot-value this 'f_inputProcessor) _inputProcessor)))
+  this)
+
+        
+(unless (fboundp 'jm_run_0) (defgeneric jm_run_0 (this)))
+(defmethod jm_run_0 ((this MapSelectionGameInputProcessor_MapSelectionRunnable))
+  (declare (ignorable this))
+  (let (_track _wave _logUtil _commonStrings)
+  (declare (ignorable _track _wave _logUtil _commonStrings))
+    (block jreturn
+            (handler-case (progn
+                (jm_setRunning_1 this t)
+                (jm_add_1 (SecondaryPlayerQueueFactory.jm_getInstance_0) (SelectSound.jm_getInstance_0))
+                (setf _track (JR.i32 (+ (jm_getSelectedIndex_0 (jm_getPreGameSelectionForm_0 (slot-value (slot-value this 'f_inputProcessor) 'f_preGameSelectorPaintable))) 1)))
+                (setf _wave (jm_getFirstWaveWithTrack_1 (slot-value (slot-value this 'f_inputProcessor) 'f_raceTrackGeographicMapInterfaceFactoryInterface) _track))
+                (jm_setCurrentLevel_1 (jm_getGameInfo_0 (jm_getLayerManager_0 (slot-value (slot-value this 'f_inputProcessor) 'f_gameCanvas))) _wave)
+                (jm_buildGameInit_1 (slot-value (slot-value this 'f_inputProcessor) 'f_gameCanvas) nil)
+                (jm_removeListener_1 (GameKeyEventHandler.jm_getInstance_0) (jm_getPlayerGameInput_0 (slot-value this 'f_inputProcessor)))
+                (jm_setRunning_1 this nil))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (jm_setRunning_1 this nil)
+                (setf _logUtil (LogUtil.jm_getInstance_0))
+                (setf _commonStrings (CommonStrings.jm_getInstance_0))
+                (jm_put_4 _logUtil (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_RUN) _e)))))))
+(JR.inheritStatics "MapSelectionGameInputProcessor_MapSelectionRunnable" "ABRunnable")
+
+
     
+(defun MapSelectionGameInputProcessor.jnew_4 (_gameCanvas _raceTrackGeographicMapInterfaceFactoryInterface _mapSelectorPaintable _lockedIndex)
+  (declare (ignorable _gameCanvas _raceTrackGeographicMapInterfaceFactoryInterface _mapSelectorPaintable _lockedIndex))
+  (let ((this (make-instance 'MapSelectionGameInputProcessor)))
+    (MapSelectionGameInputProcessor.jinit_4 this _gameCanvas _raceTrackGeographicMapInterfaceFactoryInterface _mapSelectorPaintable _lockedIndex)
+    this))
 
-    function MapSelectionGameInputProcessor.new(inputProcessor)
-        local self = setmetatable(ABRunnable.new(), MapSelectionGameInputProcessor)
-        self:_init_fields()
-            self.inputProcessor = inputProcessor
-        return self
-    end
+(defun MapSelectionGameInputProcessor.jinit_4 (this _gameCanvas _raceTrackGeographicMapInterfaceFactoryInterface _mapSelectorPaintable _lockedIndex)
+  (declare (ignorable this _gameCanvas _raceTrackGeographicMapInterfaceFactoryInterface _mapSelectorPaintable _lockedIndex))
+  (JR.superInit "Processor" 0 this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
+    
+    
+    (setf (slot-value this 'f_inputTimeHelper) (TimeDelayHelper.jnew_1 650))
+    
+    
+    (setf (slot-value this 'f_abRunnable) (MapSelectionGameInputProcessor_MapSelectionRunnable.jnew_1 this))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_gameCanvas) _gameCanvas)
+        (setf (slot-value this 'f_raceTrackGeographicMapInterfaceFactoryInterface) _raceTrackGeographicMapInterfaceFactoryInterface)
+        (setf (slot-value this 'f_preGameSelectorPaintable) _mapSelectorPaintable)
+        (setf (slot-value this 'f_playerGameInput) (GameInputProcessorComposite.jnew_2 "Map Selection" this))
+        (setf (slot-value this 'f_lockedIndex) _lockedIndex)))
+  this)
 
-    function MapSelectionGameInputProcessor:run()
-            local try_ok, try_error = pcall(function()
-                self:setRunning(true)
-                SecondaryPlayerQueueFactory.getInstance():add(SelectSound.getInstance())
-                local track = self.inputProcessor.preGameSelectorPaintable:getPreGameSelectionForm():getSelectedIndex() + 1
-                local wave = self.inputProcessor.raceTrackGeographicMapInterfaceFactoryInterface:getFirstWaveWithTrack(track)
-                self.inputProcessor.gameCanvas:getLayerManager():getGameInfo():setCurrentLevel(wave)
-                self.inputProcessor.gameCanvas:buildGameInit(false)
-                GameKeyEventHandler.getInstance():removeListener(self.inputProcessor:getPlayerGameInput())
-                self:setRunning(false)
-            end)
-            if not try_ok then
-                local e = try_error
-                self:setRunning(false)
-                local logUtil = LogUtil.getInstance()
-                local commonStrings = CommonStrings.getInstance()
-                logUtil:put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-            end
-    end
+    
+(unless (fboundp 'jm_process_0) (defgeneric jm_process_0 (this)))
+(defmethod jm_process_0 ((this MapSelectionGameInputProcessor))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (jm_update_0 (jm_getPlayerGameInput_0 this)))))
 
+    
+(unless (fboundp 'jm_onInput_1) (defgeneric jm_onInput_1 (this p1)))
+(defmethod jm_onInput_1 ((this MapSelectionGameInputProcessor) _list)
+  (declare (ignorable this _list))
+  (let (_size _anyType _key _selectedIndex _index)
+  (declare (ignorable _size _anyType _key _selectedIndex _index))
+    (block jreturn
+        (setf _size (jm_size_0 _list))
+        (progn
+            (setf _index 0)
+            (block jbreak (loop while (< _index _size) do
+                (block jcontinue
+            (setf _anyType (jm_get_1 _list _index))
+            (setf _key (GameKeyEventUtil.jm_getKey_1 _anyType))
+            (if (or (or (or (= _key (Canvas.jstatic_LEFT)) (= _key (Canvas.jstatic_RIGHT))) (= _key (Canvas.jstatic_UP))) (= _key (Canvas.jstatic_DOWN)))
+                (progn
+                (if (jm_isTimeTNT_0 (slot-value this 'f_inputTimeHelper))
+                    (progn
+                    (jm_add_1 (SecondaryPlayerQueueFactory.jm_getInstance_0) (SelectSound.jm_getInstance_0))
+                    (jm_processInputKey_1 (jm_getPreGameSelectionForm_0 (slot-value this 'f_preGameSelectorPaintable)) _key)
+                    (return-from jbreak))))
+                (if (= _key (Canvas.jstatic_KEY_NUM0))
+                (progn
+                (setf _selectedIndex (jm_getSelectedIndex_0 (jm_getPreGameSelectionForm_0 (slot-value this 'f_preGameSelectorPaintable))))
+                (if (or (< _selectedIndex (slot-value this 'f_lockedIndex)) (not (jm_isLocked_0 (LockedUtil.jm_getInstance_0))))
+                    (progn
+                    (if (not (jm_isRunning_0 (slot-value this 'f_abRunnable)))
+                        (progn
+                        (jm_setRunning_1 (slot-value this 'f_abRunnable) t)
+                        (jm_processThread_1 (ThreadObjectUtil.jm_getInstance_0) (slot-value this 'f_abRunnable))))
+                    (return-from jbreak))
+                    (progn
+                    (jm_fire_0 (LockedFeatureNotificationUtil.jm_getInstance_0)))))))
+            (jm_clear_0 _list))
+                (setf _index (JR.i32 (+ _index 1)))))))))
 
-function MapSelectionGameInputProcessor:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.gameCanvas = nil
-    self.raceTrackGeographicMapInterfaceFactoryInterface = nil
-    self.preGameSelectorPaintable = nil
-    self.inputTimeHelper = TimeDelayHelper.new(650)
-    self.playerGameInput = nil
-    self.lockedIndex = nil
-    self.abRunnable = MapSelectionRunnable.new(self)
-end
+    
+(unless (fboundp 'jm_processInput_1) (defgeneric jm_processInput_1 (this p1)))
+(defmethod jm_processInput_1 ((this MapSelectionGameInputProcessor) _layerManager)
+  (declare (ignorable this _layerManager))
+  (let ()
+    (block jreturn nil)))
 
+    
+(unless (fboundp 'jm_initInputProcessors_0) (defgeneric jm_initInputProcessors_0 (this)))
+(defmethod jm_initInputProcessors_0 ((this MapSelectionGameInputProcessor))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn nil)))
 
-function MapSelectionGameInputProcessor.new(gameCanvas, raceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable, lockedIndex)
-    local self = setmetatable(Processor.new(), MapSelectionGameInputProcessor)
-    self:_init_fields()
-        self.gameCanvas = gameCanvas
-        self.raceTrackGeographicMapInterfaceFactoryInterface = raceTrackGeographicMapInterfaceFactoryInterface
-        self.preGameSelectorPaintable = mapSelectorPaintable
-        self.playerGameInput = GameInputProcessorComposite.new("Map Selection", self)
-        self.lockedIndex = lockedIndex
-    return self
-end
+    
+(unless (fboundp 'jm_getName_0) (defgeneric jm_getName_0 (this)))
+(defmethod jm_getName_0 ((this MapSelectionGameInputProcessor))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (jm_toString_0 this)))))
 
-
--- throws Exception
-function MapSelectionGameInputProcessor:process()
-        self:getPlayerGameInput():update()
-end
-
-
--- throws Exception
-function MapSelectionGameInputProcessor:onInput(list)
-        local size = list:size()
-        for index = 0, size - 1 do
-            local anyType = list:get(index)
-            local key = GameKeyEventUtil.getKey(anyType)
-            if key == Canvas.LEFT or key == Canvas.RIGHT or key == Canvas.UP or key == Canvas.DOWN then
-                if self.inputTimeHelper:isTimeTNT() then
-                    SecondaryPlayerQueueFactory.getInstance():add(SelectSound.getInstance())
-                    self.preGameSelectorPaintable:getPreGameSelectionForm():processInputKey(key)
-                    break
-                end
-            elseif key == Canvas.KEY_NUM0 then
-                local selectedIndex = self.preGameSelectorPaintable:getPreGameSelectionForm():getSelectedIndex()
-                if selectedIndex < self.lockedIndex or not LockedUtil.getInstance():isLocked() then
-                    if not self.abRunnable:isRunning() then
-                        self.abRunnable:setRunning(true)
-                        ThreadObjectUtil.getInstance():processThread(self.abRunnable)
-                    end
-                    break
-                else
-                    LockedFeatureNotificationUtil.getInstance():fire()
-                end
-            end
-            list:clear()
-        end
-end
-
-
--- throws Exception
-function MapSelectionGameInputProcessor:processInput(layerManager)
-end
-
-
-function MapSelectionGameInputProcessor:initInputProcessors()
-end
-
-
-function MapSelectionGameInputProcessor:getName()
-        return tostring(self)
-end
+    
+(unless (fboundp 'jm_getPlayerGameInput_0) (defgeneric jm_getPlayerGameInput_0 (this)))
+(defmethod jm_getPlayerGameInput_0 ((this MapSelectionGameInputProcessor))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_playerGameInput)))))
+(JR.inheritStatics "MapSelectionGameInputProcessor" "Processor")
+(JR.inheritStatics "MapSelectionGameInputProcessor" "GameInputProcessorInterface")
+(JR.inheritStatics "MapSelectionGameInputProcessor" "PlayerGameInputCompositeInterface")
 
 
-function MapSelectionGameInputProcessor:getPlayerGameInput()
-        return self.playerGameInput
-end
-
-return MapSelectionGameInputProcessor
+(JR.classPackage "MapSelectionGameInputProcessor" "org.allbinary.game.input")
 

@@ -23,7 +23,11 @@
 
 (defun PositionInterface.jnew_0 ()
   (let ((this (make-instance 'PositionInterface)))
+    (PositionInterface.jinit_0 this)
     this))
+
+(defun PositionInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_setPosition_3) (defgeneric jm_setPosition_3 (this p1 p2 p3)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "setPosition")))
 
 
+(JR.classPackage "PositionInterface" "org.allbinary.layer")
 

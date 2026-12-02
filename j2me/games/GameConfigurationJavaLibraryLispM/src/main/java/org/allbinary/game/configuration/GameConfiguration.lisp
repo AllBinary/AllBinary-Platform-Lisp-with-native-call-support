@@ -36,6 +36,11 @@
 (defun GameConfiguration.jnew_4 (_name _defaultValue _minValue _maxValue)
   (declare (ignorable _name _defaultValue _minValue _maxValue))
   (let ((this (make-instance 'GameConfiguration)))
+    (GameConfiguration.jinit_4 this _name _defaultValue _minValue _maxValue)
+    this))
+
+(defun GameConfiguration.jinit_4 (this _name _defaultValue _minValue _maxValue)
+  (declare (ignorable this _name _defaultValue _minValue _maxValue))
     (setf (slot-value this 'f_name) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
     (setf (slot-value this 'f_defaultValue) (jm_getAt_1 (SmallIntegerSingletonFactory.jm_getInstance_0) 0))
     (setf (slot-value this 'f_value) (GameConfiguration.jstatic_MIN_VALUE))
@@ -50,7 +55,7 @@
         (jm_setMinValue_1 this _minValue)
         (jm_setMaxValue_1 this _maxValue)
         (jm_put_2 (jm_getHashtable_0 (GameConfigurationSingleton.jm_getInstance_0)) (jm_getName_0 this) this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setValue_1) (defgeneric jm_setValue_1 (this p1)))
@@ -184,4 +189,5 @@
         (return-from jreturn (slot-value this 'f_modifiable)))))
 
 
+(JR.classPackage "GameConfiguration" "org.allbinary.game.configuration")
 

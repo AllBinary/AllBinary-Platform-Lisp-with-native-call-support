@@ -1,59 +1,63 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.capital
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2002 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer.capital
+
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
+
+(defclass Capital (JObject)
+  ((f_value :initform 0)))
+
+    
+(defun Capital.jnew_0 ()
+  (let ((this (make-instance 'Capital)))
+    (Capital.jinit_0 this)
+    this))
+
+(defun Capital.jinit_0 (this)
+  (declare (ignorable this))
+    
+  (let ()
+    (block jreturn nil))
+  this)
+
+    
+(unless (fboundp 'jm_getTotalMoney_0) (defgeneric jm_getTotalMoney_0 (this)))
+(defmethod jm_getTotalMoney_0 ((this Capital))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_value)))))
+
+    
+(unless (fboundp 'jm_removeMoney_1) (defgeneric jm_removeMoney_1 (this p1)))
+(defmethod jm_removeMoney_1 ((this Capital) _points)
+  (declare (ignorable this _points))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_value) (JR.i32 (- (slot-value this 'f_value) _points))))))
+
+    
+(unless (fboundp 'jm_addMoney_1) (defgeneric jm_addMoney_1 (this p1)))
+(defmethod jm_addMoney_1 ((this Capital) _points)
+  (declare (ignorable this _points))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_value) (JR.i32 (+ (slot-value this 'f_value) _points))))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local Capital = {}
-Capital.__index = Capital
-Capital.className = "Capital"
-
-function Capital:_init_fields()
-    self.value = 0
-end
-
-
-function Capital.new()
-    local self = setmetatable({}, Capital)
-    self:_init_fields()
-    return self
-end
-
-
-function Capital:getTotalMoney()
-        return self.value
-end
-
-
-function Capital:removeMoney(points)
-        self.value = self.value - (points)
-end
-
-
-function Capital:addMoney(points)
-        self.value = self.value + (points)
-end
-
-return Capital
+(JR.classPackage "Capital" "org.allbinary.game.layer.capital")
 

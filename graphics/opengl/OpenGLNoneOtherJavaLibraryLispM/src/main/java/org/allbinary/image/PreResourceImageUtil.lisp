@@ -29,7 +29,11 @@
 
 (defun PreResourceImageUtil.jnew_0 ()
   (let ((this (make-instance 'PreResourceImageUtil)))
+    (PreResourceImageUtil.jinit_0 this)
     this))
+
+(defun PreResourceImageUtil.jinit_0 (this)
+  this)
 
     
 (defun PreResourceImageUtil.jm_getInstance_0 ()
@@ -60,4 +64,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "PreResourceImageUtil" "org.allbinary.image")
 

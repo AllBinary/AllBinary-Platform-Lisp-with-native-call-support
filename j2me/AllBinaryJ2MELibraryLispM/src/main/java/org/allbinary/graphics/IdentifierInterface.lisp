@@ -23,7 +23,11 @@
 
 (defun IdentifierInterface.jnew_0 ()
   (let ((this (make-instance 'IdentifierInterface)))
+    (IdentifierInterface.jinit_0 this)
     this))
+
+(defun IdentifierInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getId_0) (defgeneric jm_getId_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getId")))
 
 
+(JR.classPackage "IdentifierInterface" "org.allbinary.graphics")
 

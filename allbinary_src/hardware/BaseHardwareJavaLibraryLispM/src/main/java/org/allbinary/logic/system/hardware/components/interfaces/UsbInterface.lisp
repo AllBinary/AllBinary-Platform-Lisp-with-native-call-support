@@ -23,7 +23,12 @@
 
 (defun UsbInterface.jnew_0 ()
   (let ((this (make-instance 'UsbInterface)))
+    (UsbInterface.jinit_0 this)
     this))
 
+(defun UsbInterface.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "UsbInterface" "org.allbinary.logic.system.hardware.components.interfaces")
 

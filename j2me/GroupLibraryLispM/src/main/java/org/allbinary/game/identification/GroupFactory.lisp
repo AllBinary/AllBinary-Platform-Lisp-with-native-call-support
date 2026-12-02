@@ -32,11 +32,15 @@
 
 (defun GroupFactory.jnew_0 ()
   (let ((this (make-instance 'GroupFactory)))
+    (GroupFactory.jinit_0 this)
+    this))
+
+(defun GroupFactory.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_NULL_GROUP_ARRAY) (JR.newArray nil 0))
     (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
     (setf (slot-value this 'f_index) 0)
-    this))
+  this)
 
     
 (defun GroupFactory.jm_getInstance_0 ()
@@ -93,4 +97,5 @@
             (setf _size (JR.i32 (+ _size 1)))))))))
 
 
+(JR.classPackage "GroupFactory" "org.allbinary.game.identification")
 

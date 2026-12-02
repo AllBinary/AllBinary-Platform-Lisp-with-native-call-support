@@ -37,11 +37,17 @@
     
 (defun NoHighScoresFactory.jnew_0 ()
   (let ((this (make-instance 'NoHighScoresFactory)))
+    (NoHighScoresFactory.jinit_0 this)
+    this))
+
+(defun NoHighScoresFactory.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "HighScoresBase" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_NO_HIGH_SCORES) (JR.newArray nil 0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_fetchHighScores_2) (defgeneric jm_fetchHighScores_2 (this p1 p2)))
@@ -59,6 +65,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (HighScoresHelperBase.jnew_0)))))
+(JR.inheritStatics "NoHighScoresFactory" "HighScoresBase")
 
 
+(JR.classPackage "NoHighScoresFactory" "org.allbinary.game.score")
 

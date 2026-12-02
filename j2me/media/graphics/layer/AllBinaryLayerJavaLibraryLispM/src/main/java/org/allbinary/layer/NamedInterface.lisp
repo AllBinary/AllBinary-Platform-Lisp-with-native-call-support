@@ -23,7 +23,11 @@
 
 (defun NamedInterface.jnew_0 ()
   (let ((this (make-instance 'NamedInterface)))
+    (NamedInterface.jinit_0 this)
     this))
+
+(defun NamedInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getName_0) (defgeneric jm_getName_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getName")))
 
 
+(JR.classPackage "NamedInterface" "org.allbinary.layer")
 

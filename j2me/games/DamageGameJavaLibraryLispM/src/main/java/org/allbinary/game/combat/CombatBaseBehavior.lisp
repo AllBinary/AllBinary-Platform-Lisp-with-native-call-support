@@ -33,6 +33,11 @@
 (defun CombatBaseBehavior.jnew_2 (_damageableBaseBehavior _destroyableBaseBehavior)
   (declare (ignorable _damageableBaseBehavior _destroyableBaseBehavior))
   (let ((this (make-instance 'CombatBaseBehavior)))
+    (CombatBaseBehavior.jinit_2 this _damageableBaseBehavior _destroyableBaseBehavior)
+    this))
+
+(defun CombatBaseBehavior.jinit_2 (this _damageableBaseBehavior _destroyableBaseBehavior)
+  (declare (ignorable this _damageableBaseBehavior _destroyableBaseBehavior))
     
     
     
@@ -40,7 +45,7 @@
     (block jreturn
         (setf (slot-value this 'f_damageableBaseBehavior) _damageableBaseBehavior)
         (setf (slot-value this 'f_destroyableBaseBehavior) _destroyableBaseBehavior)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getDamageableBaseBehavior_0) (defgeneric jm_getDamageableBaseBehavior_0 (this)))
@@ -75,4 +80,5 @@
         (setf (slot-value this 'f_readyForExplosion) _readyForExplosion))))
 
 
+(JR.classPackage "CombatBaseBehavior" "org.allbinary.game.combat")
 

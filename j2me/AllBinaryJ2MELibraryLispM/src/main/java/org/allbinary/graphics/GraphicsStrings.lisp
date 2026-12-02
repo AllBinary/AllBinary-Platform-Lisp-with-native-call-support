@@ -36,6 +36,10 @@
 
 (defun GraphicsStrings.jnew_0 ()
   (let ((this (make-instance 'GraphicsStrings)))
+    (GraphicsStrings.jinit_0 this)
+    this))
+
+(defun GraphicsStrings.jinit_0 (this)
     (setf (slot-value this 'f_ANIMATION) "animation")
     (setf (slot-value this 'f_ANGLE) "angle")
     (setf (slot-value this 'f_MOVEMENT_ANGLE) "movement_angle")
@@ -44,7 +48,7 @@
     (setf (slot-value this 'f_HTML) "HTML")
     (setf (slot-value this 'f_WIDTH) "width")
     (setf (slot-value this 'f_HEIGHT) "height")
-    this))
+  this)
 
     
 (defun GraphicsStrings.jm_getInstance_0 ()
@@ -53,4 +57,5 @@
         (return-from jreturn (GraphicsStrings.jstatic_instance)))))
 
 
+(JR.classPackage "GraphicsStrings" "org.allbinary.graphics")
 

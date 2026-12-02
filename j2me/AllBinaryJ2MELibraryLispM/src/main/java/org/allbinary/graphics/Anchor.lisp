@@ -29,7 +29,12 @@
 
 (defun Anchor.jnew_0 ()
   (let ((this (make-instance 'Anchor)))
+    (Anchor.jinit_0 this)
     this))
 
+(defun Anchor.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "Anchor" "org.allbinary.graphics")
 

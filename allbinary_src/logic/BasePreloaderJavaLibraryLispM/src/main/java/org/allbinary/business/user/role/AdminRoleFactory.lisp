@@ -46,6 +46,11 @@
     
 (defun AdminRoleFactory.jnew_0 ()
   (let ((this (make-instance 'AdminRoleFactory)))
+    (AdminRoleFactory.jinit_0 this)
+    this))
+
+(defun AdminRoleFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_adminRoles) (BasicArrayListD.jnew_0))
     (setf (slot-value this 'f_storeAdminRoles) (BasicArrayListD.jnew_0))
     (setf (slot-value this 'f_storeManagementRoles) (BasicArrayListD.jnew_0))
@@ -96,7 +101,7 @@
         (jm_add_1 (slot-value this 'f_webManagementRoles) (slot-value _basicUserRoleFactory 'f_WEBMANAGER))
         (jm_add_1 (slot-value this 'f_webManagementRoles) (slot-value _basicUserRoleFactory 'f_WORKFLOWEDITOR))
         (jm_add_1 (slot-value this 'f_webManagementRoles) (slot-value _basicUserRoleFactory 'f_VIEWEDITOR))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getProductManagementRoles_0) (defgeneric jm_getProductManagementRoles_0 (this)))
@@ -187,4 +192,5 @@
         (return-from jreturn (slot-value this 'f_orderManagementRoles)))))
 
 
+(JR.classPackage "AdminRoleFactory" "org.allbinary.business.user.role")
 

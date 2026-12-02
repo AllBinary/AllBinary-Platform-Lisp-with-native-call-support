@@ -59,11 +59,16 @@
 (defun OneRowSpriteIndexedAnimationFactory.jnew_7 (_image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
   (declare (ignorable _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory))
   (let ((this (make-instance 'OneRowSpriteIndexedAnimationFactory)))
-    (setf (slot-value this 'f_animationFactorySpriteScaleUtil) (AnimationFactorySpriteScaleUtil.jm_getInstance_0))
+    (OneRowSpriteIndexedAnimationFactory.jinit_7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
+    this))
+
+(defun OneRowSpriteIndexedAnimationFactory.jinit_7 (this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
+  (declare (ignorable this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "BaseImageAnimationFactory" 7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
+    (setf (slot-value this 'f_animationFactorySpriteScaleUtil) (AnimationFactorySpriteScaleUtil.jm_getInstance_0)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_init_2) (defgeneric jm_init_2 (this p1 p2)))
@@ -91,11 +96,13 @@
   (declare (ignorable _sprite))
     (block jreturn
         (setf _sprite (jm_createImage_5 (slot-value this 'f_animationFactorySpriteScaleUtil) (jm_getImage_0 this) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_width) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_height) (slot-value (slot-value this 'f_scaleProperties) 'f_scaleWidth) (slot-value (slot-value this 'f_scaleProperties) 'f_scaleHeight)))
-        (if (or (not (eq (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dx) 0)) (not (eq (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dy) 0)))
+        (if (or (/= (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dx) 0) (/= (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dy) 0))
             (progn
             (return-from jreturn (AdjustedSpriteIndexedAnimation.jnew_6 _sprite (jm_getImage_0 this) (slot-value (BasicColorUtil.jm_getInstance_0) 'f_ZERO_ARRAY) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dx) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dy) (jm_getOrCreateInstance_0 (slot-value this 'f_animationBehaviorFactory)))))
             (progn
             (return-from jreturn (SpriteIndexedAnimation.jnew_4 _sprite (jm_getImage_0 this) (slot-value (BasicColorUtil.jm_getInstance_0) 'f_ZERO_ARRAY) (jm_getOrCreateInstance_0 (slot-value this 'f_animationBehaviorFactory)))))))))
+(JR.inheritStatics "OneRowSpriteIndexedAnimationFactory" "BaseImageAnimationFactory")
 
 
+(JR.classPackage "OneRowSpriteIndexedAnimationFactory" "org.allbinary.animation.image.sprite")
 

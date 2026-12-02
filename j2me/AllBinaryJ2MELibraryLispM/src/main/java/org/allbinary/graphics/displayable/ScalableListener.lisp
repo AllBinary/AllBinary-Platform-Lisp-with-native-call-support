@@ -23,7 +23,11 @@
 
 (defun ScalableListener.jnew_0 ()
   (let ((this (make-instance 'ScalableListener)))
+    (ScalableListener.jinit_0 this)
     this))
+
+(defun ScalableListener.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getRatio_1) (defgeneric jm_getRatio_1 (this p1)))
@@ -50,4 +54,5 @@
   (error (JR.newException "AbstractMethodError" "scale")))
 
 
+(JR.classPackage "ScalableListener" "org.allbinary.graphics.displayable")
 

@@ -25,11 +25,16 @@
 (defun GameOptionsForm.jnew_4 (_commandListener _title _backgrounBasicColor _foregroundBasicColor)
   (declare (ignorable _commandListener _title _backgrounBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'GameOptionsForm)))
-    (setf (slot-value this 'f_meUtil) (MIDPUtil.jm_getInstance_0))
+    (GameOptionsForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
+    this))
+
+(defun GameOptionsForm.jinit_4 (this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
+  (declare (ignorable this _commandListener _title _backgrounBasicColor _foregroundBasicColor))
   (let (_gameFeatureFormUtil)
   (declare (ignorable _gameFeatureFormUtil))
     (block jreturn
-        nil
+        (progn (JR.superInit "CommandForm" 4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
+    (setf (slot-value this 'f_meUtil) (MIDPUtil.jm_getInstance_0)) nil)
         (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))
         (jm_addConfiguration_0 this)
         (setf _gameFeatureFormUtil (GameFeatureFormUtil.jm_getInstance_0))
@@ -38,7 +43,7 @@
         (jm_initCommands_1 this _commandListener)
         (jm_setItemStateListener_1 this (GameFeatureItemStateListener.jnew_1 this))
         (jm_addTextFieldsIfSimulated_0 this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_closeClientInformation_1) (defgeneric jm_closeClientInformation_1 (this p1)))
@@ -169,6 +174,8 @@
             (setf _integer (aref (slot-value _list 'f_objectArray) _index))
             (jm_delete_2 _keyValuePersistance _abeClientInformation (jm_intValue_0 _integer)))
                 (setf _index (JR.i32 (+ _index 1)))))))))
+(JR.inheritStatics "GameOptionsForm" "CommandForm")
 
 
+(JR.classPackage "GameOptionsForm" "org.allbinary.game.configuration")
 

@@ -33,6 +33,11 @@
 (defun HudTimer.jnew_1 (_maxTime)
   (declare (ignorable _maxTime))
   (let ((this (make-instance 'HudTimer)))
+    (HudTimer.jinit_1 this _maxTime)
+    this))
+
+(defun HudTimer.jinit_1 (this _maxTime)
+  (declare (ignorable this _maxTime))
     (setf (slot-value this 'f_startTime) (JR.i32 (- 1)))
     
     
@@ -46,7 +51,7 @@
     (block jreturn
         (setf (slot-value this 'f_primitiveLongUtil) (PrimitiveLongUtil.jm_createPowerOfTen_1 _maxTime))
         (setf (slot-value this 'f_maxTime) _maxTime)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_start_0) (defgeneric jm_start_0 (this)))
@@ -121,4 +126,5 @@
         (return-from jreturn (slot-value this 'f_totalDigits)))))
 
 
+(JR.classPackage "HudTimer" "org.allbinary.game.ag.layer.hud.basic.time")
 

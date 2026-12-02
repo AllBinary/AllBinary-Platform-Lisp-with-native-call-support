@@ -31,11 +31,17 @@
     
 (defun VirtualKeyboardEventHandler.jnew_0 ()
   (let ((this (make-instance 'VirtualKeyboardEventHandler)))
+    (VirtualKeyboardEventHandler.jinit_0 this)
+    this))
+
+(defun VirtualKeyboardEventHandler.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicEventHandler" 0 this)
     (setf (slot-value this 'f_SHOW_EVENT) (VirtualKeyboardEvent.jnew_1 (slot-value (BooleanFactory.jm_getInstance_0) 'f_TRUE)))
     (setf (slot-value this 'f_HIDE_EVENT) (VirtualKeyboardEvent.jnew_1 (slot-value (BooleanFactory.jm_getInstance_0) 'f_FALSE)))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun VirtualKeyboardEventHandler.jm_getInstance_0 ()
@@ -62,8 +68,8 @@
         (handler-case (progn
             (Thread.jm_sleep_1 120)
             (jm_fireEvent_1 this (slot-value this 'f_SHOW_EVENT)))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "open" _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "open" _e)))))))
 
     
 (unless (fboundp 'jm_close_0) (defgeneric jm_close_0 (this)))
@@ -74,8 +80,10 @@
         (handler-case (progn
             (Thread.jm_sleep_1 120)
             (jm_fireEvent_1 this (slot-value this 'f_HIDE_EVENT)))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_CLOSE) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_CLOSE) _e)))))))
+(JR.inheritStatics "VirtualKeyboardEventHandler" "BasicEventHandler")
 
 
+(JR.classPackage "VirtualKeyboardEventHandler" "org.allbinary.input.event")
 

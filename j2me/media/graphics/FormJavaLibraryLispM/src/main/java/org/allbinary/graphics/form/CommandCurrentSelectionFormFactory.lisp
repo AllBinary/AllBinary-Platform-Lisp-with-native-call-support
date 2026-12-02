@@ -23,7 +23,11 @@
 
 (defun CommandCurrentSelectionFormFactory.jnew_0 ()
   (let ((this (make-instance 'CommandCurrentSelectionFormFactory)))
+    (CommandCurrentSelectionFormFactory.jinit_0 this)
     this))
+
+(defun CommandCurrentSelectionFormFactory.jinit_0 (this)
+  this)
 
     
 (defun CommandCurrentSelectionFormFactory.jm_getInstance_8 (_title _items _rectangle _formType _border _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
@@ -40,4 +44,5 @@
             (return-from jreturn (ScrollSelectionFormNoneFactory.jm_getInstance_0)))))))
 
 
+(JR.classPackage "CommandCurrentSelectionFormFactory" "org.allbinary.graphics.form")
 

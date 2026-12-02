@@ -39,13 +39,19 @@
     
 (defun ExplosionResources.jnew_0 ()
   (let ((this (make-instance 'ExplosionResources)))
+    (ExplosionResources.jinit_0 this)
+    this))
+
+(defun ExplosionResources.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_EXPLOSION_90_RESOURCE) "/explosion_sprite_90_by_90.png")
     (setf (slot-value this 'f_EXPLOSION_60_RESOURCE) "/explosion_sprite_60_by_60.png")
     (setf (slot-value this 'f_HALF_EXPLOSION_RESOURCE) "/explosion_sprite_30_by_30.png")
     (setf (slot-value this 'f_THIRD_EXPLOSION_RESOURCE) "/explosion_sprite_15_by_15.png")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
 
+(JR.classPackage "ExplosionResources" "org.allbinary.game.combat.damage")
 

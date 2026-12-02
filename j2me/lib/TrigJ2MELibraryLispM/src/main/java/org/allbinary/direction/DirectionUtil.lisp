@@ -37,6 +37,11 @@
     
 (defun DirectionUtil.jnew_0 ()
   (let ((this (make-instance 'DirectionUtil)))
+    (DirectionUtil.jinit_0 this)
+    this))
+
+(defun DirectionUtil.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_directionArray) (JR.newArray nil 10))
     (setf (slot-value this 'f_directionArray2) (JR.newArray nil 10))
   (let (_angleFactory _directionFactory)
@@ -52,7 +57,7 @@
         (setf (aref (slot-value this 'f_directionArray2) (jm_getValue_0 (slot-value _directionFactory 'f_RIGHT))) (slot-value _angleFactory 'f_RIGHT))
         (setf (aref (slot-value this 'f_directionArray2) (jm_getValue_0 (slot-value _directionFactory 'f_UP))) (slot-value _angleFactory 'f_UP))
         (setf (aref (slot-value this 'f_directionArray2) (jm_getValue_0 (slot-value _directionFactory 'f_DOWN))) (slot-value _angleFactory 'f_DOWN))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getAngle_1) (defgeneric jm_getAngle_1 (this p1)))
@@ -71,4 +76,5 @@
         (return-from jreturn (aref (slot-value this 'f_directionArray) (jm_getValue_0 _direction))))))
 
 
+(JR.classPackage "DirectionUtil" "org.allbinary.direction")
 

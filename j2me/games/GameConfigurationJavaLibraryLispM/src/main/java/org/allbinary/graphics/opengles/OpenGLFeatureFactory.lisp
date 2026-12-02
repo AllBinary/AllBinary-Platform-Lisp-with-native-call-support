@@ -57,6 +57,11 @@
     
 (defun OpenGLFeatureFactory.jnew_0 ()
   (let ((this (make-instance 'OpenGLFeatureFactory)))
+    (OpenGLFeatureFactory.jinit_0 this)
+    this))
+
+(defun OpenGLFeatureFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_OPENGL_OPTIONS) (OpenGLFeature.jnew_1 "OpenGL Options"))
     (setf (slot-value this 'f_OPENGL) (OpenGLFeature.jnew_1 "OpenGL"))
     (setf (slot-value this 'f_OPENGL_SURFACE_VIEW) (OpenGLFeature.jnew_1 "GLSurfaceView"))
@@ -81,7 +86,8 @@
     (setf (slot-value this 'f_OPENGL_COMPLEX_TEXTURE_PROCESSOR) (OpenGLFeature.jnew_1 "Complex Texture Processor"))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
 
+(JR.classPackage "OpenGLFeatureFactory" "org.allbinary.graphics.opengles")
 

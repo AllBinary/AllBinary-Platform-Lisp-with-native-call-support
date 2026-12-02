@@ -25,10 +25,15 @@
 (defun SelectableTextItem.jnew_5 (_label _layout _altText _backgroundBasicColor _foregroundBasicColor)
   (declare (ignorable _label _layout _altText _backgroundBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'SelectableTextItem)))
+    (SelectableTextItem.jinit_5 this _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
+    this))
+
+(defun SelectableTextItem.jinit_5 (this _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
+  (declare (ignorable this _label _layout _altText _backgroundBasicColor _foregroundBasicColor))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "ABTextItem" 5 this _label _layout _altText _backgroundBasicColor _foregroundBasicColor) nil)))
+  this)
 
     
 (unless (fboundp 'jm_isFocusable_0) (defgeneric jm_isFocusable_0 (this)))
@@ -51,6 +56,8 @@
             (progn
             (jm_setColor_1 _graphics (jm_intValue_0 (jm_getForegroundBasicColor_0 _stringComponent)))))
         (jm_drawString_4 _graphics (jm_getLabel_0 this) (JR.i32 (+ _x 2)) _y 0))))
+(JR.inheritStatics "SelectableTextItem" "ABTextItem")
 
 
+(JR.classPackage "SelectableTextItem" "org.allbinary.graphics.form.item")
 

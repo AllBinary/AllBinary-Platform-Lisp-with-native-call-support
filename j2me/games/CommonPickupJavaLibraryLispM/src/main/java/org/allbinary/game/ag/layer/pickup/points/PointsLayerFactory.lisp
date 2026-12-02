@@ -25,11 +25,16 @@
 (defun PointsLayerFactory.jnew_1 (_points)
   (declare (ignorable _points))
   (let ((this (make-instance 'PointsLayerFactory)))
+    (PointsLayerFactory.jinit_1 this _points)
+    this))
+
+(defun PointsLayerFactory.jinit_1 (this _points)
+  (declare (ignorable this _points))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_points) _points)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_0) (defgeneric jm_getInstance_0 (this)))
@@ -38,6 +43,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (PointsLayer.jnew_1 (slot-value this 'f_points))))))
+(JR.inheritStatics "PointsLayerFactory" "AllBinaryLayerFactoryInterface")
 
 
+(JR.classPackage "PointsLayerFactory" "org.allbinary.game.ag.layer.pickup.points")
 

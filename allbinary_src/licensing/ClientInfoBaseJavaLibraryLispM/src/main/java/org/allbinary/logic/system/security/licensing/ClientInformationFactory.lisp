@@ -23,7 +23,11 @@
 
 (defun ClientInformationFactory.jnew_0 ()
   (let ((this (make-instance 'ClientInformationFactory)))
+    (ClientInformationFactory.jinit_0 this)
     this))
+
+(defun ClientInformationFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_0) (defgeneric jm_getInstance_0 (this)))
@@ -39,4 +43,5 @@
         (return-from jreturn (ClientInformation.jnew_4 (slot-value _stringUtil 'f_NULL_STRING) (slot-value _stringUtil 'f_NULL_STRING) (slot-value _stringUtil 'f_NULL_STRING) (slot-value _stringUtil 'f_NULL_STRING))))))
 
 
+(JR.classPackage "ClientInformationFactory" "org.allbinary.logic.system.security.licensing")
 

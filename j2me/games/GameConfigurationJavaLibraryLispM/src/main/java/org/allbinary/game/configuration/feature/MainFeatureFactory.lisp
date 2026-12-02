@@ -33,12 +33,16 @@
 
 (defun MainFeatureFactory.jnew_0 ()
   (let ((this (make-instance 'MainFeatureFactory)))
+    (MainFeatureFactory.jinit_0 this)
+    this))
+
+(defun MainFeatureFactory.jinit_0 (this)
     (setf (slot-value this 'f_FULL_SCREEN) (Feature.jnew_1 "Full Screen"))
     (setf (slot-value this 'f_TITLE_BAR) (Feature.jnew_1 "Title Bar"))
     (setf (slot-value this 'f_STATIC) (Feature.jnew_1 "Static Dependent Feature"))
     (setf (slot-value this 'f_LOAD_ONDEMAND) (Feature.jnew_1 "Load OnDemand"))
     (setf (slot-value this 'f_LOAD_ALL) (Feature.jnew_1 "Load All"))
-    this))
+  this)
 
     
 (defun MainFeatureFactory.jm_getInstance_0 ()
@@ -47,4 +51,5 @@
         (return-from jreturn (MainFeatureFactory.jstatic_instance)))))
 
 
+(JR.classPackage "MainFeatureFactory" "org.allbinary.game.configuration.feature")
 

@@ -20,11 +20,15 @@
 
 (defun CacheTypeFactory.jnew_0 ()
   (let ((this (make-instance 'CacheTypeFactory)))
+    (CacheTypeFactory.jinit_0 this)
+    this))
+
+(defun CacheTypeFactory.jinit_0 (this)
     (setf (slot-value this 'f_NO_CACHE) (CacheType.jnew_2 (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING)))
     (setf (slot-value this 'f_CACHE) (CacheType.jnew_2 (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING)))
     (setf (slot-value this 'f_SET) (CacheType.jnew_2 (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) "Set"))
     (setf (slot-value this 'f_CACHE_VECTOR) (CacheType.jnew_2 (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING)))
-    this))
+  this)
 
     
 (defun CacheTypeFactory.jm_getInstance_0 ()
@@ -33,4 +37,5 @@
         (return-from jreturn (CacheTypeFactory.jstatic_instance)))))
 
 
+(JR.classPackage "CacheTypeFactory" "org.allbinary.logic.util.cache")
 

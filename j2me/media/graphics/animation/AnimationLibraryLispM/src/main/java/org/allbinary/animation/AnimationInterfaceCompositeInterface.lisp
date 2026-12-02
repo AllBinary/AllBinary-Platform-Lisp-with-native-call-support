@@ -23,7 +23,11 @@
 
 (defun AnimationInterfaceCompositeInterface.jnew_0 ()
   (let ((this (make-instance 'AnimationInterfaceCompositeInterface)))
+    (AnimationInterfaceCompositeInterface.jinit_0 this)
     this))
+
+(defun AnimationInterfaceCompositeInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getAnimationInterface_0) (defgeneric jm_getAnimationInterface_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getAnimationInterface")))
 
 
+(JR.classPackage "AnimationInterfaceCompositeInterface" "org.allbinary.animation")
 

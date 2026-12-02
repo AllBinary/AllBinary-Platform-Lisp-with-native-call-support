@@ -24,9 +24,13 @@
 
 (defun BaseCircularPool.jnew_0 ()
   (let ((this (make-instance 'BaseCircularPool)))
+    (BaseCircularPool.jinit_0 this)
+    this))
+
+(defun BaseCircularPool.jinit_0 (this)
     (setf (slot-value this 'f_circularIndexUtil) (CircularIndexUtil.jstatic_NULL_CIRCULAR_INDEX_UTIL))
     (setf (slot-value this 'f_OBJECT_ARRAY) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_OBJECT_ARRAY))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getNextInstance_0) (defgeneric jm_getNextInstance_0 (this)))
@@ -64,4 +68,5 @@
         (return-from jreturn (aref (slot-value this 'f_OBJECT_ARRAY) _index)))))
 
 
+(JR.classPackage "BaseCircularPool" "org.allbinary.logic.util.cache")
 

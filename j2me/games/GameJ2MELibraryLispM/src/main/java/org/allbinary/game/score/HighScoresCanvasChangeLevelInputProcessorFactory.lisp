@@ -23,7 +23,11 @@
 
 (defun HighScoresCanvasChangeLevelInputProcessorFactory.jnew_0 ()
   (let ((this (make-instance 'HighScoresCanvasChangeLevelInputProcessorFactory)))
+    (HighScoresCanvasChangeLevelInputProcessorFactory.jinit_0 this)
     this))
+
+(defun HighScoresCanvasChangeLevelInputProcessorFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -32,6 +36,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (HighScoresCanvasLevelChangeInputProcessor.jnew_1 _highScoresCanvas)))))
+(JR.inheritStatics "HighScoresCanvasChangeLevelInputProcessorFactory" "HighScoresCanvasInputProcessorFactoryInterface")
 
 
+(JR.classPackage "HighScoresCanvasChangeLevelInputProcessorFactory" "org.allbinary.game.score")
 

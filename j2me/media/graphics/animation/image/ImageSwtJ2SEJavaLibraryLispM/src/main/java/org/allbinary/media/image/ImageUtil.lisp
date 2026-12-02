@@ -1,220 +1,222 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.image
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.image
 
-local SWT = require("org.eclipse.swt.SWT")
-local Canvas = require("org.eclipse.swt.widgets.Canvas")
-local Composite = require("org.eclipse.swt.widgets.Composite")
-local GC = require("org.eclipse.swt.graphics.GC")
-local ImageData = require("org.eclipse.swt.graphics.ImageData")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local PaintEvent = require("org.eclipse.swt.events.PaintEvent")
-local PaintListener = require("org.eclipse.swt.events.PaintListener")
-local Transform = require("org.eclipse.swt.graphics.Transform")
-local Display = require("org.eclipse.swt.widgets.Display")
-local BareMain = require("org.microemu.app.BareMain")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(defclass ImageUtil (JObject)
+  ((f_logUtil :initform nil)
+   (f_commonStrings :initform nil)
+   (f_commonSeps :initform nil)
+   (f_IIOIMAGE_POOL_NAME :initform nil)
+   (f_CREATE_BUFFERED_IMAGE :initform nil)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defvar ImageUtil.jcell_instance :jnone)
+(defun ImageUtil.jstatic_instance ()
+  (when (eq ImageUtil.jcell_instance :jnone) (setf ImageUtil.jcell_instance (ImageUtil.jnew_0)))
+  ImageUtil.jcell_instance)
+(defun (setf ImageUtil.jstatic_instance) (value) (setf ImageUtil.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun ImageUtil.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (ImageUtil.jstatic_instance)))))
 
-local ImageUtil = {}
-ImageUtil.__index = ImageUtil
-ImageUtil.className = "ImageUtil"
+    
+(defun ImageUtil.jnew_0 ()
+  (let ((this (make-instance 'ImageUtil)))
+    (ImageUtil.jinit_0 this)
+    this))
 
-function ImageUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.commonSeps = CommonSeps.getInstance()
-    self.IIOIMAGE_POOL_NAME = "IIOIMAGE_POOL_NAME"
-    self.CREATE_BUFFERED_IMAGE = "createBufferedImage"
-end
+(defun ImageUtil.jinit_0 (this)
+  (declare (ignorable this))
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
+    (setf (slot-value this 'f_commonSeps) (CommonSeps.jm_getInstance_0))
+    (setf (slot-value this 'f_IIOIMAGE_POOL_NAME) "IIOIMAGE_POOL_NAME")
+    (setf (slot-value this 'f_CREATE_BUFFERED_IMAGE) "createBufferedImage")
+  (let ()
+    (block jreturn
+        (handler-case (progn
+            (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR)))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR) _e))))))
+  this)
+
+    
+(unless (fboundp 'jm_create_2) (defgeneric jm_create_2 (this p1 p2)))
+(defmethod jm_create_2 ((this ImageUtil) _width _height)
+  (declare (ignorable this _width _height))
+  (let (_display)
+  (declare (ignorable _display))
+    (block jreturn
+        (setf _display (jm_getDisplay_0 (BareMain.jstatic_shell)))
+        (return-from jreturn (EclipseImage.jnew_3 _display _width _height)))))
+
+    
+(unless (fboundp 'jm_createBufferedImage_3) (defgeneric jm_createBufferedImage_3 (this p1 p2 p3)))
+(defmethod jm_createBufferedImage_3 ((this ImageUtil) _bufferedImageArray _percent _scale)
+  (declare (ignorable this _bufferedImageArray _percent _scale))
+  (let (_size _scaledBufferedImageArray _bufferedImage _imageData _newWidth _newHeight _index)
+  (declare (ignorable _size _scaledBufferedImageArray _bufferedImage _imageData _newWidth _newHeight _index))
+    (block jreturn
+        (setf _size (length _bufferedImageArray))
+        (setf _scaledBufferedImageArray (JR.newArray nil _size))
+        (setf _bufferedImage nil)
+        (setf _imageData nil)
+        (progn
+            (setf _index 0)
+            (block jbreak (loop while (< _index _size) do
+                (block jcontinue
+            (setf _bufferedImage (aref _bufferedImageArray _index))
+            (setf _imageData (jm_getImageData_0 _bufferedImage))
+            (setf _newWidth (JR.idiv (JR.i32 (* (slot-value _imageData 'f_width) _percent)) 100))
+            (setf _newHeight (JR.idiv (JR.i32 (* (slot-value _imageData 'f_height) _percent)) 100))
+            (setf (aref _scaledBufferedImageArray _index) (jm_createBufferedImage5_4 this _bufferedImage _newWidth _newHeight _scale)))
+                (setf _index (JR.i32 (+ _index 1))))))
+        (return-from jreturn _scaledBufferedImageArray))))
+
+    
+(unless (fboundp 'jm_createBufferedImage2_3) (defgeneric jm_createBufferedImage2_3 (this p1 p2 p3)))
+(defmethod jm_createBufferedImage2_3 ((this ImageUtil) _bufferedImageArray _percent _scale)
+  (declare (ignorable this _bufferedImageArray _percent _scale))
+  (let (_size _scaledBufferedImageArray _bufferedImage _imageData _newWidth _newHeight _index)
+  (declare (ignorable _size _scaledBufferedImageArray _bufferedImage _imageData _newWidth _newHeight _index))
+    (block jreturn
+        (setf _size (length _bufferedImageArray))
+        (setf _scaledBufferedImageArray (JR.newArray nil _size))
+        (setf _bufferedImage nil)
+        (setf _imageData nil)
+        (progn
+            (setf _index 0)
+            (block jbreak (loop while (< _index _size) do
+                (block jcontinue
+            (setf _bufferedImage (aref _bufferedImageArray _index))
+            (setf _imageData (jm_getImageData_0 _bufferedImage))
+            (setf _newWidth (* (slot-value _imageData 'f_width) _percent))
+            (setf _newHeight (* (slot-value _imageData 'f_height) _percent))
+            (setf (aref _scaledBufferedImageArray _index) (jm_createBufferedImage5_4 this _bufferedImage _newWidth _newHeight _scale)))
+                (setf _index (JR.i32 (+ _index 1))))))
+        (return-from jreturn _scaledBufferedImageArray))))
+
+    
+(unless (fboundp 'jm_createBufferedImage3_4) (defgeneric jm_createBufferedImage3_4 (this p1 p2 p3 p4)))
+(defmethod jm_createBufferedImage3_4 ((this ImageUtil) _bufferedImageArray _width _height _scale)
+  (declare (ignorable this _bufferedImageArray _width _height _scale))
+  (let (_size _scaledBufferedImageArray _index)
+  (declare (ignorable _size _scaledBufferedImageArray _index))
+    (block jreturn
+        (setf _size (length _bufferedImageArray))
+        (setf _scaledBufferedImageArray (JR.newArray nil _size))
+        (progn
+            (setf _index 0)
+            (block jbreak (loop while (< _index _size) do
+                (block jcontinue
+            (setf (aref _scaledBufferedImageArray _index) (jm_createBufferedImage5_4 this (aref _bufferedImageArray _index) _width _height _scale)))
+                (setf _index (JR.i32 (+ _index 1))))))
+        (return-from jreturn _scaledBufferedImageArray))))
+
+    
+(unless (fboundp 'jm_createBufferedImage4_3) (defgeneric jm_createBufferedImage4_3 (this p1 p2 p3)))
+(defmethod jm_createBufferedImage4_3 ((this ImageUtil) _bufferedImage _newWidth _newHeight)
+  (declare (ignorable this _bufferedImage _newWidth _newHeight))
+  (let ()
+    (block jreturn
+        (return-from jreturn (jm_createBufferedImage5_4 this _bufferedImage _newWidth _newHeight t)))))
+
+    
+(unless (fboundp 'jm_createBufferedImage5_4) (defgeneric jm_createBufferedImage5_4 (this p1 p2 p3 p4)))
+(defmethod jm_createBufferedImage5_4 ((this ImageUtil) _bufferedImage _newWidth _newHeight _scale)
+  (declare (ignorable this _bufferedImage _newWidth _newHeight _scale))
+  (let ()
+    (block jreturn
+        (return-from jreturn (jm_createBufferedImage6_5 this _bufferedImage _newWidth _newHeight _scale nil)))))
+
+    
+(unless (fboundp 'jm_createBufferedImage6_5) (defgeneric jm_createBufferedImage6_5 (this p1 p2 p3 p4 p5)))
+(defmethod jm_createBufferedImage6_5 ((this ImageUtil) _bufferedImage _newWidth _newHeight _scale _allowTranslate)
+  (declare (ignorable this _bufferedImage _newWidth _newHeight _scale _allowTranslate))
+  (let (_imageData _width _height _d_newWidth _d_newHeight _widthRatio _heightRatio _ratioX _ratioY _dx _dy _newBufferedImage _gc _affineTransform)
+  (declare (ignorable _imageData _width _height _d_newWidth _d_newHeight _widthRatio _heightRatio _ratioX _ratioY _dx _dy _newBufferedImage _gc _affineTransform))
+    (block jreturn
+        (setf _imageData (jm_getImageData_0 _bufferedImage))
+        (setf _width (slot-value _imageData 'f_width))
+        (setf _height (slot-value _imageData 'f_height))
+        (setf _d_newWidth (coerce _newWidth 'single-float))
+        (setf _d_newHeight (coerce _newHeight 'single-float))
+        (setf _widthRatio (/ _d_newWidth _width))
+        (setf _heightRatio (/ _d_newHeight _height))
+        (setf _ratioX 1.0f0)
+        (setf _ratioY 1.0f0)
+        (if _scale
+            (progn
+            (setf _ratioX _widthRatio)
+            (setf _ratioY _heightRatio)))
+        (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_appendfloat_1 (jm_append_1 (jm_appendfloat_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_appendfloat_1 (jm_append_1 (jm_appendfloat_1 (StringMaker.jnew_0) _width) (slot-value (slot-value this 'f_commonSeps) 'f_FORWARD_SLASH)) _height) (slot-value (slot-value this 'f_commonSeps) 'f_COLON)) _newWidth) (slot-value (slot-value this 'f_commonSeps) 'f_FORWARD_SLASH)) _newHeight) (slot-value (slot-value this 'f_commonSeps) 'f_COLON)) _widthRatio) (slot-value (slot-value this 'f_commonSeps) 'f_FORWARD_SLASH)) _heightRatio)) this (slot-value this 'f_CREATE_BUFFERED_IMAGE))
+        (setf _dx 0.0f0)
+        (setf _dy 0.0f0)
+        (if (and (not _scale) _allowTranslate)
+            (progn
+            (setf _dx (/ (- (coerce _newWidth 'single-float) _width) 2.0f0))
+            (setf _dy (/ (- (coerce _newHeight 'single-float) _height) 2.0f0))
+            (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_appendfloat_1 (jm_append_1 (jm_appendfloat_1 (jm_append_1 (StringMaker.jnew_0) "Translate dx: ") _dx) " dy: ") _dy)) this (slot-value this 'f_CREATE_BUFFERED_IMAGE))))
+        (setf _newBufferedImage (EclipseImage.jnew_3 (jm_getDisplay_0 (BareMain.jstatic_shell)) _newWidth _newHeight))
+        (setf _gc (GC.jnew_1 _newBufferedImage))
+        (setf _affineTransform (Transform.jnew_1 (jm_getDevice_0 _gc)))
+        (jm_scale_2 _affineTransform _ratioX _ratioY)
+        (jm_translate_2 _affineTransform _dx _dy)
+        (jm_setTransform_1 _gc _affineTransform)
+        (jm_setAntialias_1 _gc (SWT.jstatic_ON))
+        (jm_setInterpolation_1 _gc (SWT.jstatic_HIGH))
+        (jm_drawImage_9 _gc _bufferedImage 0 0 (slot-value (jm_getBounds_0 _bufferedImage) 'f_width) (slot-value (jm_getBounds_0 _bufferedImage) 'f_height) 0 0 _newWidth _newHeight)
+        (jm_dispose_0 _gc)
+        (return-from jreturn _newBufferedImage))))
+
+    
+(unless (fboundp 'jm_drawTransformedImage_6) (defgeneric jm_drawTransformedImage_6 (this p1 p2 p3 p4 p5 p6)))
+(defmethod jm_drawTransformedImage_6 ((this ImageUtil) _image _parent _dx _dy _width _height)
+  (declare (ignorable this _image _parent _dx _dy _width _height))
+  (let (_imageCanvas _gc _affineTransform)
+  (declare (ignorable _imageCanvas _gc _affineTransform))
+    (block jreturn
+        (setf _imageCanvas (EclipseCanvas.jnew_2 _parent (SWT.jstatic_NONE)))
+        (jm_addPaintListener_1 _imageCanvas (PaintListener.jnew_0))
+        (return-from jreturn _imageCanvas))))
+
+    
+(unless (fboundp 'jm_toString_1) (defgeneric jm_toString_1 (this p1)))
+(defmethod jm_toString_1 ((this ImageUtil) _bufferedImage)
+  (declare (ignorable this _bufferedImage))
+  (let (_commonLabels _stringBuffer _imageData)
+  (declare (ignorable _commonLabels _stringBuffer _imageData))
+    (block jreturn
+        (setf _commonLabels (CommonLabels.jm_getInstance_0))
+        (setf _stringBuffer (StringMaker.jnew_0))
+        (setf _imageData (jm_getImageData_0 _bufferedImage))
+        (jm_append_1 _stringBuffer " org.eclipse.swt.graphics.Image: ")
+        (jm_append_1 _stringBuffer (slot-value _commonLabels 'f_WIDTH_LABEL))
+        (jm_appendint_1 _stringBuffer (slot-value _imageData 'f_width))
+        (jm_append_1 _stringBuffer (slot-value _commonLabels 'f_HEIGHT_LABEL))
+        (jm_appendint_1 _stringBuffer (slot-value _imageData 'f_height))
+        (jm_append_1 _stringBuffer " Type: ")
+        (jm_appendint_1 _stringBuffer (slot-value _imageData 'f_type))
+        (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
-function ImageUtil.getInstance()
-        return ImageUtil.instance
-end
-
-
-function ImageUtil.new()
-    local self = setmetatable({}, ImageUtil)
-    self:_init_fields()
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-        end
-    return self
-end
-
-
-function ImageUtil:create(width, height)
-        local display = BareMain.shell:getDisplay()
-        return Image.new(display, width, height)
-end
-
-
--- throws Exception
-function ImageUtil:createBufferedImage(bufferedImageArray, percent, scale)
-        local size = (bufferedImageArray.n or #bufferedImageArray)
-        local scaledBufferedImageArray = java_new_array(nil, size)
-        local bufferedImage = nil
-        local imageData = nil
-        for index = 0, size - 1 do
-            bufferedImage = bufferedImageArray[index + 1]
-            imageData = bufferedImage:getImageData()
-            local newWidth = java_int((imageData.width * percent / 100))
-            local newHeight = java_int((imageData.height * percent / 100))
-            scaledBufferedImageArray[index + 1] = self:createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
-        end
-        return scaledBufferedImageArray
-end
-
-
--- throws Exception
-function ImageUtil:createBufferedImage2(bufferedImageArray, percent, scale)
-        local size = (bufferedImageArray.n or #bufferedImageArray)
-        local scaledBufferedImageArray = java_new_array(nil, size)
-        local bufferedImage = nil
-        local imageData = nil
-        for index = 0, size - 1 do
-            bufferedImage = bufferedImageArray[index + 1]
-            imageData = bufferedImage:getImageData()
-            local newWidth = java_int((imageData.width * percent))
-            local newHeight = java_int((imageData.height * percent))
-            scaledBufferedImageArray[index + 1] = self:createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
-        end
-        return scaledBufferedImageArray
-end
-
-
--- throws Exception
-function ImageUtil:createBufferedImage3(bufferedImageArray, width, height, scale)
-        local size = (bufferedImageArray.n or #bufferedImageArray)
-        local scaledBufferedImageArray = java_new_array(nil, size)
-        for index = 0, size - 1 do
-            scaledBufferedImageArray[index + 1] = self:createBufferedImage5(bufferedImageArray[index + 1], width, height, scale)
-        end
-        return scaledBufferedImageArray
-end
-
-
--- throws Exception
-function ImageUtil:createBufferedImage4(bufferedImage, newWidth, newHeight)
-        return self:createBufferedImage5(bufferedImage, newWidth, newHeight, true)
-end
-
-
--- throws Exception
-function ImageUtil:createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
-        return self:createBufferedImage6(bufferedImage, newWidth, newHeight, scale, false)
-end
-
-
--- throws Exception
-function ImageUtil:createBufferedImage6(bufferedImage, newWidth, newHeight, scale, allowTranslate)
-        local imageData = bufferedImage:getImageData()
-        local width = imageData.width
-        local height = imageData.height
-        local d_newWidth = (newWidth + 0.0)
-        local d_newHeight = (newHeight + 0.0)
-        local widthRatio = d_newWidth / width
-        local heightRatio = d_newHeight / height
-        local ratioX = 1.0
-        local ratioY = 1.0
-        if scale then
-            ratioX = widthRatio
-            ratioY = heightRatio
-        end
-        self.logUtil:putF(tostring(StringMaker.new():appendfloat(width):append(self.commonSeps.FORWARD_SLASH):appendfloat(height):append(self.commonSeps.COLON):appendint(newWidth):append(self.commonSeps.FORWARD_SLASH):appendint(newHeight):append(self.commonSeps.COLON):appendfloat(widthRatio):append(self.commonSeps.FORWARD_SLASH):appendfloat(heightRatio)), self, self.CREATE_BUFFERED_IMAGE)
-        local dx = 0.0
-        local dy = 0.0
-        if not scale and allowTranslate then
-            dx = ((newWidth + 0.0) - width) / 2.0
-            dy = ((newHeight + 0.0) - height) / 2.0
-            self.logUtil:putF(tostring(StringMaker.new():append("Translate dx: "):appendfloat(dx):append(" dy: "):appendfloat(dy)), self, self.CREATE_BUFFERED_IMAGE)
-        end
-        local newBufferedImage = Image.new(BareMain.shell:getDisplay(), newWidth, newHeight)
-        local gc = GC.new(newBufferedImage)
-        local affineTransform = Transform.new(gc:getDevice())
-        affineTransform:scale(ratioX, ratioY)
-        affineTransform:translate(dx, dy)
-        gc:setTransform(affineTransform)
-        gc:setAntialias(SWT.ON)
-        gc:setInterpolation(SWT.HIGH)
-        gc:drawImage(bufferedImage, 0, 0, bufferedImage:getBounds().width, bufferedImage:getBounds().height, 0, 0, newWidth, newHeight)
-        gc:dispose()
-        return newBufferedImage
-end
-
-
-function ImageUtil:drawTransformedImage(image, parent, dx, dy, width, height)
-        local imageCanvas = Canvas.new(parent, SWT.NONE)
-        imageCanvas:addPaintListener((function()
-            local o = PaintListener.new and PaintListener.new() or setmetatable({}, {__index = PaintListener})
-            
-
-            function o:paintControl(event)
-                local gc = event.gc
-                local affineTransform = Transform.new(gc:getDevice())
-                affineTransform:translate(dx, dy)
-                gc:setAntialias(SWT.ON)
-                gc:setInterpolation(SWT.HIGH)
-                gc:drawImage(image, 0, 0, image:getBounds().width, image:getBounds().height, 0, 0, width, height)
-            end
-            return o
-        end)())
-        return imageCanvas
-end
-
-
-function ImageUtil:toString(bufferedImage)
-        local commonLabels = CommonLabels.getInstance()
-        local stringBuffer = StringMaker.new()
-        local imageData = bufferedImage:getImageData()
-        stringBuffer:append(" org.eclipse.swt.graphics.Image: ")
-        stringBuffer:append(commonLabels.WIDTH_LABEL)
-        stringBuffer:appendint(java_int(imageData.width))
-        stringBuffer:append(commonLabels.HEIGHT_LABEL)
-        stringBuffer:appendint(java_int(imageData.height))
-        stringBuffer:append(" Type: ")
-        stringBuffer:appendint(java_int(imageData.type))
-        return tostring(stringBuffer)
-end
-
-ImageUtil.instance = ImageUtil.new()
-
-return ImageUtil
+(JR.classPackage "ImageUtil" "org.allbinary.media.image")
 

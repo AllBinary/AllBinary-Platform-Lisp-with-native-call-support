@@ -31,10 +31,14 @@
 
 (defun MyFormUtil.jnew_0 ()
   (let ((this (make-instance 'MyFormUtil)))
+    (MyFormUtil.jinit_0 this)
+    this))
+
+(defun MyFormUtil.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_popupMenuRectangle) (RectangleFactory.jstatic_SINGLETON))
-    this))
+  this)
 
     
 (defun MyFormUtil.jm_getInstance_0 ()
@@ -71,4 +75,5 @@
         (return-from jreturn (slot-value this 'f_popupMenuRectangle)))))
 
 
+(JR.classPackage "MyFormUtil" "org.allbinary.game.displayable.canvas")
 

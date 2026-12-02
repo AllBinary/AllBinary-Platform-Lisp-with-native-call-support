@@ -23,7 +23,12 @@
 
 (defun TouchButtonAndroidResources.jnew_0 ()
   (let ((this (make-instance 'TouchButtonAndroidResources)))
+    (TouchButtonAndroidResources.jinit_0 this)
     this))
+
+(defun TouchButtonAndroidResources.jinit_0 (this)
+  (JR.superInit "Init" 0 this)
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -31,6 +36,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "TouchButtonAndroidResources" "Init")
 
 
+(JR.classPackage "TouchButtonAndroidResources" "org.allbinary.android.input.motion.button")
 

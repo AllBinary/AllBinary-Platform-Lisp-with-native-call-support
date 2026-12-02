@@ -25,10 +25,15 @@
 (defun ImageCacheable.jnew_2 (_name _anyType)
   (declare (ignorable _name _anyType))
   (let ((this (make-instance 'ImageCacheable)))
+    (ImageCacheable.jinit_2 this _name _anyType)
+    this))
+
+(defun ImageCacheable.jinit_2 (this _name _anyType)
+  (declare (ignorable this _name _anyType))
     (setf (slot-value this 'f_name) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getKey_0) (defgeneric jm_getKey_0 (this)))
@@ -47,4 +52,5 @@
         (return-from jreturn (slot-value this 'f_name)))))
 
 
+(JR.classPackage "ImageCacheable" "org.allbinary.logic.util.cache")
 

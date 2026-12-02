@@ -35,13 +35,18 @@
     (block jreturn
         (handler-case (progn
             (return-from jreturn (Life.jnew_2 (JR.i16 0) (JR.i16 0))))
-            (error (_e) (declare (ignorable _e))
-            (error (JR.newException "RuntimeException")))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (JR.throw (JR.newException "RuntimeException"))))))))
 
     
 (defun Life.jnew_2 (_lives _maxlives)
   (declare (ignorable _lives _maxlives))
   (let ((this (make-instance 'Life)))
+    (Life.jinit_2 this _lives _maxlives)
+    this))
+
+(defun Life.jinit_2 (this _lives _maxlives)
+  (declare (ignorable this _lives _maxlives))
     
     
     
@@ -50,10 +55,10 @@
         (setf (slot-value this 'f_maxlives) _maxlives)
         (if (> _lives (slot-value this 'f_maxlives))
             (progn
-            (error (JR.newException "Exception" "To Many Lives"))))
+            (JR.throw (JR.newException "Exception" "To Many Lives"))))
         (setf (slot-value this 'f_lives) _lives)
         (setf (slot-value this 'f_startLives) _lives)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_get_0) (defgeneric jm_get_0 (this)))
@@ -154,6 +159,8 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_startLives) _startLives))))
+(JR.inheritStatics "Life" "LifeInterface")
 
 
+(JR.classPackage "Life" "org.allbinary.game.ag.life")
 

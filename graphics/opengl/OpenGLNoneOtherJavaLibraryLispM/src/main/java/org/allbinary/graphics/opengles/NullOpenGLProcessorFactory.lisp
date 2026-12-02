@@ -17,7 +17,11 @@
 
 (defun NullOpenGLProcessorFactory.jnew_0 ()
   (let ((this (make-instance 'NullOpenGLProcessorFactory)))
+    (NullOpenGLProcessorFactory.jinit_0 this)
     this))
+
+(defun NullOpenGLProcessorFactory.jinit_0 (this)
+  this)
 
     
 (defun NullOpenGLProcessorFactory.jm_getInstance_0 ()
@@ -26,4 +30,5 @@
         (return-from jreturn (NullOpenGLProcessorFactory.jstatic_instance)))))
 
 
+(JR.classPackage "NullOpenGLProcessorFactory" "org.allbinary.graphics.opengles")
 

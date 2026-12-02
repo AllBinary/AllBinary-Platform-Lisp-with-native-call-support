@@ -36,10 +36,15 @@
     
 (defun StreamUtil.jnew_0 ()
   (let ((this (make-instance 'StreamUtil)))
+    (StreamUtil.jinit_0 this)
+    this))
+
+(defun StreamUtil.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_get_3) (defgeneric jm_get_3 (this p1 p2 p3)))
@@ -71,8 +76,8 @@
         (unwind-protect (handler-case (progn
             (jm_get_3 this _inputStream _outputStream _byteArray)
             (return-from jreturn (jm_toByteArray_0 _outputStream)))
-            (error (_e) (declare (ignorable _e))
-            (error _e)))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (JR.throw _e))))
             (progn
             (jm_close_1 this _outputStream))))))
 
@@ -88,10 +93,11 @@
                 (progn
                 (jm_close_0 _closeable)))
             (return-from jreturn t))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
             (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_CLOSE) _e)
-            (return-from jreturn nil))))))
+            (return-from jreturn nil)))))))
 
 
+(JR.classPackage "StreamUtil" "org.allbinary.logic.io")
 

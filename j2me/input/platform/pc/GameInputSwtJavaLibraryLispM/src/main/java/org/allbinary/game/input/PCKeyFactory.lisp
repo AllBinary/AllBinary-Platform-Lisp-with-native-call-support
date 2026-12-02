@@ -108,6 +108,10 @@
 
 (defun PCKeyFactory.jnew_0 ()
   (let ((this (make-instance 'PCKeyFactory)))
+    (PCKeyFactory.jinit_0 this)
+    this))
+
+(defun PCKeyFactory.jinit_0 (this)
     (setf (slot-value this 'f_UNKNOWN) (PCGameKey.jnew_2 254 "UNKNOWN"))
     (setf (slot-value this 'f_ENTER) (PCGameKey.jnew_2 13 "Enter"))
     (setf (slot-value this 'f__A) (PCGameKey.jnew_2 65 "A"))
@@ -188,7 +192,7 @@
     (setf (slot-value this 'f_PERIOD) (PCGameKey.jnew_2 46 (slot-value (CommonSeps.jm_getInstance_0) 'f_PERIOD)))
     (setf (slot-value this 'f_ESCAPE) (PCGameKey.jnew_2 27 "Esc"))
     (setf (slot-value this 'f_BACK_SPACE) (PCGameKey.jnew_2 8 "Backspace"))
-    this))
+  this)
 
     
 (defun PCKeyFactory.jm_getInstance_0 ()
@@ -285,4 +289,5 @@
         (return-from jreturn nil))))
 
 
+(JR.classPackage "PCKeyFactory" "org.allbinary.game.input")
 

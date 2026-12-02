@@ -32,11 +32,16 @@
 (defun ScoreHudWidget.jnew_5 (_maxscore _location _direction _bufferZone _basicColor)
   (declare (ignorable _maxscore _location _direction _bufferZone _basicColor))
   (let ((this (make-instance 'ScoreHudWidget)))
+    (ScoreHudWidget.jinit_5 this _maxscore _location _direction _bufferZone _basicColor)
+    this))
+
+(defun ScoreHudWidget.jinit_5 (this _maxscore _location _direction _bufferZone _basicColor)
+  (declare (ignorable this _maxscore _location _direction _bufferZone _basicColor))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "NumberStringHud" 6 this "Pts " _maxscore _location _direction _bufferZone _basicColor) nil)
         (setf (slot-value this 'f_updateMaxHeight) 14)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -48,6 +53,8 @@
         (setf _font (jm_getFont_0 _graphics))
         (setf (slot-value this 'f_updateMaxWidth) (JR.i32 (* (jm_getSize_0 _font) 5)))
         (call-next-method this _graphics))))
+(JR.inheritStatics "ScoreHudWidget" "NumberStringHud")
 
 
+(JR.classPackage "ScoreHudWidget" "org.allbinary.game.ag.layer.hud.basic.score")
 

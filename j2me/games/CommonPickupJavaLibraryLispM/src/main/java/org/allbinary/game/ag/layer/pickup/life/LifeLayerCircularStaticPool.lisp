@@ -25,10 +25,16 @@
 (defun LifeLayerCircularStaticPool.jnew_2 (_allbinaryLayerFactoryInterface _total)
   (declare (ignorable _allbinaryLayerFactoryInterface _total))
   (let ((this (make-instance 'LifeLayerCircularStaticPool)))
+    (LifeLayerCircularStaticPool.jinit_2 this _allbinaryLayerFactoryInterface _total)
+    this))
+
+(defun LifeLayerCircularStaticPool.jinit_2 (this _allbinaryLayerFactoryInterface _total)
+  (declare (ignorable this _allbinaryLayerFactoryInterface _total))
+  (JR.superInit "AllBinaryLayerCircularPool" 0 this)
   (let ()
     (block jreturn
         (jm_initAllBinaryLayerCircularPool_2 this _allbinaryLayerFactoryInterface _total)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_visit_1) (defgeneric jm_visit_1 (this p1)))
@@ -41,6 +47,8 @@
         (setf _lifeInterfaceCompositeInterface _sourceLayerInterface)
         (setf _lifeInterface (jm_getLifeInterface_0 _lifeInterfaceCompositeInterface))
         (jm_visit_1 _lifeLayer _lifeInterface))))
+(JR.inheritStatics "LifeLayerCircularStaticPool" "AllBinaryLayerCircularPool")
 
 
+(JR.classPackage "LifeLayerCircularStaticPool" "org.allbinary.game.ag.layer.pickup.life")
 

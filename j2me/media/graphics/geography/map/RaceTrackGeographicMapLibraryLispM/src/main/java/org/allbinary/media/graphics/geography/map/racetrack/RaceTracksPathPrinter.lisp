@@ -1,60 +1,66 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.map.racetrack
 
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass RaceTracksPathPrinter (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun RaceTracksPathPrinter.jnew_0 ()
+  (let ((this (make-instance 'RaceTracksPathPrinter)))
+    (RaceTracksPathPrinter.jinit_0 this)
+    this))
 
-local RaceTracksPathPrinter = {}
-RaceTracksPathPrinter.__index = RaceTracksPathPrinter
-RaceTracksPathPrinter.className = "RaceTracksPathPrinter"
+(defun RaceTracksPathPrinter.jinit_0 (this)
+  this)
 
-function RaceTracksPathPrinter.new()
-    local self = setmetatable({}, RaceTracksPathPrinter)
-    return self
-end
+    
+(unless (fboundp 'jm_printPath_1) (defgeneric jm_printPath_1 (this p1)))
+(defmethod jm_printPath_1 ((this RaceTracksPathPrinter) _list)
+  (declare (ignorable this _list))
+  (let (_size _anyType _index)
+  (declare (ignorable _size _anyType _index))
+    (block jreturn
+        (setf _size (jm_size_0 _list))
+        (progn
+            (setf _index 0)
+            (block jbreak (loop while (< _index _size) do
+                (block jcontinue
+            (setf _anyType (jm_get_1 _list _index))
+            (PreLogUtil.jm_put_3 (jm_toString_0 (jm_append_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "pathList.add(cellPositionFactory.getInstance") (JR.toString _anyType)) ");")) this "printPath"))
+                (setf _index (JR.i32 (+ _index 1)))))))))
+
+    
+(unless (fboundp 'jm_printPaths_1) (defgeneric jm_printPaths_1 (this p1)))
+(defmethod jm_printPaths_1 ((this RaceTracksPathPrinter) _list)
+  (declare (ignorable this _list))
+  (let (_size _index)
+  (declare (ignorable _size _index))
+    (block jreturn
+        (setf _size (jm_size_0 _list))
+        (progn
+            (setf _index 0)
+            (block jbreak (loop while (< _index _size) do
+                (block jcontinue
+            (JR.println (jm_toString_0 (jm_append_1 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) " Path ") _index) (slot-value (CommonLabels.jm_getInstance_0) 'f_COLON_SEP))))
+            (jm_printPath_1 this (jm_get_1 _list _index)))
+                (setf _index (JR.i32 (+ _index 1)))))))))
 
 
-function RaceTracksPathPrinter:printPath(list)
-        local size = list:size()
-        for index = 0, size - 1 do
-            local anyType = list:get(index)
-            PreLogUtil.put(tostring(StringMaker.new():append("pathList.add(cellPositionFactory.getInstance"):append(tostring(anyType)):append(");")), self, "printPath")
-        end
-end
-
-
-function RaceTracksPathPrinter:printPaths(list)
-        local size = list:size()
-        for index = 0, size - 1 do
-            print(tostring(StringMaker.new():append(" Path "):appendint(index):append(CommonLabels.getInstance().COLON_SEP)))
-            self:printPath(list:get(index))
-        end
-end
-
-return RaceTracksPathPrinter
+(JR.classPackage "RaceTracksPathPrinter" "org.allbinary.media.graphics.geography.map.racetrack")
 

@@ -23,7 +23,12 @@
 
 (defun PickupableInterface.jnew_0 ()
   (let ((this (make-instance 'PickupableInterface)))
+    (PickupableInterface.jinit_0 this)
     this))
 
+(defun PickupableInterface.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "PickupableInterface" "org.allbinary.game.layer.pickup")
 

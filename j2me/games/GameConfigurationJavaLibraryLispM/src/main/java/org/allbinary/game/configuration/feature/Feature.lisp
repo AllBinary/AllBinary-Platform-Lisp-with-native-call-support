@@ -31,13 +31,18 @@
 (defun Feature.jnew_1 (_name)
   (declare (ignorable _name))
   (let ((this (make-instance 'Feature)))
+    (Feature.jinit_1 this _name)
+    this))
+
+(defun Feature.jinit_1 (this _name)
+  (declare (ignorable this _name))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_name) _name)
         (Feature.jm_add_2 _name this)
         (jm_add_1 (ChangedGameFeatureListener.jm_getInstance_0) this)))
-    this))
+  this)
 
     
 (defun Feature.jm_getInstance_1 (_name)
@@ -70,4 +75,5 @@
         (return-from jreturn (slot-value this 'f_name)))))
 
 
+(JR.classPackage "Feature" "org.allbinary.game.configuration.feature")
 

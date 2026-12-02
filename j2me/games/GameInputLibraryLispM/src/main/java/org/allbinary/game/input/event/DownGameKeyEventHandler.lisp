@@ -60,10 +60,16 @@
     
 (defun DownGameKeyEventHandler.jnew_0 ()
   (let ((this (make-instance 'DownGameKeyEventHandler)))
+    (DownGameKeyEventHandler.jinit_0 this)
+    this))
+
+(defun DownGameKeyEventHandler.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "DownGameKeyEventHandlerBase" 0 this)
     (setf (slot-value this 'f_playerInputIdFactory) (LocalPlayerInputIdFactory.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_removeAllListeners_0) (defgeneric jm_removeAllListeners_0 (this)))
@@ -109,6 +115,8 @@
                 (block jcontinue
             (jm_removeListener_1 (aref (DownGameKeyEventHandler.jstatic_instanceArray) _index) _eventListenerInterface))
                 (setf _index (JR.i32 (- _index 1)))))))))
+(JR.inheritStatics "DownGameKeyEventHandler" "DownGameKeyEventHandlerBase")
 
 
+(JR.classPackage "DownGameKeyEventHandler" "org.allbinary.game.input.event")
 

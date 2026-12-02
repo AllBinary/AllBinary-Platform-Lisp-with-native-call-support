@@ -33,12 +33,16 @@
 
 (defun AnimationFactorySpriteScaleUtil.jnew_0 ()
   (let ((this (make-instance 'AnimationFactorySpriteScaleUtil)))
+    (AnimationFactorySpriteScaleUtil.jinit_0 this)
+    this))
+
+(defun AnimationFactorySpriteScaleUtil.jinit_0 (this)
     (setf (slot-value this 'f_imageCache) (ImageCacheFactory.jm_getInstance_0))
     (setf (slot-value this 'f_imageScaleUtil) (ImageScaleUtil.jm_getInstance_0))
     (setf (slot-value this 'f_openGLUtil) (OpenGLUtil.jm_getInstance_0))
     (setf (slot-value this 'f_j2seMath) (J2SEMath.jm_getInstance_0))
     (setf (slot-value this 'f_openGLESImageExclusionUtil) (OpenGLESImageExclusionUtil.jm_getInstance_0))
-    this))
+  this)
 
     
 (defun AnimationFactorySpriteScaleUtil.jm_getInstance_0 ()
@@ -89,4 +93,5 @@
         (return-from jreturn _sprite))))
 
 
+(JR.classPackage "AnimationFactorySpriteScaleUtil" "org.allbinary.image.sprite")
 

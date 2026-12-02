@@ -40,13 +40,18 @@
 (defun AngleInfo.jnew_1 (_angleIncrementInfo)
   (declare (ignorable _angleIncrementInfo))
   (let ((this (make-instance 'AngleInfo)))
+    (AngleInfo.jinit_1 this _angleIncrementInfo)
+    this))
+
+(defun AngleInfo.jinit_1 (this _angleIncrementInfo)
+  (declare (ignorable this _angleIncrementInfo))
     
     (setf (slot-value this 'f_angle) 0)
     (setf (slot-value this 'f_frameUtil) (FrameUtil.jm_getInstance_0))
   (let ()
     (block jreturn
         (setf (slot-value this 'f_angleIncrementInfo) _angleIncrementInfo)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_adjustAngle_1) (defgeneric jm_adjustAngle_1 (this p1)))
@@ -97,4 +102,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "AngleInfo" "org.allbinary.math")
 

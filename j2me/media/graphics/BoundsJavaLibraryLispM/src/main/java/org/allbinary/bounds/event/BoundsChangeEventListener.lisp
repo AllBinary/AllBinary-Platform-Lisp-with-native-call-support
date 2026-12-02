@@ -23,13 +23,19 @@
 
 (defun BoundsChangeEventListener.jnew_0 ()
   (let ((this (make-instance 'BoundsChangeEventListener)))
+    (BoundsChangeEventListener.jinit_0 this)
     this))
+
+(defun BoundsChangeEventListener.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onBoundsChangeEvent_1) (defgeneric jm_onBoundsChangeEvent_1 (this p1)))
 (defmethod jm_onBoundsChangeEvent_1 ((this BoundsChangeEventListener) _boundsChangeEvent)
   (declare (ignorable this _boundsChangeEvent))
   (error (JR.newException "AbstractMethodError" "onBoundsChangeEvent")))
+(JR.inheritStatics "BoundsChangeEventListener" "EventListenerInterface")
 
 
+(JR.classPackage "BoundsChangeEventListener" "org.allbinary.bounds.event")
 

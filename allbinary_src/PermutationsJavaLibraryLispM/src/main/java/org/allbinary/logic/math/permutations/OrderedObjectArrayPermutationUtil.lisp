@@ -37,11 +37,16 @@
     
 (defun OrderedObjectArrayPermutationUtil.jnew_0 ()
   (let ((this (make-instance 'OrderedObjectArrayPermutationUtil)))
+    (OrderedObjectArrayPermutationUtil.jinit_0 this)
+    this))
+
+(defun OrderedObjectArrayPermutationUtil.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_TOTAL_ITERATIONS_TABLE) "Total Iterations: ")
     (setf (slot-value this 'f_FINISHED) (JR.unescape "\\nFINISHED"))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getNext_1) (defgeneric jm_getNext_1 (this p1)))
@@ -139,4 +144,5 @@
         (jm_generate_2 (OrderedObjectArrayPermutationUtil.jm_getInstance_0) _data _permutationVisitor))))
 
 
+(JR.classPackage "OrderedObjectArrayPermutationUtil" "org.allbinary.logic.math.permutations")
 

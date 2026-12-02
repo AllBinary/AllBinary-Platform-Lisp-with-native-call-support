@@ -1,70 +1,73 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.view
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2006 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.view
 
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local Layer = require("org.allbinary.layer.Layer")
-local NullLayer = require("org.allbinary.layer.NullLayer")
-local ViewPosition = require("org.allbinary.view.ViewPosition")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass TileLayerPositionIntoViewPosition (ViewPosition)
+  ((f_tiledLayer :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun TileLayerPositionIntoViewPosition.jnew_0 ()
+  (let ((this (make-instance 'TileLayerPositionIntoViewPosition)))
+    (TileLayerPositionIntoViewPosition.jinit_0 this)
+    this))
 
-local TileLayerPositionIntoViewPosition = {}
-TileLayerPositionIntoViewPosition.__index = TileLayerPositionIntoViewPosition
-TileLayerPositionIntoViewPosition.className = "TileLayerPositionIntoViewPosition"
-setmetatable(TileLayerPositionIntoViewPosition, {__index = ViewPosition})
+(defun TileLayerPositionIntoViewPosition.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "ViewPosition" 3 this 0 0 0)
+    (setf (slot-value this 'f_tiledLayer) (NullLayer.jm_getInstance_0)) nil)))
+  this)
 
-function TileLayerPositionIntoViewPosition:_init_fields()
-    self.tiledLayer = NullLayer.getInstance()
-end
+    
+(unless (fboundp 'jm_getX_0) (defgeneric jm_getX_0 (this)))
+(defmethod jm_getX_0 ((this TileLayerPositionIntoViewPosition))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (JR.i32 (- (call-next-method this) (jm_getXP_0 (slot-value this 'f_tiledLayer))))))))
+
+    
+(unless (fboundp 'jm_getY_0) (defgeneric jm_getY_0 (this)))
+(defmethod jm_getY_0 ((this TileLayerPositionIntoViewPosition))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (JR.i32 (- (call-next-method this) (jm_getYP_0 (slot-value this 'f_tiledLayer))))))))
+
+    
+(unless (fboundp 'jm_getZ_0) (defgeneric jm_getZ_0 (this)))
+(defmethod jm_getZ_0 ((this TileLayerPositionIntoViewPosition))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (JR.i32 (- (call-next-method this) (jm_getZP_0 (slot-value this 'f_tiledLayer))))))))
+
+    
+(unless (fboundp 'jm_setTiledLayer_1) (defgeneric jm_setTiledLayer_1 (this p1)))
+(defmethod jm_setTiledLayer_1 ((this TileLayerPositionIntoViewPosition) _tiledLayer)
+  (declare (ignorable this _tiledLayer))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_tiledLayer) _tiledLayer))))
+(JR.inheritStatics "TileLayerPositionIntoViewPosition" "ViewPosition")
 
 
-function TileLayerPositionIntoViewPosition.new()
-    local self = setmetatable(ViewPosition.new(0, 0, 0), TileLayerPositionIntoViewPosition)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function TileLayerPositionIntoViewPosition:getX()
-        return ViewPosition.getX(self) - self.tiledLayer:getXP()
-end
-
-
-function TileLayerPositionIntoViewPosition:getY()
-        return ViewPosition.getY(self) - self.tiledLayer:getYP()
-end
-
-
-function TileLayerPositionIntoViewPosition:getZ()
-        return ViewPosition.getZ(self) - self.tiledLayer:getZP()
-end
-
-
-function TileLayerPositionIntoViewPosition:setTiledLayer(tiledLayer)
-        self.tiledLayer = tiledLayer
-end
-
-return TileLayerPositionIntoViewPosition
+(JR.classPackage "TileLayerPositionIntoViewPosition" "org.allbinary.game.view")
 

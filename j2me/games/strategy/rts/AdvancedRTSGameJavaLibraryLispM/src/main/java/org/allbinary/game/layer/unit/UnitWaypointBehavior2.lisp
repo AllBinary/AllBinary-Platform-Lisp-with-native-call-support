@@ -1,580 +1,655 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.unit
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2006 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer.unit
 
-local J2MEUtil = require("org.allbinary.J2MEUtil")
-local Features = require("org.allbinary.game.configuration.feature.Features")
-local SteeringVisitor = require("org.allbinary.game.layer.SteeringVisitor")
-local AdvancedRTSGameLayer = require("org.allbinary.game.layer.AdvancedRTSGameLayer")
-local MultipassWaypointPathRunnable = require("org.allbinary.game.layer.MultipassWaypointPathRunnable")
-local RTSLayer = require("org.allbinary.game.layer.RTSLayer")
-local WaypointPathRunnable = require("org.allbinary.game.layer.WaypointPathRunnable")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local WaypointPathRunnableBase = require("org.allbinary.game.layer.WaypointPathRunnableBase")
-local CollidableDestroyableDamageableLayer = require("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
-local WaypointBase = require("org.allbinary.game.layer.waypoint.WaypointBase")
-local TrackingEventHandler = require("org.allbinary.game.tracking.TrackingEventHandler")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local BooleanFactory = require("org.allbinary.logic.java.bool.BooleanFactory")
-local LayerDistanceUtil = require("org.allbinary.math.LayerDistanceUtil")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local SimpleGeographicMapCellPositionFactory = require("org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory")
-local PathFindingThreadPool = require("org.allbinary.thread.PathFindingThreadPool")
-local ThreadPool = require("org.allbinary.thread.ThreadPool")
-local TimeDelayHelper = require("org.allbinary.time.TimeDelayHelper")
-local UnitWaypointBehavior = require("org.allbinary.game.layer.unit.UnitWaypointBehavior")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(defclass UnitWaypointBehavior2 (UnitWaypointBehavior)
+  ((f_logUtil :initform nil)
+   (f_unitWaypointStrings :initform nil)
+   (f_basicColorFactory :initform nil)
+   (f_layerDistanceUtil :initform nil)
+   (f_pathFindingThreadPool :initform nil)
+   (f_progressTimeDelayHelper :initform nil)
+   (f_wanderPathsList :initform nil)
+   (f_waypointPathRunnable :initform nil)
+   (f_sensorRange :initform 0)
+   (f_closeRange :initform 0)
+   (f_nextUnvisitedPathGeographicMapCellPosition :initform nil)
+   (f_afterNextUnvisitedPathGeographicMapCellPosition :initform nil)
+   (f_waitingOnTargetPath :initform nil)
+   (f_waitingOnWaypointPath :initform nil)
+   (f_targetWithoutCachedPathLayerInterface :initform nil)
+   (f_buildingSteeringVisitor :initform nil)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass UnitWaypointBehavior2_BuildingSteeringVisitor (SteeringVisitor)
+  ((f_positionList :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun UnitWaypointBehavior2_BuildingSteeringVisitor.jnew_0 ()
+  (let ((this (make-instance 'UnitWaypointBehavior2_BuildingSteeringVisitor)))
+    (UnitWaypointBehavior2_BuildingSteeringVisitor.jinit_0 this)
+    this))
 
-local UnitWaypointBehavior2 = {}
-UnitWaypointBehavior2.__index = UnitWaypointBehavior2
-UnitWaypointBehavior2.className = "UnitWaypointBehavior2"
-setmetatable(UnitWaypointBehavior2, {__index = UnitWaypointBehavior})
-local BuildingSteeringVisitor = {}
-    BuildingSteeringVisitor.__index = BuildingSteeringVisitor
-    BuildingSteeringVisitor.className = "BuildingSteeringVisitor"
-    setmetatable(BuildingSteeringVisitor, {__index = SteeringVisitor})
-    UnitWaypointBehavior2.BuildingSteeringVisitor = BuildingSteeringVisitor
+(defun UnitWaypointBehavior2_BuildingSteeringVisitor.jinit_0 (this)
+  (JR.superInit "SteeringVisitor" 0 this)
+        (setf (slot-value this 'f_positionList) (BasicArrayListD.jnew_0))
+  this)
 
-    function BuildingSteeringVisitor:_init_fields()
-        self.positionList = BasicArrayListD.new()
-    end
+        
+(unless (fboundp 'jm_visit_1) (defgeneric jm_visit_1 (this p1)))
+(defmethod jm_visit_1 ((this UnitWaypointBehavior2_BuildingSteeringVisitor) _anyType)
+  (declare (ignorable this _anyType))
+  (let (_logUtil _allbinaryLayer _cellPosition _clear _commonStrings)
+  (declare (ignorable _logUtil _allbinaryLayer _cellPosition _clear _commonStrings))
+    (block jreturn
+            (setf _logUtil (LogUtil.jm_getInstance_0))
+            (handler-case (progn
+                (if (> (jm_size_0 (jm_getList_0 this)) 0)
+                    (progn
+                    (setf _allbinaryLayer (jm_get_1 (jm_getList_0 this) 0))
+                    (setf _cellPosition (jm_get_1 (jm_getPositionList_0 this) 0))
+                    (setf _clear (jm_buildingChase_2 this _allbinaryLayer _cellPosition))
+                    (if _clear
+                        (progn
+                        (jm_clear_0 (jm_getList_0 this))
+                        (jm_clear_0 (slot-value this 'f_positionList))
+                        (return-from jreturn (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_OBJECT))))
+                    (return-from jreturn (slot-value (BooleanFactory.jm_getInstance_0) 'f_FALSE))))
+                (return-from jreturn (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_OBJECT)))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                (setf _commonStrings (CommonStrings.jm_getInstance_0))
+                (jm_put_4 _logUtil (slot-value _commonStrings 'f_EXCEPTION) this "visit" _e)
+                (return-from jreturn (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_OBJECT))))))))
 
-    function BuildingSteeringVisitor.new()
-        local self = setmetatable(SteeringVisitor.new(), BuildingSteeringVisitor)
-        self:_init_fields()
-        return self
-    end
+        
+(unless (fboundp 'jm_getPositionList_0) (defgeneric jm_getPositionList_0 (this)))
+(defmethod jm_getPositionList_0 ((this UnitWaypointBehavior2_BuildingSteeringVisitor))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+            (return-from jreturn (slot-value this 'f_positionList)))))
+(JR.inheritStatics "UnitWaypointBehavior2_BuildingSteeringVisitor" "SteeringVisitor")
+
+
+(defvar UnitWaypointBehavior2.jcell_runningWaypointPathList :jnone)
+(defun UnitWaypointBehavior2.jstatic_runningWaypointPathList ()
+  (when (eq UnitWaypointBehavior2.jcell_runningWaypointPathList :jnone) (setf UnitWaypointBehavior2.jcell_runningWaypointPathList (BasicArrayListD.jnew_0)))
+  UnitWaypointBehavior2.jcell_runningWaypointPathList)
+(defun (setf UnitWaypointBehavior2.jstatic_runningWaypointPathList) (value) (setf UnitWaypointBehavior2.jcell_runningWaypointPathList value))
+
+(defvar UnitWaypointBehavior2.jcell_TARGET_DISTANCE :jnone)
+(defun UnitWaypointBehavior2.jstatic_TARGET_DISTANCE ()
+  (when (eq UnitWaypointBehavior2.jcell_TARGET_DISTANCE :jnone) (setf UnitWaypointBehavior2.jcell_TARGET_DISTANCE "Target Distance"))
+  UnitWaypointBehavior2.jcell_TARGET_DISTANCE)
+(defun (setf UnitWaypointBehavior2.jstatic_TARGET_DISTANCE) (value) (setf UnitWaypointBehavior2.jcell_TARGET_DISTANCE value))
+
+(defvar UnitWaypointBehavior2.jcell_TARGET_LAYER :jnone)
+(defun UnitWaypointBehavior2.jstatic_TARGET_LAYER ()
+  (when (eq UnitWaypointBehavior2.jcell_TARGET_LAYER :jnone) (setf UnitWaypointBehavior2.jcell_TARGET_LAYER "Target Layer"))
+  UnitWaypointBehavior2.jcell_TARGET_LAYER)
+(defun (setf UnitWaypointBehavior2.jstatic_TARGET_LAYER) (value) (setf UnitWaypointBehavior2.jcell_TARGET_LAYER value))
+
     
+(defun UnitWaypointBehavior2.jnew_2 (_ownerAdvancedRTSGameLayer _fakeWaypoint)
+  (declare (ignorable _ownerAdvancedRTSGameLayer _fakeWaypoint))
+  (let ((this (make-instance 'UnitWaypointBehavior2)))
+    (UnitWaypointBehavior2.jinit_2 this _ownerAdvancedRTSGameLayer _fakeWaypoint)
+    this))
 
-    function UnitWaypointBehavior2:visit(anyType)
-            local logUtil = LogUtil.getInstance()
-            local try_ok, try_error = pcall(function()
-                if self:getList():size() > 0 then
-                    local allbinaryLayer = self:getList():get(0)
-                    local cellPosition = self:getPositionList():get(0)
-                    local clear = self:buildingChase(allbinaryLayer, cellPosition)
-                    if clear then
-                        self:getList():clear()
-                        self.positionList:clear()
-                        return NullUtil.getInstance().NULL_OBJECT
-                    end
-                    return BooleanFactory.getInstance().FALSE
-                end
-                return NullUtil.getInstance().NULL_OBJECT
-            end)
-            if not try_ok then
-                local e = try_error
-                local commonStrings = CommonStrings.getInstance()
-                logUtil:put(commonStrings.EXCEPTION, self, "visit", e)
-                return NullUtil.getInstance().NULL_OBJECT
-            end
-    end
+(defun UnitWaypointBehavior2.jinit_2 (this _ownerAdvancedRTSGameLayer _fakeWaypoint)
+  (declare (ignorable this _ownerAdvancedRTSGameLayer _fakeWaypoint))
+  (let (_features)
+  (declare (ignorable _features))
+    (block jreturn
+        (progn (JR.superInit "UnitWaypointBehavior" 2 this _ownerAdvancedRTSGameLayer _fakeWaypoint)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (setf (slot-value this 'f_unitWaypointStrings) (UnitWaypointStrings.jm_getInstance_0))
+    (setf (slot-value this 'f_basicColorFactory) (BasicColorFactory.jm_getInstance_0))
+    (setf (slot-value this 'f_layerDistanceUtil) (LayerDistanceUtil.jm_getInstance_0))
+    (setf (slot-value this 'f_pathFindingThreadPool) (PathFindingThreadPool.jm_getInstance_0))
     
+    
+    
+    (setf (slot-value this 'f_sensorRange) 0)
+    (setf (slot-value this 'f_closeRange) 0)
+    (setf (slot-value this 'f_nextUnvisitedPathGeographicMapCellPosition) (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+    (setf (slot-value this 'f_afterNextUnvisitedPathGeographicMapCellPosition) (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+    
+    
+    (setf (slot-value this 'f_targetWithoutCachedPathLayerInterface) (CollidableDestroyableDamageableLayer.jm_getNullInstance_0))
+    (setf (slot-value this 'f_buildingSteeringVisitor) (UnitWaypointBehavior2_BuildingSteeringVisitor.jnew_0)) nil)
+        (setf (slot-value this 'f_progressTimeDelayHelper) (TimeDelayHelper.jnew_1 5000))
+        (setf (slot-value this 'f_wanderPathsList) (BasicArrayListD.jnew_0))
+        (setf _features (Features.jm_getInstance_0))
+        (setf (slot-value this 'f_waypointPathRunnable) (if (J2MEUtil.jm_isHTML_0) (MultipassWaypointPathRunnable.jnew_0) (WaypointPathRunnable.jnew_0)))))
+  this)
 
-    function UnitWaypointBehavior2:getPositionList()
-            return self.positionList
-    end
+    
+(unless (fboundp 'jm_initRange_1) (defgeneric jm_initRange_1 (this p1)))
+(defmethod jm_initRange_1 ((this UnitWaypointBehavior2) _weaponRange)
+  (declare (ignorable this _weaponRange))
+  (let ()
+    (block jreturn
+        (call-next-method this _weaponRange)
+        (setf (slot-value this 'f_closeRange) _weaponRange)
+        (setf (slot-value this 'f_sensorRange) (JR.i32 (* _weaponRange 4)))
+        (jm_initRange_3 (slot-value (slot-value this 'f_associatedAdvancedRTSGameLayer) 'f_waypoint2LogHelperP) (slot-value this 'f_associatedAdvancedRTSGameLayer) (slot-value this 'f_closeRange) (slot-value this 'f_sensorRange)))))
+
+    
+(unless (fboundp 'jm_getNextUnvisitedPathGeographicMapCellPosition_0) (defgeneric jm_getNextUnvisitedPathGeographicMapCellPosition_0 (this)))
+(defmethod jm_getNextUnvisitedPathGeographicMapCellPosition_0 ((this UnitWaypointBehavior2))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_nextUnvisitedPathGeographicMapCellPosition)))))
+
+    
+(unless (fboundp 'jm_isRunning_0) (defgeneric jm_isRunning_0 (this)))
+(defmethod jm_isRunning_0 ((this UnitWaypointBehavior2))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (if (jm_isRunning_0 (slot-value this 'f_waypointPathRunnable))
+            (progn
+            (return-from jreturn t))
+            (progn
+            (return-from jreturn nil))))))
+
+    
+(unless (fboundp 'jm_processTick_1) (defgeneric jm_processTick_1 (this p1)))
+(defmethod jm_processTick_1 ((this UnitWaypointBehavior2) _allBinaryLayerManager)
+  (declare (ignorable this _allBinaryLayerManager))
+  (let ()
+    (block jreturn
+        (if (jm_isRunning_0 (slot-value this 'f_waypointPathRunnable))
+            (progn
+            (if (not (eq (slot-value this 'f_waypointPathsListP) (UnitWaypointBehavior2.jstatic_runningWaypointPathList)))
+                (progn
+                (jm_setRunning_1 (slot-value this 'f_waypointPathRunnable) nil)
+                (if (slot-value this 'f_waitingOnTargetPath)
+                    (progn
+                    (jm_setTargetPath_0 this))
+                    (if (slot-value this 'f_waitingOnWaypointPath)
+                    (progn
+                    (jm_setWaypointPath_1 this (jm_getTargetLayer_0 (slot-value this 'f_waypointPathRunnable))))
+                    (progn
+                    (JR.throw (JR.newException "Exception" "Should not happen"))))))
+                (progn
+                (return-from jreturn)))))
+        (jm_processTargetList_0 this)
+        (if (not (jm_isRunning_0 (slot-value this 'f_waypointPathRunnable)))
+            (progn
+            (jm_processWaypoint_0 this))
+            (progn
+            (return-from jreturn)))
+        (if (not (jm_isRunning_0 (slot-value this 'f_waypointPathRunnable)))
+            (progn
+            (jm_processTargeting_0 this))
+            (progn
+            (return-from jreturn)))
+        (if (not (jm_isRunning_0 (slot-value this 'f_waypointPathRunnable)))
+            (progn
+            (jm_teleportIfNoProgress_0 this))
+            (progn
+            (return-from jreturn))))))
+
+    
+(unless (fboundp 'jm_onEnemyMovement_1) (defgeneric jm_onEnemyMovement_1 (this p1)))
+(defmethod jm_onEnemyMovement_1 ((this UnitWaypointBehavior2) _layerInterface)
+  (declare (ignorable this _layerInterface))
+  (let (_anotherTargetDistance)
+  (declare (ignorable _anotherTargetDistance))
+    (block jreturn
+        (setf _anotherTargetDistance (jm_getDistance_2 (slot-value this 'f_layerDistanceUtil) (slot-value this 'f_associatedAdvancedRTSGameLayer) _layerInterface))
+        (if (eq _layerInterface (slot-value this 'f_currentTargetLayerInterfaceP))
+            (progn
+            (jm_setCurrentTargetDistance_1 this _anotherTargetDistance))
+            (progn
+            (jm_processPossibleTarget_2 this _layerInterface _anotherTargetDistance))))))
+
+    
+(unless (fboundp 'jm_processPossibleTarget_2) (defgeneric jm_processPossibleTarget_2 (this p1 p2)))
+(defmethod jm_processPossibleTarget_2 ((this UnitWaypointBehavior2) _layerInterface _anotherTargetDistance)
+  (declare (ignorable this _layerInterface _anotherTargetDistance))
+  (let (_isShorterThanCurrentTargetDistance _isCurrentTargetDestroyed)
+  (declare (ignorable _isShorterThanCurrentTargetDistance _isCurrentTargetDestroyed))
+    (block jreturn
+        (setf _isShorterThanCurrentTargetDistance (> (jm_getCurrentTargetDistance_0 this) _anotherTargetDistance))
+        (setf _isCurrentTargetDestroyed (and (not (eq (slot-value this 'f_currentTargetLayerInterfaceP) (CollidableDestroyableDamageableLayer.jm_getNullInstance_0))) (jm_isDestroyed_0 (slot-value this 'f_currentTargetLayerInterfaceP))))
+        (jm_processPossibleTarget_6 (slot-value (slot-value this 'f_associatedAdvancedRTSGameLayer) 'f_waypoint2LogHelperP) (slot-value this 'f_associatedAdvancedRTSGameLayer) this _layerInterface _anotherTargetDistance _isShorterThanCurrentTargetDistance _isCurrentTargetDestroyed)
+        (if (and (and (jm_isWaypointListEmptyOrOnlyTargets_0 this) (jm_isInSensorRange_2 this _layerInterface _anotherTargetDistance)) (or _isShorterThanCurrentTargetDistance _isCurrentTargetDestroyed))
+            (progn
+            (jm_processSetTarget_4 (slot-value (slot-value this 'f_associatedAdvancedRTSGameLayer) 'f_waypoint2LogHelperP) (slot-value this 'f_associatedAdvancedRTSGameLayer) this _layerInterface _anotherTargetDistance)
+            (jm_setTarget_2 this _layerInterface _anotherTargetDistance))
+            (if (and (jm_isCloseRange_2 this _layerInterface _anotherTargetDistance) (or _isShorterThanCurrentTargetDistance _isCurrentTargetDestroyed))
+            (progn
+            (jm_processPossibleTargetCloser_4 (slot-value (slot-value this 'f_associatedAdvancedRTSGameLayer) 'f_waypoint2LogHelperP) (slot-value this 'f_associatedAdvancedRTSGameLayer) this _layerInterface _anotherTargetDistance)
+            (jm_setTarget_2 this _layerInterface _anotherTargetDistance)))))))
+
+    
+(unless (fboundp 'jm_teleportIfNoProgress_0) (defgeneric jm_teleportIfNoProgress_0 (this)))
+(defmethod jm_teleportIfNoProgress_0 ((this UnitWaypointBehavior2))
+  (declare (ignorable this))
+  (let (_geographicMapCellPosition)
+  (declare (ignorable _geographicMapCellPosition))
+    (block jreturn
+        (if (or (jm_isTrackingWaypoint_0 this) (jm_isDestroyed_0 (jm_getParentLayer_0 (slot-value this 'f_associatedAdvancedRTSGameLayer))))
+            (progn
+            (if (and (jm_isTimeTNT_0 (slot-value this 'f_progressTimeDelayHelper)) (not (eq (slot-value this 'f_nextUnvisitedPathGeographicMapCellPosition) (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))))
+                (progn
+                (jm_teleportTo_1 (slot-value this 'f_associatedAdvancedRTSGameLayer) (slot-value this 'f_nextUnvisitedPathGeographicMapCellPosition))))
+            (if (jm_isTimeTNT_0 (jm_getCompleteTimeDelayHelper_0 this))
+                (progn
+                (setf _geographicMapCellPosition (jm_get_1 (jm_getTracked_0 (slot-value this 'f_currentGeographicMapCellHistoryP)) (JR.i32 (- (jm_getSize_0 (slot-value this 'f_currentGeographicMapCellHistoryP)) 1))))
+                (jm_teleportTo_1 (slot-value this 'f_associatedAdvancedRTSGameLayer) _geographicMapCellPosition))))))))
+
+    
+(unless (fboundp 'jm_setTarget_2) (defgeneric jm_setTarget_2 (this p1 p2)))
+(defmethod jm_setTarget_2 ((this UnitWaypointBehavior2) _layerInterface _anotherTargetDistance)
+  (declare (ignorable this _layerInterface _anotherTargetDistance))
+  (let (_geographicMapCellPosition _pathFindingLayerInterface _waypoint _list)
+  (declare (ignorable _geographicMapCellPosition _pathFindingLayerInterface _waypoint _list))
+    (block jreturn
+        (jm_setTarget_4 (slot-value (slot-value this 'f_associatedAdvancedRTSGameLayer) 'f_waypoint2LogHelperP) (slot-value this 'f_associatedAdvancedRTSGameLayer) this _layerInterface _anotherTargetDistance)
+        (jm_update_2 (jm_getCaptionAnimationHelper_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)) (slot-value (slot-value this 'f_unitWaypointStrings) 'f_TARGET) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_GREEN))
+        (jm_setLoad_1 (slot-value this 'f_associatedAdvancedRTSGameLayer) 0)
+        (jm_setCurrentTargetDistance_1 this _anotherTargetDistance)
+        (jm_setCurrentTargetLayerInterface_1 this _layerInterface)
+        (jm_setTrackingWaypoint_1 this nil)
+        (jm_clear_0 (slot-value this 'f_targetList))
+        (if (and (not (jm_isCloseRange_2 this _layerInterface _anotherTargetDistance)) (jm_canInsertWaypoint_2 this 0 (slot-value this 'f_currentTargetLayerInterfaceP)))
+            (progn
+            (setf _geographicMapCellPosition (jm_getCurrentGeographicMapCellPosition_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)))
+            (setf _pathFindingLayerInterface (slot-value this 'f_currentTargetLayerInterfaceP))
+            (setf _waypoint (jm_getWaypoint_0 (jm_getWaypointBehavior_0 _pathFindingLayerInterface)))
+            (setf _list (jm_getPathsListFromCacheOnly_1 _waypoint _geographicMapCellPosition))
+            (jm_setWaypointPathsList_1 this _list)
+            (if (null (slot-value this 'f_waypointPathsListP))
+                (progn
+                (setf (slot-value this 'f_targetWithoutCachedPathLayerInterface) (slot-value this 'f_currentTargetLayerInterfaceP)))
+                (if (/= (jm_size_0 (slot-value this 'f_waypointPathsListP)) 0)
+                (progn
+                (jm_setTargetPath_0 this)))))))))
+
+    
+(unless (fboundp 'jm_setTargetPath_0) (defgeneric jm_setTargetPath_0 (this)))
+(defmethod jm_setTargetPath_0 ((this UnitWaypointBehavior2))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (if (not (eq (slot-value this 'f_currentTargetLayerInterfaceP) (CollidableDestroyableDamageableLayer.jm_getNullInstance_0)))
+            (progn
+            (if (jm_isDestroyed_0 (slot-value this 'f_currentTargetLayerInterfaceP))
+                (progn
+                (jm_setTargetPath_1 (slot-value (slot-value this 'f_associatedAdvancedRTSGameLayer) 'f_waypoint2LogHelperP) (slot-value this 'f_associatedAdvancedRTSGameLayer))
+                (jm_update_2 (jm_getCaptionAnimationHelper_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)) (slot-value (slot-value this 'f_unitWaypointStrings) 'f_KILL) (slot-value (slot-value this 'f_basicColorFactory) 'f_ORANGE))
+                (jm_clearTarget_0 this)
+                (return-from jreturn)))
+            (if (eq (slot-value this 'f_currentTargetLayerInterfaceP) (jm_getTargetLayer_0 (slot-value this 'f_waypointPathRunnable)))
+                (progn
+                (jm_setTargetPathIgnoreNewPath_2 (slot-value (slot-value this 'f_associatedAdvancedRTSGameLayer) 'f_waypoint2LogHelperP) (slot-value this 'f_associatedAdvancedRTSGameLayer) this)
+                (jm_insertWaypoint_2 this 0 (slot-value this 'f_currentTargetLayerInterfaceP))
+                (jm_setRandomGeographicMapCellHistory_1 this (slot-value this 'f_waypointPathsListP)))))))))
+
+    
+(unless (fboundp 'jm_setGeographicMapCellHistoryPath_1) (defgeneric jm_setGeographicMapCellHistoryPath_1 (this p1)))
+(defmethod jm_setGeographicMapCellHistoryPath_1 ((this UnitWaypointBehavior2) _geographicMapCellPositionBasicArrayList)
+  (declare (ignorable this _geographicMapCellPositionBasicArrayList))
+  (let ()
+    (block jreturn
+        (jm_setCurrentPathGeographicMapCellPosition_1 this (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+        (setf (slot-value this 'f_nextUnvisitedPathGeographicMapCellPosition) (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+        (call-next-method this _geographicMapCellPositionBasicArrayList))))
+
+    
+(unless (fboundp 'jm_processWaypoint_0) (defgeneric jm_processWaypoint_0 (this)))
+(defmethod jm_processWaypoint_0 ((this UnitWaypointBehavior2))
+  (declare (ignorable this))
+  (let (_size _targetLayer _geographicMapCellPosition _list _oldWaypointLayer)
+  (declare (ignorable _size _targetLayer _geographicMapCellPosition _list _oldWaypointLayer))
+    (block jreturn
+        (setf _size (jm_size_0 (slot-value this 'f_targetList)))
+        (if (> _size 0)
+            (progn
+            (setf _targetLayer (jm_get_1 (slot-value this 'f_targetList) 0))
+            (jm_processWaypoint_4 (slot-value (slot-value this 'f_associatedAdvancedRTSGameLayer) 'f_waypoint2LogHelperP) (slot-value this 'f_associatedAdvancedRTSGameLayer) this _targetLayer _size)
+            (if (jm_isDestroyed_0 _targetLayer)
+                (progn
+                (jm_update_2 (jm_getCaptionAnimationHelper_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)) (slot-value (slot-value this 'f_unitWaypointStrings) 'f_WAYPOINT_DESTROYED_SHORT) (slot-value (slot-value this 'f_basicColorFactory) 'f_YELLOW))
+                (jm_removeWaypoint_2 this _targetLayer (slot-value (slot-value this 'f_unitWaypointStrings) 'f_WAYPOINT_DESTROYED)))
+                (progn
+                (setf _geographicMapCellPosition (jm_getCurrentGeographicMapCellPosition_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)))
+                (if (jm_isTrackingWaypoint_0 this)
+                    (progn
+                    (jm_processWaypointTracked_2 (slot-value (slot-value this 'f_associatedAdvancedRTSGameLayer) 'f_waypoint2LogHelperP) (slot-value this 'f_associatedAdvancedRTSGameLayer) this)
+                    (if (jm_visitIfAtMidPoint_1 this _geographicMapCellPosition)
+                        (progn
+                        (jm_processWaypointTrackedVisit_2 (slot-value (slot-value this 'f_associatedAdvancedRTSGameLayer) 'f_waypoint2LogHelperP) (slot-value this 'f_associatedAdvancedRTSGameLayer) _geographicMapCellPosition)))
+                    (if (and (jm_isAllVisited2_0 (slot-value this 'f_currentGeographicMapCellHistoryP)) (not (eq (slot-value this 'f_currentTargetLayerInterfaceP) (CollidableDestroyableDamageableLayer.jm_getNullInstance_0))))
+                        (progn
+                        (setf _oldWaypointLayer (slot-value this 'f_currentTargetLayerInterfaceP))
+                        (jm_visit_1 (jm_getWaypoint_0 (jm_getWaypointBehavior_0 _oldWaypointLayer)) (slot-value this 'f_associatedAdvancedRTSGameLayer))
+                        (jm_update_2 (jm_getCaptionAnimationHelper_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)) (slot-value (slot-value this 'f_unitWaypointStrings) 'f_ALL_VISITED_SHORT) (slot-value (slot-value this 'f_basicColorFactory) 'f_GREEN))
+                        (jm_removeWaypoint_2 this (slot-value this 'f_currentTargetLayerInterfaceP) (slot-value (slot-value this 'f_unitWaypointStrings) 'f_ALL_VISITED)))))
+                    (if (or (null (slot-value this 'f_currentTargetLayerInterfaceP)) (slot-value this 'f_waypointOverridesAttacking))
+                    (progn
+                    (setf _list (jm_getPathsListFromCacheOnly_1 (jm_getWaypoint_0 (jm_getWaypointBehavior_0 _targetLayer)) _geographicMapCellPosition))
+                    (jm_setWaypointPathsList_1 this _list)
+                    (if (null (slot-value this 'f_waypointPathsListP))
+                        (progn
+                        (setf (slot-value this 'f_waitingOnWaypointPath) t)
+                        (jm_update_2 (jm_getCaptionAnimationHelper_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)) (slot-value (slot-value this 'f_unitWaypointStrings) 'f_THINKING) (slot-value (slot-value this 'f_basicColorFactory) 'f_GREEN))
+                        (jm_runWaypointPathTask_1 this _targetLayer)
+                        (return-from jreturn)))
+                    (jm_setWaypointPath_1 this _targetLayer)))))))))))
+
+    
+(unless (fboundp 'jm_wander_0) (defgeneric jm_wander_0 (this)))
+(defmethod jm_wander_0 ((this UnitWaypointBehavior2))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (if (jm_isAllVisited2_0 (slot-value this 'f_currentGeographicMapCellHistoryP))
+            (progn
+            (jm_wander_1 (slot-value (slot-value this 'f_associatedAdvancedRTSGameLayer) 'f_waypoint2LogHelperP) (slot-value this 'f_associatedAdvancedRTSGameLayer))
+            (jm_update_2 (jm_getCaptionAnimationHelper_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)) (slot-value (slot-value this 'f_unitWaypointStrings) 'f_WANDERING) (slot-value (slot-value this 'f_basicColorFactory) 'f_RED))
+            (jm_clear_0 (slot-value this 'f_wanderPathsList))
+            (jm_add_1 (slot-value this 'f_wanderPathsList) (jm_getSurroundingGeographicMapCellPositionList_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)))
+            (jm_setRandomGeographicMapCellHistory_1 this (slot-value this 'f_wanderPathsList))))
+        (jm_visitIfAtMidPoint_1 this (jm_getCurrentPathGeographicMapCellPosition_0 this))
+        (jm_updateCurrentPathGeographicMapCellPosition_0 this)
+        (jm_trackTo_1 (slot-value this 'f_associatedAdvancedRTSGameLayer) (slot-value (slot-value this 'f_unitWaypointStrings) 'f_NEXT_PATH_NODE)))))
+
+    
+(unless (fboundp 'jm_visitIfAtMidPoint_1) (defgeneric jm_visitIfAtMidPoint_1 (this p1)))
+(defmethod jm_visitIfAtMidPoint_1 ((this UnitWaypointBehavior2) _geographicMapCellPosition)
+  (declare (ignorable this _geographicMapCellPosition))
+  (let (_unitLayer _point _afterNextPoint _beyondMidPoint)
+  (declare (ignorable _unitLayer _point _afterNextPoint _beyondMidPoint))
+    (block jreturn
+        (setf _unitLayer (slot-value this 'f_associatedAdvancedRTSGameLayer))
+        (if (and (not (eq _geographicMapCellPosition (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))) (eq (slot-value this 'f_nextUnvisitedPathGeographicMapCellPosition) _geographicMapCellPosition))
+            (progn
+            (setf _point (jm_getMidPoint_0 _geographicMapCellPosition))
+            (setf _afterNextPoint (jm_getMidPoint_0 (slot-value this 'f_afterNextUnvisitedPathGeographicMapCellPosition)))
+            (setf _beyondMidPoint t)
+            (if (eq (jm_getColumn_0 _geographicMapCellPosition) (jm_getColumn_0 (slot-value this 'f_afterNextUnvisitedPathGeographicMapCellPosition)))
+                (progn
+                nil)
+                (if (< (jm_getX_0 _point) (jm_getX_0 _afterNextPoint))
+                (progn
+                (if (< (JR.i32 (+ (jm_getXP_0 _unitLayer) (jm_getHalfWidth_0 _unitLayer))) (jm_getX_0 _point))
+                    (progn
+                    (setf _beyondMidPoint nil))))
+                (progn
+                (if (> (JR.i32 (+ (jm_getXP_0 _unitLayer) (jm_getHalfWidth_0 _unitLayer))) (jm_getX_0 _point))
+                    (progn
+                    (setf _beyondMidPoint nil))))))
+            (if (eq (jm_getRow_0 _geographicMapCellPosition) (jm_getRow_0 (slot-value this 'f_afterNextUnvisitedPathGeographicMapCellPosition)))
+                (progn
+                nil)
+                (if (< (jm_getY_0 _point) (jm_getY_0 _afterNextPoint))
+                (progn
+                (if (< (JR.i32 (+ (jm_getYP_0 _unitLayer) (jm_getHalfHeight_0 _unitLayer))) (jm_getY_0 _point))
+                    (progn
+                    (setf _beyondMidPoint nil))))
+                (progn
+                (if (> (JR.i32 (+ (jm_getYP_0 _unitLayer) (jm_getHalfHeight_0 _unitLayer))) (jm_getY_0 _point))
+                    (progn
+                    (setf _beyondMidPoint nil))))))
+            (if _beyondMidPoint
+                (progn
+                (return-from jreturn (jm_visit_1 (slot-value this 'f_currentGeographicMapCellHistoryP) _geographicMapCellPosition))))))
+        (return-from jreturn nil))))
+
+    
+(unless (fboundp 'jm_processTargetList_0) (defgeneric jm_processTargetList_0 (this)))
+(defmethod jm_processTargetList_0 ((this UnitWaypointBehavior2))
+  (declare (ignorable this))
+  (let (_layerInterface _index)
+  (declare (ignorable _layerInterface _index))
+    (block jreturn
+        (setf (slot-value this 'f_targetWithoutCachedPathLayerInterface) (CollidableDestroyableDamageableLayer.jm_getNullInstance_0))
+        (progn
+            (setf _index (JR.i32 (- (jm_size_0 (jm_getPossibleTargetList_0 this)) 1)))
+            (block jbreak (loop while (>= _index 0) do
+                (block jcontinue
+            (setf _layerInterface (jm_get_1 (jm_getPossibleTargetList_0 this) _index))
+            (if (jm_isDestroyed_0 _layerInterface)
+                (progn
+                (jm_remove_1 (jm_getPossibleTargetList_0 this) _layerInterface))
+                (progn
+                (jm_onEnemyMovement_1 this _layerInterface))))
+                (setf _index (JR.i32 (- _index 1))))))
+        (if (not (eq (slot-value this 'f_targetWithoutCachedPathLayerInterface) (CollidableDestroyableDamageableLayer.jm_getNullInstance_0)))
+            (progn
+            (setf (slot-value this 'f_waitingOnTargetPath) t)
+            (jm_update_2 (jm_getCaptionAnimationHelper_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)) (slot-value (slot-value this 'f_unitWaypointStrings) 'f_THINKING_ABOUT_TARGET) (slot-value (slot-value this 'f_basicColorFactory) 'f_GREEN))
+            (jm_runWaypointPathTask_1 this (slot-value this 'f_currentTargetLayerInterfaceP))))
+        (jm_clear_0 (jm_getPossibleTargetList_0 this)))))
+
+    
+(unless (fboundp 'jm_processTargeting_0) (defgeneric jm_processTargeting_0 (this)))
+(defmethod jm_processTargeting_0 ((this UnitWaypointBehavior2))
+  (declare (ignorable this))
+  (let (_dx _dy _point)
+  (declare (ignorable _dx _dy _point))
+    (block jreturn
+        (if (and (not (eq (slot-value this 'f_currentTargetLayerInterfaceP) (CollidableDestroyableDamageableLayer.jm_getNullInstance_0))) (or (jm_isInSensorRange_2 this (slot-value this 'f_currentTargetLayerInterfaceP) (jm_getCurrentTargetDistance_0 this)) (jm_isTrackingWaypoint_0 this)))
+            (progn
+            (if (jm_isDestroyed_0 (slot-value this 'f_currentTargetLayerInterfaceP))
+                (progn
+                (jm_targetDestroyed_1 (slot-value (slot-value this 'f_associatedAdvancedRTSGameLayer) 'f_waypoint2LogHelperP) (slot-value this 'f_associatedAdvancedRTSGameLayer))
+                (jm_update_2 (jm_getCaptionAnimationHelper_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)) (slot-value (slot-value this 'f_unitWaypointStrings) 'f_KILL) (slot-value (slot-value this 'f_basicColorFactory) 'f_ORANGE))
+                (jm_clearTarget_0 this)
+                (return-from jreturn)))
+            (setf _dx 0)
+            (setf _dy 0)
+            (if (jm_isTrackingWaypoint_0 this)
+                (progn
+                (jm_updateCurrentPathGeographicMapCellPosition_0 this)
+                (setf _point (jm_getMidPoint_0 (slot-value this 'f_nextUnvisitedPathGeographicMapCellPosition)))
+                (setf _dx (JR.i32 (- (JR.i32 (+ (jm_getXP_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)) (jm_getHalfWidth_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)))) (jm_getX_0 _point))))
+                (setf _dy (JR.i32 (- (JR.i32 (+ (jm_getYP_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)) (jm_getHalfHeight_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)))) (jm_getY_0 _point))))
+                (jm_processTargeting_3 (slot-value (slot-value this 'f_associatedAdvancedRTSGameLayer) 'f_waypoint2LogHelperP) (slot-value this 'f_associatedAdvancedRTSGameLayer) _dx _dy))
+                (progn
+                (jm_processTargetingNonWayPoint_3 (slot-value (slot-value this 'f_associatedAdvancedRTSGameLayer) 'f_waypoint2LogHelperP) (slot-value this 'f_associatedAdvancedRTSGameLayer) _dx _dy)
+                (setf _dx (JR.i32 (- (JR.i32 (+ (jm_getXP_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)) (jm_getHalfWidth_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)))) (JR.i32 (+ (jm_getXP_0 (slot-value this 'f_currentTargetLayerInterfaceP)) (jm_getHalfWidth_0 (slot-value this 'f_currentTargetLayerInterfaceP)))))))
+                (setf _dy (JR.i32 (- (JR.i32 (+ (jm_getYP_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)) (jm_getHalfHeight_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)))) (JR.i32 (+ (jm_getYP_0 (slot-value this 'f_currentTargetLayerInterfaceP)) (jm_getHalfHeight_0 (slot-value this 'f_currentTargetLayerInterfaceP)))))))))
+            (jm_trackToDXY_2 (slot-value this 'f_associatedAdvancedRTSGameLayer) _dx _dy))
+            (progn
+            (if (jm_isDestroyed_0 (jm_getParentLayer_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)))
+                (progn
+                (jm_wander_0 this))
+                (progn
+                (if (slot-value (slot-value this 'f_associatedAdvancedRTSGameLayer) 'f_showMoreCaptionStates)
+                    (progn
+                    (jm_update_2 (jm_getCaptionAnimationHelper_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)) (slot-value (slot-value this 'f_unitWaypointStrings) 'f_STOP) (slot-value (slot-value this 'f_basicColorFactory) 'f_YELLOW))))
+                (jm_allStop_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)))))))))
+
+    
+(unless (fboundp 'jm_updateCurrentPathGeographicMapCellPosition_0) (defgeneric jm_updateCurrentPathGeographicMapCellPosition_0 (this)))
+(defmethod jm_updateCurrentPathGeographicMapCellPosition_0 ((this UnitWaypointBehavior2))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (jm_setLastPathGeographicMapCellPosition_1 this (jm_getCurrentPathGeographicMapCellPosition_0 this))
+        (jm_setCurrentPathGeographicMapCellPosition_1 this (slot-value this 'f_nextUnvisitedPathGeographicMapCellPosition))
+        (setf (slot-value this 'f_nextUnvisitedPathGeographicMapCellPosition) (jm_getFirstUnvisited_0 (slot-value this 'f_currentGeographicMapCellHistoryP)))
+        (setf (slot-value this 'f_afterNextUnvisitedPathGeographicMapCellPosition) (jm_getAfterIfNotLast_1 (slot-value this 'f_currentGeographicMapCellHistoryP) (slot-value this 'f_nextUnvisitedPathGeographicMapCellPosition)))
+        (if (not (eq (jm_getCurrentPathGeographicMapCellPosition_0 this) (slot-value this 'f_nextUnvisitedPathGeographicMapCellPosition)))
+            (progn
+            (jm_setStartTimeTNT_0 (slot-value this 'f_progressTimeDelayHelper)))))))
+
+    
+(unless (fboundp 'jm_setWaypointPath_1) (defgeneric jm_setWaypointPath_1 (this p1)))
+(defmethod jm_setWaypointPath_1 ((this UnitWaypointBehavior2) _waypointLayer)
+  (declare (ignorable this _waypointLayer))
+  (let (_MAX)
+  (declare (ignorable _MAX))
+    (block jreturn
+        (if (/= (jm_size_0 (slot-value this 'f_waypointPathsListP)) 0)
+            (progn
+            (jm_setCurrentTargetLayerInterface_1 this _waypointLayer)
+            (setf _MAX (Integer.jstatic_MAX_VALUE))
+            (jm_setCurrentTargetDistance_1 this _MAX)
+            (jm_setRandomGeographicMapCellHistory_1 this (slot-value this 'f_waypointPathsListP)))
+            (progn
+            (jm_visit_1 (jm_getWaypoint_0 (jm_getWaypointBehavior_0 _waypointLayer)) (slot-value this 'f_associatedAdvancedRTSGameLayer))
+            (jm_update_2 (jm_getCaptionAnimationHelper_0 (slot-value this 'f_associatedAdvancedRTSGameLayer)) (slot-value (slot-value this 'f_unitWaypointStrings) 'f_ALREADY_THERE_SHORT) (slot-value (slot-value this 'f_basicColorFactory) 'f_YELLOW))
+            (jm_removeWaypoint_2 this _waypointLayer (slot-value (slot-value this 'f_unitWaypointStrings) 'f_ALREADY_THERE)))))))
+
+    
+(unless (fboundp 'jm_runWaypointPathTask_1) (defgeneric jm_runWaypointPathTask_1 (this p1)))
+(defmethod jm_runWaypointPathTask_1 ((this UnitWaypointBehavior2) _waypointLayer)
+  (declare (ignorable this _waypointLayer))
+  (let ()
+    (block jreturn
+        (jm_setWaypointPathsList_1 this (UnitWaypointBehavior2.jstatic_runningWaypointPathList))
+        (if (jm_isRunning_0 (slot-value this 'f_waypointPathRunnable))
+            (progn
+            (JR.throw (JR.newException "Exception" "Should never be running here"))))
+        (jm_setRunning_1 (slot-value this 'f_waypointPathRunnable) t)
+        (jm_setUnitLayer_1 (slot-value this 'f_waypointPathRunnable) (slot-value this 'f_associatedAdvancedRTSGameLayer))
+        (jm_setTargetLayer_1 (slot-value this 'f_waypointPathRunnable) _waypointLayer)
+        (jm_runTask_1 (slot-value this 'f_pathFindingThreadPool) (slot-value this 'f_waypointPathRunnable)))))
+
+    
+(unless (fboundp 'jm_removeWaypoint_2) (defgeneric jm_removeWaypoint_2 (this p1 p2)))
+(defmethod jm_removeWaypoint_2 ((this UnitWaypointBehavior2) _waypointLayer _reason)
+  (declare (ignorable this _waypointLayer _reason))
+  (let ()
+    (block jreturn
+        (jm_removeWaypoint_4 (slot-value (slot-value this 'f_associatedAdvancedRTSGameLayer) 'f_waypoint2LogHelperP) (slot-value this 'f_associatedAdvancedRTSGameLayer) this _waypointLayer _reason)
+        (jm_remove_1 (slot-value this 'f_targetList) _waypointLayer)
+        (jm_removeWaypointList_3 (slot-value (slot-value this 'f_associatedAdvancedRTSGameLayer) 'f_waypoint2LogHelperP) (slot-value this 'f_associatedAdvancedRTSGameLayer) this (slot-value this 'f_targetList))
+        (if (eq (slot-value this 'f_currentTargetLayerInterfaceP) _waypointLayer)
+            (progn
+            (jm_removeWaypointClear_1 (slot-value (slot-value this 'f_associatedAdvancedRTSGameLayer) 'f_waypoint2LogHelperP) (slot-value this 'f_associatedAdvancedRTSGameLayer))
+            (jm_clearTarget_0 this))))))
+
+    
+(unless (fboundp 'jm_clearTarget_0) (defgeneric jm_clearTarget_0 (this)))
+(defmethod jm_clearTarget_0 ((this UnitWaypointBehavior2))
+  (declare (ignorable this))
+  (let (_MAX)
+  (declare (ignorable _MAX))
+    (block jreturn
+        (jm_clearTarget_1 (slot-value (slot-value this 'f_associatedAdvancedRTSGameLayer) 'f_waypoint2LogHelperP) (slot-value this 'f_associatedAdvancedRTSGameLayer))
+        (jm_setCurrentTargetLayerInterface_1 this (CollidableDestroyableDamageableLayer.jm_getNullInstance_0))
+        (jm_setTrackingWaypoint_1 this nil)
+        (setf _MAX (Integer.jstatic_MAX_VALUE))
+        (jm_setCurrentTargetDistance_1 this _MAX)
+        (jm_fireEvent_1 (TrackingEventHandler.jm_getInstance_0) (jm_getTrackingEvent_0 (slot-value this 'f_associatedAdvancedRTSGameLayer))))))
+
+    
+(unless (fboundp 'jm_isWaypointListEmptyOrOnlyTargets_0) (defgeneric jm_isWaypointListEmptyOrOnlyTargets_0 (this)))
+(defmethod jm_isWaypointListEmptyOrOnlyTargets_0 ((this UnitWaypointBehavior2))
+  (declare (ignorable this))
+  (let (_list _layerInterface _index)
+  (declare (ignorable _list _layerInterface _index))
+    (block jreturn
+        (setf _list (slot-value this 'f_targetList))
+        (if (= (jm_size_0 _list) 0)
+            (progn
+            (return-from jreturn t)))
+        (progn
+            (setf _index (JR.i32 (- (jm_size_0 _list) 1)))
+            (block jbreak (loop while (>= _index 0) do
+                (block jcontinue
+            (setf _layerInterface (jm_get_1 _list _index))
+            (if (jm_isWaypointListEmptyOrOnlyTargets_0 _layerInterface)
+                (progn
+                (return-from jreturn nil))))
+                (setf _index (JR.i32 (- _index 1))))))
+        (return-from jreturn t))))
+
+    
+(unless (fboundp 'jm_isCloseRange_2) (defgeneric jm_isCloseRange_2 (this p1 p2)))
+(defmethod jm_isCloseRange_2 ((this UnitWaypointBehavior2) _layerInterface _targetDistance)
+  (declare (ignorable this _layerInterface _targetDistance))
+  (let ()
+    (block jreturn
+        (return-from jreturn (< _targetDistance (JR.i32 (+ (slot-value this 'f_closeRange) (jm_getHalfHeight_0 _layerInterface))))))))
+
+    
+(unless (fboundp 'jm_isInSensorRange_2) (defgeneric jm_isInSensorRange_2 (this p1 p2)))
+(defmethod jm_isInSensorRange_2 ((this UnitWaypointBehavior2) _layerInterface _targetDistance)
+  (declare (ignorable this _layerInterface _targetDistance))
+  (let ()
+    (block jreturn
+        (return-from jreturn (< _targetDistance (JR.i32 (+ (slot-value this 'f_sensorRange) (jm_getHalfHeight_0 _layerInterface))))))))
+
+    
+(unless (fboundp 'jm_getCurrentTargetingStateString_0) (defgeneric jm_getCurrentTargetingStateString_0 (this)))
+(defmethod jm_getCurrentTargetingStateString_0 ((this UnitWaypointBehavior2))
+  (declare (ignorable this))
+  (let (_stringBuffer)
+  (declare (ignorable _stringBuffer))
+    (block jreturn
+        (setf _stringBuffer (StringMaker.jnew_0))
+        (if (not (eq (slot-value this 'f_currentTargetLayerInterfaceP) (CollidableDestroyableDamageableLayer.jm_getNullInstance_0)))
+            (progn
+            (jm_append_1 _stringBuffer (UnitWaypointBehavior2.jstatic_TARGET_LAYER))
+            (jm_append_1 _stringBuffer (slot-value (slot-value this 'f_commonSeps) 'f_SPACE))
+            (jm_append_1 _stringBuffer (jm_getName_0 (slot-value this 'f_currentTargetLayerInterfaceP)))
+            (jm_append_1 _stringBuffer " with ")
+            (jm_append_1 _stringBuffer (UnitWaypointBehavior2.jstatic_TARGET_DISTANCE))
+            (jm_append_1 _stringBuffer (slot-value (slot-value this 'f_commonSeps) 'f_SPACE))
+            (jm_appendint_1 _stringBuffer (jm_getCurrentTargetDistance_0 this))))
+        (return-from jreturn (jm_toString_0 _stringBuffer)))))
+
+    
+(unless (fboundp 'jm_addWaypointFromUser_1) (defgeneric jm_addWaypointFromUser_1 (this p1)))
+(defmethod jm_addWaypointFromUser_1 ((this UnitWaypointBehavior2) _advancedRTSGameLayer)
+  (declare (ignorable this _advancedRTSGameLayer))
+  (let ()
+    (block jreturn
+        (if (jm_isDestroyed_0 _advancedRTSGameLayer)
+            (progn
+            (JR.throw (JR.newException "Exception" (JR.concat "Trying to add a dead: " (JR.str _advancedRTSGameLayer))))))
+        (jm_addWaypointFromUser_2 (slot-value (slot-value this 'f_associatedAdvancedRTSGameLayer) 'f_waypoint2LogHelperP) (slot-value this 'f_associatedAdvancedRTSGameLayer) _advancedRTSGameLayer)
+        (jm_clear_0 (slot-value this 'f_targetList))
+        (jm_add_1 (slot-value this 'f_targetList) _advancedRTSGameLayer)
+        (jm_clearTarget_0 this))))
+
+    
+(unless (fboundp 'jm_addBuildingChase_2) (defgeneric jm_addBuildingChase_2 (this p1 p2)))
+(defmethod jm_addBuildingChase_2 ((this UnitWaypointBehavior2) _allbinaryLayer _cellPosition)
+  (declare (ignorable this _allbinaryLayer _cellPosition))
+  (let ()
+    (block jreturn
+        (if (not (jm_contains_1 (jm_getList_0 (slot-value this 'f_buildingSteeringVisitor)) _allbinaryLayer))
+            (progn
+            (jm_add_1 (jm_getList_0 (slot-value this 'f_buildingSteeringVisitor)) _allbinaryLayer)
+            (jm_add_1 (jm_getPositionList_0 (slot-value this 'f_buildingSteeringVisitor)) _cellPosition)))
+        (if (not (jm_contains_1 (jm_getSteeringVisitorList_0 this) (slot-value this 'f_buildingSteeringVisitor)))
+            (progn
+            (jm_add_1 (jm_getSteeringVisitorList_0 this) (slot-value this 'f_buildingSteeringVisitor)))))))
+
+    
+(unless (fboundp 'jm_buildingChase_2) (defgeneric jm_buildingChase_2 (this p1 p2)))
+(defmethod jm_buildingChase_2 ((this UnitWaypointBehavior2) _allbinaryLayer _cellPosition)
+  (declare (ignorable this _allbinaryLayer _cellPosition))
+  (let ()
+    (block jreturn
+        (return-from jreturn (jm_buildingChase_2 (slot-value this 'f_associatedAdvancedRTSGameLayer) _allbinaryLayer _cellPosition)))))
+(JR.inheritStatics "UnitWaypointBehavior2" "UnitWaypointBehavior")
 
 
-function UnitWaypointBehavior2:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.unitWaypointStrings = UnitWaypointStrings.getInstance()
-    self.basicColorFactory = BasicColorFactory.getInstance()
-    self.layerDistanceUtil = LayerDistanceUtil.getInstance()
-    self.pathFindingThreadPool = PathFindingThreadPool.getInstance()
-    self.progressTimeDelayHelper = nil
-    self.wanderPathsList = nil
-    self.waypointPathRunnable = nil
-    self.sensorRange = 0
-    self.closeRange = 0
-    self.nextUnvisitedPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    self.afterNextUnvisitedPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    self.waitingOnTargetPath = false
-    self.waitingOnWaypointPath = false
-    self.targetWithoutCachedPathLayerInterface = CollidableDestroyableDamageableLayer.getNullInstance()
-    self.buildingSteeringVisitor = BuildingSteeringVisitor.new()
-end
-
-
-function UnitWaypointBehavior2.new(ownerAdvancedRTSGameLayer, fakeWaypoint)
-    local self = setmetatable(UnitWaypointBehavior.new(ownerAdvancedRTSGameLayer, fakeWaypoint), UnitWaypointBehavior2)
-    self:_init_fields()
-        -- super(...) made self above
-        self.progressTimeDelayHelper = TimeDelayHelper.new(5000)
-        self.wanderPathsList = BasicArrayListD.new()
-        local features = Features.getInstance()
-        self.waypointPathRunnable = (function() if J2MEUtil.isHTML() then return MultipassWaypointPathRunnable.new() else return WaypointPathRunnable.new() end end)()
-    return self
-end
-
-
-function UnitWaypointBehavior2:initRange(weaponRange)
-        UnitWaypointBehavior.initRange(self, weaponRange)
-        self.closeRange = weaponRange
-        self.sensorRange = weaponRange * 4
-        self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP:initRange(self.associatedAdvancedRTSGameLayer, self.closeRange, self.sensorRange)
-end
-
-
-function UnitWaypointBehavior2:getNextUnvisitedPathGeographicMapCellPosition()
-        return self.nextUnvisitedPathGeographicMapCellPosition
-end
-
-
-function UnitWaypointBehavior2:isRunning()
-        if self.waypointPathRunnable:isRunning() then
-            return true
-        else
-            return false
-        end
-end
-
-
--- throws Exception
-function UnitWaypointBehavior2:processTick(allBinaryLayerManager)
-        if self.waypointPathRunnable:isRunning() then
-            if self.waypointPathsListP ~= UnitWaypointBehavior2.runningWaypointPathList then
-                self.waypointPathRunnable:setRunning(false)
-                if self.waitingOnTargetPath then
-                    self:setTargetPath()
-                elseif self.waitingOnWaypointPath then
-                    self:setWaypointPath(self.waypointPathRunnable:getTargetLayer())
-                else
-                    error(java_exception("Exception", "Should not happen"), 0)
-                end
-            else
-                return
-            end
-        end
-        self:processTargetList()
-        if not self.waypointPathRunnable:isRunning() then
-            self:processWaypoint()
-        else
-            return
-        end
-        if not self.waypointPathRunnable:isRunning() then
-            self:processTargeting()
-        else
-            return
-        end
-        if not self.waypointPathRunnable:isRunning() then
-            self:teleportIfNoProgress()
-        else
-            return
-        end
-end
-
-
--- throws Exception
-function UnitWaypointBehavior2:onEnemyMovement(layerInterface)
-        local anotherTargetDistance = self.layerDistanceUtil:getDistance(self.associatedAdvancedRTSGameLayer, layerInterface)
-        if layerInterface == self.currentTargetLayerInterfaceP then
-            self:setCurrentTargetDistance(anotherTargetDistance)
-        else
-            self:processPossibleTarget(layerInterface, anotherTargetDistance)
-        end
-end
-
-
--- throws Exception
-function UnitWaypointBehavior2:processPossibleTarget(layerInterface, anotherTargetDistance)
-        local isShorterThanCurrentTargetDistance = self:getCurrentTargetDistance() > anotherTargetDistance
-        local isCurrentTargetDestroyed = self.currentTargetLayerInterfaceP ~= CollidableDestroyableDamageableLayer.getNullInstance() and self.currentTargetLayerInterfaceP:isDestroyed()
-        self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP:processPossibleTarget(self.associatedAdvancedRTSGameLayer, self, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed)
-        if self:isWaypointListEmptyOrOnlyTargets() and self:isInSensorRange(layerInterface, anotherTargetDistance) and (isShorterThanCurrentTargetDistance or isCurrentTargetDestroyed) then
-            self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP:processSetTarget(self.associatedAdvancedRTSGameLayer, self, layerInterface, anotherTargetDistance)
-            self:setTarget(layerInterface, anotherTargetDistance)
-        elseif self:isCloseRange(layerInterface, anotherTargetDistance) and (isShorterThanCurrentTargetDistance or isCurrentTargetDestroyed) then
-            self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP:processPossibleTargetCloser(self.associatedAdvancedRTSGameLayer, self, layerInterface, anotherTargetDistance)
-            self:setTarget(layerInterface, anotherTargetDistance)
-        end
-end
-
-
--- throws Exception
-function UnitWaypointBehavior2:teleportIfNoProgress()
-        if self:isTrackingWaypoint() or self.associatedAdvancedRTSGameLayer:getParentLayer():isDestroyed() then
-            if self.progressTimeDelayHelper:isTimeTNT() and self.nextUnvisitedPathGeographicMapCellPosition ~= SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION then
-                self.associatedAdvancedRTSGameLayer:teleportTo(self.nextUnvisitedPathGeographicMapCellPosition)
-            end
-            if self:getCompleteTimeDelayHelper():isTimeTNT() then
-                local geographicMapCellPosition = self.currentGeographicMapCellHistoryP:getTracked():get(self.currentGeographicMapCellHistoryP:getSize() - 1)
-                self.associatedAdvancedRTSGameLayer:teleportTo(geographicMapCellPosition)
-            end
-        end
-end
-
-
--- throws Exception
-function UnitWaypointBehavior2:setTarget(layerInterface, anotherTargetDistance)
-        self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP:setTarget(self.associatedAdvancedRTSGameLayer, self, layerInterface, anotherTargetDistance)
-        self.associatedAdvancedRTSGameLayer:getCaptionAnimationHelper():update(self.unitWaypointStrings.TARGET, BasicColorFactory.getInstance().GREEN)
-        self.associatedAdvancedRTSGameLayer:setLoad(0)
-        self:setCurrentTargetDistance(anotherTargetDistance)
-        self:setCurrentTargetLayerInterface(layerInterface)
-        self:setTrackingWaypoint(false)
-        self.targetList:clear()
-        if not self:isCloseRange(layerInterface, anotherTargetDistance) and self:canInsertWaypoint(0, self.currentTargetLayerInterfaceP) then
-            local geographicMapCellPosition = self.associatedAdvancedRTSGameLayer:getCurrentGeographicMapCellPosition()
-            local pathFindingLayerInterface = (self.currentTargetLayerInterfaceP)
-            local waypoint = pathFindingLayerInterface:getWaypointBehavior():getWaypoint()
-            local list = waypoint:getPathsListFromCacheOnly(geographicMapCellPosition)
-            self:setWaypointPathsList(list)
-            if self.waypointPathsListP == nil then
-                self.targetWithoutCachedPathLayerInterface = self.currentTargetLayerInterfaceP
-            elseif self.waypointPathsListP:size() ~= 0 then
-                self:setTargetPath()
-            end
-        end
-end
-
-
--- throws Exception
-function UnitWaypointBehavior2:setTargetPath()
-        if self.currentTargetLayerInterfaceP ~= CollidableDestroyableDamageableLayer.getNullInstance() then
-            if self.currentTargetLayerInterfaceP:isDestroyed() then
-                self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP:setTargetPath(self.associatedAdvancedRTSGameLayer)
-                self.associatedAdvancedRTSGameLayer:getCaptionAnimationHelper():update(self.unitWaypointStrings.KILL, self.basicColorFactory.ORANGE)
-                self:clearTarget()
-                return
-            end
-            if self.currentTargetLayerInterfaceP == self.waypointPathRunnable:getTargetLayer() then
-                self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP:setTargetPathIgnoreNewPath(self.associatedAdvancedRTSGameLayer, self)
-                self:insertWaypoint(0, self.currentTargetLayerInterfaceP)
-                self:setRandomGeographicMapCellHistory(self.waypointPathsListP)
-            end
-        end
-end
-
-
--- throws Exception
-function UnitWaypointBehavior2:setGeographicMapCellHistoryPath(geographicMapCellPositionBasicArrayList)
-        self:setCurrentPathGeographicMapCellPosition(SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
-        self.nextUnvisitedPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        UnitWaypointBehavior.setGeographicMapCellHistoryPath(self, geographicMapCellPositionBasicArrayList)
-end
-
-
--- throws Exception
-function UnitWaypointBehavior2:processWaypoint()
-        local size = self.targetList:size()
-        if size > 0 then
-            local targetLayer = self.targetList:get(0)
-            self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP:processWaypoint(self.associatedAdvancedRTSGameLayer, self, targetLayer, size)
-            if targetLayer:isDestroyed() then
-                self.associatedAdvancedRTSGameLayer:getCaptionAnimationHelper():update(self.unitWaypointStrings.WAYPOINT_DESTROYED_SHORT, self.basicColorFactory.YELLOW)
-                self:removeWaypoint(targetLayer, self.unitWaypointStrings.WAYPOINT_DESTROYED)
-            else
-                local geographicMapCellPosition = self.associatedAdvancedRTSGameLayer:getCurrentGeographicMapCellPosition()
-                if self:isTrackingWaypoint() then
-                    self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP:processWaypointTracked(self.associatedAdvancedRTSGameLayer, self)
-                    if self:visitIfAtMidPoint(geographicMapCellPosition) then
-                        self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP:processWaypointTrackedVisit(self.associatedAdvancedRTSGameLayer, geographicMapCellPosition)
-                    end
-                    if self.currentGeographicMapCellHistoryP:isAllVisited2() and self.currentTargetLayerInterfaceP ~= CollidableDestroyableDamageableLayer.getNullInstance() then
-                        local oldWaypointLayer = self.currentTargetLayerInterfaceP
-                        oldWaypointLayer:getWaypointBehavior():getWaypoint():visit(self.associatedAdvancedRTSGameLayer)
-                        self.associatedAdvancedRTSGameLayer:getCaptionAnimationHelper():update(self.unitWaypointStrings.ALL_VISITED_SHORT, self.basicColorFactory.GREEN)
-                        self:removeWaypoint(self.currentTargetLayerInterfaceP, self.unitWaypointStrings.ALL_VISITED)
-                    end
-                elseif self.currentTargetLayerInterfaceP == nil or self.waypointOverridesAttacking then
-                    local list = targetLayer:getWaypointBehavior():getWaypoint():getPathsListFromCacheOnly(geographicMapCellPosition)
-                    self:setWaypointPathsList(list)
-                    if self.waypointPathsListP == nil then
-                        self.waitingOnWaypointPath = true
-                        self.associatedAdvancedRTSGameLayer:getCaptionAnimationHelper():update(self.unitWaypointStrings.THINKING, self.basicColorFactory.GREEN)
-                        self:runWaypointPathTask(targetLayer)
-                        return
-                    end
-                    self:setWaypointPath(targetLayer)
-                end
-            end
-        end
-end
-
-
--- throws Exception
-function UnitWaypointBehavior2:wander()
-        if self.currentGeographicMapCellHistoryP:isAllVisited2() then
-            self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP:wander(self.associatedAdvancedRTSGameLayer)
-            self.associatedAdvancedRTSGameLayer:getCaptionAnimationHelper():update(self.unitWaypointStrings.WANDERING, self.basicColorFactory.RED)
-            self.wanderPathsList:clear()
-            self.wanderPathsList:add(self.associatedAdvancedRTSGameLayer:getSurroundingGeographicMapCellPositionList())
-            self:setRandomGeographicMapCellHistory(self.wanderPathsList)
-        end
-        self:visitIfAtMidPoint(self:getCurrentPathGeographicMapCellPosition())
-        self:updateCurrentPathGeographicMapCellPosition()
-        self.associatedAdvancedRTSGameLayer:trackTo(self.unitWaypointStrings.NEXT_PATH_NODE)
-end
-
-
-function UnitWaypointBehavior2:visitIfAtMidPoint(geographicMapCellPosition)
-        local unitLayer = self.associatedAdvancedRTSGameLayer
-        if geographicMapCellPosition ~= SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and self.nextUnvisitedPathGeographicMapCellPosition == geographicMapCellPosition then
-            local point = geographicMapCellPosition:getMidPoint()
-            local afterNextPoint = self.afterNextUnvisitedPathGeographicMapCellPosition:getMidPoint()
-            local beyondMidPoint = true
-            if geographicMapCellPosition:getColumn() == self.afterNextUnvisitedPathGeographicMapCellPosition:getColumn() then
-            elseif point:getX() < afterNextPoint:getX() then
-                if unitLayer:getXP() + unitLayer:getHalfWidth() < point:getX() then
-                    beyondMidPoint = false
-                end
-            else
-                if unitLayer:getXP() + unitLayer:getHalfWidth() > point:getX() then
-                    beyondMidPoint = false
-                end
-            end
-            if geographicMapCellPosition:getRow() == self.afterNextUnvisitedPathGeographicMapCellPosition:getRow() then
-            elseif point:getY() < afterNextPoint:getY() then
-                if unitLayer:getYP() + unitLayer:getHalfHeight() < point:getY() then
-                    beyondMidPoint = false
-                end
-            else
-                if unitLayer:getYP() + unitLayer:getHalfHeight() > point:getY() then
-                    beyondMidPoint = false
-                end
-            end
-            if beyondMidPoint then
-                return self.currentGeographicMapCellHistoryP:visit(geographicMapCellPosition)
-            end
-        end
-        return false
-end
-
-
--- throws Exception
-function UnitWaypointBehavior2:processTargetList()
-        self.targetWithoutCachedPathLayerInterface = CollidableDestroyableDamageableLayer.getNullInstance()
-        for index = self:getPossibleTargetList():size() - 1, 0, -1 do
-            local layerInterface = self:getPossibleTargetList():get(index)
-            if layerInterface:isDestroyed() then
-                self:getPossibleTargetList():remove(layerInterface)
-            else
-                self:onEnemyMovement(layerInterface)
-            end
-        end
-        if self.targetWithoutCachedPathLayerInterface ~= CollidableDestroyableDamageableLayer.getNullInstance() then
-            self.waitingOnTargetPath = true
-            self.associatedAdvancedRTSGameLayer:getCaptionAnimationHelper():update(self.unitWaypointStrings.THINKING_ABOUT_TARGET, self.basicColorFactory.GREEN)
-            self:runWaypointPathTask(self.currentTargetLayerInterfaceP)
-        end
-        self:getPossibleTargetList():clear()
-end
-
-
--- throws Exception
-function UnitWaypointBehavior2:processTargeting()
-        if self.currentTargetLayerInterfaceP ~= CollidableDestroyableDamageableLayer.getNullInstance() and (self:isInSensorRange(self.currentTargetLayerInterfaceP, self:getCurrentTargetDistance()) or self:isTrackingWaypoint()) then
-            if self.currentTargetLayerInterfaceP:isDestroyed() then
-                self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP:targetDestroyed(self.associatedAdvancedRTSGameLayer)
-                self.associatedAdvancedRTSGameLayer:getCaptionAnimationHelper():update(self.unitWaypointStrings.KILL, self.basicColorFactory.ORANGE)
-                self:clearTarget()
-                return
-            end
-            local dx = 0
-            local dy = 0
-            if self:isTrackingWaypoint() then
-                self:updateCurrentPathGeographicMapCellPosition()
-                local point = self.nextUnvisitedPathGeographicMapCellPosition:getMidPoint()
-                dx = self.associatedAdvancedRTSGameLayer:getXP() + self.associatedAdvancedRTSGameLayer:getHalfWidth() - point:getX()
-                dy = self.associatedAdvancedRTSGameLayer:getYP() + self.associatedAdvancedRTSGameLayer:getHalfHeight() - point:getY()
-                self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP:processTargeting(self.associatedAdvancedRTSGameLayer, dx, dy)
-            else
-                self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP:processTargetingNonWayPoint(self.associatedAdvancedRTSGameLayer, dx, dy)
-                dx = (self.associatedAdvancedRTSGameLayer:getXP() + self.associatedAdvancedRTSGameLayer:getHalfWidth()) - (self.currentTargetLayerInterfaceP:getXP() + self.currentTargetLayerInterfaceP:getHalfWidth())
-                dy = (self.associatedAdvancedRTSGameLayer:getYP() + self.associatedAdvancedRTSGameLayer:getHalfHeight()) - (self.currentTargetLayerInterfaceP:getYP() + self.currentTargetLayerInterfaceP:getHalfHeight())
-            end
-            self.associatedAdvancedRTSGameLayer:trackToDXY(dx, dy)
-        else
-            if self.associatedAdvancedRTSGameLayer:getParentLayer():isDestroyed() then
-                self:wander()
-            else
-                if self.associatedAdvancedRTSGameLayer.showMoreCaptionStates then
-                    self.associatedAdvancedRTSGameLayer:getCaptionAnimationHelper():update(self.unitWaypointStrings.STOP, self.basicColorFactory.YELLOW)
-                end
-                self.associatedAdvancedRTSGameLayer:allStop()
-            end
-        end
-end
-
-
-function UnitWaypointBehavior2:updateCurrentPathGeographicMapCellPosition()
-        self:setLastPathGeographicMapCellPosition(self:getCurrentPathGeographicMapCellPosition())
-        self:setCurrentPathGeographicMapCellPosition(self.nextUnvisitedPathGeographicMapCellPosition)
-        self.nextUnvisitedPathGeographicMapCellPosition = self.currentGeographicMapCellHistoryP:getFirstUnvisited()
-        self.afterNextUnvisitedPathGeographicMapCellPosition = self.currentGeographicMapCellHistoryP:getAfterIfNotLast(self.nextUnvisitedPathGeographicMapCellPosition)
-        if self:getCurrentPathGeographicMapCellPosition() ~= self.nextUnvisitedPathGeographicMapCellPosition then
-            self.progressTimeDelayHelper:setStartTimeTNT()
-        end
-end
-
-
--- throws Exception
-function UnitWaypointBehavior2:setWaypointPath(waypointLayer)
-        if self.waypointPathsListP:size() ~= 0 then
-            self:setCurrentTargetLayerInterface(waypointLayer)
-            local MAX = Integer.MAX_VALUE
-            self:setCurrentTargetDistance(MAX)
-            self:setRandomGeographicMapCellHistory(self.waypointPathsListP)
-        else
-            waypointLayer:getWaypointBehavior():getWaypoint():visit(self.associatedAdvancedRTSGameLayer)
-            self.associatedAdvancedRTSGameLayer:getCaptionAnimationHelper():update(self.unitWaypointStrings.ALREADY_THERE_SHORT, self.basicColorFactory.YELLOW)
-            self:removeWaypoint(waypointLayer, self.unitWaypointStrings.ALREADY_THERE)
-        end
-end
-
-
--- throws Exception
-function UnitWaypointBehavior2:runWaypointPathTask(waypointLayer)
-        self:setWaypointPathsList(UnitWaypointBehavior2.runningWaypointPathList)
-        if self.waypointPathRunnable:isRunning() then
-            error(java_exception("Exception", "Should never be running here"), 0)
-        end
-        self.waypointPathRunnable:setRunning(true)
-        self.waypointPathRunnable:setUnitLayer(self.associatedAdvancedRTSGameLayer)
-        self.waypointPathRunnable:setTargetLayer(waypointLayer)
-        self.pathFindingThreadPool:runTask(self.waypointPathRunnable)
-end
-
-
--- throws Exception
-function UnitWaypointBehavior2:removeWaypoint(waypointLayer, reason)
-        self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP:removeWaypoint(self.associatedAdvancedRTSGameLayer, self, waypointLayer, reason)
-        self.targetList:remove(waypointLayer)
-        self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP:removeWaypointList(self.associatedAdvancedRTSGameLayer, self, self.targetList)
-        if self.currentTargetLayerInterfaceP == waypointLayer then
-            self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP:removeWaypointClear(self.associatedAdvancedRTSGameLayer)
-            self:clearTarget()
-        end
-end
-
-
--- throws Exception
-function UnitWaypointBehavior2:clearTarget()
-        self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP:clearTarget(self.associatedAdvancedRTSGameLayer)
-        self:setCurrentTargetLayerInterface(CollidableDestroyableDamageableLayer.getNullInstance())
-        self:setTrackingWaypoint(false)
-        local MAX = Integer.MAX_VALUE
-        self:setCurrentTargetDistance(MAX)
-        TrackingEventHandler.getInstance():fireEvent(self.associatedAdvancedRTSGameLayer:getTrackingEvent())
-end
-
-
-function UnitWaypointBehavior2:isWaypointListEmptyOrOnlyTargets()
-        local list = self.targetList
-        if list:size() == 0 then
-            return true
-        end
-        for index = list:size() - 1, 0, -1 do
-            local layerInterface = list:get(index)
-            if layerInterface:isWaypointListEmptyOrOnlyTargets() then
-                return false
-            end
-        end
-        return true
-end
-
-
-function UnitWaypointBehavior2:isCloseRange(layerInterface, targetDistance)
-        return targetDistance < self.closeRange + layerInterface:getHalfHeight()
-end
-
-
-function UnitWaypointBehavior2:isInSensorRange(layerInterface, targetDistance)
-        return targetDistance < self.sensorRange + layerInterface:getHalfHeight()
-end
-
-
-function UnitWaypointBehavior2:getCurrentTargetingStateString()
-        local stringBuffer = StringMaker.new()
-        if self.currentTargetLayerInterfaceP ~= CollidableDestroyableDamageableLayer.getNullInstance() then
-            stringBuffer:append(UnitWaypointBehavior2.TARGET_LAYER)
-            stringBuffer:append(self.commonSeps.SPACE)
-            stringBuffer:append(self.currentTargetLayerInterfaceP:getName())
-            stringBuffer:append(" with ")
-            stringBuffer:append(UnitWaypointBehavior2.TARGET_DISTANCE)
-            stringBuffer:append(self.commonSeps.SPACE)
-            stringBuffer:appendint(java_int(self:getCurrentTargetDistance()))
-        end
-        return tostring(stringBuffer)
-end
-
-
--- throws Exception
-function UnitWaypointBehavior2:addWaypointFromUser(advancedRTSGameLayer)
-        if advancedRTSGameLayer:isDestroyed() then
-            error(java_exception("Exception", "Trying to add a dead: " .. tostring(advancedRTSGameLayer)), 0)
-        end
-        self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP:addWaypointFromUser(self.associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
-        self.targetList:clear()
-        self.targetList:add(advancedRTSGameLayer)
-        self:clearTarget()
-end
-
-
--- throws Exception
-function UnitWaypointBehavior2:addBuildingChase(allbinaryLayer, cellPosition)
-        if not self.buildingSteeringVisitor:getList():contains(allbinaryLayer) then
-            self.buildingSteeringVisitor:getList():add(allbinaryLayer)
-            self.buildingSteeringVisitor:getPositionList():add(cellPosition)
-        end
-        if not self:getSteeringVisitorList():contains(self.buildingSteeringVisitor) then
-            self:getSteeringVisitorList():add(self.buildingSteeringVisitor)
-        end
-end
-
-
--- throws Exception
-function UnitWaypointBehavior2:buildingChase(allbinaryLayer, cellPosition)
-        return self.associatedAdvancedRTSGameLayer:buildingChase(allbinaryLayer, cellPosition)
-end
-
-UnitWaypointBehavior2.runningWaypointPathList = BasicArrayListD.new()
-UnitWaypointBehavior2.TARGET_DISTANCE = "Target Distance"
-UnitWaypointBehavior2.TARGET_LAYER = "Target Layer"
-
-return UnitWaypointBehavior2
+(JR.classPackage "UnitWaypointBehavior2" "org.allbinary.game.layer.unit")
 

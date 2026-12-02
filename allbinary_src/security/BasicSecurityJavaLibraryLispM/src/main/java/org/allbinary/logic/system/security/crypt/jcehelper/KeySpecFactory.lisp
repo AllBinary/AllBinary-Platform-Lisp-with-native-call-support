@@ -38,12 +38,17 @@
     
 (defun KeySpecFactory.jnew_0 ()
   (let ((this (make-instance 'KeySpecFactory)))
+    (KeySpecFactory.jinit_0 this)
+    this))
+
+(defun KeySpecFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_DES) "DES")
     (setf (slot-value this 'f_DESEDE) "DESede")
     (setf (slot-value this 'f_BLOWFISH) "Blowfish")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_2) (defgeneric jm_getInstance_2 (this p1 p2)))
@@ -54,18 +59,19 @@
     (block jreturn
         (handler-case (progn
             (setf _tsUtil (TsUtil.jm_getInstance_0))
-            (if (eq (jm_compareTo_2 _tsUtil _algorithm (slot-value this 'f_DES)) 0)
+            (if (= (jm_compareTo_2 _tsUtil _algorithm (slot-value this 'f_DES)) 0)
                 (progn
                 (return-from jreturn (DESKeySpec.jnew_1 _keyData)))
-                (if (eq (jm_compareTo_2 _tsUtil _algorithm (slot-value this 'f_DESEDE)) 0)
+                (if (= (jm_compareTo_2 _tsUtil _algorithm (slot-value this 'f_DESEDE)) 0)
                 (progn
                 (return-from jreturn (DESedeKeySpec.jnew_1 _keyData)))
                 (progn
-                (error (JR.newException "RuntimeException"))))))
-            (error (_e) (declare (ignorable _e))
+                (JR.throw (JR.newException "RuntimeException"))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
             (PreLogUtil.jm_putOE_4 (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_GET_INSTANCE) _e)
-            (error (JR.newException "RuntimeException")))))))
+            (JR.throw (JR.newException "RuntimeException"))))))))
 
 
+(JR.classPackage "KeySpecFactory" "org.allbinary.logic.system.security.crypt.jcehelper")
 

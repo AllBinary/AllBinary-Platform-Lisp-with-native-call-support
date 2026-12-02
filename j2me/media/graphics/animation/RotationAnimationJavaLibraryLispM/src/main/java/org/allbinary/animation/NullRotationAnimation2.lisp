@@ -24,10 +24,15 @@
     
 (defun NullRotationAnimation2.jnew_0 ()
   (let ((this (make-instance 'NullRotationAnimation2)))
+    (NullRotationAnimation2.jinit_0 this)
+    this))
+
+(defun NullRotationAnimation2.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "NullRotationAnimation" 3 this (AngleInfo.jm_getInstance_1 (slot-value (AngleFactory.jm_getInstance_0) 'f_QUARTER_TOTAL_ANGLE)) (CircularIndexUtil.jm_createInstance_1 4) (IndexedAnimationBehavior.jnew_2 1 250)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_paintXY_3) (defgeneric jm_paintXY_3 (this p1 p2 p3)))
@@ -35,6 +40,8 @@
   (declare (ignorable this _graphics _x _y))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NullRotationAnimation2" "NullRotationAnimation")
 
 
+(JR.classPackage "NullRotationAnimation2" "org.allbinary.animation")
 

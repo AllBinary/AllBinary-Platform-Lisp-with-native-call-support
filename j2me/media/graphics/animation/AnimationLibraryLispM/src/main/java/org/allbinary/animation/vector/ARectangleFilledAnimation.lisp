@@ -13,12 +13,17 @@
     
 (defun ARectangleFilledAnimation.jnew_0 ()
   (let ((this (make-instance 'ARectangleFilledAnimation)))
-    
-    
+    (ARectangleFilledAnimation.jinit_0 this)
+    this))
+
+(defun ARectangleFilledAnimation.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "RectangleFilledAnimation" 3 this 0 0 (slot-value (BasicColorFactory.jm_getInstance_0) 'f_BLACK))
+    
+     nil)))
+  this)
 
     
 (unless (fboundp 'jm_nextFrame_0) (defgeneric jm_nextFrame_0 (this)))
@@ -34,6 +39,8 @@
   (let ()
     (block jreturn
         (call-next-method this _graphics (slot-value this 'f_x) (slot-value this 'f_y)))))
+(JR.inheritStatics "ARectangleFilledAnimation" "RectangleFilledAnimation")
 
 
+(JR.classPackage "ARectangleFilledAnimation" "org.allbinary.animation.vector")
 

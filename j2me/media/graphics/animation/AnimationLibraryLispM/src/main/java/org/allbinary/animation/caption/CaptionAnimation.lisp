@@ -30,6 +30,12 @@
 (defun CaptionAnimation.jnew_6 (_animationInterface _overlayAnimationInterface _captionDx _captionDy _dx _dy)
   (declare (ignorable _animationInterface _overlayAnimationInterface _captionDx _captionDy _dx _dy))
   (let ((this (make-instance 'CaptionAnimation)))
+    (CaptionAnimation.jinit_6 this _animationInterface _overlayAnimationInterface _captionDx _captionDy _dx _dy)
+    this))
+
+(defun CaptionAnimation.jinit_6 (this _animationInterface _overlayAnimationInterface _captionDx _captionDy _dx _dy)
+  (declare (ignorable this _animationInterface _overlayAnimationInterface _captionDx _captionDy _dx _dy))
+  (JR.superInit "Animation" 0 this)
     
     
     
@@ -44,7 +50,7 @@
         (setf (slot-value this 'f_captionDy) _captionDy)
         (setf (slot-value this 'f_dx) _dx)
         (setf (slot-value this 'f_dy) _dy)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_nextFrame_0) (defgeneric jm_nextFrame_0 (this)))
@@ -70,6 +76,8 @@
     (block jreturn
         (jm_paintThreedXYZ_4 (slot-value this 'f_animationInterface) _graphics (JR.i32 (+ _x (slot-value this 'f_captionDx))) (JR.i32 (+ _y (slot-value this 'f_captionDy))) _z)
         (jm_paintThreedXYZ_4 (slot-value this 'f_overlayAnimationInterface) _graphics (JR.i32 (+ (JR.i32 (+ _x (slot-value this 'f_captionDx))) (slot-value this 'f_dx))) (JR.i32 (+ (JR.i32 (+ _y (slot-value this 'f_captionDy))) (slot-value this 'f_dy))) _z))))
+(JR.inheritStatics "CaptionAnimation" "Animation")
 
 
+(JR.classPackage "CaptionAnimation" "org.allbinary.animation.caption")
 

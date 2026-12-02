@@ -30,19 +30,24 @@
 (defun ImageArrayBaseRotationAnimation.jnew_3 (_originalImageArray _angleInfo _animationBehavior)
   (declare (ignorable _originalImageArray _angleInfo _animationBehavior))
   (let ((this (make-instance 'ImageArrayBaseRotationAnimation)))
+    (ImageArrayBaseRotationAnimation.jinit_3 this _originalImageArray _angleInfo _animationBehavior)
+    this))
+
+(defun ImageArrayBaseRotationAnimation.jinit_3 (this _originalImageArray _angleInfo _animationBehavior)
+  (declare (ignorable this _originalImageArray _angleInfo _animationBehavior))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "RotationAnimation" 3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv 360 (jm_getAngleIncrement_0 (jm_getAngleIncrementInfo_0 _angleInfo)))) _animationBehavior)
     (setf (slot-value this 'f_imageModifierUtil) (ImageModifierUtil.jm_getInstanceOrCreate_0))
     
     (setf (slot-value this 'f_imageArray) (NullImage.jstatic_NULL_IMAGE_ARRAY))
     
     
-    (setf (slot-value this 'f_anchor) (Anchor.jstatic_TOP_LEFT))
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_anchor) (Anchor.jstatic_TOP_LEFT)) nil)
         (setf (slot-value this 'f_originalImageArray) _originalImageArray)
         (jm_setImageArray_1 this (jm_getImageArray_1 (slot-value this 'f_imageModifierUtil) _originalImageArray))
         (setf (slot-value this 'f_currentImage) (aref (slot-value this 'f_imageArray) (jm_getIndex_0 (slot-value this 'f_circularIndexUtil))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getAnimationSize_0) (defgeneric jm_getAnimationSize_0 (this)))
@@ -182,6 +187,8 @@
             (jm_disposeImage_1 _disposalUtil (aref (slot-value this 'f_originalImageArray) _index)))
                 (setf _index (JR.i32 (+ _index 1))))))
         (jm_disposeImage_1 _disposalUtil (slot-value this 'f_currentImage)))))
+(JR.inheritStatics "ImageArrayBaseRotationAnimation" "RotationAnimation")
 
 
+(JR.classPackage "ImageArrayBaseRotationAnimation" "org.allbinary.animation.image")
 

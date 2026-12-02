@@ -25,10 +25,17 @@
 (defun PasswordValidator.jnew_4 (_textFieldItem _min _max _allowOnEmpty)
   (declare (ignorable _textFieldItem _min _max _allowOnEmpty))
   (let ((this (make-instance 'PasswordValidator)))
-  (let ()
-    (block jreturn
-        nil))
+    (PasswordValidator.jinit_4 this _textFieldItem _min _max _allowOnEmpty)
     this))
 
+(defun PasswordValidator.jinit_4 (this _textFieldItem _min _max _allowOnEmpty)
+  (declare (ignorable this _textFieldItem _min _max _allowOnEmpty))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "TextFieldItemValidator" 4 this _textFieldItem _min _max _allowOnEmpty) nil)))
+  this)
+(JR.inheritStatics "PasswordValidator" "TextFieldItemValidator")
 
+
+(JR.classPackage "PasswordValidator" "org.allbinary.graphics.form.item.validation")
 

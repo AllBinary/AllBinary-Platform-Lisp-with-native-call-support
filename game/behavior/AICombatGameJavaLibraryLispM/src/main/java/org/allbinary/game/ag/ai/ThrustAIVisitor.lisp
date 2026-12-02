@@ -25,11 +25,17 @@
     
 (defun ThrustAIVisitor.jnew_0 ()
   (let ((this (make-instance 'ThrustAIVisitor)))
+    (ThrustAIVisitor.jinit_0 this)
+    this))
+
+(defun ThrustAIVisitor.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "Visitor" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_TRUE) (slot-value (BooleanFactory.jm_getInstance_0) 'f_TRUE))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_visit_1) (defgeneric jm_visit_1 (this p1)))
@@ -41,10 +47,12 @@
         (handler-case (progn
             (setf _basicAI _anyType)
             (jm_processKeyAI_1 _basicAI (Canvas.jstatic_UP)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_VISIT) _e)))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_VISIT) _e))))
         (return-from jreturn (slot-value this 'f_TRUE)))))
+(JR.inheritStatics "ThrustAIVisitor" "Visitor")
 
 
+(JR.classPackage "ThrustAIVisitor" "org.allbinary.game.ag.ai")
 

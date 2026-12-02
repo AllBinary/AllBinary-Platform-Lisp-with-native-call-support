@@ -36,10 +36,15 @@
     
 (defun BasicColorCacheFactory.jnew_0 ()
   (let ((this (make-instance 'BasicColorCacheFactory)))
+    (BasicColorCacheFactory.jinit_0 this)
+    this))
+
+(defun BasicColorCacheFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_hashtable) (jm_createHashtable_0 (StdUtil.jm_getInstance_0)))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_add_1) (defgeneric jm_add_1 (this p1)))
@@ -64,4 +69,5 @@
         (return-from jreturn _basicColor))))
 
 
+(JR.classPackage "BasicColorCacheFactory" "org.allbinary.graphics.color")
 

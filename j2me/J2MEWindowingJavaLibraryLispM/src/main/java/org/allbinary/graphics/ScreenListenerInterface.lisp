@@ -23,7 +23,11 @@
 
 (defun ScreenListenerInterface.jnew_0 ()
   (let ((this (make-instance 'ScreenListenerInterface)))
+    (ScreenListenerInterface.jinit_0 this)
     this))
+
+(defun ScreenListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onFullScreen_1) (defgeneric jm_onFullScreen_1 (this p1)))
@@ -38,4 +42,5 @@
   (error (JR.newException "AbstractMethodError" "onFullScreenDisplay")))
 
 
+(JR.classPackage "ScreenListenerInterface" "org.allbinary.graphics")
 

@@ -23,7 +23,11 @@
 
 (defun HealthVisitorInterface.jnew_0 ()
   (let ((this (make-instance 'HealthVisitorInterface)))
+    (HealthVisitorInterface.jinit_0 this)
     this))
+
+(defun HealthVisitorInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_visit_1) (defgeneric jm_visit_1 (this p1)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "visit")))
 
 
+(JR.classPackage "HealthVisitorInterface" "org.allbinary.game.health")
 

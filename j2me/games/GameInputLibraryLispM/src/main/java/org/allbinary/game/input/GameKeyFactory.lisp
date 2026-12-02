@@ -52,6 +52,10 @@
 
 (defun GameKeyFactory.jnew_0 ()
   (let ((this (make-instance 'GameKeyFactory)))
+    (GameKeyFactory.jinit_0 this)
+    this))
+
+(defun GameKeyFactory.jinit_0 (this)
     (setf (slot-value this 'f_NONE) (GameKey.jnew_2 (JR.i32 (- (slot-value (InputFactory.jm_getInstance_0) 'f_MAX) 1)) "None"))
     (setf (slot-value this 'f_UP) (GameKey.jnew_2 (Canvas.jstatic_UP) (slot-value (CommonPhoneStrings.jm_getInstance_0) 'f_UP)))
     (setf (slot-value this 'f_DOWN) (GameKey.jnew_2 (Canvas.jstatic_DOWN) (slot-value (CommonPhoneStrings.jm_getInstance_0) 'f_DOWN)))
@@ -76,7 +80,7 @@
     (setf (slot-value this 'f_FIRE) (GameKey.jnew_2 (Canvas.jstatic_FIRE) (slot-value (CommonPhoneStrings.jm_getInstance_0) 'f_FIRE)))
     (setf (slot-value this 'f_LEVEL_DOWN) (GameKey.jnew_2 (JR.i32 (+ (Canvas.jstatic_KEY_NUM9) 1)) "Cheat Level Up"))
     (setf (slot-value this 'f_LEVEL_UP) (GameKey.jnew_2 (JR.i32 (+ (Canvas.jstatic_KEY_NUM9) 2)) "Cheat Level Down"))
-    this))
+  this)
 
     
 (defun GameKeyFactory.jm_getInstance_0 ()
@@ -88,4 +92,5 @@
         (return-from jreturn (GameKeyFactory.jstatic_instance)))))
 
 
+(JR.classPackage "GameKeyFactory" "org.allbinary.game.input")
 

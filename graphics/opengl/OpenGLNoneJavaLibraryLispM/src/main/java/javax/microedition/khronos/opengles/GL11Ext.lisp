@@ -107,7 +107,11 @@
 
 (defun GL11Ext.jnew_0 ()
   (let ((this (make-instance 'GL11Ext)))
+    (GL11Ext.jinit_0 this)
     this))
+
+(defun GL11Ext.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_glTexParameterfv_4) (defgeneric jm_glTexParameterfv_4 (this p1 p2 p3 p4)))
@@ -234,6 +238,8 @@
 (defmethod jm_glWeightPointerOES_4 ((this GL11Ext) (_size integer) (_type integer) (_stride integer) (_offset integer))
   (declare (ignorable this _size _type _stride _offset))
   (error (JR.newException "AbstractMethodError" "glWeightPointerOES")))
+(JR.inheritStatics "GL11Ext" "GL")
 
 
+(JR.classPackage "GL11Ext" "javax.microedition.khronos.opengles")
 

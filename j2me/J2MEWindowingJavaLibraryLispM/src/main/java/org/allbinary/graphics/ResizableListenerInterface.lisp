@@ -23,7 +23,11 @@
 
 (defun ResizableListenerInterface.jnew_0 ()
   (let ((this (make-instance 'ResizableListenerInterface)))
+    (ResizableListenerInterface.jinit_0 this)
     this))
+
+(defun ResizableListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onResizable_1) (defgeneric jm_onResizable_1 (this p1)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "onResizable")))
 
 
+(JR.classPackage "ResizableListenerInterface" "org.allbinary.graphics")
 

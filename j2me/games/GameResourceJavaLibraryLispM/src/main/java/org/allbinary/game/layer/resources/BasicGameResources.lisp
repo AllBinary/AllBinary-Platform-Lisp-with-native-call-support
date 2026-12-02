@@ -32,12 +32,17 @@
     
 (defun BasicGameResources.jnew_0 ()
   (let ((this (make-instance 'BasicGameResources)))
+    (BasicGameResources.jinit_0 this)
+    this))
+
+(defun BasicGameResources.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_RESOURCE) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
     (setf (slot-value this 'f_RESOURCE_DESTROY) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_2) (defgeneric jm_init_2 (this p1 p2)))
@@ -52,10 +57,10 @@
                 (progn
                 (jm_append_2 this _ROOT (aref _SIZE (JR.i32 (- _scale 1)))))
                 (progn
-                (error (JR.newException "Exception" (jm_toString_0 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) "Invalid Value: ") _scale)))))))
-            (error (_e) (declare (ignorable _e))
+                (JR.throw (JR.newException "Exception" (jm_toString_0 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) "Invalid Value: ") _scale)))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_INIT) _e))))))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_INIT) _e)))))))
 
     
 (unless (fboundp 'jm_append_2) (defgeneric jm_append_2 (this p1 p2)))
@@ -87,4 +92,5 @@
         (return-from jreturn (jm_getName_0 (GameGraphicsResourceUtil.jm_getInstance_0))))))
 
 
+(JR.classPackage "BasicGameResources" "org.allbinary.game.layer.resources")
 

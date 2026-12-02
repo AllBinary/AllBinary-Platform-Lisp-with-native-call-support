@@ -23,7 +23,11 @@
 
 (defun PaintableFactory.jnew_0 ()
   (let ((this (make-instance 'PaintableFactory)))
+    (PaintableFactory.jinit_0 this)
     this))
+
+(defun PaintableFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_0) (defgeneric jm_getInstance_0 (this)))
@@ -34,4 +38,5 @@
         (return-from jreturn (NullPaintable.jm_getInstance_0)))))
 
 
+(JR.classPackage "PaintableFactory" "org.allbinary.graphics.paint")
 

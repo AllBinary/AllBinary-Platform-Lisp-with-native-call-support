@@ -33,6 +33,11 @@
     
 (defun ImageTypeUtil.jnew_0 ()
   (let ((this (make-instance 'ImageTypeUtil)))
+    (ImageTypeUtil.jinit_0 this)
+    this))
+
+(defun ImageTypeUtil.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_PNG) "png")
     (setf (slot-value this 'f_JPG) "jpg")
     (setf (slot-value this 'f_GIF) "gif")
@@ -42,7 +47,7 @@
         (jm_add_1 (slot-value this 'f_list) (slot-value this 'f_JPG))
         (jm_add_1 (slot-value this 'f_list) (slot-value this 'f_GIF))
         (jm_add_1 (slot-value this 'f_list) (slot-value this 'f_PNG))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_isSupported_1) (defgeneric jm_isSupported_1 (this p1)))
@@ -70,4 +75,5 @@
         (return-from jreturn (ImageTypeUtil.jstatic_SINGLETON)))))
 
 
+(JR.classPackage "ImageTypeUtil" "org.allbinary.image")
 

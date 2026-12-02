@@ -25,11 +25,16 @@
 (defun CommonGameInitialization.jnew_2 (_resourceInitializationArray _portion)
   (declare (ignorable _resourceInitializationArray _portion))
   (let ((this (make-instance 'CommonGameInitialization)))
-    (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
+    (CommonGameInitialization.jinit_2 this _resourceInitializationArray _portion)
+    this))
+
+(defun CommonGameInitialization.jinit_2 (this _resourceInitializationArray _portion)
+  (declare (ignorable this _resourceInitializationArray _portion))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "BaseGameInitialization" 2 this _resourceInitializationArray _portion)
+    (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_init_3) (defgeneric jm_init_3 (this p1 p2 p3)))
@@ -60,7 +65,9 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+(JR.inheritStatics "CommonGameInitialization" "BaseGameInitialization")
 
 
+(JR.classPackage "CommonGameInitialization" "org.allbinary.game.init")
 

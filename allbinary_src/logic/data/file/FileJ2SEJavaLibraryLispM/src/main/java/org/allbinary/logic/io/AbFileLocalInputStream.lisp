@@ -25,10 +25,17 @@
 (defun AbFileLocalInputStream.jnew_1 (_file)
   (declare (ignorable _file))
   (let ((this (make-instance 'AbFileLocalInputStream)))
-  (let ()
-    (block jreturn
-        nil))
+    (AbFileLocalInputStream.jinit_1 this _file)
     this))
 
+(defun AbFileLocalInputStream.jinit_1 (this _file)
+  (declare (ignorable this _file))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "AbFileInputStream" 1 this (jm_getPath_0 (AbFileNativeUtil.jm_get_1 _file))) nil)))
+  this)
+(JR.inheritStatics "AbFileLocalInputStream" "AbFileInputStream")
 
+
+(JR.classPackage "AbFileLocalInputStream" "org.allbinary.logic.io")
 

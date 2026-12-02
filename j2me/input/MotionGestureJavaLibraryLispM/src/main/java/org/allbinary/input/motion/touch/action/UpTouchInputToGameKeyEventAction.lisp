@@ -39,10 +39,17 @@
     
 (defun UpTouchInputToGameKeyEventAction.jnew_0 ()
   (let ((this (make-instance 'UpTouchInputToGameKeyEventAction)))
-  (let ()
-    (block jreturn
-        nil))
+    (UpTouchInputToGameKeyEventAction.jinit_0 this)
     this))
 
+(defun UpTouchInputToGameKeyEventAction.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "GameKeyCompleteMotionGestureInputEvent" 3 this "Up Action" (slot-value (TouchMotionGestureFactory.jm_getInstance_0) 'f_UP) (jm_getInputMapping_0 (jm_getPersistentInputMappingInstance_0 (PlatformInputMappingFactory.jm_getInstance_0)))) nil)))
+  this)
+(JR.inheritStatics "UpTouchInputToGameKeyEventAction" "GameKeyCompleteMotionGestureInputEvent")
 
+
+(JR.classPackage "UpTouchInputToGameKeyEventAction" "org.allbinary.input.motion.touch.action")
 

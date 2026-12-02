@@ -1,48 +1,44 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.image.opengles
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.image.opengles
 
--- local Image = require("javax.microedition.lcdui.Image")
-local PlatformBitmapBaseFactory = require("org.allbinary.platform.graphics.PlatformBitmapBaseFactory")
-local PlatformTextureBaseFactory = require("org.allbinary.platform.opengles.PlatformTextureBaseFactory")
-local OpenGLImageFactory = require("org.allbinary.image.opengles.OpenGLImageFactory")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass OpenGLESGL10ImageFactory (OpenGLImageFactory)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun OpenGLESGL10ImageFactory.jnew_0 ()
+  (let ((this (make-instance 'OpenGLESGL10ImageFactory)))
+    (OpenGLESGL10ImageFactory.jinit_0 this)
+    this))
 
-local OpenGLESGL10ImageFactory = {}
-OpenGLESGL10ImageFactory.__index = OpenGLESGL10ImageFactory
-OpenGLESGL10ImageFactory.className = "OpenGLESGL10ImageFactory"
-setmetatable(OpenGLESGL10ImageFactory, {__index = OpenGLImageFactory})
+(defun OpenGLESGL10ImageFactory.jinit_0 (this)
+  (JR.superInit "OpenGLImageFactory" 0 this)
+  this)
 
-function OpenGLESGL10ImageFactory.new()
-    local self = setmetatable(OpenGLImageFactory.new(), OpenGLESGL10ImageFactory)
-    return self
-end
+    
+(unless (fboundp 'jm_getInstance_3) (defgeneric jm_getInstance_3 (this p1 p2 p3)))
+(defmethod jm_getInstance_3 ((this OpenGLESGL10ImageFactory) _image _bitmapFactory _textureFactory)
+  (declare (ignorable this _image _bitmapFactory _textureFactory))
+  (let ()
+    (block jreturn
+        (return-from jreturn (OpenGLESGL10Image.jnew_3 _image _bitmapFactory _textureFactory)))))
+(JR.inheritStatics "OpenGLESGL10ImageFactory" "OpenGLImageFactory")
 
 
-function OpenGLESGL10ImageFactory:getInstance(image, bitmapFactory, textureFactory)
-        return OpenGLESGL10Image.new(image, bitmapFactory, textureFactory)
-end
-
-return OpenGLESGL10ImageFactory
+(JR.classPackage "OpenGLESGL10ImageFactory" "org.allbinary.image.opengles")
 

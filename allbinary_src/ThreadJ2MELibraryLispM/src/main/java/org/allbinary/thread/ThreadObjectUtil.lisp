@@ -17,8 +17,12 @@
 
 (defun ThreadObjectUtil.jnew_0 ()
   (let ((this (make-instance 'ThreadObjectUtil)))
-    (setf (slot-value this 'f_NULL_PRIORITY_RUNNABLE) (NullPriorityRunnable.jnew_0))
+    (ThreadObjectUtil.jinit_0 this)
     this))
+
+(defun ThreadObjectUtil.jinit_0 (this)
+    (setf (slot-value this 'f_NULL_PRIORITY_RUNNABLE) (NullPriorityRunnable.jnew_0))
+  this)
 
     
 (defun ThreadObjectUtil.jm_getInstance_0 ()
@@ -61,4 +65,5 @@
         (jm_start_0 _thread))))
 
 
+(JR.classPackage "ThreadObjectUtil" "org.allbinary.thread")
 

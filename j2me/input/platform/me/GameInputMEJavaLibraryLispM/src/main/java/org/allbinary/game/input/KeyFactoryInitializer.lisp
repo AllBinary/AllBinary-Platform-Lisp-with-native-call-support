@@ -23,8 +23,13 @@
 
 (defun KeyFactoryInitializer.jnew_0 ()
   (let ((this (make-instance 'KeyFactoryInitializer)))
-    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (KeyFactoryInitializer.jinit_0 this)
     this))
+
+(defun KeyFactoryInitializer.jinit_0 (this)
+  (JR.superInit "Init" 0 this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -33,6 +38,8 @@
   (let ()
     (block jreturn
         (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this (slot-value (slot-value this 'f_commonStrings) 'f_INIT)))))
+(JR.inheritStatics "KeyFactoryInitializer" "Init")
 
 
+(JR.classPackage "KeyFactoryInitializer" "org.allbinary.game.input")
 

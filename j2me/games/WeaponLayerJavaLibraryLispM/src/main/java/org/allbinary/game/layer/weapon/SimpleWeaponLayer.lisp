@@ -31,11 +31,18 @@
 (defun SimpleWeaponLayer.jnew_8 (_name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
   (declare (ignorable _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition))
   (let ((this (make-instance 'SimpleWeaponLayer)))
-  (let ()
-    (block jreturn
-        nil
-        (jm_setCollidableInferface_1 this (CollidableWeaponBehavior.jnew_1 t))))
+    (SimpleWeaponLayer.jinit_8 this _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
     this))
 
+(defun SimpleWeaponLayer.jinit_8 (this _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
+  (declare (ignorable this _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "WeaponLayer" 8 this _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition) nil)
+        (jm_setCollidableInferface_1 this (CollidableWeaponBehavior.jnew_1 t))))
+  this)
+(JR.inheritStatics "SimpleWeaponLayer" "WeaponLayer")
 
+
+(JR.classPackage "SimpleWeaponLayer" "org.allbinary.game.layer.weapon")
 

@@ -25,11 +25,16 @@
 (defun LayerPlacementType.jnew_1 (_type)
   (declare (ignorable _type))
   (let ((this (make-instance 'LayerPlacementType)))
+    (LayerPlacementType.jinit_1 this _type)
+    this))
+
+(defun LayerPlacementType.jinit_1 (this _type)
+  (declare (ignorable this _type))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_type) _type)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getType_0) (defgeneric jm_getType_0 (this)))
@@ -48,4 +53,5 @@
         (setf (slot-value this 'f_type) _type))))
 
 
+(JR.classPackage "LayerPlacementType" "org.allbinary.game.layer")
 

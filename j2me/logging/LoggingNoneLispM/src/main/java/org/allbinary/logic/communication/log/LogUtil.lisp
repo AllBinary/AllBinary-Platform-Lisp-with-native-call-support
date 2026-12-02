@@ -37,9 +37,14 @@
     
 (defun LogUtil.jnew_0 ()
   (let ((this (make-instance 'LogUtil)))
+    (LogUtil.jinit_0 this)
+    this))
+
+(defun LogUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_putP_1) (defgeneric jm_putP_1 (this p1)))
@@ -70,4 +75,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "LogUtil" "org.allbinary.logic.communication.log")
 

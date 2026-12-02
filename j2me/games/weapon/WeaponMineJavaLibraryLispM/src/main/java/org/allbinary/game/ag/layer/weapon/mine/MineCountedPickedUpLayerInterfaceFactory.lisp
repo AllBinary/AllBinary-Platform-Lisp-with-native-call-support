@@ -38,13 +38,18 @@
     
 (defun MineCountedPickedUpLayerInterfaceFactory.jnew_0 ()
   (let ((this (make-instance 'MineCountedPickedUpLayerInterfaceFactory)))
-    (setf (slot-value this 'f_weaponLayerCircularStaticPool) (MineLayerCircularStaticPool.jm_getInstance_0))
-    (setf (slot-value this 'f_weaponProperties) (WeaponProperties.jnew_5 (JR.i64 (- 1)) (JR.i64 (- 1)) 0 8000 (JR.i16 10)))
-    (setf (slot-value this 'f_smallIntegerSingletonFactory) (SmallIntegerSingletonFactory.jm_getInstance_0))
+    (MineCountedPickedUpLayerInterfaceFactory.jinit_0 this)
+    this))
+
+(defun MineCountedPickedUpLayerInterfaceFactory.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "CountedPickedUpLayerInterfaceFactory" 3 this (slot-value (PickedUpLayerTypeFactory.jm_getInstance_0) 'f_MINE) (IconLayerFactory.jm_getInstance_3 (jm_getInstance_1 (jm_get_1 (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) (slot-value (MineWeaponResources.jm_getInstance_0) 'f_DROP_ICON_RESOURCE)) 0) 10 10) (jm_getInstance_1 (jm_get_1 (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) (slot-value (MineWeaponResources.jm_getInstance_0) 'f_DROP_RESOURCE)) 0))
+    (setf (slot-value this 'f_weaponLayerCircularStaticPool) (MineLayerCircularStaticPool.jm_getInstance_0))
+    (setf (slot-value this 'f_weaponProperties) (WeaponProperties.jnew_5 (JR.i64 (- 1)) (JR.i64 (- 1)) 0 8000 (JR.i16 10)))
+    (setf (slot-value this 'f_smallIntegerSingletonFactory) (SmallIntegerSingletonFactory.jm_getInstance_0)) nil)))
+  this)
 
     
 (defun MineCountedPickedUpLayerInterfaceFactory.jm_getInstance_0 ()
@@ -71,6 +76,8 @@
         (setf _angle (jm_get_1 _hashtable (jm_getAt_1 (slot-value this 'f_smallIntegerSingletonFactory) 1)))
         (setf _scoreableInterface _sourceLayerInterface)
         (return-from jreturn (jm_getInstanceWeaponLayer_8 (slot-value this 'f_weaponLayerCircularStaticPool) _sourceLayerInterface _x _y _z (jm_intValue_0 _angle) 0 (slot-value this 'f_weaponProperties) _scoreableInterface)))))
+(JR.inheritStatics "MineCountedPickedUpLayerInterfaceFactory" "CountedPickedUpLayerInterfaceFactory")
 
 
+(JR.classPackage "MineCountedPickedUpLayerInterfaceFactory" "org.allbinary.game.ag.layer.weapon.mine")
 

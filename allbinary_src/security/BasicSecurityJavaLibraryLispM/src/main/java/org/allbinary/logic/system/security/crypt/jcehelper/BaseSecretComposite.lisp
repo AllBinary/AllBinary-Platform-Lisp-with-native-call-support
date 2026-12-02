@@ -29,7 +29,11 @@
 
 (defun BaseSecretComposite.jnew_0 ()
   (let ((this (make-instance 'BaseSecretComposite)))
+    (BaseSecretComposite.jinit_0 this)
     this))
+
+(defun BaseSecretComposite.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_encrypt_1) (defgeneric jm_encrypt_1 (this p1)))
@@ -48,4 +52,5 @@
         (return-from jreturn (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_BYTE_ARRAY)))))
 
 
+(JR.classPackage "BaseSecretComposite" "org.allbinary.logic.system.security.crypt.jcehelper")
 

@@ -25,11 +25,17 @@
 (defun InitGameProcessor.jnew_1 (_gameCanvas)
   (declare (ignorable _gameCanvas))
   (let ((this (make-instance 'InitGameProcessor)))
+    (InitGameProcessor.jinit_1 this _gameCanvas)
+    this))
+
+(defun InitGameProcessor.jinit_1 (this _gameCanvas)
+  (declare (ignorable this _gameCanvas))
+  (JR.superInit "Processor" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_gameCanvas) _gameCanvas)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_0) (defgeneric jm_process_0 (this)))
@@ -40,6 +46,8 @@
         (if (jm_isInGame_0 (ProgressCanvasFactory.jm_getInstance_0))
             (progn
             (jm_setProcessGameProcessorInit_0 (slot-value this 'f_gameCanvas)))))))
+(JR.inheritStatics "InitGameProcessor" "Processor")
 
 
+(JR.classPackage "InitGameProcessor" "org.allbinary.game.displayable.canvas")
 

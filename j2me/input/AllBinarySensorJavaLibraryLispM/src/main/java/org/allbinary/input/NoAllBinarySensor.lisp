@@ -36,9 +36,17 @@
     
 (defun NoAllBinarySensor.jnew_0 ()
   (let ((this (make-instance 'NoAllBinarySensor)))
-  (let ()
-    (block jreturn nil))
+    (NoAllBinarySensor.jinit_0 this)
     this))
 
+(defun NoAllBinarySensor.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "AllBinarySensor" 0 this)
+  (let ()
+    (block jreturn nil))
+  this)
+(JR.inheritStatics "NoAllBinarySensor" "AllBinarySensor")
 
+
+(JR.classPackage "NoAllBinarySensor" "org.allbinary.input")
 

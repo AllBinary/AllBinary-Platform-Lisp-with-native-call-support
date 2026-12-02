@@ -1,198 +1,218 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.map
 
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local Direction = require("org.allbinary.direction.Direction")
-local DirectionFactory = require("org.allbinary.direction.DirectionFactory")
-local CellPosition = require("org.allbinary.graphics.CellPosition")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(defclass GeographicMapDirectionUtil (JObject)
+  ((f_MESSAGE :initform nil)
+   (f_ERROR :initform nil)
+   (f_EQUAL :initform nil)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defvar GeographicMapDirectionUtil.jcell_instance :jnone)
+(defun GeographicMapDirectionUtil.jstatic_instance ()
+  (when (eq GeographicMapDirectionUtil.jcell_instance :jnone) (setf GeographicMapDirectionUtil.jcell_instance (GeographicMapDirectionUtil.jnew_0)))
+  GeographicMapDirectionUtil.jcell_instance)
+(defun (setf GeographicMapDirectionUtil.jstatic_instance) (value) (setf GeographicMapDirectionUtil.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun GeographicMapDirectionUtil.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (GeographicMapDirectionUtil.jstatic_instance)))))
 
-local GeographicMapDirectionUtil = {}
-GeographicMapDirectionUtil.__index = GeographicMapDirectionUtil
-GeographicMapDirectionUtil.className = "GeographicMapDirectionUtil"
+    
+(defun GeographicMapDirectionUtil.jnew_0 ()
+  (let ((this (make-instance 'GeographicMapDirectionUtil)))
+    (GeographicMapDirectionUtil.jinit_0 this)
+    this))
 
-function GeographicMapDirectionUtil:_init_fields()
-    self.MESSAGE = "Cell Position should have been cached!!!"
-    self.ERROR = "Error: "
-    self.EQUAL = " == "
-end
+(defun GeographicMapDirectionUtil.jinit_0 (this)
+  (declare (ignorable this))
+    (setf (slot-value this 'f_MESSAGE) "Cell Position should have been cached!!!")
+    (setf (slot-value this 'f_ERROR) "Error: ")
+    (setf (slot-value this 'f_EQUAL) " == ")
+  (let ()
+    (block jreturn nil))
+  this)
+
+    
+(unless (fboundp 'jm_getDirectionFromCellPositionToAdjacentCellPosition_2) (defgeneric jm_getDirectionFromCellPositionToAdjacentCellPosition_2 (this p1 p2)))
+(defmethod jm_getDirectionFromCellPositionToAdjacentCellPosition_2 ((this GeographicMapDirectionUtil) _fromGeographicMapCellPosition _toGeographicMapCellPosition)
+  (declare (ignorable this _fromGeographicMapCellPosition _toGeographicMapCellPosition))
+  (let (_fromColumn _fromRow _goColumn _goRow _directionFactory)
+  (declare (ignorable _fromColumn _fromRow _goColumn _goRow _directionFactory))
+    (block jreturn
+        (setf _fromColumn (jm_getColumn_0 _fromGeographicMapCellPosition))
+        (setf _fromRow (jm_getRow_0 _fromGeographicMapCellPosition))
+        (setf _goColumn (jm_getColumn_0 _toGeographicMapCellPosition))
+        (setf _goRow (jm_getRow_0 _toGeographicMapCellPosition))
+        (setf _directionFactory (DirectionFactory.jm_getInstance_0))
+        (if (= (JR.i32 (- _fromColumn 1)) _goColumn)
+            (progn
+            (return-from jreturn (slot-value _directionFactory 'f_LEFT)))
+            (if (= (JR.i32 (+ _fromColumn 1)) _goColumn)
+            (progn
+            (return-from jreturn (slot-value _directionFactory 'f_RIGHT)))
+            (if (= (JR.i32 (- _fromRow 1)) _goRow)
+            (progn
+            (return-from jreturn (slot-value _directionFactory 'f_UP)))
+            (if (= (JR.i32 (+ _fromRow 1)) _goRow)
+            (progn
+            (return-from jreturn (slot-value _directionFactory 'f_DOWN)))
+            (if (eq _fromGeographicMapCellPosition _toGeographicMapCellPosition)
+            (progn
+            (return-from jreturn (slot-value _directionFactory 'f_NO_DIRECTION)))
+            (if (and (= _fromRow _goRow) (= _fromColumn _goColumn))
+            (progn
+            (JR.throw (JR.newException "Exception" (slot-value this 'f_MESSAGE))))))))))
+        (return-from jreturn (slot-value _directionFactory 'f_NOT_BORDERED_WITH)))))
+
+    
+(unless (fboundp 'jm_getEightDirectionFromCellPositionToAdjacentCellPosition_2) (defgeneric jm_getEightDirectionFromCellPositionToAdjacentCellPosition_2 (this p1 p2)))
+(defmethod jm_getEightDirectionFromCellPositionToAdjacentCellPosition_2 ((this GeographicMapDirectionUtil) _fromGeographicMapCellPosition _toGeographicMapCellPosition)
+  (declare (ignorable this _fromGeographicMapCellPosition _toGeographicMapCellPosition))
+  (let (_fromColumn _fromRow _goColumn _goRow _directionFactory)
+  (declare (ignorable _fromColumn _fromRow _goColumn _goRow _directionFactory))
+    (block jreturn
+        (setf _fromColumn (jm_getColumn_0 _fromGeographicMapCellPosition))
+        (setf _fromRow (jm_getRow_0 _fromGeographicMapCellPosition))
+        (setf _goColumn (jm_getColumn_0 _toGeographicMapCellPosition))
+        (setf _goRow (jm_getRow_0 _toGeographicMapCellPosition))
+        (setf _directionFactory (DirectionFactory.jm_getInstance_0))
+        (if (= _fromRow _goRow)
+            (progn
+            (if (= (JR.i32 (- _fromColumn 1)) _goColumn)
+                (progn
+                (return-from jreturn (slot-value _directionFactory 'f_LEFT)))
+                (if (= (JR.i32 (+ _fromColumn 1)) _goColumn)
+                (progn
+                (return-from jreturn (slot-value _directionFactory 'f_RIGHT))))))
+            (if (= (JR.i32 (- _fromRow 1)) _goRow)
+            (progn
+            (if (= _fromColumn _goColumn)
+                (progn
+                (return-from jreturn (slot-value _directionFactory 'f_UP))))
+            (if (= (JR.i32 (- _fromColumn 1)) _goColumn)
+                (progn
+                (return-from jreturn (slot-value _directionFactory 'f_UP_LEFT)))
+                (if (= (JR.i32 (+ _fromColumn 1)) _goColumn)
+                (progn
+                (return-from jreturn (slot-value _directionFactory 'f_UP_RIGHT))))))
+            (if (= (JR.i32 (+ _fromRow 1)) _goRow)
+            (progn
+            (if (= _fromColumn _goColumn)
+                (progn
+                (return-from jreturn (slot-value _directionFactory 'f_DOWN))))
+            (if (= (JR.i32 (- _fromColumn 1)) _goColumn)
+                (progn
+                (return-from jreturn (slot-value _directionFactory 'f_DOWN_LEFT)))
+                (if (= (JR.i32 (+ _fromColumn 1)) _goColumn)
+                (progn
+                (return-from jreturn (slot-value _directionFactory 'f_DOWN_RIGHT))))))
+            (if (eq _fromGeographicMapCellPosition _toGeographicMapCellPosition)
+            (progn
+            (return-from jreturn (slot-value _directionFactory 'f_NO_DIRECTION)))
+            (if (and (= _fromRow _goRow) (= _fromColumn _goColumn))
+            (progn
+            (JR.throw (JR.newException "Exception" (slot-value this 'f_MESSAGE)))))))))
+        (return-from jreturn (slot-value _directionFactory 'f_NOT_BORDERED_WITH)))))
+
+    
+(unless (fboundp 'jm_getDirectionFromCellPositionToCellPosition_2) (defgeneric jm_getDirectionFromCellPositionToCellPosition_2 (this p1 p2)))
+(defmethod jm_getDirectionFromCellPositionToCellPosition_2 ((this GeographicMapDirectionUtil) _fromGeographicMapCellPosition _toGeographicMapCellPosition)
+  (declare (ignorable this _fromGeographicMapCellPosition _toGeographicMapCellPosition))
+  (let (_fromColumn _fromRow _goColumn _goRow _directionFactory _stringMaker _string)
+  (declare (ignorable _fromColumn _fromRow _goColumn _goRow _directionFactory _stringMaker _string))
+    (block jreturn
+        (setf _fromColumn (jm_getColumn_0 _fromGeographicMapCellPosition))
+        (setf _fromRow (jm_getRow_0 _fromGeographicMapCellPosition))
+        (setf _goColumn (jm_getColumn_0 _toGeographicMapCellPosition))
+        (setf _goRow (jm_getRow_0 _toGeographicMapCellPosition))
+        (setf _directionFactory (DirectionFactory.jm_getInstance_0))
+        (if (> _fromColumn _goColumn)
+            (progn
+            (return-from jreturn (slot-value _directionFactory 'f_LEFT)))
+            (if (< _fromColumn _goColumn)
+            (progn
+            (return-from jreturn (slot-value _directionFactory 'f_RIGHT)))
+            (if (> _fromRow _goRow)
+            (progn
+            (return-from jreturn (slot-value _directionFactory 'f_UP)))
+            (if (< _fromRow _goRow)
+            (progn
+            (return-from jreturn (slot-value _directionFactory 'f_DOWN)))))))
+        (setf _stringMaker (StringMaker.jnew_0))
+        (setf _string (jm_toString_0 (jm_append_1 (jm_append_1 (jm_append_1 _stringMaker (CellPosition.jm_toStringCellPosition_1 _fromGeographicMapCellPosition)) " == ") (CellPosition.jm_toStringCellPosition_1 _toGeographicMapCellPosition))))
+        (jm_delete_2 _stringMaker 0 (jm_length_0 _stringMaker))
+        (JR.throw (JR.newException "Exception" (jm_toString_0 (jm_append_1 (jm_append_1 _stringMaker "Error: ") _string)))))))
+
+    
+(unless (fboundp 'jm_getEightDirectionFromCellPositionToCellPosition_2) (defgeneric jm_getEightDirectionFromCellPositionToCellPosition_2 (this p1 p2)))
+(defmethod jm_getEightDirectionFromCellPositionToCellPosition_2 ((this GeographicMapDirectionUtil) _fromGeographicMapCellPosition _toGeographicMapCellPosition)
+  (declare (ignorable this _fromGeographicMapCellPosition _toGeographicMapCellPosition))
+  (let (_fromColumn _fromRow _goColumn _goRow _directionFactory _stringBuffer)
+  (declare (ignorable _fromColumn _fromRow _goColumn _goRow _directionFactory _stringBuffer))
+    (block jreturn
+        (setf _fromColumn (jm_getColumn_0 _fromGeographicMapCellPosition))
+        (setf _fromRow (jm_getRow_0 _fromGeographicMapCellPosition))
+        (setf _goColumn (jm_getColumn_0 _toGeographicMapCellPosition))
+        (setf _goRow (jm_getRow_0 _toGeographicMapCellPosition))
+        (setf _directionFactory (DirectionFactory.jm_getInstance_0))
+        (if (eq _fromGeographicMapCellPosition _toGeographicMapCellPosition)
+            (progn
+            (return-from jreturn (slot-value _directionFactory 'f_NO_DIRECTION)))
+            (if (= _fromRow _goRow)
+            (progn
+            (if (> _fromColumn _goColumn)
+                (progn
+                (return-from jreturn (slot-value _directionFactory 'f_LEFT)))
+                (if (< _fromColumn _goColumn)
+                (progn
+                (return-from jreturn (slot-value _directionFactory 'f_RIGHT))))))
+            (if (> _fromRow _goRow)
+            (progn
+            (if (> _fromColumn _goColumn)
+                (progn
+                (return-from jreturn (slot-value _directionFactory 'f_UP_LEFT)))
+                (if (< _fromColumn _goColumn)
+                (progn
+                (return-from jreturn (slot-value _directionFactory 'f_UP_RIGHT)))
+                (if (= _fromColumn _goColumn)
+                (progn
+                (return-from jreturn (slot-value _directionFactory 'f_UP)))))))
+            (if (< _fromRow _goRow)
+            (progn
+            (if (> _fromColumn _goColumn)
+                (progn
+                (return-from jreturn (slot-value _directionFactory 'f_DOWN_LEFT)))
+                (if (< _fromColumn _goColumn)
+                (progn
+                (return-from jreturn (slot-value _directionFactory 'f_DOWN_RIGHT)))
+                (if (= _fromColumn _goColumn)
+                (progn
+                (return-from jreturn (slot-value _directionFactory 'f_DOWN)))))))))))
+        (setf _stringBuffer (StringMaker.jnew_0))
+        (jm_append_1 _stringBuffer (slot-value this 'f_ERROR))
+        (jm_append_1 _stringBuffer (CellPosition.jm_toStringCellPosition_1 _fromGeographicMapCellPosition))
+        (jm_append_1 _stringBuffer (slot-value this 'f_EQUAL))
+        (jm_append_1 _stringBuffer (CellPosition.jm_toStringCellPosition_1 _toGeographicMapCellPosition))
+        (JR.throw (JR.newException "Exception" (jm_toString_0 _stringBuffer))))))
 
 
-function GeographicMapDirectionUtil.getInstance()
-        return GeographicMapDirectionUtil.instance
-end
-
-
-function GeographicMapDirectionUtil.new()
-    local self = setmetatable({}, GeographicMapDirectionUtil)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function GeographicMapDirectionUtil:getDirectionFromCellPositionToAdjacentCellPosition(fromGeographicMapCellPosition, toGeographicMapCellPosition)
-        local fromColumn = fromGeographicMapCellPosition:getColumn()
-        local fromRow = fromGeographicMapCellPosition:getRow()
-        local goColumn = toGeographicMapCellPosition:getColumn()
-        local goRow = toGeographicMapCellPosition:getRow()
-        local directionFactory = DirectionFactory.getInstance()
-        if fromColumn - 1 == goColumn then
-            return directionFactory.LEFT
-        elseif fromColumn + 1 == goColumn then
-            return directionFactory.RIGHT
-        elseif fromRow - 1 == goRow then
-            return directionFactory.UP
-        elseif fromRow + 1 == goRow then
-            return directionFactory.DOWN
-        elseif fromGeographicMapCellPosition == toGeographicMapCellPosition then
-            return directionFactory.NO_DIRECTION
-        elseif fromRow == goRow and fromColumn == goColumn then
-            error(java_exception("Exception", self.MESSAGE), 0)
-        end
-        return directionFactory.NOT_BORDERED_WITH
-end
-
-
--- throws Exception
-function GeographicMapDirectionUtil:getEightDirectionFromCellPositionToAdjacentCellPosition(fromGeographicMapCellPosition, toGeographicMapCellPosition)
-        local fromColumn = fromGeographicMapCellPosition:getColumn()
-        local fromRow = fromGeographicMapCellPosition:getRow()
-        local goColumn = toGeographicMapCellPosition:getColumn()
-        local goRow = toGeographicMapCellPosition:getRow()
-        local directionFactory = DirectionFactory.getInstance()
-        if fromRow == goRow then
-            if fromColumn - 1 == goColumn then
-                return directionFactory.LEFT
-            elseif fromColumn + 1 == goColumn then
-                return directionFactory.RIGHT
-            end
-        elseif fromRow - 1 == goRow then
-            if fromColumn == goColumn then
-                return directionFactory.UP
-            end
-            if fromColumn - 1 == goColumn then
-                return directionFactory.UP_LEFT
-            elseif fromColumn + 1 == goColumn then
-                return directionFactory.UP_RIGHT
-            end
-        elseif fromRow + 1 == goRow then
-            if fromColumn == goColumn then
-                return directionFactory.DOWN
-            end
-            if fromColumn - 1 == goColumn then
-                return directionFactory.DOWN_LEFT
-            elseif fromColumn + 1 == goColumn then
-                return directionFactory.DOWN_RIGHT
-            end
-        elseif fromGeographicMapCellPosition == toGeographicMapCellPosition then
-            return directionFactory.NO_DIRECTION
-        elseif fromRow == goRow and fromColumn == goColumn then
-            error(java_exception("Exception", self.MESSAGE), 0)
-        end
-        return directionFactory.NOT_BORDERED_WITH
-end
-
-
--- throws Exception
-function GeographicMapDirectionUtil:getDirectionFromCellPositionToCellPosition(fromGeographicMapCellPosition, toGeographicMapCellPosition)
-        local fromColumn = fromGeographicMapCellPosition:getColumn()
-        local fromRow = fromGeographicMapCellPosition:getRow()
-        local goColumn = toGeographicMapCellPosition:getColumn()
-        local goRow = toGeographicMapCellPosition:getRow()
-        local directionFactory = DirectionFactory.getInstance()
-        if fromColumn > goColumn then
-            return directionFactory.LEFT
-        elseif fromColumn < goColumn then
-            return directionFactory.RIGHT
-        elseif fromRow > goRow then
-            return directionFactory.UP
-        elseif fromRow < goRow then
-            return directionFactory.DOWN
-        end
-        local stringMaker = StringMaker.new()
-        local string = tostring(stringMaker:append(CellPosition.toStringCellPosition(fromGeographicMapCellPosition)):append(" == "):append(CellPosition.toStringCellPosition(toGeographicMapCellPosition)))
-        stringMaker:delete(0, stringMaker:length())
-        error(java_exception("Exception", tostring(stringMaker:append("Error: "):append(string))), 0)
-end
-
-
--- throws Exception
-function GeographicMapDirectionUtil:getEightDirectionFromCellPositionToCellPosition(fromGeographicMapCellPosition, toGeographicMapCellPosition)
-        local fromColumn = fromGeographicMapCellPosition:getColumn()
-        local fromRow = fromGeographicMapCellPosition:getRow()
-        local goColumn = toGeographicMapCellPosition:getColumn()
-        local goRow = toGeographicMapCellPosition:getRow()
-        local directionFactory = DirectionFactory.getInstance()
-        if fromGeographicMapCellPosition == toGeographicMapCellPosition then
-            return directionFactory.NO_DIRECTION
-        elseif fromRow == goRow then
-            if fromColumn > goColumn then
-                return directionFactory.LEFT
-            elseif fromColumn < goColumn then
-                return directionFactory.RIGHT
-            end
-        elseif fromRow > goRow then
-            if fromColumn > goColumn then
-                return directionFactory.UP_LEFT
-            elseif fromColumn < goColumn then
-                return directionFactory.UP_RIGHT
-            elseif fromColumn == goColumn then
-                return directionFactory.UP
-            end
-        elseif fromRow < goRow then
-            if fromColumn > goColumn then
-                return directionFactory.DOWN_LEFT
-            elseif fromColumn < goColumn then
-                return directionFactory.DOWN_RIGHT
-            elseif fromColumn == goColumn then
-                return directionFactory.DOWN
-            end
-        end
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(self.ERROR)
-        stringBuffer:append(CellPosition.toStringCellPosition(fromGeographicMapCellPosition))
-        stringBuffer:append(self.EQUAL)
-        stringBuffer:append(CellPosition.toStringCellPosition(toGeographicMapCellPosition))
-        error(java_exception("Exception", tostring(stringBuffer)), 0)
-end
-
-GeographicMapDirectionUtil.instance = GeographicMapDirectionUtil.new()
-
-return GeographicMapDirectionUtil
+(JR.classPackage "GeographicMapDirectionUtil" "org.allbinary.media.graphics.geography.map")
 

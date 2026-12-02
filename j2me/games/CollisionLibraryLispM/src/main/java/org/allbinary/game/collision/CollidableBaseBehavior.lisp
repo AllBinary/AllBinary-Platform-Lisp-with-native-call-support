@@ -28,6 +28,11 @@
 (defun CollidableBaseBehavior.jnew_1 (_collidable)
   (declare (ignorable _collidable))
   (let ((this (make-instance 'CollidableBaseBehavior)))
+    (CollidableBaseBehavior.jinit_1 this _collidable)
+    this))
+
+(defun CollidableBaseBehavior.jinit_1 (this _collidable)
+  (declare (ignorable this _collidable))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_layerCollisionUtil) (LayerCollisionUtil.jm_getInstance_0))
@@ -35,7 +40,7 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_collidable) _collidable)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_update_0) (defgeneric jm_update_0 (this)))
@@ -74,7 +79,7 @@
   (declare (ignorable this _ownerLayer _allbinaryCollidableLayer))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (jm_toString_0 (jm_append_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED)) (slot-value (CommonLabels.jm_getInstance_0) 'f_COLON_SEP)) (JR.className this))))))))
+        (JR.throw (JR.newException "Exception" (jm_toString_0 (jm_append_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED)) (slot-value (CommonLabels.jm_getInstance_0) 'f_COLON_SEP)) (JR.className this))))))))
 
     
 (unless (fboundp 'jm_isCollision_2) (defgeneric jm_isCollision_2 (this p1 p2)))
@@ -98,7 +103,7 @@
   (declare (ignorable this _ownerLayer _collidableInterfaceCompositeInterface))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_paint_2) (defgeneric jm_paint_2 (this p1 p2)))
@@ -114,6 +119,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value (CollisionTypeFactory.jm_getInstance_0) 'f_NONE)))))
+(JR.inheritStatics "CollidableBaseBehavior" "CollidableInterface")
 
 
+(JR.classPackage "CollidableBaseBehavior" "org.allbinary.game.collision")
 

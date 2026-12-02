@@ -11,7 +11,11 @@
 
 (defun EmulatorViewInterface.jnew_0 ()
   (let ((this (make-instance 'EmulatorViewInterface)))
+    (EmulatorViewInterface.jinit_0 this)
     this))
+
+(defun EmulatorViewInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_setMidlet_1) (defgeneric jm_setMidlet_1 (this p1)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "onSetDisplayable")))
 
 
+(JR.classPackage "EmulatorViewInterface" "org.allbinary.view")
 

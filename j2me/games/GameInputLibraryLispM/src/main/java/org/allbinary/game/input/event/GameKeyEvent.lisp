@@ -42,20 +42,25 @@
 (defun GameKeyEvent.jnew_6 (_anyType _sourceId _originalKey _gameActionKey _key _repeated)
   (declare (ignorable _anyType _sourceId _originalKey _gameActionKey _key _repeated))
   (let ((this (make-instance 'GameKeyEvent)))
-    
-    
-    
-    
-    
+    (GameKeyEvent.jinit_6 this _anyType _sourceId _originalKey _gameActionKey _key _repeated)
+    this))
+
+(defun GameKeyEvent.jinit_6 (this _anyType _sourceId _originalKey _gameActionKey _key _repeated)
+  (declare (ignorable this _anyType _sourceId _originalKey _gameActionKey _key _repeated))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "AllBinaryEventObject" 1 this _anyType)
+    
+    
+    
+    
+     nil)
         (setf (slot-value this 'f_sourceId) _sourceId)
         (jm_setOriginalKey_1 this _originalKey)
         (setf (slot-value this 'f_key) _key)
         (jm_setGameActionKey_1 this _gameActionKey)
         (jm_setRepeatEvents_1 this _repeated)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_1) (defgeneric jm_init_1 (this p1)))
@@ -140,6 +145,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_sourceId)))))
+(JR.inheritStatics "GameKeyEvent" "AllBinaryEventObject")
 
 
+(JR.classPackage "GameKeyEvent" "org.allbinary.game.input.event")
 

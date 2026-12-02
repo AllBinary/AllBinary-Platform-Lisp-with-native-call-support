@@ -33,12 +33,16 @@
 
 (defun ScaleProperties.jnew_0 ()
   (let ((this (make-instance 'ScaleProperties)))
+    (ScaleProperties.jinit_0 this)
+    this))
+
+(defun ScaleProperties.jinit_0 (this)
     (setf (slot-value this 'f_scaleX) 1.0f0)
     (setf (slot-value this 'f_scaleY) 1.0f0)
     
     
     
-    this))
+  this)
 
     
 (unless (fboundp 'jm_toString_0) (defgeneric jm_toString_0 (this)))
@@ -49,4 +53,5 @@
         (return-from jreturn (jm_toString_0 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_appendfloat_1 (jm_append_1 (jm_appendfloat_1 (jm_append_1 (jm_appendboolean_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (CommonLabels.jm_getInstance_0) 'f_COLON_SEP)) (slot-value this 'f_shouldScale)) "scaleX: ") (slot-value this 'f_scaleX)) "scaleY: ") (slot-value this 'f_scaleY)) "scaleWidth: ") (slot-value this 'f_scaleWidth)) "scaleHeight: ") (slot-value this 'f_scaleHeight)))))))
 
 
+(JR.classPackage "ScaleProperties" "org.allbinary.media")
 

@@ -23,7 +23,11 @@
 
 (defun CollidableBaseBehaviorFactory.jnew_0 ()
   (let ((this (make-instance 'CollidableBaseBehaviorFactory)))
+    (CollidableBaseBehaviorFactory.jinit_0 this)
     this))
+
+(defun CollidableBaseBehaviorFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_createBehavior_0) (defgeneric jm_createBehavior_0 (this)))
@@ -31,7 +35,9 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
+(JR.inheritStatics "CollidableBaseBehaviorFactory" "CollidableBaseBehaviorFactoryInterface")
 
 
+(JR.classPackage "CollidableBaseBehaviorFactory" "org.allbinary.game.collision")
 

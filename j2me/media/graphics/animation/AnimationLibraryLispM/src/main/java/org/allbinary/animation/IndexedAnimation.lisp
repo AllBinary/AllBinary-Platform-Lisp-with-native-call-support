@@ -27,13 +27,19 @@
 (defun IndexedAnimation.jnew_1 (_animationBehavior)
   (declare (ignorable _animationBehavior))
   (let ((this (make-instance 'IndexedAnimation)))
+    (IndexedAnimation.jinit_1 this _animationBehavior)
+    this))
+
+(defun IndexedAnimation.jinit_1 (this _animationBehavior)
+  (declare (ignorable this _animationBehavior))
+  (JR.superInit "Animation" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_animationBehaviorP) _animationBehavior)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getAnimationBehavior_0) (defgeneric jm_getAnimationBehavior_0 (this)))
@@ -73,7 +79,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_getSize_0) (defgeneric jm_getSize_0 (this)))
@@ -142,6 +148,9 @@
   (let ()
     (block jreturn
         (return-from jreturn 0))))
+(JR.inheritStatics "IndexedAnimation" "Animation")
+(JR.inheritStatics "IndexedAnimation" "IndexedAnimationInterface")
 
 
+(JR.classPackage "IndexedAnimation" "org.allbinary.animation")
 

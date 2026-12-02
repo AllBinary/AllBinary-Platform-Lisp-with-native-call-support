@@ -31,12 +31,17 @@
     
 (defun BasicEventHandler.jnew_0 ()
   (let ((this (make-instance 'BasicEventHandler)))
+    (BasicEventHandler.jinit_0 this)
+    this))
+
+(defun BasicEventHandler.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_eventListenerInterfaceList) (BasicArrayListD.jnew_0))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_toString_0) (defgeneric jm_toString_0 (this)))
@@ -57,9 +62,9 @@
                 (setf _eventListenerInterface (aref (slot-value (slot-value this 'f_eventListenerInterfaceList) 'f_objectArray) _index))
                 (jm_append_1 _stringBuffer _LISTENER)
                 (jm_append_1 _stringBuffer (jm_toString_1 (StringUtil.jm_getInstance_0) _eventListenerInterface)))
-                (error (_e) (declare (ignorable _e))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
                 (setf _commonStrings (CommonStrings.jm_getInstance_0))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_TOSTRING) _e)))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_TOSTRING) _e))))
             (setf _index (JR.i32 (+ _index 1))))))
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
@@ -121,9 +126,9 @@
             (handler-case (progn
                 (setf _eventListenerInterface (aref (slot-value (slot-value this 'f_eventListenerInterfaceList) 'f_objectArray) _index))
                 (jm_process_2 this _eventObject _eventListenerInterface))
-                (error (_e) (declare (ignorable _e))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
                 (setf _commonStrings (CommonStrings.jm_getInstance_0))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e)))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value (EventStrings.jm_getInstance_0) 'f_FIRE_EVENT) _e))))
             (setf _index (JR.i32 (+ _index 1)))))))))
 
     
@@ -141,6 +146,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_eventListenerInterfaceList)))))
+(JR.inheritStatics "BasicEventHandler" "BasicEventHandlerInterface")
 
 
+(JR.classPackage "BasicEventHandler" "org.allbinary.logic.util.event.handler")
 

@@ -39,13 +39,18 @@
     
 (defun AnalogControllerConfigurationFactory.jnew_0 ()
   (let ((this (make-instance 'AnalogControllerConfigurationFactory)))
+    (AnalogControllerConfigurationFactory.jinit_0 this)
+    this))
+
+(defun AnalogControllerConfigurationFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_SCALE_FACTOR) (slot-value (ScaleFactorFactory.jm_getInstance_0) 'f_DEFAULT_SCALE_FACTOR))
     (setf (slot-value this 'f_SCALE_VALUE) (slot-value (ScaleFactorFactory.jm_getInstance_0) 'f_DEFAULT_SCALE_VALUE))
     
     (setf (slot-value this 'f_analogControllerConfigurationEvent) (AnalogControllerConfigurationEvent.jnew_1 this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_isAvailable_0) (defgeneric jm_isAvailable_0 (this)))
@@ -65,4 +70,5 @@
         (jm_fireEvent_1 (AnalogControllerConfigurationEventHandler.jm_getInstance_0) (slot-value this 'f_analogControllerConfigurationEvent)))))
 
 
+(JR.classPackage "AnalogControllerConfigurationFactory" "org.allbinary.android.input.motion")
 

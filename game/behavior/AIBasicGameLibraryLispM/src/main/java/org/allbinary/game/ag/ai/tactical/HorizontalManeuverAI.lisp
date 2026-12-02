@@ -26,13 +26,18 @@
 (defun HorizontalManeuverAI.jnew_2 (_ownerLayerInterface _gameInput)
   (declare (ignorable _ownerLayerInterface _gameInput))
   (let ((this (make-instance 'HorizontalManeuverAI)))
-    (setf (slot-value this 'f_currentRelativeAngle) 0)
-    
+    (HorizontalManeuverAI.jinit_2 this _ownerLayerInterface _gameInput)
+    this))
+
+(defun HorizontalManeuverAI.jinit_2 (this _ownerLayerInterface _gameInput)
+  (declare (ignorable this _ownerLayerInterface _gameInput))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "BasicAI" 2 this _ownerLayerInterface _gameInput)
+    (setf (slot-value this 'f_currentRelativeAngle) 0)
+     nil)
         (setf (slot-value this 'f_currentSpeed) 5)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
@@ -104,6 +109,8 @@
             (progn
             (setf _y (JR.i32 (+ _y (JR.i32 (+ (jm_getHeight_0 _ownerLayerInterface) 1)))))))
         (jm_setPosition_3 _ownerLayerInterface (jm_getXP_0 _ownerLayerInterface) _y (jm_getZP_0 _ownerLayerInterface)))))
+(JR.inheritStatics "HorizontalManeuverAI" "BasicAI")
 
 
+(JR.classPackage "HorizontalManeuverAI" "org.allbinary.game.ag.ai.tactical")
 

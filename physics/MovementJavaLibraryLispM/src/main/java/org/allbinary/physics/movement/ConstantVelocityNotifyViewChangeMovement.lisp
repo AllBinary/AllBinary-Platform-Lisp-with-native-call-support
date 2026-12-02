@@ -26,6 +26,12 @@
     
 (defun ConstantVelocityNotifyViewChangeMovement.jnew_0 ()
   (let ((this (make-instance 'ConstantVelocityNotifyViewChangeMovement)))
+    (ConstantVelocityNotifyViewChangeMovement.jinit_0 this)
+    this))
+
+(defun ConstantVelocityNotifyViewChangeMovement.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "Movement" 0 this)
     
     
     (setf (slot-value this 'f_axisMathVectorUtil) (AxisMathVectorUtil.jm_getInstance_0))
@@ -33,7 +39,7 @@
     (block jreturn
         (setf (slot-value this 'f_speedBasicDecimal) (BasicDecimal.jstatic_ZERO_BIGDECIMAL))
         (setf (slot-value this 'f_basicVelocityProperties) (BasicVelocityProperties.jnew_0))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_3) (defgeneric jm_init_3 (this p1 p2 p3)))
@@ -54,9 +60,9 @@
   (declare (ignorable _scaleFactorValue _xVector _yVector _zVector))
     (block jreturn
         (setf _scaleFactorValue (jm_getScaledFactorValue_0 (slot-value this 'f_speedBasicDecimal)))
-        (setf _xVector (JR.idiv (jm_calculateX_2 (slot-value this 'f_axisMathVectorUtil) _radius _angle) _scaleFactorValue))
-        (setf _yVector (JR.idiv (jm_calculateY_2 (slot-value this 'f_axisMathVectorUtil) _radius _angle) _scaleFactorValue))
-        (setf _zVector (JR.idiv (jm_calculateZ_2 (slot-value this 'f_axisMathVectorUtil) _radius _otherAngle) _scaleFactorValue))
+        (setf _xVector (JR.i32 (JR.ldiv (jm_calculateX_2 (slot-value this 'f_axisMathVectorUtil) _radius _angle) _scaleFactorValue)))
+        (setf _yVector (JR.i32 (JR.ldiv (jm_calculateY_2 (slot-value this 'f_axisMathVectorUtil) _radius _angle) _scaleFactorValue)))
+        (setf _zVector (JR.i32 (JR.ldiv (jm_calculateZ_2 (slot-value this 'f_axisMathVectorUtil) _radius _otherAngle) _scaleFactorValue)))
         (jm_moveDXYZ_3 _layer _xVector _yVector _zVector))))
 
     
@@ -81,6 +87,8 @@
   (let ()
     (block jreturn
         (jm_zero_0 (slot-value this 'f_basicVelocityProperties)))))
+(JR.inheritStatics "ConstantVelocityNotifyViewChangeMovement" "Movement")
 
 
+(JR.classPackage "ConstantVelocityNotifyViewChangeMovement" "org.allbinary.physics.movement")
 

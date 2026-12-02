@@ -27,15 +27,20 @@
 (defun PacePatrolAI.jnew_3 (_hashtable _ownerLayerInterface _gameInput)
   (declare (ignorable _hashtable _ownerLayerInterface _gameInput))
   (let ((this (make-instance 'PacePatrolAI)))
-    
-    
-    (setf (slot-value this 'f_isFollowLimitedByTerrain) nil)
+    (PacePatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
+    this))
+
+(defun PacePatrolAI.jinit_3 (this _hashtable _ownerLayerInterface _gameInput)
+  (declare (ignorable this _hashtable _ownerLayerInterface _gameInput))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "BasePatrolAI" 3 this _hashtable _ownerLayerInterface _gameInput)
+    
+    
+    (setf (slot-value this 'f_isFollowLimitedByTerrain) nil) nil)
         (jm_addListenerInterface_1 (TrackingEventHandler.jm_getInstance_0) this)
         (setf (slot-value this 'f_trackingList) (BasicArrayListD.jnew_0))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
@@ -147,6 +152,9 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_firingDistance) _firingDistance))))
+(JR.inheritStatics "PacePatrolAI" "BasePatrolAI")
+(JR.inheritStatics "PacePatrolAI" "TrackingEventListenerInterface")
 
 
+(JR.classPackage "PacePatrolAI" "org.allbinary.game.ag.ai.scroller")
 

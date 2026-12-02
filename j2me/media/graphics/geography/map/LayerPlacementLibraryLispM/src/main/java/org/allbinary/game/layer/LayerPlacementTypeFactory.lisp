@@ -33,12 +33,16 @@
 
 (defun LayerPlacementTypeFactory.jnew_0 ()
   (let ((this (make-instance 'LayerPlacementTypeFactory)))
+    (LayerPlacementTypeFactory.jinit_0 this)
+    this))
+
+(defun LayerPlacementTypeFactory.jinit_0 (this)
     (setf (slot-value this 'f_MAP) (LayerPlacementType.jnew_1 (Integer.jstatic_MAX_VALUE)))
     (setf (slot-value this 'f_LEFT) (LayerPlacementType.jnew_1 (jm_getValue_0 (slot-value (DirectionFactory.jm_getInstance_0) 'f_LEFT))))
     (setf (slot-value this 'f_DOWN) (LayerPlacementType.jnew_1 (jm_getValue_0 (slot-value (DirectionFactory.jm_getInstance_0) 'f_DOWN))))
     (setf (slot-value this 'f_UP) (LayerPlacementType.jnew_1 (jm_getValue_0 (slot-value (DirectionFactory.jm_getInstance_0) 'f_UP))))
     (setf (slot-value this 'f_RIGHT) (LayerPlacementType.jnew_1 (jm_getValue_0 (slot-value (DirectionFactory.jm_getInstance_0) 'f_RIGHT))))
-    this))
+  this)
 
     
 (defun LayerPlacementTypeFactory.jm_getInstance_0 ()
@@ -47,4 +51,5 @@
         (return-from jreturn (LayerPlacementTypeFactory.jstatic_instance)))))
 
 
+(JR.classPackage "LayerPlacementTypeFactory" "org.allbinary.game.layer")
 

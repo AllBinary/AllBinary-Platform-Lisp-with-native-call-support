@@ -26,13 +26,18 @@
 (defun GameInputMapping.jnew_2 (_name _gameKey)
   (declare (ignorable _name _gameKey))
   (let ((this (make-instance 'GameInputMapping)))
+    (GameInputMapping.jinit_2 this _name _gameKey)
+    this))
+
+(defun GameInputMapping.jinit_2 (this _name _gameKey)
+  (declare (ignorable this _name _gameKey))
     (setf (slot-value this 'f_name) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
     (setf (slot-value this 'f_gameKey) (GameKey.jstatic_NULL_GAME_KEY))
   (let ()
     (block jreturn
         (jm_setName_1 this _name)
         (jm_setGameKey_1 this _gameKey)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setGameKey_1) (defgeneric jm_setGameKey_1 (this p1)))
@@ -67,4 +72,5 @@
         (return-from jreturn (slot-value this 'f_name)))))
 
 
+(JR.classPackage "GameInputMapping" "org.allbinary.game.input.mapping")
 

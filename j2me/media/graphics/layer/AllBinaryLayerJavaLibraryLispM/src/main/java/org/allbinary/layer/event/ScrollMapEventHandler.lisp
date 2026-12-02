@@ -30,9 +30,15 @@
     
 (defun ScrollMapEventHandler.jnew_0 ()
   (let ((this (make-instance 'ScrollMapEventHandler)))
+    (ScrollMapEventHandler.jinit_0 this)
+    this))
+
+(defun ScrollMapEventHandler.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicEventHandler" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun ScrollMapEventHandler.jm_getInstance_0 ()
@@ -49,6 +55,8 @@
     (block jreturn
         (setf _scrollMapEventListenerInterface _eventListenerInterface)
         (jm_onMoveEvent_1 _scrollMapEventListenerInterface _eventObject))))
+(JR.inheritStatics "ScrollMapEventHandler" "BasicEventHandler")
 
 
+(JR.classPackage "ScrollMapEventHandler" "org.allbinary.layer.event")
 

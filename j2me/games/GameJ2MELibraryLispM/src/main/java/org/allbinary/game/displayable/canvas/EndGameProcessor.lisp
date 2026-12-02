@@ -27,13 +27,19 @@
 (defun EndGameProcessor.jnew_1 (_gameCanvas)
   (declare (ignorable _gameCanvas))
   (let ((this (make-instance 'EndGameProcessor)))
+    (EndGameProcessor.jinit_1 this _gameCanvas)
+    this))
+
+(defun EndGameProcessor.jinit_1 (this _gameCanvas)
+  (declare (ignorable this _gameCanvas))
+  (JR.superInit "Processor" 0 this)
     (setf (slot-value this 'f_gameStateFactory) (GameStateFactory.jm_getInstance_0))
     
     (setf (slot-value this 'f_WAIT) 5000)
   (let ()
     (block jreturn
         (setf (slot-value this 'f_gameCanvas) _gameCanvas)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_0) (defgeneric jm_process_0 (this)))
@@ -60,6 +66,8 @@
                     (progn
                     (jm_setGameState_1 (slot-value this 'f_gameCanvas) (slot-value (slot-value this 'f_gameStateFactory) 'f_SHOW_END_RESULT_GAME_STATE))
                     (jm_setHighScoresPaintable_1 (slot-value this 'f_gameCanvas) (NullPaintable.jm_getInstance_0))))))))))))
+(JR.inheritStatics "EndGameProcessor" "Processor")
 
 
+(JR.classPackage "EndGameProcessor" "org.allbinary.game.displayable.canvas")
 

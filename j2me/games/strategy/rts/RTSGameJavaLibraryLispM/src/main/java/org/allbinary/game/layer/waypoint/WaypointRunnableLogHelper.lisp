@@ -1,54 +1,60 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2022 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer.waypoint
 
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass WaypointRunnableLogHelper (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar WaypointRunnableLogHelper.jcell_instance :jnone)
+(defun WaypointRunnableLogHelper.jstatic_instance ()
+  (when (eq WaypointRunnableLogHelper.jcell_instance :jnone) (setf WaypointRunnableLogHelper.jcell_instance (WaypointRunnableLogHelper.jnew_0)))
+  WaypointRunnableLogHelper.jcell_instance)
+(defun (setf WaypointRunnableLogHelper.jstatic_instance) (value) (setf WaypointRunnableLogHelper.jcell_instance value))
 
-local WaypointRunnableLogHelper = {}
-WaypointRunnableLogHelper.__index = WaypointRunnableLogHelper
-WaypointRunnableLogHelper.className = "WaypointRunnableLogHelper"
+(defun WaypointRunnableLogHelper.jnew_0 ()
+  (let ((this (make-instance 'WaypointRunnableLogHelper)))
+    (WaypointRunnableLogHelper.jinit_0 this)
+    this))
 
-function WaypointRunnableLogHelper.new()
-    local self = setmetatable({}, WaypointRunnableLogHelper)
-    return self
-end
+(defun WaypointRunnableLogHelper.jinit_0 (this)
+  this)
+
+    
+(defun WaypointRunnableLogHelper.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (WaypointRunnableLogHelper.jstatic_instance)))))
+
+    
+(unless (fboundp 'jm_start_1) (defgeneric jm_start_1 (this p1)))
+(defmethod jm_start_1 ((this WaypointRunnableLogHelper) _pathFindingLayerInterface)
+  (declare (ignorable this _pathFindingLayerInterface))
+  (let ()
+    (block jreturn nil)))
+
+    
+(unless (fboundp 'jm_end_1) (defgeneric jm_end_1 (this p1)))
+(defmethod jm_end_1 ((this WaypointRunnableLogHelper) _pathFindingLayerInterface)
+  (declare (ignorable this _pathFindingLayerInterface))
+  (let ()
+    (block jreturn nil)))
 
 
-function WaypointRunnableLogHelper.getInstance()
-        return WaypointRunnableLogHelper.instance
-end
-
-
-function WaypointRunnableLogHelper:start(pathFindingLayerInterface)
-end
-
-
-function WaypointRunnableLogHelper:end_(pathFindingLayerInterface)
-end
-
-WaypointRunnableLogHelper.instance = WaypointRunnableLogHelper.new()
-
-return WaypointRunnableLogHelper
+(JR.classPackage "WaypointRunnableLogHelper" "org.allbinary.game.layer.waypoint")
 

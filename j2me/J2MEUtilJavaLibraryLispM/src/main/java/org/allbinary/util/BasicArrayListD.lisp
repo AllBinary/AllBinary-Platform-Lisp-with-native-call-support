@@ -24,10 +24,17 @@
     
 (defun BasicArrayListD.jnew_0 ()
   (let ((this (make-instance 'BasicArrayListD)))
-  (let ()
-    (block jreturn
-        nil))
+    (BasicArrayListD.jinit_0 this)
     this))
 
+(defun BasicArrayListD.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "BasicArrayListS" 1 this 7) nil)))
+  this)
+(JR.inheritStatics "BasicArrayListD" "BasicArrayListS")
 
+
+(JR.classPackage "BasicArrayListD" "org.allbinary.util")
 

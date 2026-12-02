@@ -31,11 +31,16 @@
 (defun AllBinaryEventObject.jnew_1 (_anyType)
   (declare (ignorable _anyType))
   (let ((this (make-instance 'AllBinaryEventObject)))
+    (AllBinaryEventObject.jinit_1 this _anyType)
+    this))
+
+(defun AllBinaryEventObject.jinit_1 (this _anyType)
+  (declare (ignorable this _anyType))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_source) _anyType)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getSource_0) (defgeneric jm_getSource_0 (this)))
@@ -54,4 +59,5 @@
         (setf (slot-value this 'f_source) _source))))
 
 
+(JR.classPackage "AllBinaryEventObject" "org.allbinary.logic.util.event")
 

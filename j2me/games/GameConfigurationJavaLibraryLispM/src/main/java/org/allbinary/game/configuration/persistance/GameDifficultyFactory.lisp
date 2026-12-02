@@ -29,8 +29,12 @@
 
 (defun GameDifficultyFactory.jnew_0 ()
   (let ((this (make-instance 'GameDifficultyFactory)))
-    (setf (slot-value this 'f_level) 0)
+    (GameDifficultyFactory.jinit_0 this)
     this))
+
+(defun GameDifficultyFactory.jinit_0 (this)
+    (setf (slot-value this 'f_level) 0)
+  this)
 
     
 (defun GameDifficultyFactory.jm_getInstance_0 ()
@@ -55,4 +59,5 @@
         (return-from jreturn (slot-value this 'f_level)))))
 
 
+(JR.classPackage "GameDifficultyFactory" "org.allbinary.game.configuration.persistance")
 

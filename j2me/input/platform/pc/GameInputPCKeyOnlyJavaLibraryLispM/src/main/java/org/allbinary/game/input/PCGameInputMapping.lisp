@@ -24,10 +24,15 @@
     
 (defun PCGameInputMapping.jnew_0 ()
   (let ((this (make-instance 'PCGameInputMapping)))
+    (PCGameInputMapping.jinit_0 this)
+    this))
+
+(defun PCGameInputMapping.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "PersistentInputMapping" 1 this (slot-value (GamePersistanceStrings.jm_getInstance_0) 'f_SAVED_INPUT_CONFIGURATION_RECORD_ID)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_init_1) (defgeneric jm_init_1 (this p1)))
@@ -38,7 +43,7 @@
         (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this (slot-value (slot-value this 'f_commonStrings) 'f_INIT))
         (PCKeyFactory.jm_getInstance_0)
         (call-next-method this _abeClientInformation)
-        (if (or (eq (jm_getTotalMapped_0 this) 0) (jm_isDefaultNew_0 this))
+        (if (or (= (jm_getTotalMapped_0 this) 0) (jm_isDefaultNew_0 this))
             (progn
             (jm_addMapping_1 (jm_getInputMapping_0 this) (jm_getDefault_0 this))
             (jm_save_1 this _abeClientInformation))))))
@@ -62,6 +67,8 @@
   (let ()
     (block jreturn
         (return-from jreturn nil))))
+(JR.inheritStatics "PCGameInputMapping" "PersistentInputMapping")
 
 
+(JR.classPackage "PCGameInputMapping" "org.allbinary.game.input")
 

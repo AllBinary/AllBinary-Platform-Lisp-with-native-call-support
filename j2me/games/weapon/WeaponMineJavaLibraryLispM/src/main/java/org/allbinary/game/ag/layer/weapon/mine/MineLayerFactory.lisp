@@ -25,11 +25,16 @@
 (defun MineLayerFactory.jnew_1 (_viewPositionFactoryInterface)
   (declare (ignorable _viewPositionFactoryInterface))
   (let ((this (make-instance 'MineLayerFactory)))
+    (MineLayerFactory.jinit_1 this _viewPositionFactoryInterface)
+    this))
+
+(defun MineLayerFactory.jinit_1 (this _viewPositionFactoryInterface)
+  (declare (ignorable this _viewPositionFactoryInterface))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_viewPositionFactoryInterface) _viewPositionFactoryInterface)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_0) (defgeneric jm_getInstance_0 (this)))
@@ -38,6 +43,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (MineLayer.jnew_1 (jm_getInstance_0 (slot-value this 'f_viewPositionFactoryInterface)))))))
+(JR.inheritStatics "MineLayerFactory" "AllBinaryLayerFactoryInterface")
 
 
+(JR.classPackage "MineLayerFactory" "org.allbinary.game.ag.layer.weapon.mine")
 

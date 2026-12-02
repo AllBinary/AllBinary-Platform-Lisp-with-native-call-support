@@ -39,6 +39,10 @@
 
 (defun PersistanceStrings.jnew_0 ()
   (let ((this (make-instance 'PersistanceStrings)))
+    (PersistanceStrings.jinit_0 this)
+    this))
+
+(defun PersistanceStrings.jinit_0 (this)
     (setf (slot-value this 'f_SAVING) "Saving: ")
     (setf (slot-value this 'f_NUMBER_OF_RECORDS) "Number of records: ")
     (setf (slot-value this 'f_LOADING_ID) "Loading data with id: ")
@@ -50,7 +54,7 @@
     (setf (slot-value this 'f_ERROR_LOADING_ID) "Error Loading id: ")
     (setf (slot-value this 'f_ID) " id: ")
     (setf (slot-value this 'f_GAME_ACTION_INPUT) " GameActionInput: ")
-    this))
+  this)
 
     
 (defun PersistanceStrings.jm_getInstance_0 ()
@@ -59,4 +63,5 @@
         (return-from jreturn (PersistanceStrings.jstatic_instance)))))
 
 
+(JR.classPackage "PersistanceStrings" "org.allbinary.game.configuration.persistance")
 

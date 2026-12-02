@@ -23,7 +23,11 @@
 
 (defun LayerManagerEventListener.jnew_0 ()
   (let ((this (make-instance 'LayerManagerEventListener)))
+    (LayerManagerEventListener.jinit_0 this)
     this))
+
+(defun LayerManagerEventListener.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onEvent_1) (defgeneric jm_onEvent_1 (this p1)))
@@ -45,6 +49,8 @@
   (declare (ignorable this _layerManagerEvent))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "LayerManagerEventListener" "LayerManagerEventListenerInterface")
 
 
+(JR.classPackage "LayerManagerEventListener" "org.allbinary.layer.event")
 

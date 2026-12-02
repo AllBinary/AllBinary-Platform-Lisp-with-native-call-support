@@ -23,7 +23,11 @@
 
 (defun GameFeatureImageCacheFactory.jnew_0 ()
   (let ((this (make-instance 'GameFeatureImageCacheFactory)))
+    (GameFeatureImageCacheFactory.jinit_0 this)
     this))
+
+(defun GameFeatureImageCacheFactory.jinit_0 (this)
+  this)
 
     
 (defun GameFeatureImageCacheFactory.jm_getInstance_0 ()
@@ -44,4 +48,5 @@
         (jm_releaseAll_0 (ImageCacheFactory.jm_getInstance_0)))))
 
 
+(JR.classPackage "GameFeatureImageCacheFactory" "org.allbinary.image")
 

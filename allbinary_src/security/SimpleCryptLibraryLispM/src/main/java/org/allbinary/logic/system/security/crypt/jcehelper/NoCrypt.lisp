@@ -23,7 +23,11 @@
 
 (defun NoCrypt.jnew_0 ()
   (let ((this (make-instance 'NoCrypt)))
+    (NoCrypt.jinit_0 this)
     this))
+
+(defun NoCrypt.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_encrypt_1) (defgeneric jm_encrypt_1 (this p1)))
@@ -40,6 +44,8 @@
   (let ()
     (block jreturn
         (return-from jreturn _array))))
+(JR.inheritStatics "NoCrypt" "CryptInterface")
 
 
+(JR.classPackage "NoCrypt" "org.allbinary.logic.system.security.crypt.jcehelper")
 

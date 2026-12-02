@@ -34,13 +34,17 @@
 
 (defun LicenseInitInfoUtil.jnew_0 ()
   (let ((this (make-instance 'LicenseInitInfoUtil)))
+    (LicenseInitInfoUtil.jinit_0 this)
+    this))
+
+(defun LicenseInitInfoUtil.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_stringUtil) (StringUtil.jm_getInstance_0))
     (setf (slot-value this 'f_INITFILENAME) "licenseinitdata.dat")
     (setf (slot-value this 'f_ABOUT) "about")
     (setf (slot-value this 'f_PRIVACY_POLICY) "privacy_policy")
     (setf (slot-value this 'f_filePath) (slot-value (slot-value this 'f_stringUtil) 'f_EMPTY_STRING))
-    this))
+  this)
 
     
 (defun LicenseInitInfoUtil.jm_getInstance_0 ()
@@ -65,7 +69,7 @@
     (block jreturn
         (if (eq (slot-value this 'f_filePath) (slot-value (slot-value this 'f_stringUtil) 'f_EMPTY_STRING))
             (progn
-            (setf (slot-value this 'f_filePath) (JR.i32 (+ (URLGLOBALS.jm_getMainPath_0) (slot-value (PATH_GLOBALS.jm_getInstance_0) 'f_INIT_PATH))))))
+            (setf (slot-value this 'f_filePath) (JR.concat (URLGLOBALS.jm_getMainPath_0) (slot-value (PATH_GLOBALS.jm_getInstance_0) 'f_INIT_PATH)))))
         (handler-case (progn
             (setf _tsUtil (TsUtil.jm_getInstance_0))
             (setf _dataOutputStream (jm_getInstance_2 (DataOutputStreamFactory.jm_getInstance_0) (slot-value this 'f_filePath) (slot-value this 'f_INITFILENAME)))
@@ -81,10 +85,10 @@
                 (setf _licenseServerCrypted (jm_getByteArray_1 _tsUtil (jm_encrypt_1 (WeakCrypt.jnew_1 3) (jm_getServer_1 _initData _index))))
                 (jm_writeUTF_1 _dataOutputStream (DatabaseEncoder.jm_encode_1 _licenseServerCrypted)))
                     (setf _index (JR.i32 (+ _index 1)))))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (jm_put_4 (slot-value this 'f_logUtil) (JR.concat "Command Failed: " (slot-value this 'f_INITFILENAME)) this "write" _e)
             (jm_delete_2 (FileStreamFactory.jm_getInstance_0) (slot-value this 'f_filePath) (slot-value this 'f_INITFILENAME))
-            (error _e))))))
+            (JR.throw _e)))))))
 
     
 (unless (fboundp 'jm_read_0) (defgeneric jm_read_0 (this)))
@@ -104,7 +108,7 @@
         (setf _METHOD_NAME "readAgain")
         (if (eq (slot-value this 'f_filePath) (slot-value (slot-value this 'f_stringUtil) 'f_EMPTY_STRING))
             (progn
-            (setf (slot-value this 'f_filePath) (JR.i32 (+ (URLGLOBALS.jm_getMainPath_0) (slot-value (PATH_GLOBALS.jm_getInstance_0) 'f_INIT_PATH))))))
+            (setf (slot-value this 'f_filePath) (JR.concat (URLGLOBALS.jm_getMainPath_0) (slot-value (PATH_GLOBALS.jm_getInstance_0) 'f_INIT_PATH)))))
         (handler-case (progn
             (jm_putF_3 (slot-value this 'f_logUtil) (JR.concat "LicenseInitInfo File: " (slot-value this 'f_INITFILENAME)) this _METHOD_NAME)
             (setf _fileStreamFactory (FileStreamFactory.jm_getInstance_0))
@@ -126,17 +130,17 @@
                     (setf _decodedByteArray (DatabaseEncoder.jm_decode_1 (jm_readUTF_0 _iData)))
                     (setf _licenseServerDecoded _decodedByteArray)
                     (jm_setServer_2 _initInfo (jm_decrypt_1 (WeakCrypt.jnew_1 3) _licenseServerDecoded) _index)
-                    (jm_putF_3 (slot-value this 'f_logUtil) (JR.concat _NEXT_FILE (JR.str (jm_getServer_1 _initInfo _index))) this _METHOD_NAME))
+                    (jm_putF_3 (slot-value this 'f_logUtil) (JR.concat _NEXT_FILE (jm_getServer_1 _initInfo _index)) this _METHOD_NAME))
                         (setf _index (JR.i32 (+ _index 1))))))
                 (return-from jreturn _initInfo))
                 (progn
-                (error (JR.newException "Exception" (JR.concat "Could Not Load License InitInfo: " (slot-value this 'f_INITFILENAME)))))))
-            (error (_e) (declare (ignorable _e))
+                (JR.throw (JR.newException "Exception" (JR.concat "Could Not Load License InitInfo: " (slot-value this 'f_INITFILENAME)))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (handler-case (progn
                 (jm_put_4 (slot-value this 'f_logUtil) (JR.concat "Command Failed: " (slot-value this 'f_INITFILENAME)) this _METHOD_NAME _e))
-                (error (_e2) (declare (ignorable _e2))
-                (jm_put_4 (slot-value this 'f_logUtil) (JR.concat "LicenseInitInfo Read Retry: " (slot-value this 'f_INITFILENAME)) this "readAgain()" _e2)))
-            (error (JR.newException "Exception" (JR.concat "LicenseInitInfo Read Error: " (slot-value this 'f_INITFILENAME)))))))))
+                (error (jcaught) (let ((_e2 (JR.caught jcaught))) (declare (ignorable _e2))
+                (jm_put_4 (slot-value this 'f_logUtil) (JR.concat "LicenseInitInfo Read Retry: " (slot-value this 'f_INITFILENAME)) this "readAgain()" _e2))))
+            (JR.throw (JR.newException "Exception" (JR.concat "LicenseInitInfo Read Error: " (slot-value this 'f_INITFILENAME))))))))))
 
     
 (unless (fboundp 'jm_getFilePath_0) (defgeneric jm_getFilePath_0 (this)))
@@ -147,4 +151,5 @@
         (return-from jreturn (slot-value this 'f_filePath)))))
 
 
+(JR.classPackage "LicenseInitInfoUtil" "org.allbinary.business.init")
 

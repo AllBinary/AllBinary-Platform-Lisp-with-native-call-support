@@ -36,10 +36,15 @@
     
 (defun SolarisOperatingSystemFactory.jnew_0 ()
   (let ((this (make-instance 'SolarisOperatingSystemFactory)))
+    (SolarisOperatingSystemFactory.jinit_0 this)
+    this))
+
+(defun SolarisOperatingSystemFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getOperatingSystemInstance_0) (defgeneric jm_getOperatingSystemInstance_0 (this)))
@@ -60,14 +65,15 @@
                     (progn
                     (setf _operatingSystemInterface (SolarisOS.jnew_0)))
                     (progn
-                    (error (JR.newException "Exception" (JR.concat "Specific Solaris OS Not Supported: " _osName)))))))
+                    (JR.throw (JR.newException "Exception" (JR.concat "Specific Solaris OS Not Supported: " _osName)))))))
             (return-from jreturn _operatingSystemInterface))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (if (jm_contains_1 (LogConfigTypes.jstatic_LOGGING) (slot-value (LogConfigTypeFactory.jm_getInstance_0) 'f_FACTORYERROR))
                 (progn
                 (setf _commonStrings (CommonStrings.jm_getInstance_0))
                 (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_GET_INSTANCE) _e)))
-            (return-from jreturn (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM)))))))
+            (return-from jreturn (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM))))))))
 
 
+(JR.classPackage "SolarisOperatingSystemFactory" "org.allbinary.logic.system.os.solaris")
 

@@ -24,9 +24,14 @@
     
 (defun AndroidUtil.jnew_0 ()
   (let ((this (make-instance 'AndroidUtil)))
+    (AndroidUtil.jinit_0 this)
+    this))
+
+(defun AndroidUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun AndroidUtil.jm_isMemoryRestrictive_0 ()
@@ -41,4 +46,5 @@
         (return-from jreturn nil))))
 
 
+(JR.classPackage "AndroidUtil" "org.allbinary")
 

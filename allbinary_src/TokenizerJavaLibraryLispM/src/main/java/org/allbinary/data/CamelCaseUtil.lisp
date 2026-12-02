@@ -29,8 +29,12 @@
 
 (defun CamelCaseUtil.jnew_0 ()
   (let ((this (make-instance 'CamelCaseUtil)))
-    (setf (slot-value this 'f_commonSeps) (CommonSeps.jm_getInstance_0))
+    (CamelCaseUtil.jinit_0 this)
     this))
+
+(defun CamelCaseUtil.jinit_0 (this)
+    (setf (slot-value this 'f_commonSeps) (CommonSeps.jm_getInstance_0))
+  this)
 
     
 (defun CamelCaseUtil.jm_getInstance_0 ()
@@ -63,4 +67,5 @@
         (return-from jreturn (jm_toString_0 _stringBuilder)))))
 
 
+(JR.classPackage "CamelCaseUtil" "org.allbinary.data")
 

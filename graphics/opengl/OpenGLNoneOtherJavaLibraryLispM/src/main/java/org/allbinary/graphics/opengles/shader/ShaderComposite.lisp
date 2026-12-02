@@ -47,6 +47,11 @@
 (defun ShaderComposite.jnew_8 (_requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor _disableProgramShaderOpenGLProcessor)
   (declare (ignorable _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor _disableProgramShaderOpenGLProcessor))
   (let ((this (make-instance 'ShaderComposite)))
+    (ShaderComposite.jinit_8 this _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor _disableProgramShaderOpenGLProcessor)
+    this))
+
+(defun ShaderComposite.jinit_8 (this _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor _disableProgramShaderOpenGLProcessor)
+  (declare (ignorable this _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor _disableProgramShaderOpenGLProcessor))
     
     
     
@@ -80,7 +85,7 @@
         (setf (slot-value this 'f_colorOpenGLProcessor) _colorOpenGLProcessor)
         (setf (slot-value this 'f_vertexOpenGLProcessor) _vertexOpenGLProcessor)
         (setf (slot-value this 'f_disableProgramShaderOpenGLProcessor) _disableProgramShaderOpenGLProcessor)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_1) (defgeneric jm_init_1 (this p1)))
@@ -91,4 +96,5 @@
         (setf (slot-value this 'f_programHandle) (jm_init_3 (slot-value this 'f_shaderInitializer) _gl (slot-value this 'f_shaderArray) (jm_getArrayInstance_0 (StringUtil.jm_getInstance_0)))))))
 
 
+(JR.classPackage "ShaderComposite" "org.allbinary.graphics.opengles.shader")
 

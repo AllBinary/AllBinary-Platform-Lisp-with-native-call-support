@@ -37,11 +37,16 @@
     
 (defun VectorMirrorGenerator.jnew_0 ()
   (let ((this (make-instance 'VectorMirrorGenerator)))
+    (VectorMirrorGenerator.jinit_0 this)
+    this))
+
+(defun VectorMirrorGenerator.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_vectorAnimationUtil) (VectorAnimationUtil.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_2) (defgeneric jm_getInstance_2 (this p1 p2)))
@@ -80,10 +85,10 @@
                     (setf _index (JR.i32 (+ _index 1))))))
             (setf _newPoints (jm_toAnimationArrayFromListOfPointList_1 (slot-value this 'f_vectorAnimationUtil) _pointsBasicArrayList))
             (return-from jreturn _newPoints))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
             (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_GET_INSTANCE) _e)
-            (return-from jreturn (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_INT_ARRAY_ARRAY_ARRAY)))))))
+            (return-from jreturn (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_INT_ARRAY_ARRAY_ARRAY))))))))
 
     
 (unless (fboundp 'jm_getInstance_2) (defgeneric jm_getInstance_2 (this p1 p2)))
@@ -98,4 +103,5 @@
         (return-from jreturn (jm_getMatrix_0 _graphicsPipe)))))
 
 
+(JR.classPackage "VectorMirrorGenerator" "org.allbinary.animation")
 

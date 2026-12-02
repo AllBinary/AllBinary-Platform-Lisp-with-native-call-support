@@ -31,9 +31,13 @@
 
 (defun StdUtil.jnew_0 ()
   (let ((this (make-instance 'StdUtil)))
+    (StdUtil.jinit_0 this)
+    this))
+
+(defun StdUtil.jinit_0 (this)
     (setf (slot-value this 'f_EMPTY_VECTOR) (jm_createVector_0 this))
     (setf (slot-value this 'f_NULL_TABLE) (jm_createHashtable_0 this))
-    this))
+  this)
 
     
 (defun StdUtil.jm_getInstance_0 ()
@@ -66,4 +70,5 @@
         (return-from jreturn (ABHashtable.jnew_0)))))
 
 
+(JR.classPackage "StdUtil" "org.allbinary.logic")
 

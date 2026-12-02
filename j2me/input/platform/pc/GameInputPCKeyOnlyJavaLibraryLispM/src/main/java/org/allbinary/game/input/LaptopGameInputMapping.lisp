@@ -23,7 +23,12 @@
 
 (defun LaptopGameInputMapping.jnew_0 ()
   (let ((this (make-instance 'LaptopGameInputMapping)))
+    (LaptopGameInputMapping.jinit_0 this)
     this))
+
+(defun LaptopGameInputMapping.jinit_0 (this)
+  (JR.superInit "PCGameInputMapping" 0 this)
+  this)
 
     
 (unless (fboundp 'jm_getDefault_0) (defgeneric jm_getDefault_0 (this)))
@@ -32,6 +37,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_getInputMapping_0 (LaptopDefaultGameInputMapping.jnew_0))))))
+(JR.inheritStatics "LaptopGameInputMapping" "PCGameInputMapping")
 
 
+(JR.classPackage "LaptopGameInputMapping" "org.allbinary.game.input")
 

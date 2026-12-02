@@ -18,8 +18,12 @@
 
 (defun FontDebugBase.jnew_0 ()
   (let ((this (make-instance 'FontDebugBase)))
-    (setf (slot-value this 'f_SET_FONT) "setFont")
+    (FontDebugBase.jinit_0 this)
     this))
+
+(defun FontDebugBase.jinit_0 (this)
+    (setf (slot-value this 'f_SET_FONT) "setFont")
+  this)
 
     
 (defun FontDebugBase.jm_getInstance_0 ()
@@ -49,4 +53,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "FontDebugBase" "org.allbinary.graphics.font")
 

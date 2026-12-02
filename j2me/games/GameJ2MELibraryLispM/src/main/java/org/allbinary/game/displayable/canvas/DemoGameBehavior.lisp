@@ -29,8 +29,12 @@
 
 (defun DemoGameBehavior.jnew_0 ()
   (let ((this (make-instance 'DemoGameBehavior)))
-    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (DemoGameBehavior.jinit_0 this)
     this))
+
+(defun DemoGameBehavior.jinit_0 (this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+  this)
 
     
 (defun DemoGameBehavior.jm_getInstance_0 ()
@@ -120,4 +124,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "DemoGameBehavior" "org.allbinary.game.displayable.canvas")
 

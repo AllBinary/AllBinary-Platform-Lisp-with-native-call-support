@@ -1,64 +1,70 @@
--- Generated Code Do Not Modify
--- package org.allbinary.animation
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.animation
+
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
+
+(defclass FixedPoint (JObject)
+  ((f_ONE :initform 0)))
+
+(defvar FixedPoint.jcell_instance :jnone)
+(defun FixedPoint.jstatic_instance ()
+  (when (eq FixedPoint.jcell_instance :jnone) (setf FixedPoint.jcell_instance (FixedPoint.jnew_0)))
+  FixedPoint.jcell_instance)
+(defun (setf FixedPoint.jstatic_instance) (value) (setf FixedPoint.jcell_instance value))
+
+(defun FixedPoint.jnew_0 ()
+  (let ((this (make-instance 'FixedPoint)))
+    (FixedPoint.jinit_0 this)
+    this))
+
+(defun FixedPoint.jinit_0 (this)
+    (setf (slot-value this 'f_ONE) (JR.i32 (ash 1 (logand 16 31))))
+  this)
+
+    
+(defun FixedPoint.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (FixedPoint.jstatic_instance)))))
+
+    
+;; Java overload toFixed has the Lisp parameter classes of a later overload, which CLOS keeps
+
+    
+(unless (fboundp 'jm_toFixed_1) (defgeneric jm_toFixed_1 (this p1)))
+(defmethod jm_toFixed_1 ((this FixedPoint) (_val real))
+  (declare (ignorable this _val))
+  (let ()
+    (block jreturn
+        (return-from jreturn (JR.d2i (* _val 65536.0f0))))))
+
+    
+(unless (fboundp 'jm_mul_2) (defgeneric jm_mul_2 (this p1 p2)))
+(defmethod jm_mul_2 ((this FixedPoint) _a _b)
+  (declare (ignorable this _a _b))
+  (let ()
+    (block jreturn
+        (return-from jreturn (JR.i32 (ash (JR.i64 (* _a _b)) (- (logand 16 63))))))))
+
+    
+(unless (fboundp 'jm_div_2) (defgeneric jm_div_2 (this p1 p2)))
+(defmethod jm_div_2 ((this FixedPoint) _a _b)
+  (declare (ignorable this _a _b))
+  (let ()
+    (block jreturn
+        (return-from jreturn (JR.i32 (JR.ldiv (JR.i64 (ash _a (logand 16 63))) _b))))))
+
+    
+(unless (fboundp 'jm_toInt_1) (defgeneric jm_toInt_1 (this p1)))
+(defmethod jm_toInt_1 ((this FixedPoint) _fixed)
+  (declare (ignorable this _fixed))
+  (let ()
+    (block jreturn
+        (return-from jreturn (ash _fixed (- (logand 16 31)))))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local FixedPoint = {}
-FixedPoint.__index = FixedPoint
-FixedPoint.className = "FixedPoint"
-
-function FixedPoint:_init_fields()
-    self.ONE = 1 << 16
-end
-
-function FixedPoint.new()
-    local self = setmetatable({}, FixedPoint)
-    self:_init_fields()
-    return self
-end
-
-
-function FixedPoint.getInstance()
-        return FixedPoint.instance
-end
-
-
-function FixedPoint:toFixed(val)
-        return java_int((val * 65536.0))
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function FixedPoint:toFixed(val)
-        return java_int((val * 65536.0))
-end
-
-
-function FixedPoint:mul(a, b)
-        return ((((a * b)) // (1 << (16))))
-end
-
-
-function FixedPoint:div(a, b)
-        return (java_idiv(((a) << 16), b))
-end
-
-
-function FixedPoint:toInt(fixed)
-        return ((fixed) // (1 << (16)))
-end
-
-FixedPoint.instance = FixedPoint.new()
-
-return FixedPoint
+(JR.classPackage "FixedPoint" "org.allbinary.animation")
 

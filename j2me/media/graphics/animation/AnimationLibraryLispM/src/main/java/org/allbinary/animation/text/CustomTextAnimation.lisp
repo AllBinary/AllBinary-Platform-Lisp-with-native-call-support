@@ -30,18 +30,23 @@
 (defun CustomTextAnimation.jnew_3 (_text _fontSize _animationBehavior)
   (declare (ignorable _text _fontSize _animationBehavior))
   (let ((this (make-instance 'CustomTextAnimation)))
+    (CustomTextAnimation.jinit_3 this _text _fontSize _animationBehavior)
+    this))
+
+(defun CustomTextAnimation.jinit_3 (this _text _fontSize _animationBehavior)
+  (declare (ignorable this _text _fontSize _animationBehavior))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "TextAnimation" 2 this _text _animationBehavior)
     (setf (slot-value this 'f_fontDebugFactory) (FontDebugFactory.jm_getInstance_0))
     
     
     (setf (slot-value this 'f_lastText) (slot-value (StringUtil.jm_getInstance_0) 'f_INIT_STRING))
     (setf (slot-value this 'f_hasChanged) t)
-    
-  (let ()
-    (block jreturn
-        nil
+     nil)
         (setf (slot-value this 'f_fontSize) _fontSize)
         (setf (slot-value this 'f_font) (Font.jm_getFont_3 (Font.jstatic_FACE_SYSTEM) (Font.jstatic_STYLE_PLAIN) _fontSize))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paintXY_3) (defgeneric jm_paintXY_3 (this p1 p2 p3)))
@@ -64,7 +69,7 @@
     (block jreturn
         (if (/= _scaleX _scaleY)
             (progn
-            (error (JR.newException "RuntimeException"))))
+            (JR.throw (JR.newException "RuntimeException"))))
         (setf (slot-value this 'f_hasChanged) t)
         (setf (slot-value this 'f_font) (Font.jm_getFont_3 (Font.jstatic_FACE_SYSTEM) (Font.jstatic_STYLE_PLAIN) (JR.d2i (* (coerce (slot-value this 'f_fontSize) 'single-float) _scaleX)))))))
 
@@ -115,6 +120,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_getHeight_0 (slot-value this 'f_font))))))
+(JR.inheritStatics "CustomTextAnimation" "TextAnimation")
+(JR.inheritStatics "CustomTextAnimation" "TextInterface")
 
 
+(JR.classPackage "CustomTextAnimation" "org.allbinary.animation.text")
 

@@ -27,20 +27,25 @@
 (defun CompleteMotionGestureInputEvent.jnew_2 (_name _motionGestureInput)
   (declare (ignorable _name _motionGestureInput))
   (let ((this (make-instance 'CompleteMotionGestureInputEvent)))
-    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
-    (setf (slot-value this 'f_name) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
-    (setf (slot-value this 'f_motionGestureInput) (slot-value (TouchMotionGestureFactory.jm_getInstance_0) 'f_NO_MOTION))
+    (CompleteMotionGestureInputEvent.jinit_2 this _name _motionGestureInput)
+    this))
+
+(defun CompleteMotionGestureInputEvent.jinit_2 (this _name _motionGestureInput)
+  (declare (ignorable this _name _motionGestureInput))
   (let (_commonStrings)
   (declare (ignorable _commonStrings))
     (block jreturn
-        nil
+        (progn (JR.superInit "AllBinaryEventObject" 1 this _motionGestureInput)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (setf (slot-value this 'f_name) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
+    (setf (slot-value this 'f_motionGestureInput) (slot-value (TouchMotionGestureFactory.jm_getInstance_0) 'f_NO_MOTION)) nil)
         (jm_setName_1 this _name)
         (handler-case (progn
             (jm_setMotionGestureInput_1 this _motionGestureInput))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "InputToGameKeyEventAction" _e)))))
-    this))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "InputToGameKeyEventAction" _e))))))
+  this)
 
     
 (unless (fboundp 'jm_setName_1) (defgeneric jm_setName_1 (this p1)))
@@ -73,6 +78,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_motionGestureInput)))))
+(JR.inheritStatics "CompleteMotionGestureInputEvent" "AllBinaryEventObject")
+(JR.inheritStatics "CompleteMotionGestureInputEvent" "CompleteMotionGestureInputInterface")
 
 
+(JR.classPackage "CompleteMotionGestureInputEvent" "org.allbinary.game.input")
 

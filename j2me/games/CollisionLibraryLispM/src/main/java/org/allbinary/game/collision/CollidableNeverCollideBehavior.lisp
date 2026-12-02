@@ -25,10 +25,15 @@
 (defun CollidableNeverCollideBehavior.jnew_1 (_isCollidable)
   (declare (ignorable _isCollidable))
   (let ((this (make-instance 'CollidableNeverCollideBehavior)))
+    (CollidableNeverCollideBehavior.jinit_1 this _isCollidable)
+    this))
+
+(defun CollidableNeverCollideBehavior.jinit_1 (this _isCollidable)
+  (declare (ignorable this _isCollidable))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "CollidableBaseBehavior" 1 this _isCollidable) nil)))
+  this)
 
     
 (unless (fboundp 'jm_isCollision_2) (defgeneric jm_isCollision_2 (this p1 p2)))
@@ -59,6 +64,8 @@
   (let ()
     (block jreturn
         (return-from jreturn nil))))
+(JR.inheritStatics "CollidableNeverCollideBehavior" "CollidableBaseBehavior")
 
 
+(JR.classPackage "CollidableNeverCollideBehavior" "org.allbinary.game.collision")
 

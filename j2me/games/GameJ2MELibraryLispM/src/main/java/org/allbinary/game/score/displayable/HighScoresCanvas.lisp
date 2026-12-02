@@ -41,6 +41,14 @@
 (defun HighScoresCanvas.jnew_6 (_commandListener _allBinaryGameLayerManager _gameInfo _paintable _highScoresFactoryInterface _highScoresCanvasInputProcessorFactoryInterface)
   (declare (ignorable _commandListener _allBinaryGameLayerManager _gameInfo _paintable _highScoresFactoryInterface _highScoresCanvasInputProcessorFactoryInterface))
   (let ((this (make-instance 'HighScoresCanvas)))
+    (HighScoresCanvas.jinit_6 this _commandListener _allBinaryGameLayerManager _gameInfo _paintable _highScoresFactoryInterface _highScoresCanvasInputProcessorFactoryInterface)
+    this))
+
+(defun HighScoresCanvas.jinit_6 (this _commandListener _allBinaryGameLayerManager _gameInfo _paintable _highScoresFactoryInterface _highScoresCanvasInputProcessorFactoryInterface)
+  (declare (ignorable this _commandListener _allBinaryGameLayerManager _gameInfo _paintable _highScoresFactoryInterface _highScoresCanvasInputProcessorFactoryInterface))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "GameCommandCanvas" 4 this _commandListener (HighScoresCanvas.jstatic_NAME) (jm_getBackgroundBasicColor_0 _allBinaryGameLayerManager) (jm_getForegroundBasicColor_0 _allBinaryGameLayerManager))
     (setf (slot-value this 'f_paintable) (NullPaintable.jm_getInstance_0))
     (setf (slot-value this 'f_highScoreCommandsFactory) (HighScoreCommandsFactory.jm_getInstance_0))
     (setf (slot-value this 'f_waitPaintable) (SimpleTextPaintable.jnew_2 (slot-value (slot-value this 'f_commonStrings) 'f_PLEASE_WAIT_FOR_SERVER) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_WHITE)))
@@ -51,10 +59,7 @@
     
     
     (setf (slot-value this 'f_currentCommand) (aref (slot-value (slot-value this 'f_highScoreCommandsFactory) 'f_HIGH_SCORE_COMMANDS) 0))
-    (setf (slot-value this 'f_hasPainted) nil)
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_hasPainted) nil) nil)
         (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))
         (setf (slot-value this 'f_highScoresPaintable) _paintable)
         (setf (slot-value this 'f_highScoresFactoryInterface) _highScoresFactoryInterface)
@@ -71,7 +76,7 @@
             (jm_updateCommand_1 this (slot-value this 'f_currentCommand))
             (jm_setPaintable_1 this (jm_getHighScoresPaintable_0 this))))
         (jm_runTask_1 (SecondaryThreadPool.jm_getInstance_0) (HighScoreRunnable.jnew_1 this))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_initCommands_1) (defgeneric jm_initCommands_1 (this p1)))
@@ -123,8 +128,8 @@
     (block jreturn
         (handler-case (progn
             (jm_fetchHighScores_2 (slot-value this 'f_highScoresFactoryInterface) (jm_getGameInfo_0 this) this))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_UPDATE) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_UPDATE) _e)))))))
 
     
 (unless (fboundp 'jm_getHighScoresPaintable_0) (defgeneric jm_getHighScoresPaintable_0 (this)))
@@ -149,8 +154,8 @@
             (jm_setHighScoresArray_1 (slot-value this 'f_highScoresHelper) _highScoresArray)
             (jm_updateCommand_1 this (slot-value this 'f_currentCommand))
             (jm_setPaintable_1 this (jm_getHighScoresPaintable_0 this)))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_UPDATE) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_UPDATE) _e)))))))
 
     
 (unless (fboundp 'jm_updateCommand_1) (defgeneric jm_updateCommand_1 (this p1)))
@@ -201,6 +206,9 @@
     (block jreturn
         (setf (slot-value this 'f_paintable) _paintable)
         (jm_onChangeRepaint_1 (slot-value this 'f_repaintBehavior) this))))
+(JR.inheritStatics "HighScoresCanvas" "GameCommandCanvas")
+(JR.inheritStatics "HighScoresCanvas" "HighScoresResultsListener")
 
 
+(JR.classPackage "HighScoresCanvas" "org.allbinary.game.score.displayable")
 

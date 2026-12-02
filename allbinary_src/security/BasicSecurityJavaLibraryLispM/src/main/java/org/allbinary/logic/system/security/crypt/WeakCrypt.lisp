@@ -38,6 +38,11 @@
 (defun WeakCrypt.jnew_1 (_key)
   (declare (ignorable _key))
   (let ((this (make-instance 'WeakCrypt)))
+    (WeakCrypt.jinit_1 this _key)
+    this))
+
+(defun WeakCrypt.jinit_1 (this _key)
+  (declare (ignorable this _key))
     (setf (slot-value this 'f_tsUtil) (TsUtil.jm_getInstance_0))
     (setf (slot-value this 'f_abCrypt) (AbCrypt.jnew_1 (slot-value (KeySpecFactory.jm_getInstance_0) 'f_DES)))
   (let (_commonStrings)
@@ -45,10 +50,10 @@
     (block jreturn
         (handler-case (progn
             (jm_init_1 (slot-value this 'f_abCrypt) (aref (WeakCrypt.jstatic_keys) _key)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (PreLogUtil.jm_putOE_4 (slot-value _commonStrings 'f_EXCEPTION) this "SuperCrypt(key)" _e)))))
-    this))
+            (PreLogUtil.jm_putOE_4 (slot-value _commonStrings 'f_EXCEPTION) this "SuperCrypt(key)" _e))))))
+  this)
 
     
 (unless (fboundp 'jm_encrypt_1) (defgeneric jm_encrypt_1 (this p1)))
@@ -60,9 +65,9 @@
         (handler-case (progn
             (setf _crypted (jm_encrypt_1 (slot-value this 'f_abCrypt) (jm_getByteArray_1 (slot-value this 'f_tsUtil) _value)))
             (return-from jreturn (DatabaseEncoder.jm_encode_1 _crypted)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (PreLogUtil.jm_putOE_4 "Encrypt Failed" this "encrypt" _e)
-            (return-from jreturn (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING)))))))
+            (return-from jreturn (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))))))))
 
     
 (unless (fboundp 'jm_decrypt_1) (defgeneric jm_decrypt_1 (this p1)))
@@ -74,9 +79,10 @@
         (handler-case (progn
             (setf _decrypted (jm_decrypt_1 (slot-value this 'f_abCrypt) (DatabaseEncoder.jm_decode_1 _value)))
             (return-from jreturn _decrypted))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (PreLogUtil.jm_putOE_4 "decrypt Failed" this "decrypt" _e)
-            (return-from jreturn (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING)))))))
+            (return-from jreturn (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))))))))
 
 
+(JR.classPackage "WeakCrypt" "org.allbinary.logic.system.security.crypt")
 

@@ -25,10 +25,16 @@
     
 (defun NullDisplayable.jnew_0 ()
   (let ((this (make-instance 'NullDisplayable)))
+    (NullDisplayable.jinit_0 this)
+    this))
+
+(defun NullDisplayable.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "Canvas" 0 this)
     (setf (slot-value this 'f_baseGameStatistics) (GameStatisticsFactory.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -37,6 +43,8 @@
   (let ()
     (block jreturn
         (jm_nextRefresh_0 (slot-value this 'f_baseGameStatistics)))))
+(JR.inheritStatics "NullDisplayable" "Canvas")
 
 
+(JR.classPackage "NullDisplayable" "org.allbinary.game.displayable.canvas")
 

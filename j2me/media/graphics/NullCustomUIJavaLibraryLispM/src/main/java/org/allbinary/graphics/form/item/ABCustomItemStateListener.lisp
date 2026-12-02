@@ -11,7 +11,12 @@
 
 (defun ABCustomItemStateListener.jnew_0 ()
   (let ((this (make-instance 'ABCustomItemStateListener)))
+    (ABCustomItemStateListener.jinit_0 this)
     this))
 
+(defun ABCustomItemStateListener.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "ABCustomItemStateListener" "org.allbinary.graphics.form.item")
 

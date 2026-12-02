@@ -1,69 +1,74 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local InitUpdatePaintable = require("org.allbinary.graphics.paint.InitUpdatePaintable")
-local NullInitUpdatePaintable = require("org.allbinary.graphics.paint.NullInitUpdatePaintable")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass RTSLayerInfoPaintable (InitUpdatePaintable)
+  ((f_initUpdatePaintable :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun RTSLayerInfoPaintable.jnew_0 ()
+  (let ((this (make-instance 'RTSLayerInfoPaintable)))
+    (RTSLayerInfoPaintable.jinit_0 this)
+    this))
 
-local RTSLayerInfoPaintable = {}
-RTSLayerInfoPaintable.__index = RTSLayerInfoPaintable
-RTSLayerInfoPaintable.className = "RTSLayerInfoPaintable"
-setmetatable(RTSLayerInfoPaintable, {__index = InitUpdatePaintable})
+(defun RTSLayerInfoPaintable.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "InitUpdatePaintable" 0 this)
+    (setf (slot-value this 'f_initUpdatePaintable) (NullInitUpdatePaintable.jm_getInstance_0))
+  (let ()
+    (block jreturn nil))
+  this)
 
-function RTSLayerInfoPaintable:_init_fields()
-    self.initUpdatePaintable = NullInitUpdatePaintable.getInstance()
-end
+    
+(unless (fboundp 'jm_update_0) (defgeneric jm_update_0 (this)))
+(defmethod jm_update_0 ((this RTSLayerInfoPaintable))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (jm_update_0 (slot-value this 'f_initUpdatePaintable)))))
+
+    
+(unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
+(defmethod jm_paint_1 ((this RTSLayerInfoPaintable) _graphics)
+  (declare (ignorable this _graphics))
+  (let ()
+    (block jreturn
+        (jm_paint_1 (slot-value this 'f_initUpdatePaintable) _graphics))))
+
+    
+(unless (fboundp 'jm_updateRTSLayerInfoInit_1) (defgeneric jm_updateRTSLayerInfoInit_1 (this p1)))
+(defmethod jm_updateRTSLayerInfoInit_1 ((this RTSLayerInfoPaintable) _hudPaintable)
+  (declare (ignorable this _hudPaintable))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_initUpdatePaintable) _hudPaintable))))
+
+    
+(unless (fboundp 'jm_updateRTSLayerInfoSelection_1) (defgeneric jm_updateRTSLayerInfoSelection_1 (this p1)))
+(defmethod jm_updateRTSLayerInfoSelection_1 ((this RTSLayerInfoPaintable) _hudPaintable)
+  (declare (ignorable this _hudPaintable))
+  (let ()
+    (block jreturn
+        (jm_updateSelectionInfo_0 _hudPaintable)
+        (setf (slot-value this 'f_initUpdatePaintable) _hudPaintable))))
+(JR.inheritStatics "RTSLayerInfoPaintable" "InitUpdatePaintable")
 
 
-function RTSLayerInfoPaintable.new()
-    local self = setmetatable(InitUpdatePaintable.new(), RTSLayerInfoPaintable)
-    self:_init_fields()
-    return self
-end
-
-
-function RTSLayerInfoPaintable:update()
-        self.initUpdatePaintable:update()
-end
-
-
-function RTSLayerInfoPaintable:paint(graphics)
-        self.initUpdatePaintable:paint(graphics)
-end
-
-
-function RTSLayerInfoPaintable:updateRTSLayerInfoInit(hudPaintable)
-        self.initUpdatePaintable = hudPaintable
-end
-
-
-function RTSLayerInfoPaintable:updateRTSLayerInfoSelection(hudPaintable)
-        hudPaintable:updateSelectionInfo()
-        self.initUpdatePaintable = hudPaintable
-end
-
-return RTSLayerInfoPaintable
+(JR.classPackage "RTSLayerInfoPaintable" "org.allbinary.game.layer")
 

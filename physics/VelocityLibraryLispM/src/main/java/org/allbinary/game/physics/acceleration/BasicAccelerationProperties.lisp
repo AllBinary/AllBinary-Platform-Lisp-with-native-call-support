@@ -26,13 +26,18 @@
 (defun BasicAccelerationProperties.jnew_2 (_forward _reverse)
   (declare (ignorable _forward _reverse))
   (let ((this (make-instance 'BasicAccelerationProperties)))
+    (BasicAccelerationProperties.jinit_2 this _forward _reverse)
+    this))
+
+(defun BasicAccelerationProperties.jinit_2 (this _forward _reverse)
+  (declare (ignorable this _forward _reverse))
     
     
   (let ()
     (block jreturn
         (jm_setForward_1 this _forward)
         (jm_setReverse_1 this _reverse)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setReverse_1) (defgeneric jm_setReverse_1 (this p1)))
@@ -67,4 +72,5 @@
         (return-from jreturn (slot-value this 'f_forward)))))
 
 
+(JR.classPackage "BasicAccelerationProperties" "org.allbinary.game.physics.acceleration")
 

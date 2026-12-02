@@ -24,10 +24,16 @@
     
 (defun SolarisOS.jnew_0 ()
   (let ((this (make-instance 'SolarisOS)))
+    (SolarisOS.jinit_0 this)
+    this))
+
+(defun SolarisOS.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "GenericOperatingSystem" 0 this)
   (let ()
     (block jreturn
         (setf (slot-value this 'f_scalable) t)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_isAutoHide_0) (defgeneric jm_isAutoHide_0 (this)))
@@ -36,6 +42,8 @@
   (let ()
     (block jreturn
         (return-from jreturn t))))
+(JR.inheritStatics "SolarisOS" "GenericOperatingSystem")
 
 
+(JR.classPackage "SolarisOS" "org.allbinary.logic.system.os.solaris")
 

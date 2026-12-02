@@ -30,9 +30,15 @@
     
 (defun DropLayerProcessor.jnew_0 ()
   (let ((this (make-instance 'DropLayerProcessor)))
+    (DropLayerProcessor.jinit_0 this)
+    this))
+
+(defun DropLayerProcessor.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicLayerProcessor" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun DropLayerProcessor.jm_getInstance_0 ()
@@ -61,6 +67,8 @@
             (jm_append_1 _allBinaryLayerManager _layerInterface))
                 (setf _index (JR.i32 (+ _index 1))))))
         (jm_clear_0 _list))))
+(JR.inheritStatics "DropLayerProcessor" "BasicLayerProcessor")
 
 
+(JR.classPackage "DropLayerProcessor" "org.allbinary.game.layer.drop")
 

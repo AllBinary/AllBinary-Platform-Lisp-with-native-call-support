@@ -29,7 +29,11 @@
 
 (defun FormUtil.jnew_0 ()
   (let ((this (make-instance 'FormUtil)))
+    (FormUtil.jinit_0 this)
     this))
+
+(defun FormUtil.jinit_0 (this)
+  this)
 
     
 (defun FormUtil.jm_getInstance_0 ()
@@ -50,4 +54,5 @@
         (return-from jreturn _rectangle))))
 
 
+(JR.classPackage "FormUtil" "org.allbinary.game.displayable.canvas")
 

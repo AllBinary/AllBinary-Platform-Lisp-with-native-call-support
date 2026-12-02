@@ -29,7 +29,11 @@
 
 (defun OpenGLImageFactory.jnew_0 ()
   (let ((this (make-instance 'OpenGLImageFactory)))
+    (OpenGLImageFactory.jinit_0 this)
     this))
+
+(defun OpenGLImageFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_3) (defgeneric jm_getInstance_3 (this p1 p2 p3)))
@@ -37,7 +41,8 @@
   (declare (ignorable this _image _bitmapFactory _textureFactory))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
 
+(JR.classPackage "OpenGLImageFactory" "org.allbinary.image.opengles")
 

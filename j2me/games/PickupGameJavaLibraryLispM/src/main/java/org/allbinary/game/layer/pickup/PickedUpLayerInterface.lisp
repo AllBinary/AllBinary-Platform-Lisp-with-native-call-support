@@ -23,7 +23,11 @@
 
 (defun PickedUpLayerInterface.jnew_0 ()
   (let ((this (make-instance 'PickedUpLayerInterface)))
+    (PickedUpLayerInterface.jinit_0 this)
     this))
+
+(defun PickedUpLayerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getPickedUpLayerInterfaceFactoryInterface_0) (defgeneric jm_getPickedUpLayerInterfaceFactoryInterface_0 (this)))
@@ -36,6 +40,8 @@
 (defmethod jm_setPickedUp_0 ((this PickedUpLayerInterface))
   (declare (ignorable this))
   (error (JR.newException "AbstractMethodError" "setPickedUp")))
+(JR.inheritStatics "PickedUpLayerInterface" "LayerInterface")
 
 
+(JR.classPackage "PickedUpLayerInterface" "org.allbinary.game.layer.pickup")
 

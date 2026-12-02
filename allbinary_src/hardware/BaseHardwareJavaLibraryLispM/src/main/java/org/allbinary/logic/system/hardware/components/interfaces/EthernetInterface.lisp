@@ -23,7 +23,12 @@
 
 (defun EthernetInterface.jnew_0 ()
   (let ((this (make-instance 'EthernetInterface)))
+    (EthernetInterface.jinit_0 this)
     this))
 
+(defun EthernetInterface.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "EthernetInterface" "org.allbinary.logic.system.hardware.components.interfaces")
 

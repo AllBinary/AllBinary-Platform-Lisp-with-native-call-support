@@ -24,10 +24,16 @@
     
 (defun TextItemNumberVisitor.jnew_0 ()
   (let ((this (make-instance 'TextItemNumberVisitor)))
+    (TextItemNumberVisitor.jinit_0 this)
+    this))
+
+(defun TextItemNumberVisitor.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "Visitor" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_visit_1) (defgeneric jm_visit_1 (this p1)))
@@ -46,12 +52,14 @@
                 (progn
                 (handler-case (progn
                     (jm_fireError_1 (TextNotificationUtil.jm_getInstance_0) "Numbers Only"))
-                    (error (_e) (declare (ignorable _e))
+                    (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
                     (setf _commonStrings (CommonStrings.jm_getInstance_0))
-                    (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_VISIT) _e)))
+                    (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_VISIT) _e))))
                 (return-from jreturn (slot-value (BooleanFactory.jm_getInstance_0) 'f_FALSE)))))
             (progn
             (return-from jreturn (slot-value (BooleanFactory.jm_getInstance_0) 'f_FALSE)))))))
+(JR.inheritStatics "TextItemNumberVisitor" "Visitor")
 
 
+(JR.classPackage "TextItemNumberVisitor" "org.allbinary.graphics.form.item.validation")
 

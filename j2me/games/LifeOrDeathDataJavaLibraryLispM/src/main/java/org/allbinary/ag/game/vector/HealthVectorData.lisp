@@ -29,7 +29,12 @@
 
 (defun HealthVectorData.jnew_0 ()
   (let ((this (make-instance 'HealthVectorData)))
+    (HealthVectorData.jinit_0 this)
     this))
 
+(defun HealthVectorData.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "HealthVectorData" "org.allbinary.ag.game.vector")
 

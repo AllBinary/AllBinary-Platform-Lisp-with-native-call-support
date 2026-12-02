@@ -11,8 +11,12 @@
 
 (defun OpenGLObject3dProcessor.jnew_0 ()
   (let ((this (make-instance 'OpenGLObject3dProcessor)))
-    (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
+    (OpenGLObject3dProcessor.jinit_0 this)
     this))
+
+(defun OpenGLObject3dProcessor.jinit_0 (this)
+    (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
+  this)
 
     
 (unless (fboundp 'jm_process_2) (defgeneric jm_process_2 (this p1 p2)))
@@ -29,4 +33,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "OpenGLObject3dProcessor" "org.allbinary.graphics.opengles.shader")
 

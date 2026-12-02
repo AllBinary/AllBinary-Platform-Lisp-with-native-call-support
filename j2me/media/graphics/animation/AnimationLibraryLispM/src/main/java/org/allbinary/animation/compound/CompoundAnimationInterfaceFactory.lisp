@@ -26,13 +26,18 @@
 (defun CompoundAnimationInterfaceFactory.jnew_2 (_basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
   (declare (ignorable _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory))
   (let ((this (make-instance 'CompoundAnimationInterfaceFactory)))
+    (CompoundAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
+    this))
+
+(defun CompoundAnimationInterfaceFactory.jinit_2 (this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
+  (declare (ignorable this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory))
     
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_basicAnimationInterfaceFactoryInterfaceArrayP) _basicAnimationInterfaceFactoryInterfaceArray)
         (setf (slot-value this 'f_animationBehaviorFactory) _animationBehaviorFactory)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -89,6 +94,8 @@
                 (block jcontinue
             (jm_setInitialScale_1 (aref (slot-value this 'f_basicAnimationInterfaceFactoryInterfaceArrayP) _index) _scaleProperties))
                 (setf _index (JR.i32 (+ _index 1)))))))))
+(JR.inheritStatics "CompoundAnimationInterfaceFactory" "AnimationInterfaceFactoryInterface")
 
 
+(JR.classPackage "CompoundAnimationInterfaceFactory" "org.allbinary.animation.compound")
 

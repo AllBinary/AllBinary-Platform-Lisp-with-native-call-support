@@ -30,7 +30,11 @@
 
 (defun OpenGLImageCacheFactory.jnew_0 ()
   (let ((this (make-instance 'OpenGLImageCacheFactory)))
+    (OpenGLImageCacheFactory.jinit_0 this)
     this))
+
+(defun OpenGLImageCacheFactory.jinit_0 (this)
+  this)
 
     
 (defun OpenGLImageCacheFactory.jm_getInstance_0 ()
@@ -47,4 +51,5 @@
             nil)))))
 
 
+(JR.classPackage "OpenGLImageCacheFactory" "org.allbinary.image.opengles")
 

@@ -25,12 +25,17 @@
 (defun SimultaneousCompoundIndexedAnimation.jnew_2 (_animationInterfaceArray _animationBehavior)
   (declare (ignorable _animationInterfaceArray _animationBehavior))
   (let ((this (make-instance 'SimultaneousCompoundIndexedAnimation)))
-    
+    (SimultaneousCompoundIndexedAnimation.jinit_2 this _animationInterfaceArray _animationBehavior)
+    this))
+
+(defun SimultaneousCompoundIndexedAnimation.jinit_2 (this _animationInterfaceArray _animationBehavior)
+  (declare (ignorable this _animationInterfaceArray _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "IndexedAnimation" 1 this _animationBehavior)
+     nil)
         (setf (slot-value this 'f_animationInterfaceArray) _animationInterfaceArray)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setFrame_1) (defgeneric jm_setFrame_1 (this p1)))
@@ -155,6 +160,8 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_animationInterfaceArray) _animationInterfaceArray))))
+(JR.inheritStatics "SimultaneousCompoundIndexedAnimation" "IndexedAnimation")
 
 
+(JR.classPackage "SimultaneousCompoundIndexedAnimation" "org.allbinary.animation.compound")
 

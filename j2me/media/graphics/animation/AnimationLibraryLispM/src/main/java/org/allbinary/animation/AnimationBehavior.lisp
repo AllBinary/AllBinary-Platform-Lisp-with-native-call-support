@@ -29,7 +29,11 @@
 
 (defun AnimationBehavior.jnew_0 ()
   (let ((this (make-instance 'AnimationBehavior)))
+    (AnimationBehavior.jinit_0 this)
     this))
+
+(defun AnimationBehavior.jinit_0 (this)
+  this)
 
     
 (defun AnimationBehavior.jm_getInstance_0 ()
@@ -45,4 +49,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "AnimationBehavior" "org.allbinary.animation")
 

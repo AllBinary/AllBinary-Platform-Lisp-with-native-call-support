@@ -26,13 +26,18 @@
 (defun BasicColorArrayIndexer.jnew_1 (_basicColorArray)
   (declare (ignorable _basicColorArray))
   (let ((this (make-instance 'BasicColorArrayIndexer)))
+    (BasicColorArrayIndexer.jinit_1 this _basicColorArray)
+    this))
+
+(defun BasicColorArrayIndexer.jinit_1 (this _basicColorArray)
+  (declare (ignorable this _basicColorArray))
     
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_basicColorArray) _basicColorArray)
         (setf (slot-value this 'f_circularIndexUtil) (CircularIndexUtil.jm_createInstance_1 (length (slot-value this 'f_basicColorArray))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_next_0) (defgeneric jm_next_0 (this)))
@@ -59,4 +64,5 @@
         (return-from jreturn (slot-value this 'f_basicColorArray)))))
 
 
+(JR.classPackage "BasicColorArrayIndexer" "org.allbinary.graphics.color")
 

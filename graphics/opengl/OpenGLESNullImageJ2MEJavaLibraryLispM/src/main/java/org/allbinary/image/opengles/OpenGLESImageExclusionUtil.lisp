@@ -29,8 +29,12 @@
 
 (defun OpenGLESImageExclusionUtil.jnew_0 ()
   (let ((this (make-instance 'OpenGLESImageExclusionUtil)))
-    (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
+    (OpenGLESImageExclusionUtil.jinit_0 this)
     this))
+
+(defun OpenGLESImageExclusionUtil.jinit_0 (this)
+    (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
+  this)
 
     
 (defun OpenGLESImageExclusionUtil.jm_getInstance_0 ()
@@ -47,4 +51,5 @@
         (return-from jreturn nil))))
 
 
+(JR.classPackage "OpenGLESImageExclusionUtil" "org.allbinary.image.opengles")
 

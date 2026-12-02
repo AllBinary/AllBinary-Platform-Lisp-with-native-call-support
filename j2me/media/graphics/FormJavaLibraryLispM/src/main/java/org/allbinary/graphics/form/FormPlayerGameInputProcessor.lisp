@@ -25,11 +25,17 @@
 (defun FormPlayerGameInputProcessor.jnew_1 (_playerGameInputCompositeInterface)
   (declare (ignorable _playerGameInputCompositeInterface))
   (let ((this (make-instance 'FormPlayerGameInputProcessor)))
+    (FormPlayerGameInputProcessor.jinit_1 this _playerGameInputCompositeInterface)
+    this))
+
+(defun FormPlayerGameInputProcessor.jinit_1 (this _playerGameInputCompositeInterface)
+  (declare (ignorable this _playerGameInputCompositeInterface))
+  (JR.superInit "Processor" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_playerGameInputCompositeInterface) _playerGameInputCompositeInterface)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_0) (defgeneric jm_process_0 (this)))
@@ -38,6 +44,8 @@
   (let ()
     (block jreturn
         (jm_update_0 (jm_getPlayerGameInput_0 (slot-value this 'f_playerGameInputCompositeInterface))))))
+(JR.inheritStatics "FormPlayerGameInputProcessor" "Processor")
 
 
+(JR.classPackage "FormPlayerGameInputProcessor" "org.allbinary.graphics.form")
 

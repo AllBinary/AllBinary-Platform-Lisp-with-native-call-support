@@ -23,7 +23,11 @@
 
 (defun LicenseServerInitFileUtil.jnew_0 ()
   (let ((this (make-instance 'LicenseServerInitFileUtil)))
+    (LicenseServerInitFileUtil.jinit_0 this)
     this))
+
+(defun LicenseServerInitFileUtil.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -40,4 +44,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "LicenseServerInitFileUtil" "org.allbinary.logic.system.security.licensing")
 

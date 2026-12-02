@@ -30,9 +30,13 @@
 
 (defun BasicHighScoresGameInfoFactory.jnew_0 ()
   (let ((this (make-instance 'BasicHighScoresGameInfoFactory)))
+    (BasicHighScoresGameInfoFactory.jinit_0 this)
+    this))
+
+(defun BasicHighScoresGameInfoFactory.jinit_0 (this)
     (setf (slot-value this 'f_MULTI_PLAYER_SERVER) (GameInfo.jnew_5 (slot-value (GameTypeFactory.jm_getInstance_0) 'f_MULTI_PLAYER) (GameMode.jstatic_SERVER) (slot-value (PlayerTypesFactory.jm_getInstance_0) 'f_PLAYER_TYPE_ONE) 0 0))
     (setf (slot-value this 'f_SINGLE_PLAYER_SERVER) (GameInfo.jnew_5 (slot-value (GameTypeFactory.jm_getInstance_0) 'f_SINGLE_PLAYER) (GameMode.jstatic_SERVER) (slot-value (PlayerTypesFactory.jm_getInstance_0) 'f_PLAYER_TYPE_ONE) 0 0))
-    this))
+  this)
 
     
 (defun BasicHighScoresGameInfoFactory.jm_getInstance_0 ()
@@ -41,4 +45,5 @@
         (return-from jreturn (BasicHighScoresGameInfoFactory.jstatic_SINGLETON)))))
 
 
+(JR.classPackage "BasicHighScoresGameInfoFactory" "org.allbinary.game")
 

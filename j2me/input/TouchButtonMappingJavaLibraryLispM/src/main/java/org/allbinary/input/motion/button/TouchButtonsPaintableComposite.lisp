@@ -34,6 +34,12 @@
 (defun TouchButtonsPaintableComposite.jnew_2 (_inputMappingInterface _basicColor)
   (declare (ignorable _inputMappingInterface _basicColor))
   (let ((this (make-instance 'TouchButtonsPaintableComposite)))
+    (TouchButtonsPaintableComposite.jinit_2 this _inputMappingInterface _basicColor)
+    this))
+
+(defun TouchButtonsPaintableComposite.jinit_2 (this _inputMappingInterface _basicColor)
+  (declare (ignorable this _inputMappingInterface _basicColor))
+  (JR.superInit "ProcessPaintable" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     
@@ -49,7 +55,7 @@
         (setf (slot-value this 'f_inputMappingInterface) _inputMappingInterface)
         (jm_addListenerInterface_1 (CompleteMotionGestureInputEventHandler.jm_getInstance_0) this)
         (setf (slot-value this 'f_touchButtonsPaintable) (TouchButtonsMappingPaintable.jnew_1 _basicColor))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_onEvent_1) (defgeneric jm_onEvent_1 (this p1)))
@@ -88,8 +94,8 @@
             (setf (slot-value this 'f_released) nil)
             (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "GameKey: ") (jm_toString_1 (StringUtil.jm_getInstance_0) _gameKey)) " MotionGestureInput: ") (jm_toString_1 (StringUtil.jm_getInstance_0) _motionGestureInput))) this (slot-value this 'f_METHOD_NAME))
             (jm_processInputMapping_2 (slot-value this 'f_inputMappingInterface) _gameKey _motionGestureInput))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value this 'f_METHOD_NAME) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value this 'f_METHOD_NAME) _e)))))))
 
     
 (unless (fboundp 'jm_process_0) (defgeneric jm_process_0 (this)))
@@ -98,6 +104,9 @@
   (let ()
     (block jreturn
         (jm_removeListener_1 (CompleteMotionGestureInputEventHandler.jm_getInstance_0) this))))
+(JR.inheritStatics "TouchButtonsPaintableComposite" "ProcessPaintable")
+(JR.inheritStatics "TouchButtonsPaintableComposite" "CompleteMotionGestureInputEventListenerInterface")
 
 
+(JR.classPackage "TouchButtonsPaintableComposite" "org.allbinary.input.motion.button")
 

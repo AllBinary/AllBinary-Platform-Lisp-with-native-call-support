@@ -29,7 +29,11 @@
 
 (defun NullEventListener.jnew_0 ()
   (let ((this (make-instance 'NullEventListener)))
+    (NullEventListener.jinit_0 this)
     this))
+
+(defun NullEventListener.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onEvent_1) (defgeneric jm_onEvent_1 (this p1)))
@@ -37,6 +41,8 @@
   (declare (ignorable this _eventObject))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NullEventListener" "EventListenerInterface")
 
 
+(JR.classPackage "NullEventListener" "org.allbinary.logic.util.event")
 

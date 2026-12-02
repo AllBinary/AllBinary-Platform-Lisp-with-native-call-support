@@ -29,6 +29,11 @@
     
 (defun TouchButtonLocationHelper.jnew_0 ()
   (let ((this (make-instance 'TouchButtonLocationHelper)))
+    (TouchButtonLocationHelper.jinit_0 this)
+    this))
+
+(defun TouchButtonLocationHelper.jinit_0 (this)
+  (declare (ignorable this))
     
     
     
@@ -46,7 +51,7 @@
         (setf (slot-value this 'f_columnsRemainderHalf) (ash (slot-value this 'f_columnsRemainder) (- (logand 1 31))))
         (setf (slot-value this 'f_rowsRemainder) (rem (jm_getLastHeight_0 _displayInfo) _buttonSize))
         (setf (slot-value this 'f_rowsRemainderHalf) (ash (slot-value this 'f_rowsRemainder) (- (logand 1 31))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getTotalColumns_0) (defgeneric jm_getTotalColumns_0 (this)))
@@ -119,4 +124,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "TouchButtonLocationHelper" "org.allbinary.input.motion.button")
 

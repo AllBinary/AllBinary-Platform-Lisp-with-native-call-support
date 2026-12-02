@@ -66,11 +66,16 @@
 (defun AbFile.jnew_1 (_file)
   (declare (ignorable _file))
   (let ((this (make-instance 'AbFile)))
+    (AbFile.jinit_1 this _file)
+    this))
+
+(defun AbFile.jinit_1 (this _file)
+  (declare (ignorable this _file))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_file) _file)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getFile_0) (defgeneric jm_getFile_0 (this)))
@@ -439,6 +444,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_toString_0 (slot-value this 'f_file))))))
+(JR.inheritStatics "AbFile" "AbFileInterface")
 
 
+(JR.classPackage "AbFile" "org.allbinary.logic.io.file")
 

@@ -1,134 +1,170 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.drop
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.map.drop
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local CellPosition = require("org.allbinary.graphics.CellPosition")
-local CellPositionFactory = require("org.allbinary.graphics.CellPositionFactory")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass DropCellPositionHistory (JObject)
+  ((f_cellPositionFactory :initform nil)
+   (f_positionList :initform nil)
+   (f_layerList :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar DropCellPositionHistory.jcell_SINGLETON :jnone)
+(defun DropCellPositionHistory.jstatic_SINGLETON ()
+  (when (eq DropCellPositionHistory.jcell_SINGLETON :jnone) (setf DropCellPositionHistory.jcell_SINGLETON (DropCellPositionHistory.jnew_0)))
+  DropCellPositionHistory.jcell_SINGLETON)
+(defun (setf DropCellPositionHistory.jstatic_SINGLETON) (value) (setf DropCellPositionHistory.jcell_SINGLETON value))
 
-local DropCellPositionHistory = {}
-DropCellPositionHistory.__index = DropCellPositionHistory
-DropCellPositionHistory.className = "DropCellPositionHistory"
+(defun DropCellPositionHistory.jnew_0 ()
+  (let ((this (make-instance 'DropCellPositionHistory)))
+    (DropCellPositionHistory.jinit_0 this)
+    this))
 
-function DropCellPositionHistory:_init_fields()
-    self.cellPositionFactory = CellPositionFactory.getInstance()
-    self.positionList = BasicArrayListD.new()
-    self.layerList = BasicArrayListD.new()
-end
+(defun DropCellPositionHistory.jinit_0 (this)
+    (setf (slot-value this 'f_cellPositionFactory) (CellPositionFactory.jm_getInstance_0))
+    (setf (slot-value this 'f_positionList) (BasicArrayListD.jnew_0))
+    (setf (slot-value this 'f_layerList) (BasicArrayListD.jnew_0))
+  this)
 
-function DropCellPositionHistory.new()
-    local self = setmetatable({}, DropCellPositionHistory)
-    self:_init_fields()
-    return self
-end
+    
+(defun DropCellPositionHistory.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (DropCellPositionHistory.jstatic_SINGLETON)))))
+
+    
+(unless (fboundp 'jm_add_2) (defgeneric jm_add_2 (this p1 p2)))
+(defmethod jm_add_2 ((this DropCellPositionHistory) _cellPosition _layerInterface)
+  (declare (ignorable this _cellPosition _layerInterface))
+  (let ()
+    (block jreturn
+        (jm_add_1 (slot-value this 'f_positionList) _cellPosition)
+        (jm_add_1 (slot-value this 'f_layerList) _layerInterface))))
+
+    
+(unless (fboundp 'jm_addAll_2) (defgeneric jm_addAll_2 (this p1 p2)))
+(defmethod jm_addAll_2 ((this DropCellPositionHistory) _list _layerInterface)
+  (declare (ignorable this _list _layerInterface))
+  (let (_index)
+  (declare (ignorable _index))
+    (block jreturn
+        (progn
+            (setf _index (JR.i32 (- (jm_size_0 _list) 1)))
+            (block jbreak (loop while (>= _index 0) do
+                (block jcontinue
+            (jm_add_2 this (jm_get_1 _list _index) _layerInterface))
+                (setf _index (JR.i32 (- _index 1)))))))))
+
+    
+(unless (fboundp 'jm_remove_1) (defgeneric jm_remove_1 (this p1)))
+(defmethod jm_remove_1 ((this DropCellPositionHistory) _cellPosition)
+  (declare (ignorable this _cellPosition))
+  (let (_index)
+  (declare (ignorable _index))
+    (block jreturn
+        (setf _index (jm_indexOf_1 (slot-value this 'f_positionList) _cellPosition))
+        (if (>= _index 0)
+            (progn
+            (jm_removeAt_1 (slot-value this 'f_positionList) _index)
+            (jm_removeAt_1 (slot-value this 'f_layerList) _index))))))
+
+    
+(unless (fboundp 'jm_removeAll_1) (defgeneric jm_removeAll_1 (this p1)))
+(defmethod jm_removeAll_1 ((this DropCellPositionHistory) _layerInterface)
+  (declare (ignorable this _layerInterface))
+  (let (_index)
+  (declare (ignorable _index))
+    (block jreturn
+        (setf _index 0)
+        (block jbreak (loop while (/= _index (JR.i32 (- 1))) do
+                (block jcontinue
+            (setf _index (jm_indexOf_1 (slot-value this 'f_layerList) _layerInterface))
+            (if (>= _index 0)
+                (progn
+                (jm_removeAt_1 (slot-value this 'f_positionList) _index)
+                (jm_removeAt_1 (slot-value this 'f_layerList) _index)))))))))
+
+    
+(unless (fboundp 'jm_clear_0) (defgeneric jm_clear_0 (this)))
+(defmethod jm_clear_0 ((this DropCellPositionHistory))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (jm_clear_0 (slot-value this 'f_positionList))
+        (jm_clear_0 (slot-value this 'f_layerList)))))
+
+    
+(unless (fboundp 'jm_isCellPositionWithDrop_1) (defgeneric jm_isCellPositionWithDrop_1 (this p1)))
+(defmethod jm_isCellPositionWithDrop_1 ((this DropCellPositionHistory) _cellPosition)
+  (declare (ignorable this _cellPosition))
+  (let ()
+    (block jreturn
+        (return-from jreturn (jm_contains_1 (slot-value this 'f_positionList) _cellPosition)))))
+
+    
+(unless (fboundp 'jm_anyCellPositionWithDrop_1) (defgeneric jm_anyCellPositionWithDrop_1 (this p1)))
+(defmethod jm_anyCellPositionWithDrop_1 ((this DropCellPositionHistory) _list)
+  (declare (ignorable this _list))
+  (let (_index)
+  (declare (ignorable _index))
+    (block jreturn
+        (progn
+            (setf _index (JR.i32 (- (jm_size_0 _list) 1)))
+            (block jbreak (loop while (>= _index 0) do
+                (block jcontinue
+            (if (jm_isCellPositionWithDrop_1 this (jm_get_1 _list _index))
+                (progn
+                (return-from jreturn t))))
+                (setf _index (JR.i32 (- _index 1))))))
+        (return-from jreturn nil))))
+
+    
+(unless (fboundp 'jm_getCellPositionWithDrop_1) (defgeneric jm_getCellPositionWithDrop_1 (this p1)))
+(defmethod jm_getCellPositionWithDrop_1 ((this DropCellPositionHistory) _list)
+  (declare (ignorable this _list))
+  (let (_cellPosition _index)
+  (declare (ignorable _cellPosition _index))
+    (block jreturn
+        (setf _cellPosition nil)
+        (progn
+            (setf _index (JR.i32 (- (jm_size_0 _list) 1)))
+            (block jbreak (loop while (>= _index 0) do
+                (block jcontinue
+            (setf _cellPosition (jm_get_1 _list _index))
+            (if (jm_isCellPositionWithDrop_1 this _cellPosition)
+                (progn
+                (return-from jreturn _cellPosition))))
+                (setf _index (JR.i32 (- _index 1))))))
+        (return-from jreturn (slot-value (slot-value this 'f_cellPositionFactory) 'f_NONE)))))
+
+    
+(unless (fboundp 'jm_getLayerInterface_1) (defgeneric jm_getLayerInterface_1 (this p1)))
+(defmethod jm_getLayerInterface_1 ((this DropCellPositionHistory) _cellPosition)
+  (declare (ignorable this _cellPosition))
+  (let (_index)
+  (declare (ignorable _index))
+    (block jreturn
+        (setf _index (jm_indexOf_1 (slot-value this 'f_positionList) _cellPosition))
+        (if (>= _index 0)
+            (progn
+            (return-from jreturn (jm_get_1 (slot-value this 'f_layerList) _index)))
+            (progn
+            (return-from jreturn (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER)))))))
 
 
-function DropCellPositionHistory.getInstance()
-        return DropCellPositionHistory.SINGLETON
-end
-
-
-function DropCellPositionHistory:add(cellPosition, layerInterface)
-        self.positionList:add(cellPosition)
-        self.layerList:add(layerInterface)
-end
-
-
-function DropCellPositionHistory:addAll(list, layerInterface)
-        for index = list:size() - 1, 0, -1 do
-            self:add(list:get(index), layerInterface)
-        end
-end
-
-
-function DropCellPositionHistory:remove(cellPosition)
-        local index = self.positionList:indexOf(cellPosition)
-        if index >= 0 then
-            self.positionList:removeAt(index)
-            self.layerList:removeAt(index)
-        end
-end
-
-
-function DropCellPositionHistory:removeAll(layerInterface)
-        local index = 0
-        while index ~= -1 do
-            index = self.layerList:indexOf(layerInterface)
-            if index >= 0 then
-                self.positionList:removeAt(index)
-                self.layerList:removeAt(index)
-            end
-        end
-end
-
-
-function DropCellPositionHistory:clear()
-        self.positionList:clear()
-        self.layerList:clear()
-end
-
-
-function DropCellPositionHistory:isCellPositionWithDrop(cellPosition)
-        return self.positionList:contains(cellPosition)
-end
-
-
-function DropCellPositionHistory:anyCellPositionWithDrop(list)
-        for index = list:size() - 1, 0, -1 do
-            if self:isCellPositionWithDrop(list:get(index)) then
-                return true
-            end
-        end
-        return false
-end
-
-
-function DropCellPositionHistory:getCellPositionWithDrop(list)
-        local cellPosition = nil
-        for index = list:size() - 1, 0, -1 do
-            cellPosition = list:get(index)
-            if self:isCellPositionWithDrop(cellPosition) then
-                return cellPosition
-            end
-        end
-        return self.cellPositionFactory.NONE
-end
-
-
-function DropCellPositionHistory:getLayerInterface(cellPosition)
-        local index = self.positionList:indexOf(cellPosition)
-        if index >= 0 then
-            return self.layerList:get(index)
-        else
-            return AllBinaryLayer.NULL_ALLBINARY_LAYER
-        end
-end
-
-DropCellPositionHistory.SINGLETON = DropCellPositionHistory.new()
-
-return DropCellPositionHistory
+(JR.classPackage "DropCellPositionHistory" "org.allbinary.media.graphics.geography.map.drop")
 

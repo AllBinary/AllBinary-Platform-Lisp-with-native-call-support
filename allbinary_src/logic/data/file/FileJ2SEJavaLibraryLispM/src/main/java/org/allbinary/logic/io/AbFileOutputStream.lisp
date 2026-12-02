@@ -53,10 +53,17 @@
 (defun AbFileOutputStream.jnew_2 (_name _append)
   (declare (ignorable _name _append))
   (let ((this (make-instance 'AbFileOutputStream)))
-  (let ()
-    (block jreturn
-        nil))
+    (AbFileOutputStream.jinit_2 this _name _append)
     this))
 
+(defun AbFileOutputStream.jinit_2 (this _name _append)
+  (declare (ignorable this _name _append))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "FileOutputStream" 2 this _name _append) nil)))
+  this)
+(JR.inheritStatics "AbFileOutputStream" "FileOutputStream")
 
+
+(JR.classPackage "AbFileOutputStream" "org.allbinary.logic.io")
 

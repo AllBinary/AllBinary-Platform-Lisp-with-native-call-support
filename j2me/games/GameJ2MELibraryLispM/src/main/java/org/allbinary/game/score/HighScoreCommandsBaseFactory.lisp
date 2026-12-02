@@ -26,12 +26,17 @@
 (defun HighScoreCommandsBaseFactory.jnew_1 (_HIGH_SCORE_COMMANDS)
   (declare (ignorable _HIGH_SCORE_COMMANDS))
   (let ((this (make-instance 'HighScoreCommandsBaseFactory)))
+    (HighScoreCommandsBaseFactory.jinit_1 this _HIGH_SCORE_COMMANDS)
+    this))
+
+(defun HighScoreCommandsBaseFactory.jinit_1 (this _HIGH_SCORE_COMMANDS)
+  (declare (ignorable this _HIGH_SCORE_COMMANDS))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_HIGH_SCORE_COMMANDS) _HIGH_SCORE_COMMANDS)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_isHighScoreCommand_1) (defgeneric jm_isHighScoreCommand_1 (this p1)))
@@ -65,7 +70,8 @@
                 (progn
                 (return-from jreturn _index))))
                 (setf _index (JR.i32 (- _index 1))))))
-        (error (JR.newException "Exception" "No Such Command")))))
+        (JR.throw (JR.newException "Exception" "No Such Command")))))
 
 
+(JR.classPackage "HighScoreCommandsBaseFactory" "org.allbinary.game.score")
 

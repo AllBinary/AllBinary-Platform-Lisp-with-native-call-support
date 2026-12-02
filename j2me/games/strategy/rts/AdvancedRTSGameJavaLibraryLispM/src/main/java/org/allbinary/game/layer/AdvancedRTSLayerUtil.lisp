@@ -1,55 +1,56 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2002 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
 
-local WorkWaypoint = require("org.allbinary.game.layer.waypoint.WorkWaypoint")
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
-local BaseRaceTrackGeographicMap = require("org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass AdvancedRTSLayerUtil (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar AdvancedRTSLayerUtil.jcell_instance :jnone)
+(defun AdvancedRTSLayerUtil.jstatic_instance ()
+  (when (eq AdvancedRTSLayerUtil.jcell_instance :jnone) (setf AdvancedRTSLayerUtil.jcell_instance (AdvancedRTSLayerUtil.jnew_0)))
+  AdvancedRTSLayerUtil.jcell_instance)
+(defun (setf AdvancedRTSLayerUtil.jstatic_instance) (value) (setf AdvancedRTSLayerUtil.jcell_instance value))
 
-local AdvancedRTSLayerUtil = {}
-AdvancedRTSLayerUtil.__index = AdvancedRTSLayerUtil
-AdvancedRTSLayerUtil.className = "AdvancedRTSLayerUtil"
+(defun AdvancedRTSLayerUtil.jnew_0 ()
+  (let ((this (make-instance 'AdvancedRTSLayerUtil)))
+    (AdvancedRTSLayerUtil.jinit_0 this)
+    this))
 
-function AdvancedRTSLayerUtil.new()
-    local self = setmetatable({}, AdvancedRTSLayerUtil)
-    return self
-end
+(defun AdvancedRTSLayerUtil.jinit_0 (this)
+  this)
+
+    
+(defun AdvancedRTSLayerUtil.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (AdvancedRTSLayerUtil.jstatic_instance)))))
+
+    
+(unless (fboundp 'jm_createFakeRTSLayerHashtable_1) (defgeneric jm_createFakeRTSLayerHashtable_1 (this p1)))
+(defmethod jm_createFakeRTSLayerHashtable_1 ((this AdvancedRTSLayerUtil) _baseRaceTrackGeographicMap)
+  (declare (ignorable this _baseRaceTrackGeographicMap))
+  (let (_hashtable)
+  (declare (ignorable _hashtable))
+    (block jreturn
+        (setf _hashtable (jm_createFakeRTSLayerHashtable_1 (RTSLayerUtil.jm_getInstance_0) _baseRaceTrackGeographicMap))
+        (jm_put_2 _hashtable (WorkWaypoint.jstatic_ID) (jm_getAt_1 (SmallIntegerSingletonFactory.jm_getInstance_0) 50))
+        (return-from jreturn _hashtable))))
 
 
-function AdvancedRTSLayerUtil.getInstance()
-        return AdvancedRTSLayerUtil.instance
-end
-
-
-function AdvancedRTSLayerUtil:createFakeRTSLayerHashtable(baseRaceTrackGeographicMap)
-        local hashtable = RTSLayerUtil.getInstance():createFakeRTSLayerHashtable(baseRaceTrackGeographicMap)
-        hashtable:put(WorkWaypoint.ID, SmallIntegerSingletonFactory.getInstance():getAt(50))
-        return hashtable
-end
-
-AdvancedRTSLayerUtil.instance = AdvancedRTSLayerUtil.new()
-
-return AdvancedRTSLayerUtil
+(JR.classPackage "AdvancedRTSLayerUtil" "org.allbinary.game.layer")
 

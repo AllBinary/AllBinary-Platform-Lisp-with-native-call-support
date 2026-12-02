@@ -13,11 +13,16 @@
 (defun XmlRpcClient.jnew_1 (_url)
   (declare (ignorable _url))
   (let ((this (make-instance 'XmlRpcClient)))
+    (XmlRpcClient.jinit_1 this _url)
+    this))
+
+(defun XmlRpcClient.jinit_1 (this _url)
+  (declare (ignorable this _url))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_url) (URL.jnew_1 _url))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getURL_0) (defgeneric jm_getURL_0 (this)))
@@ -49,6 +54,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_OBJECT)))))
+(JR.inheritStatics "XmlRpcClient" "XmlRpcHandler")
 
 
+(JR.classPackage "XmlRpcClient" "org.apache.xmlrpc")
 

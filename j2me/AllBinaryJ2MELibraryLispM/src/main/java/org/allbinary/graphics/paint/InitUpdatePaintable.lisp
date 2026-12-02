@@ -24,9 +24,15 @@
     
 (defun InitUpdatePaintable.jnew_0 ()
   (let ((this (make-instance 'InitUpdatePaintable)))
+    (InitUpdatePaintable.jinit_0 this)
+    this))
+
+(defun InitUpdatePaintable.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "Paintable" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -41,6 +47,9 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "InitUpdatePaintable" "Paintable")
+(JR.inheritStatics "InitUpdatePaintable" "InitUpdatePaintableInterface")
 
 
+(JR.classPackage "InitUpdatePaintable" "org.allbinary.graphics.paint")
 

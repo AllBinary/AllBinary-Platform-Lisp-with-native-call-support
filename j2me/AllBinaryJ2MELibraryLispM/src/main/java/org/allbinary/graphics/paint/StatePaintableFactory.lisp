@@ -29,7 +29,11 @@
 
 (defun StatePaintableFactory.jnew_0 ()
   (let ((this (make-instance 'StatePaintableFactory)))
+    (StatePaintableFactory.jinit_0 this)
     this))
+
+(defun StatePaintableFactory.jinit_0 (this)
+  this)
 
     
 (defun StatePaintableFactory.jm_getInstance_0 ()
@@ -38,4 +42,5 @@
         (return-from jreturn (StatePaintableFactory.jstatic_instance)))))
 
 
+(JR.classPackage "StatePaintableFactory" "org.allbinary.graphics.paint")
 

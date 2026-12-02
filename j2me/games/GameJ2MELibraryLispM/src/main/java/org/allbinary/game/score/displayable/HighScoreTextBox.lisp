@@ -29,22 +29,27 @@
 (defun HighScoreTextBox.jnew_9 (_highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore _backgrounBasicColor _foregroundBasicColor)
   (declare (ignorable _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore _backgrounBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'HighScoreTextBox)))
+    (HighScoreTextBox.jinit_9 this _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore _backgrounBasicColor _foregroundBasicColor)
+    this))
+
+(defun HighScoreTextBox.jinit_9 (this _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore _backgrounBasicColor _foregroundBasicColor)
+  (declare (ignorable this _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore _backgrounBasicColor _foregroundBasicColor))
+  (let (_operatingSystemInterface _username)
+  (declare (ignorable _operatingSystemInterface _username))
+    (block jreturn
+        (progn (JR.superInit "CustomTextBox" 8 this _cmdListener "New High Score Enter Name:" _name 12 (TextField.jstatic_ANY) (Font.jm_getDefaultFont_0) _backgrounBasicColor _foregroundBasicColor)
     (setf (slot-value this 'f_virtualKeyboardEventHandler) (VirtualKeyboardEventHandler.jm_getInstance_0))
     
     (setf (slot-value this 'f_pleaseWait) (SimpleTextPaintable.jnew_2 (slot-value (slot-value this 'f_commonStrings) 'f_PLEASE_WAIT) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_WHITE)))
     (setf (slot-value this 'f_paintable) (NullPaintable.jm_getInstance_0))
-    (setf (slot-value this 'f_submitted) nil)
-  (let (_operatingSystemInterface _username)
-  (declare (ignorable _operatingSystemInterface _username))
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_submitted) nil) nil)
         (setf (slot-value this 'f_highScoreUtil) (HighScoreUtil.jnew_7 _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore))
         (setf _operatingSystemInterface (jm_getOperatingSystemInstance_0 (OperatingSystemFactory.jm_getInstance_0)))
         (if (jm_isOverScan_0 _operatingSystemInterface)
             (progn
             (setf _username (jm_getUserName_0 (InApplicationPurchaseFactory.jm_getInstance_0)))
             (jm_setString_1 (jm_getTextFieldItem_0 this) _username)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_initCommands_1) (defgeneric jm_initCommands_1 (this p1)))
@@ -122,6 +127,8 @@
   (let ()
     (block jreturn
         (jm_submit_1 (slot-value this 'f_highScoreUtil) this))))
+(JR.inheritStatics "HighScoreTextBox" "CustomTextBox")
 
 
+(JR.classPackage "HighScoreTextBox" "org.allbinary.game.score.displayable")
 

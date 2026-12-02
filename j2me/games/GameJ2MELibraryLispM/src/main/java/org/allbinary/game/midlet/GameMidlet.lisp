@@ -52,6 +52,15 @@
 (defun GameMidlet.jnew_1 (_clientInformationFactory)
   (declare (ignorable _clientInformationFactory))
   (let ((this (make-instance 'GameMidlet)))
+    (GameMidlet.jinit_1 this _clientInformationFactory)
+    this))
+
+(defun GameMidlet.jinit_1 (this _clientInformationFactory)
+  (declare (ignorable this _clientInformationFactory))
+  (let (_progressCanvas)
+  (declare (ignorable _progressCanvas))
+    (block jreturn
+        (progn (JR.superInit "ProgressMidlet" 1 this _clientInformationFactory)
     (setf (slot-value this 'f_enumerationUtil) (EnumerationUtil.jm_getInstance_0))
     (setf (slot-value this 'f_basicColorFactory) (BasicColorFactory.jm_getInstance_0))
     (setf (slot-value this 'f_features) (Features.jm_getInstance_0))
@@ -79,11 +88,7 @@
     
     
     
-    (setf (slot-value this 'f_startedBefore) nil)
-  (let (_progressCanvas)
-  (declare (ignorable _progressCanvas))
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_startedBefore) nil) nil)
         (jm_initWithRange_2 (SmallIntegerSingletonFactory.jm_getInstance_0) #x291 6)
         (setf (slot-value this 'f_loadGameForm) (CommandForm.jm_getNullCommandForm_0))
         (setf _progressCanvas (ProgressCanvasFactory.jm_getInstance_0))
@@ -92,7 +97,7 @@
         (jm_clear_0 (GamePersistanceSingleton.jm_getInstance_0))
         (setf (slot-value this 'f_debugInterface) (DebugFactory.jm_getInstance_0))
         (jm_init_0 this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -107,7 +112,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_createGame_0) (defgeneric jm_createGame_0 (this)))
@@ -115,7 +120,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_mediaShutdown_0) (defgeneric jm_mediaShutdown_0 (this)))
@@ -123,7 +128,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_stopAll_0) (defgeneric jm_stopAll_0 (this)))
@@ -222,8 +227,8 @@
                 (jm_putF_3 (slot-value this 'f_logUtil) "Midlet Managment Error: Midlet Should Only Be Destroyed Once" this _METHOD_NAME)))
             (call-next-method this t)
             (PreLogUtil.jm_put_3 (slot-value (slot-value this 'f_commonStrings) 'f_END) this _METHOD_NAME))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this _METHOD_NAME _e)))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this _METHOD_NAME _e))))
         (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_END) this _METHOD_NAME))))
 
     
@@ -250,10 +255,10 @@
                     (jm_unPauseAppBackground_1 this nil))
                     (progn
                     (jm_putF_3 (slot-value this 'f_logUtil) "GameCanvasRunnableInterface is not current displayable" this _START_APP))))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "startApp" _e)
             (jm_destroyApp_1 this nil)
-            (jm_notifyDestroyed_0 this))))))
+            (jm_notifyDestroyed_0 this)))))))
 
     
 (unless (fboundp 'jm_commandAction_2) (defgeneric jm_commandAction_2 (this p1 p2)))
@@ -277,7 +282,7 @@
             (setf _gameCanvasRunnableInterface _allbinaryGameCanvasRunnableInterface)
             (if (eq _command (slot-value _gameCommandsFactory 'f_SHOW_GAME_CANVAS))
                 (progn
-                (if (and (not (eq (jm_getCurrent_0 (jm_getDisplay_0 this)) _gameCanvasRunnableInterface)) (not (eq (jm_getType_0 _allbinaryGameCanvasRunnableInterface) (jm_getType_0 (NullGameCanvasRunnable.jstatic_NULL_GAME_CANVAS_RUNNABLE)))))
+                (if (and (not (eq (jm_getCurrent_0 (jm_getDisplay_0 this)) _gameCanvasRunnableInterface)) (/= (jm_getType_0 _allbinaryGameCanvasRunnableInterface) (jm_getType_0 (NullGameCanvasRunnable.jstatic_NULL_GAME_CANVAS_RUNNABLE))))
                     (progn
                     (jm_setDisplay_1 this _gameCanvasRunnableInterface)))
                 (jm_unPauseAppBackground_1 this nil))
@@ -507,7 +512,7 @@
                 (progn
                 (setf _virtualKeyboardEventHandler (VirtualKeyboardEventHandler.jm_getInstance_0))
                 (jm_fireEvent_1 _virtualKeyboardEventHandler (slot-value _virtualKeyboardEventHandler 'f_SHOW_EVENT)))
-                (if (eq (jm_compareTo_2 (slot-value this 'f_tsUtil) (jm_getLabel_0 _command) (jm_getLabel_0 (slot-value _gameCommandsFactory 'f_TOGGLE_FULLSCREEN))) 0)
+                (if (= (jm_compareTo_2 (slot-value this 'f_tsUtil) (jm_getLabel_0 _command) (jm_getLabel_0 (slot-value _gameCommandsFactory 'f_TOGGLE_FULLSCREEN))) 0)
                 (progn
                 (setf _mainFeatureFactory (MainFeatureFactory.jm_getInstance_0))
                 (setf _isFullScreen (jm_isFeature_1 (slot-value this 'f_features) (slot-value _mainFeatureFactory 'f_FULL_SCREEN)))
@@ -517,11 +522,11 @@
                     (progn
                     (jm_addDefault_1 (slot-value this 'f_features) (slot-value _mainFeatureFactory 'f_FULL_SCREEN))))
                 (jm_updateFullScreen_0 this))))))))))))))))))))))))))))))))))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (jm_put_4 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION_LABEL)) (jm_getLabel_0 _command))) this (slot-value (slot-value this 'f_midletStrings) 'f_COMMAND_ACTION) _e)
             (if (not (eq _command (slot-value (GameCommandsFactory.jm_getInstance_0) 'f_EXIT_COMMAND)))
                 (progn
-                (jm_exitProgress_1 this nil))))))))
+                (jm_exitProgress_1 this nil)))))))))
 
     
 (unless (fboundp 'jm_updateFullScreen_0) (defgeneric jm_updateFullScreen_0 (this)))
@@ -576,7 +581,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_createHighScoresCanvas_0) (defgeneric jm_createHighScoresCanvas_0 (this)))
@@ -584,7 +589,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_startGameCanvasRunnableInterface_0) (defgeneric jm_startGameCanvasRunnableInterface_0 (this)))
@@ -743,6 +748,9 @@
                 (progn
                 (return-from jreturn t)))))
         (return-from jreturn nil))))
+(JR.inheritStatics "GameMidlet" "ProgressMidlet")
+(JR.inheritStatics "GameMidlet" "CommandListener")
 
 
+(JR.classPackage "GameMidlet" "org.allbinary.game.midlet")
 

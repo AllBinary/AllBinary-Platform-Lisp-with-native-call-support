@@ -31,10 +31,14 @@
 
 (defun BasicArrayListUtil.jnew_0 ()
   (let ((this (make-instance 'BasicArrayListUtil)))
+    (BasicArrayListUtil.jinit_0 this)
+    this))
+
+(defun BasicArrayListUtil.jinit_0 (this)
     (setf (slot-value this 'f_NULL_ARRAY_OF_ARRAY) (JR.newArray nil 0 0))
     (setf (slot-value this 'f_myRandomFactory) (MyRandomFactory.jm_getInstance_0))
     (setf (slot-value this 'f_immutableInstance) (ImmutableBasicArrayList.jnew_2 "Immutable" 0))
-    this))
+  this)
 
     
 (defun BasicArrayListUtil.jm_getInstance_0 ()
@@ -132,4 +136,5 @@
         (JR.println (jm_toString_0 _list)))))
 
 
+(JR.classPackage "BasicArrayListUtil" "org.allbinary.util")
 

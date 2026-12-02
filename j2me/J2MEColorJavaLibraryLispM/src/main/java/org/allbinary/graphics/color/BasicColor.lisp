@@ -34,6 +34,11 @@
 (defun BasicColor.jnew_3 (_alphaValue _value _name)
   (declare (ignorable _alphaValue _value _name))
   (let ((this (make-instance 'BasicColor)))
+    (BasicColor.jinit_3 this _alphaValue _value _name)
+    this))
+
+(defun BasicColor.jinit_3 (this _alphaValue _value _name)
+  (declare (ignorable this _alphaValue _value _name))
     
     
     
@@ -72,7 +77,7 @@
         (setf (slot-value this 'f_blue) (JR.i16 _blueInt))
         (setf (slot-value this 'f_blueComponent) (/ (coerce _blueInt 'single-float) 255.0f0))
         (setf (slot-value this 'f_value) _tempValue)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_intValue_0) (defgeneric jm_intValue_0 (this)))
@@ -152,4 +157,5 @@
         (return-from jreturn (slot-value this 'f_alphaComponent)))))
 
 
+(JR.classPackage "BasicColor" "org.allbinary.graphics.color")
 

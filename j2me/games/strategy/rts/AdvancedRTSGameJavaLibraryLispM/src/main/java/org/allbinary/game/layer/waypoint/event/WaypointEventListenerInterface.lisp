@@ -1,42 +1,40 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint.event
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2002 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer.waypoint.event
 
-local RTSLayerEvent = require("org.allbinary.game.layer.RTSLayerEvent")
-local EventListenerInterface = require("org.allbinary.logic.util.event.EventListenerInterface")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass WaypointEventListenerInterface (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun WaypointEventListenerInterface.jnew_0 ()
+  (let ((this (make-instance 'WaypointEventListenerInterface)))
+    (WaypointEventListenerInterface.jinit_0 this)
+    this))
 
--- Java interface
-local WaypointEventListenerInterface = {}
-WaypointEventListenerInterface.__index = WaypointEventListenerInterface
-WaypointEventListenerInterface.className = "WaypointEventListenerInterface"
-setmetatable(WaypointEventListenerInterface, {__index = EventListenerInterface})
+(defun WaypointEventListenerInterface.jinit_0 (this)
+  this)
+
+    
+(unless (fboundp 'jm_onWaypointEvent_1) (defgeneric jm_onWaypointEvent_1 (this p1)))
+(defmethod jm_onWaypointEvent_1 ((this WaypointEventListenerInterface) _event)
+  (declare (ignorable this _event))
+  (error (JR.newException "AbstractMethodError" "onWaypointEvent")))
+(JR.inheritStatics "WaypointEventListenerInterface" "EventListenerInterface")
 
 
--- throws Exception
-function WaypointEventListenerInterface:onWaypointEvent(event)
-    error("abstract method onWaypointEvent")
-end
-
-return WaypointEventListenerInterface
+(JR.classPackage "WaypointEventListenerInterface" "org.allbinary.game.layer.waypoint.event")
 

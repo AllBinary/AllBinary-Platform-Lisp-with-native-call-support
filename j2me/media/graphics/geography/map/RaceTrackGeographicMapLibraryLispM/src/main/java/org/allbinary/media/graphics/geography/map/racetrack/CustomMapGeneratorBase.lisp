@@ -1,55 +1,57 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2022 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.map.racetrack
 
-local NullUtil = require("org.allbinary.logic.NullUtil")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass CustomMapGeneratorBase (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun CustomMapGeneratorBase.jnew_0 ()
+  (let ((this (make-instance 'CustomMapGeneratorBase)))
+    (CustomMapGeneratorBase.jinit_0 this)
+    this))
 
-local CustomMapGeneratorBase = {}
-CustomMapGeneratorBase.__index = CustomMapGeneratorBase
-CustomMapGeneratorBase.className = "CustomMapGeneratorBase"
+(defun CustomMapGeneratorBase.jinit_0 (this)
+  this)
 
-function CustomMapGeneratorBase.new()
-    local self = setmetatable({}, CustomMapGeneratorBase)
-    return self
-end
+    
+(unless (fboundp 'jm_copyMapIntoCustomMap_0) (defgeneric jm_copyMapIntoCustomMap_0 (this)))
+(defmethod jm_copyMapIntoCustomMap_0 ((this CustomMapGeneratorBase))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn nil)))
+
+    
+(unless (fboundp 'jm_getCustomMapArray_0) (defgeneric jm_getCustomMapArray_0 (this)))
+(defmethod jm_getCustomMapArray_0 ((this CustomMapGeneratorBase))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_INT_ARRAY_ARRAY)))))
+
+    
+(unless (fboundp 'jm_getCustomType_3) (defgeneric jm_getCustomType_3 (this p1 p2 p3)))
+(defmethod jm_getCustomType_3 ((this CustomMapGeneratorBase) _column _row _currentType)
+  (declare (ignorable this _column _row _currentType))
+  (let ()
+    (block jreturn
+        (return-from jreturn (JR.i32 (- 1))))))
 
 
--- throws Exception
-function CustomMapGeneratorBase:copyMapIntoCustomMap()
-end
-
-
-function CustomMapGeneratorBase:getCustomMapArray()
-        return NullUtil.getInstance().NULL_INT_ARRAY_ARRAY
-end
-
-
--- throws Exception
-function CustomMapGeneratorBase:getCustomType(column, row, currentType)
-        return -1
-end
-
-return CustomMapGeneratorBase
+(JR.classPackage "CustomMapGeneratorBase" "org.allbinary.media.graphics.geography.map.racetrack")
 

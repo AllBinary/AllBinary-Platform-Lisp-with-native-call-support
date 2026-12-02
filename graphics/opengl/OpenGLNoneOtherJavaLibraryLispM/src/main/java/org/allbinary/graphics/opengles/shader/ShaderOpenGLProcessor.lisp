@@ -12,9 +12,15 @@
     
 (defun ShaderOpenGLProcessor.jnew_0 ()
   (let ((this (make-instance 'ShaderOpenGLProcessor)))
+    (ShaderOpenGLProcessor.jinit_0 this)
+    this))
+
+(defun ShaderOpenGLProcessor.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "OpenGLProcessor" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process0_1) (defgeneric jm_process0_1 (this p1)))
@@ -50,6 +56,8 @@
   (declare (ignorable this _gl))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "ShaderOpenGLProcessor" "OpenGLProcessor")
 
 
+(JR.classPackage "ShaderOpenGLProcessor" "org.allbinary.graphics.opengles.shader")
 

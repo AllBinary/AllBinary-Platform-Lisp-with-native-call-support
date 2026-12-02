@@ -23,7 +23,11 @@
 
 (defun SoundInterface.jnew_0 ()
   (let ((this (make-instance 'SoundInterface)))
+    (SoundInterface.jinit_0 this)
     this))
+
+(defun SoundInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getResource_0) (defgeneric jm_getResource_0 (this)))
@@ -44,4 +48,5 @@
   (error (JR.newException "AbstractMethodError" "init")))
 
 
+(JR.classPackage "SoundInterface" "org.allbinary.media.audio")
 

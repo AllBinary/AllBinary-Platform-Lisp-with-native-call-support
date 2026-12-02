@@ -28,13 +28,17 @@
 
 (defun AnimationFactoryInitializationVisitor.jnew_0 ()
   (let ((this (make-instance 'AnimationFactoryInitializationVisitor)))
-    
-    
-    
-    
-    
-    
+    (AnimationFactoryInitializationVisitor.jinit_0 this)
     this))
+
+(defun AnimationFactoryInitializationVisitor.jinit_0 (this)
+    
+    
+    
+    
+    
+    
+  this)
 
     
 (unless (fboundp 'jm_visit_0) (defgeneric jm_visit_0 (this)))
@@ -63,4 +67,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "AnimationFactoryInitializationVisitor" "org.allbinary.animation.image")
 

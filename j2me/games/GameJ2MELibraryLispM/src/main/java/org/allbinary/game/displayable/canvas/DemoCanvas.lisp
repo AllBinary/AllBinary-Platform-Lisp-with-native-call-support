@@ -82,6 +82,14 @@
 (defun DemoCanvas.jnew_7 (_abeClientInformation _commandListener _highScoresFactoryInterface _paintable _overlayPaintable _gameInitializationInterfaceFactoryInterface _isContinue)
   (declare (ignorable _abeClientInformation _commandListener _highScoresFactoryInterface _paintable _overlayPaintable _gameInitializationInterfaceFactoryInterface _isContinue))
   (let ((this (make-instance 'DemoCanvas)))
+    (DemoCanvas.jinit_7 this _abeClientInformation _commandListener _highScoresFactoryInterface _paintable _overlayPaintable _gameInitializationInterfaceFactoryInterface _isContinue)
+    this))
+
+(defun DemoCanvas.jinit_7 (this _abeClientInformation _commandListener _highScoresFactoryInterface _paintable _overlayPaintable _gameInitializationInterfaceFactoryInterface _isContinue)
+  (declare (ignorable this _abeClientInformation _commandListener _highScoresFactoryInterface _paintable _overlayPaintable _gameInitializationInterfaceFactoryInterface _isContinue))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "RunnableCanvas" 3 this _commandListener (slot-value (CurrentDisplayableFactory.jm_getInstance_0) 'f_DEFAULT_CHILD_NAME_LIST) t)
     (setf (slot-value this 'f_basicColorFactory) (BasicColorFactory.jm_getInstance_0))
     (setf (slot-value this 'f_myCommandsFactory) (MyCommandsFactory.jm_getInstance_0))
     (setf (slot-value this 'f_gameAdStateFactory) (GameAdStateFactory.jm_getInstance_0))
@@ -121,10 +129,7 @@
     (setf (slot-value this 'f_gameKeyEventFactory) (GameKeyEventFactory.jm_getInstance_0))
     (setf (slot-value this 'f_lastKeyNotMapped) (JR.i32 (- 1)))
     (setf (slot-value this 'f_SET_STATE) "setState")
-    (setf (slot-value this 'f_baseGameStatistics) (GameStatisticsFactory.jm_getInstance_0))
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_baseGameStatistics) (GameStatisticsFactory.jm_getInstance_0)) nil)
         (setf (slot-value this 'f_abeClientInformation) _abeClientInformation)
         (jm_setWait_1 this (slot-value (NullWaitGameRunnable.jm_getInstance_0) 'f_WAIT))
         (setf (slot-value this 'f_gameInitializationInterfaceFactoryInterface) _gameInitializationInterfaceFactoryInterface)
@@ -142,7 +147,7 @@
             (jm_mediaInit_0 this)))
         (setf (slot-value this 'f_demoGameRunnable) (DemoGameStartupRunnable.jnew_1 this))
         (jm_addListenerInterface_1 (DisplayChangeEventHandler.jm_getInstance_0) this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_onEvent_1) (defgeneric jm_onEvent_1 (this p1)))
@@ -168,8 +173,8 @@
                 (setf _rectangle (jm_createFormRectangle_0 (slot-value this 'f_formUtil)))
                 (jm_init_2 _scrollSelectionForm _rectangle _formType)))
             (jm_init_0 (slot-value this 'f_overlayPaintable)))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_canvasStrings) 'f_ON_DISPLAY_CHANGE_EVENT) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_canvasStrings) 'f_ON_DISPLAY_CHANGE_EVENT) _e)))))))
 
     
 (unless (fboundp 'jm_getCustomCommands_0) (defgeneric jm_getCustomCommands_0 (this)))
@@ -204,8 +209,8 @@
                     (jm_add_1 _commandList (slot-value _gameCommandsFactory 'f_DISPLAY_OPTIONS))
                     (jm_add_1 _commandList (slot-value _gameCommandsFactory 'f_DISPLAY_LOAD_FORM))
                     (jm_add_1 _commandList (GameInputMappingCanvas.jstatic_DISPLAY))))))
-                (error (_e) (declare (ignorable _e))
-                nil))
+                (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                nil)))
             (jm_add_1 _commandList (slot-value _gameCommandsFactory 'f_DISPLAY_ABOUT))
             (setf _commandArray (jm_toArray_0 _commandList))
             (return-from jreturn _commandArray))))))
@@ -369,8 +374,8 @@
                     (progn
                     (setf (slot-value this 'f_lastKeyNotMapped) _keyCode)
                     (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (slot-value this 'f_gameInputStrings) 'f_NO_KEY)) _keyCode)) this (slot-value (slot-value this 'f_gameInputStrings) 'f_ADD_KEY_EVENT)))))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) "Key Event Error" this (slot-value (slot-value this 'f_gameInputStrings) 'f_ADD_KEY_EVENT) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) "Key Event Error" this (slot-value (slot-value this 'f_gameInputStrings) 'f_ADD_KEY_EVENT) _e)))))))
 
     
 (unless (fboundp 'jm_removeGameKeyEvent_2) (defgeneric jm_removeGameKeyEvent_2 (this p1 p2)))
@@ -387,8 +392,8 @@
                 (jm_fireEvent_1 (UpGameKeyEventHandler.jm_getInstance_0) _gameKeyEvent))
                 (progn
                 (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (slot-value this 'f_gameInputStrings) 'f_NO_KEY)) _keyCode)) this (slot-value (slot-value this 'f_gameInputStrings) 'f_REMOVE_KEY_EVENT)))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) "Key Event Error" this (slot-value (slot-value this 'f_gameInputStrings) 'f_REMOVE_KEY_EVENT) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) "Key Event Error" this (slot-value (slot-value this 'f_gameInputStrings) 'f_REMOVE_KEY_EVENT) _e)))))))
 
     
 (unless (fboundp 'jm_pause_0) (defgeneric jm_pause_0 (this)))
@@ -554,7 +559,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_createGameLayerManager_1) (defgeneric jm_createGameLayerManager_1 (this p1)))
@@ -562,7 +567,7 @@
   (declare (ignorable this _randomValue))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_createRunnable_1) (defgeneric jm_createRunnable_1 (this p1)))
@@ -570,7 +575,7 @@
   (declare (ignorable this _randomLevel))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_create_0) (defgeneric jm_create_0 (this)))
@@ -601,7 +606,7 @@
         (setf (slot-value this 'f_canvasThread) (jm_getInstanceGameCanvasRunnable_1 (slot-value this 'f_threadFactoryUtil) _gameCanvas))
         (jm_setThread_1 (slot-value this 'f_gameCanvas) (slot-value this 'f_canvasThread))
         (jm_start_1 (slot-value this 'f_threadFactoryUtil) (slot-value this 'f_canvasThread))
-        (if (eq (jm_getWait_0 this) (slot-value (NullWaitGameRunnable.jm_getInstance_0) 'f_WAIT))
+        (if (= (jm_getWait_0 this) (slot-value (NullWaitGameRunnable.jm_getInstance_0) 'f_WAIT))
             (progn
             (jm_setWait_1 this (jm_getTempWait_0 this)))))))
 
@@ -766,8 +771,8 @@
                         (block jcontinue
                     (jm_run3_0 this))))
                 (jm_end_0 this))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN) _e)))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN) _e))))
         (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_END_RUNNABLE) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN)))))
 
     
@@ -800,8 +805,8 @@
                     (setf _currentDisplayableFactory (CurrentDisplayableFactory.jm_getInstance_0))
                     (jm_clearRunnable_0 _currentDisplayableFactory)
                     (jm_end_0 this))))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value this 'f_SET_RUNNING) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value this 'f_SET_RUNNING) _e)))))))
 
     
 (unless (fboundp 'jm_end_0) (defgeneric jm_end_0 (this)))
@@ -1085,6 +1090,12 @@
   (let ()
     (block jreturn
         (return-from jreturn (call-next-method this)))))
+(JR.inheritStatics "DemoCanvas" "RunnableCanvas")
+(JR.inheritStatics "DemoCanvas" "GameCanvasRunnableInterface")
+(JR.inheritStatics "DemoCanvas" "MenuListener")
+(JR.inheritStatics "DemoCanvas" "DisplayChangeEventListener")
+(JR.inheritStatics "DemoCanvas" "DemoPaintableInterface")
 
 
+(JR.classPackage "DemoCanvas" "org.allbinary.game.displayable.canvas")
 

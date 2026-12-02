@@ -1,111 +1,91 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input.form
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2006 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.input.form
 
-local RTSGameStrings = require("org.allbinary.game.layer.RTSGameStrings")
-local RTSInterface = require("org.allbinary.game.layer.RTSInterface")
-local RTSPlayerLayerInterface = require("org.allbinary.game.layer.RTSPlayerLayerInterface")
-local TechnologyRTSInterfaceImageItem = require("org.allbinary.game.layer.TechnologyRTSInterfaceImageItem")
-local Capital = require("org.allbinary.game.layer.capital.Capital")
-local TechEventHandler = require("org.allbinary.game.rts.technology.event.TechEventHandler")
-local ABCustomItem = require("org.allbinary.graphics.form.item.ABCustomItem")
-local BuildingSound = require("org.allbinary.media.audio.BuildingSound")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local BooleanFactory = require("org.allbinary.logic.java.bool.BooleanFactory")
-local Group = require("org.allbinary.game.identification.Group")
-local AllBinaryGameLayerManager = require("org.allbinary.game.layer.AllBinaryGameLayerManager")
-local GameNotificationEvent = require("org.allbinary.game.layer.hud.event.GameNotificationEvent")
-local GameNotificationEventHandler = require("org.allbinary.game.layer.hud.event.GameNotificationEventHandler")
-local CollidableDestroyableDamageableLayer = require("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local ErrorSound = require("org.allbinary.media.audio.ErrorSound")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCompositeInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface")
-local RTSFormInput = require("org.allbinary.game.input.form.RTSFormInput")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass TechRTSFormInput (RTSFormInput)
+  ((f_EVENT :initform nil)
+   (f_noMoneyGameNotificationEvent :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun TechRTSFormInput.jnew_1 (_groupInterface)
+  (declare (ignorable _groupInterface))
+  (let ((this (make-instance 'TechRTSFormInput)))
+    (TechRTSFormInput.jinit_1 this _groupInterface)
+    this))
 
-local TechRTSFormInput = {}
-TechRTSFormInput.__index = TechRTSFormInput
-TechRTSFormInput.className = "TechRTSFormInput"
-setmetatable(TechRTSFormInput, {__index = RTSFormInput})
+(defun TechRTSFormInput.jinit_1 (this _groupInterface)
+  (declare (ignorable this _groupInterface))
+  (let (_basicColorFactory)
+  (declare (ignorable _basicColorFactory))
+    (block jreturn
+        (progn (JR.superInit "RTSFormInput" 1 this _groupInterface)
+    (setf (slot-value this 'f_EVENT) (AllBinaryEventObject.jnew_1 this))
+     nil)
+        (setf _basicColorFactory (BasicColorFactory.jm_getInstance_0))
+        (setf (slot-value this 'f_noMoneyGameNotificationEvent) (GameNotificationEvent.jnew_5 this (slot-value (RTSGameStrings.jm_getInstance_0) 'f_NO_MONEY) (jm_getAt_1 (SmallIntegerSingletonFactory.jm_getInstance_0) 2) (slot-value _basicColorFactory 'f_WHITE) (slot-value (BooleanFactory.jm_getInstance_0) 'f_FALSE)))))
+  this)
 
-function TechRTSFormInput:_init_fields()
-    self.EVENT = AllBinaryEventObject.new(self)
-    self.noMoneyGameNotificationEvent = nil
-end
+    
+(unless (fboundp 'jm_setAllBinaryGameLayerManager_1) (defgeneric jm_setAllBinaryGameLayerManager_1 (this p1)))
+(defmethod jm_setAllBinaryGameLayerManager_1 ((this TechRTSFormInput) _allBinaryGameLayerManager)
+  (declare (ignorable this _allBinaryGameLayerManager))
+  (let (_geographicMapCompositeInterface _geographicMapInterface)
+  (declare (ignorable _geographicMapCompositeInterface _geographicMapInterface))
+    (block jreturn
+        (call-next-method this _allBinaryGameLayerManager)
+        (setf _geographicMapCompositeInterface _allBinaryGameLayerManager)
+        (setf _geographicMapInterface (aref (jm_getGeographicMapInterface_0 _geographicMapCompositeInterface) 0))
+        (jm_setBasicColorP_1 (slot-value this 'f_noMoneyGameNotificationEvent) (jm_getForegroundBasicColor_0 _geographicMapInterface)))))
+
+    
+(unless (fboundp 'jm_processGameSpecific_5) (defgeneric jm_processGameSpecific_5 (this p1 p2 p3 p4 p5)))
+(defmethod jm_processGameSpecific_5 ((this TechRTSFormInput) _associatedRtsLayer _rtsPlayerLayerInterface _layerManager _item _itemIndex)
+  (declare (ignorable this _associatedRtsLayer _rtsPlayerLayerInterface _layerManager _item _itemIndex))
+  (let (_commonStrings _stringMaker _technologyRTSInterfaceImageItem _rtsInterface _cost _capital)
+  (declare (ignorable _commonStrings _stringMaker _technologyRTSInterfaceImageItem _rtsInterface _cost _capital))
+    (block jreturn
+        (jm_process_1 this _layerManager)
+        (setf _commonStrings (CommonStrings.jm_getInstance_0))
+        (setf _stringMaker (StringMaker.jnew_0))
+        (setf _technologyRTSInterfaceImageItem _item)
+        (setf _rtsInterface (jm_getRtsInterface_0 _technologyRTSInterfaceImageItem))
+        (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_appendboolean_1 (jm_append_1 _stringMaker "isUpgradeable: ") (jm_isUpgradeable_0 _rtsInterface))) this (slot-value _commonStrings 'f_PROCESS))
+        (if (jm_isUpgradeable_0 _rtsInterface)
+            (progn
+            (setf _cost (jm_getUpgradeCost_0 _rtsInterface))
+            (setf _capital (jm_getCapital_0 _rtsPlayerLayerInterface))
+            (jm_delete_2 _stringMaker 0 (jm_length_0 _stringMaker))
+            (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_appendint_1 (jm_append_1 (jm_appendint_1 _stringMaker _cost) "<=") (jm_getTotalMoney_0 _capital))) this (slot-value _commonStrings 'f_PROCESS))
+            (if (<= _cost (jm_getTotalMoney_0 _capital))
+                (progn
+                (jm_add_1 _rtsPlayerLayerInterface (BuildingSound.jm_getInstance_0))
+                (jm_removeMoney_1 _capital _cost)
+                (jm_upgrade_0 _rtsInterface)
+                (jm_update_0 _technologyRTSInterfaceImageItem)
+                (jm_fireEvent_1 (TechEventHandler.jm_getInstance_0) (slot-value this 'f_EVENT)))
+                (progn
+                (jm_add_1 _rtsPlayerLayerInterface (ErrorSound.jm_getInstance_0))
+                (if (not (jm_implmentsArtificialIntelligenceCompositeInterface_0 _rtsPlayerLayerInterface))
+                    (progn
+                    (jm_fireEvent_1 (GameNotificationEventHandler.jm_getInstance_0) (slot-value this 'f_noMoneyGameNotificationEvent)))))))))))
+(JR.inheritStatics "TechRTSFormInput" "RTSFormInput")
 
 
-function TechRTSFormInput.new(groupInterface)
-    local self = setmetatable(RTSFormInput.new(groupInterface), TechRTSFormInput)
-    self:_init_fields()
-        -- super(...) made self above
-        local basicColorFactory = BasicColorFactory.getInstance()
-        self.noMoneyGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().NO_MONEY, SmallIntegerSingletonFactory.getInstance():getAt(2), basicColorFactory.WHITE, BooleanFactory.getInstance().FALSE)
-    return self
-end
-
-
--- throws Exception
-function TechRTSFormInput:setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        RTSFormInput.setAllBinaryGameLayerManager(self, allBinaryGameLayerManager)
-        local geographicMapCompositeInterface = allBinaryGameLayerManager
-        local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-        self.noMoneyGameNotificationEvent:setBasicColorP(geographicMapInterface:getForegroundBasicColor())
-end
-
-
--- throws Exception
-function TechRTSFormInput:processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, itemIndex)
-        RTSFormInput.process(self, layerManager)
-        local commonStrings = CommonStrings.getInstance()
-        local stringMaker = StringMaker.new()
-        local technologyRTSInterfaceImageItem = item
-        local rtsInterface = technologyRTSInterfaceImageItem:getRtsInterface()
-        self.logUtil:putF(tostring(stringMaker:append("isUpgradeable: "):appendboolean(rtsInterface:isUpgradeable())), self, commonStrings.PROCESS)
-        if rtsInterface:isUpgradeable() then
-            local cost = rtsInterface:getUpgradeCost()
-            local capital = rtsPlayerLayerInterface:getCapital()
-            stringMaker:delete(0, stringMaker:length())
-            self.logUtil:putF(tostring(stringMaker:appendint(cost):append("<="):appendint(java_int(capital:getTotalMoney()))), self, commonStrings.PROCESS)
-            if cost <= capital:getTotalMoney() then
-                rtsPlayerLayerInterface:add(BuildingSound.getInstance())
-                capital:removeMoney(cost)
-                rtsInterface:upgrade()
-                technologyRTSInterfaceImageItem:update()
-                TechEventHandler.getInstance():fireEvent(self.EVENT)
-            else
-                rtsPlayerLayerInterface:add(ErrorSound.getInstance())
-                if not rtsPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface() then
-                    GameNotificationEventHandler.getInstance():fireEvent(self.noMoneyGameNotificationEvent)
-                end
-            end
-        end
-end
-
-return TechRTSFormInput
+(JR.classPackage "TechRTSFormInput" "org.allbinary.game.input.form")
 

@@ -28,16 +28,21 @@
 (defun RotationAnimation.jnew_3 (_angleInfo _circularIndexUtil _animationBehavior)
   (declare (ignorable _angleInfo _circularIndexUtil _animationBehavior))
   (let ((this (make-instance 'RotationAnimation)))
+    (RotationAnimation.jinit_3 this _angleInfo _circularIndexUtil _animationBehavior)
+    this))
+
+(defun RotationAnimation.jinit_3 (this _angleInfo _circularIndexUtil _animationBehavior)
+  (declare (ignorable this _angleInfo _circularIndexUtil _animationBehavior))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "IndexedAnimation" 1 this _animationBehavior)
     (setf (slot-value this 'f_frameUtil) (FrameUtil.jm_getInstance_0))
     (setf (slot-value this 'f_directionUtil) (DirectionUtil.jm_getInstance_0))
     
-    
-  (let ()
-    (block jreturn
-        nil
+     nil)
         (setf (slot-value this 'f_angleInfo) _angleInfo)
         (setf (slot-value this 'f_circularIndexUtil) _circularIndexUtil)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_nextRotationX_0) (defgeneric jm_nextRotationX_0 (this)))
@@ -159,6 +164,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_toString_0 (jm_append_1 (jm_append_1 (jm_append_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (call-next-method this)) "circularIndexUtil: ") (jm_toString_0 (slot-value this 'f_circularIndexUtil))) "angleInfo: ") (jm_toString_0 (slot-value this 'f_angleInfo))))))))
+(JR.inheritStatics "RotationAnimation" "IndexedAnimation")
+(JR.inheritStatics "RotationAnimation" "RotationAnimationInterface")
 
 
+(JR.classPackage "RotationAnimation" "org.allbinary.animation")
 

@@ -1,58 +1,57 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.media.graphics.geography.map.racetrack
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.media.graphics.geography.map.racetrack
 
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local PathFinderGraphVisitorFactoryBase = require("org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorFactoryBase")
-local PathFinderGraphVisitorBase = require("org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorBase")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass SimplePathFinderGraphVisitorFactory (PathFinderGraphVisitorFactoryBase)
+  ((f_edgeMinimum :initform 0)
+   (f_minPathWeight :initform 0)
+   (f_maxPathWeight :initform 0)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun SimplePathFinderGraphVisitorFactory.jnew_3 (_edgeMinimum _minPathWeight _maxPathWeight)
+  (declare (ignorable _edgeMinimum _minPathWeight _maxPathWeight))
+  (let ((this (make-instance 'SimplePathFinderGraphVisitorFactory)))
+    (SimplePathFinderGraphVisitorFactory.jinit_3 this _edgeMinimum _minPathWeight _maxPathWeight)
+    this))
 
-local SimplePathFinderGraphVisitorFactory = {}
-SimplePathFinderGraphVisitorFactory.__index = SimplePathFinderGraphVisitorFactory
-SimplePathFinderGraphVisitorFactory.className = "SimplePathFinderGraphVisitorFactory"
-setmetatable(SimplePathFinderGraphVisitorFactory, {__index = PathFinderGraphVisitorFactoryBase})
+(defun SimplePathFinderGraphVisitorFactory.jinit_3 (this _edgeMinimum _minPathWeight _maxPathWeight)
+  (declare (ignorable this _edgeMinimum _minPathWeight _maxPathWeight))
+  (JR.superInit "PathFinderGraphVisitorFactoryBase" 0 this)
+    
+    
+    
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_edgeMinimum) _edgeMinimum)
+        (setf (slot-value this 'f_minPathWeight) _minPathWeight)
+        (setf (slot-value this 'f_maxPathWeight) _maxPathWeight)))
+  this)
 
-function SimplePathFinderGraphVisitorFactory:_init_fields()
-    self.edgeMinimum = nil
-    self.minPathWeight = nil
-    self.maxPathWeight = nil
-end
+    
+(unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
+(defmethod jm_getInstance_1 ((this SimplePathFinderGraphVisitorFactory) _geographicMapInterface)
+  (declare (ignorable this _geographicMapInterface))
+  (let ()
+    (block jreturn
+        (return-from jreturn (BasePathFinderGraphVisitor.jnew_4 _geographicMapInterface (slot-value this 'f_edgeMinimum) (slot-value this 'f_minPathWeight) (slot-value this 'f_maxPathWeight))))))
+(JR.inheritStatics "SimplePathFinderGraphVisitorFactory" "PathFinderGraphVisitorFactoryBase")
 
 
-function SimplePathFinderGraphVisitorFactory.new(edgeMinimum, minPathWeight, maxPathWeight)
-    local self = setmetatable(PathFinderGraphVisitorFactoryBase.new(), SimplePathFinderGraphVisitorFactory)
-    self:_init_fields()
-        self.edgeMinimum = edgeMinimum
-        self.minPathWeight = minPathWeight
-        self.maxPathWeight = maxPathWeight
-    return self
-end
-
-
-function SimplePathFinderGraphVisitorFactory:getInstance(geographicMapInterface)
-        return BasePathFinderGraphVisitor.new(geographicMapInterface, self.edgeMinimum, self.minPathWeight, self.maxPathWeight)
-end
-
-return SimplePathFinderGraphVisitorFactory
+(JR.classPackage "SimplePathFinderGraphVisitorFactory" "org.allbinary.game.media.graphics.geography.map.racetrack")
 

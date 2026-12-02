@@ -39,13 +39,19 @@
     
 (defun TouchFeatureFactory.jnew_0 ()
   (let ((this (make-instance 'TouchFeatureFactory)))
+    (TouchFeatureFactory.jinit_0 this)
+    this))
+
+(defun TouchFeatureFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_TOUCH_ENABLED) (TouchFeature.jnew_1 "Touch Enabled"))
     (setf (slot-value this 'f_SHOW_SCREEN_BUTTONS) (TouchFeature.jnew_1 "Show"))
     (setf (slot-value this 'f_AUTO_HIDE_SHOW_SCREEN_BUTTONS) (TouchFeature.jnew_1 "Auto Hide (One Level)"))
     (setf (slot-value this 'f_HIDE_SCREEN_BUTTONS) (TouchFeature.jnew_1 "Hide"))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
 
+(JR.classPackage "TouchFeatureFactory" "org.allbinary.game.configuration.feature")
 

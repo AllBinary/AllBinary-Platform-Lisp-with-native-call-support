@@ -26,12 +26,18 @@
 (defun ColorFillBasePaintable.jnew_1 (_basicColor)
   (declare (ignorable _basicColor))
   (let ((this (make-instance 'ColorFillBasePaintable)))
+    (ColorFillBasePaintable.jinit_1 this _basicColor)
+    this))
+
+(defun ColorFillBasePaintable.jinit_1 (this _basicColor)
+  (declare (ignorable this _basicColor))
+  (JR.superInit "Paintable" 0 this)
     (setf (slot-value this 'f_basicColor) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_WHITE))
     
   (let ()
     (block jreturn
         (jm_setBasicColorP_1 this _basicColor)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setBasicColorP_1) (defgeneric jm_setBasicColorP_1 (this p1)))
@@ -72,6 +78,9 @@
   (declare (ignorable this _graphics))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "ColorFillBasePaintable" "Paintable")
+(JR.inheritStatics "ColorFillBasePaintable" "ColorCompositeInterface")
 
 
+(JR.classPackage "ColorFillBasePaintable" "org.allbinary.game.paint")
 

@@ -25,13 +25,18 @@
 (defun CompoundRotationAnimation.jnew_2 (_animationInterfaceArray _animationBehavior)
   (declare (ignorable _animationInterfaceArray _animationBehavior))
   (let ((this (make-instance 'CompoundRotationAnimation)))
-    
+    (CompoundRotationAnimation.jinit_2 this _animationInterfaceArray _animationBehavior)
+    this))
+
+(defun CompoundRotationAnimation.jinit_2 (this _animationInterfaceArray _animationBehavior)
+  (declare (ignorable this _animationInterfaceArray _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "RotationAnimation" 3 this (AngleInfo.jm_getInstance_1 (slot-value (AngleFactory.jm_getInstance_0) 'f_QUARTER_TOTAL_ANGLE)) (CircularIndexUtil.jm_createInstance_1 4) _animationBehavior)
+     nil)
         (setf (slot-value this 'f_animationInterfaceArray) _animationInterfaceArray)
         (setf (slot-value this 'f_circularIndexUtil) (CircularIndexUtil.jm_createInstance_1 (length (slot-value this 'f_animationInterfaceArray))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setFrame_1) (defgeneric jm_setFrame_1 (this p1)))
@@ -237,6 +242,9 @@
             (block jbreak (loop while (>= (setf _index (JR.i32 (- _index 1))) 0) do
                 (block jcontinue
             (jm_set_1 (aref (slot-value this 'f_animationInterfaceArray) _index) _gl))))))))
+(JR.inheritStatics "CompoundRotationAnimation" "RotationAnimation")
+(JR.inheritStatics "CompoundRotationAnimation" "CompoundAnimationInterface")
 
 
+(JR.classPackage "CompoundRotationAnimation" "org.allbinary.animation.compound")
 

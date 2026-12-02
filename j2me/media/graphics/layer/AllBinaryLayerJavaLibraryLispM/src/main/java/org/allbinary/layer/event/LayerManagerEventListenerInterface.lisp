@@ -23,7 +23,11 @@
 
 (defun LayerManagerEventListenerInterface.jnew_0 ()
   (let ((this (make-instance 'LayerManagerEventListenerInterface)))
+    (LayerManagerEventListenerInterface.jinit_0 this)
     this))
+
+(defun LayerManagerEventListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onCreateLayerManagerEvent_1) (defgeneric jm_onCreateLayerManagerEvent_1 (this p1)))
@@ -36,6 +40,8 @@
 (defmethod jm_onDeleteLayerManagerEvent_1 ((this LayerManagerEventListenerInterface) _layerManagerEvent)
   (declare (ignorable this _layerManagerEvent))
   (error (JR.newException "AbstractMethodError" "onDeleteLayerManagerEvent")))
+(JR.inheritStatics "LayerManagerEventListenerInterface" "EventListenerInterface")
 
 
+(JR.classPackage "LayerManagerEventListenerInterface" "org.allbinary.layer.event")
 

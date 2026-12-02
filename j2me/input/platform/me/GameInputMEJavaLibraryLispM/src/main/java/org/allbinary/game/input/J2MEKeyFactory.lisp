@@ -36,10 +36,15 @@
     
 (defun J2MEKeyFactory.jnew_0 ()
   (let ((this (make-instance 'J2MEKeyFactory)))
+    (J2MEKeyFactory.jinit_0 this)
+    this))
+
+(defun J2MEKeyFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_gameKeyFactory) (GameKeyFactory.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -142,4 +147,5 @@
         (return-from jreturn nil))))
 
 
+(JR.classPackage "J2MEKeyFactory" "org.allbinary.game.input")
 

@@ -25,14 +25,19 @@
 (defun ImageRotationAnimationFactory.jnew_7 (_image _width _height _dx _dy _angleIncrement _animationBehaviorFactory)
   (declare (ignorable _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory))
   (let ((this (make-instance 'ImageRotationAnimationFactory)))
-    
+    (ImageRotationAnimationFactory.jinit_7 this _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory)
+    this))
+
+(defun ImageRotationAnimationFactory.jinit_7 (this _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory)
+  (declare (ignorable this _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "BaseImageAnimationFactory" 7 this _image (PrimitiveIntUtil.jm_getArrayInstance_0) _width _height 0 0 _animationBehaviorFactory)
+     nil)
         (setf (slot-value this 'f_angleIncrement) _angleIncrement)
         (setf (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dx) _dx)
         (setf (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dy) _dy)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -40,7 +45,7 @@
   (declare (ignorable this _instanceId))
   (let ()
     (block jreturn
-        (if (or (not (eq (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dx) 0)) (not (eq (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dy) 0)))
+        (if (or (/= (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dx) 0) (/= (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dy) 0))
             (progn
             (jm_processAdjust_1 (slot-value this 'f_animationFactoryImageScaleUtil) this)
             (return-from jreturn (AdjustedImageBaseRotationAnimation.jnew_6 (jm_getImage_0 this) (AngleInfo.jm_getInstance_1 (slot-value this 'f_angleIncrement)) (slot-value (AngleFactory.jm_getInstance_0) 'f_TOTAL_ANGLE) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dx) (slot-value (slot-value this 'f_animationFactoryInitializationVisitor) 'f_dy) (jm_getOrCreateInstance_0 (slot-value this 'f_animationBehaviorFactory)))))
@@ -54,6 +59,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_angleIncrement)))))
+(JR.inheritStatics "ImageRotationAnimationFactory" "BaseImageAnimationFactory")
 
 
+(JR.classPackage "ImageRotationAnimationFactory" "org.allbinary.animation.image")
 

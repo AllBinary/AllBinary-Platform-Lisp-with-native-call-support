@@ -29,7 +29,11 @@
 
 (defun NullXmlRpcHandler.jnew_0 ()
   (let ((this (make-instance 'NullXmlRpcHandler)))
+    (NullXmlRpcHandler.jinit_0 this)
     this))
+
+(defun NullXmlRpcHandler.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_execute_2) (defgeneric jm_execute_2 (this p1 p2)))
@@ -38,6 +42,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_OBJECT)))))
+(JR.inheritStatics "NullXmlRpcHandler" "XmlRpcHandler")
 
 
+(JR.classPackage "NullXmlRpcHandler" "org.apache.xmlrpc")
 

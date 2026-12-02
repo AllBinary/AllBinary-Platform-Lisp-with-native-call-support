@@ -27,15 +27,20 @@
 (defun BoundBounceAI.jnew_4 (_ownerLayerInterface _gameInput _layerBounds _boundsVisitorInterface)
   (declare (ignorable _ownerLayerInterface _gameInput _layerBounds _boundsVisitorInterface))
   (let ((this (make-instance 'BoundBounceAI)))
-    (setf (slot-value this 'f_currentRelativeAngle) 0)
-    
-    
+    (BoundBounceAI.jinit_4 this _ownerLayerInterface _gameInput _layerBounds _boundsVisitorInterface)
+    this))
+
+(defun BoundBounceAI.jinit_4 (this _ownerLayerInterface _gameInput _layerBounds _boundsVisitorInterface)
+  (declare (ignorable this _ownerLayerInterface _gameInput _layerBounds _boundsVisitorInterface))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "BasicAI" 2 this _ownerLayerInterface _gameInput)
+    (setf (slot-value this 'f_currentRelativeAngle) 0)
+    
+     nil)
         (setf (slot-value this 'f_layerBounds) _layerBounds)
         (setf (slot-value this 'f_boundsVisitorInterface) _boundsVisitorInterface)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -54,6 +59,8 @@
   (let ()
     (block jreturn
         (jm_visit_1 (slot-value this 'f_layerBounds) (slot-value this 'f_boundsVisitorInterface)))))
+(JR.inheritStatics "BoundBounceAI" "BasicAI")
 
 
+(JR.classPackage "BoundBounceAI" "org.allbinary.game.ag.ai")
 

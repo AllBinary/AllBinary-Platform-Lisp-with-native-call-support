@@ -29,18 +29,23 @@
 (defun GameKeyCompleteMotionGestureInputEvent.jnew_3 (_name _motionGestureInput _inputToGameKeyMapping)
   (declare (ignorable _name _motionGestureInput _inputToGameKeyMapping))
   (let ((this (make-instance 'GameKeyCompleteMotionGestureInputEvent)))
+    (GameKeyCompleteMotionGestureInputEvent.jinit_3 this _name _motionGestureInput _inputToGameKeyMapping)
+    this))
+
+(defun GameKeyCompleteMotionGestureInputEvent.jinit_3 (this _name _motionGestureInput _inputToGameKeyMapping)
+  (declare (ignorable this _name _motionGestureInput _inputToGameKeyMapping))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "CompleteMotionGestureInputEvent" 2 this _name _motionGestureInput)
     (setf (slot-value this 'f_gameKeyEventFactory) (GameKeyEventFactory.jm_getInstance_0))
     (setf (slot-value this 'f_SOURCE_ID) (slot-value (slot-value this 'f_gameKeyEventFactory) 'f_MOTION_GESTURE_SOURCE_ID))
     (setf (slot-value this 'f_gameKey) (GameKey.jstatic_NULL_GAME_KEY))
     (setf (slot-value this 'f_gameKeyEvent) (GameKeyEvent.jstatic_NONE))
-    
-  (let ()
-    (block jreturn
-        nil
+     nil)
         (setf (slot-value this 'f_inputToGameKeyMapping) _inputToGameKeyMapping)
         (jm_add_1 (GameKeyCompleteMotionGestureInputEventFactory.jm_getInstance_0) this)
         (jm_update_0 this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getSourceId_0) (defgeneric jm_getSourceId_0 (this)))
@@ -60,9 +65,9 @@
         (handler-case (progn
             (jm_setGameKey_1 this (jm_getInstance_1 (slot-value this 'f_inputToGameKeyMapping) (jm_getId_0 (jm_getMotionGestureInput_0 this))))
             (jm_setGameKeyEvent_1 this (jm_getInstanceForInput_2 (slot-value this 'f_gameKeyEventFactory) this (jm_getGameKey_0 this))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_UPDATE) _e))))))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_UPDATE) _e)))))))
 
     
 (unless (fboundp 'jm_setGameKeyEvent_1) (defgeneric jm_setGameKeyEvent_1 (this p1)))
@@ -95,6 +100,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_gameKey)))))
+(JR.inheritStatics "GameKeyCompleteMotionGestureInputEvent" "CompleteMotionGestureInputEvent")
+(JR.inheritStatics "GameKeyCompleteMotionGestureInputEvent" "GameKeyEventSourceInterface")
 
 
+(JR.classPackage "GameKeyCompleteMotionGestureInputEvent" "org.allbinary.game.input.motion.action")
 

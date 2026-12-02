@@ -26,13 +26,18 @@
 (defun LayerManagerEvent.jnew_2 (_layerManager _crud)
   (declare (ignorable _layerManager _crud))
   (let ((this (make-instance 'LayerManagerEvent)))
-    (setf (slot-value this 'f_layerInterface) (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
-    
+    (LayerManagerEvent.jinit_2 this _layerManager _crud)
+    this))
+
+(defun LayerManagerEvent.jinit_2 (this _layerManager _crud)
+  (declare (ignorable this _layerManager _crud))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "AllBinaryEventObject" 1 this _layerManager)
+    (setf (slot-value this 'f_layerInterface) (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
+     nil)
         (setf (slot-value this 'f_crud) _crud)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getLayerInterface_0) (defgeneric jm_getLayerInterface_0 (this)))
@@ -64,6 +69,8 @@
         (jm_append_1 _stringBuffer (JR.unescape "\\nCRUD: "))
         (jm_append_1 _stringBuffer (slot-value this 'f_crud))
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
+(JR.inheritStatics "LayerManagerEvent" "AllBinaryEventObject")
 
 
+(JR.classPackage "LayerManagerEvent" "org.allbinary.layer.event")
 

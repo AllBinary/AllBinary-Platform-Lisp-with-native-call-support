@@ -23,7 +23,11 @@
 
 (defun ScoreableInterface.jnew_0 ()
   (let ((this (make-instance 'ScoreableInterface)))
+    (ScoreableInterface.jinit_0 this)
     this))
+
+(defun ScoreableInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getPoints_0) (defgeneric jm_getPoints_0 (this)))
@@ -44,4 +48,5 @@
   (error (JR.newException "AbstractMethodError" "removePoints")))
 
 
+(JR.classPackage "ScoreableInterface" "org.allbinary.game.score")
 

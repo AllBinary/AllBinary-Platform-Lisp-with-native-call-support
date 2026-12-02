@@ -33,13 +33,18 @@
     
 (defun DemoGameMidletStateFactory.jnew_0 ()
   (let ((this (make-instance 'DemoGameMidletStateFactory)))
+    (DemoGameMidletStateFactory.jinit_0 this)
+    this))
+
+(defun DemoGameMidletStateFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_NONE) (DemoGameMidletState.jnew_0))
     (setf (slot-value this 'f_START_DEMO) (DemoGameMidletState.jnew_0))
     (setf (slot-value this 'f_START_GAME) (DemoGameMidletState.jnew_0))
     (setf (slot-value this 'f_START_INPUT_MAPPING) (DemoGameMidletState.jnew_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun DemoGameMidletStateFactory.jm_getInstance_0 ()
@@ -48,4 +53,5 @@
         (return-from jreturn (DemoGameMidletStateFactory.jstatic_STATE)))))
 
 
+(JR.classPackage "DemoGameMidletStateFactory" "org.allbinary.game.midlet")
 

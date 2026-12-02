@@ -58,6 +58,14 @@
 (defun CollidableDestroyableDamageableLayer.jnew_4 (_groupInterface _name _layerInfo _viewPosition)
   (declare (ignorable _groupInterface _name _layerInfo _viewPosition))
   (let ((this (make-instance 'CollidableDestroyableDamageableLayer)))
+    (CollidableDestroyableDamageableLayer.jinit_4 this _groupInterface _name _layerInfo _viewPosition)
+    this))
+
+(defun CollidableDestroyableDamageableLayer.jinit_4 (this _groupInterface _name _layerInfo _viewPosition)
+  (declare (ignorable this _groupInterface _name _layerInfo _viewPosition))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "CollidableCompositeLayer" 4 this _name _layerInfo _viewPosition (CollidableNeverCollideBehaviorFactory.jm_getInstance_0))
     
     
     
@@ -70,15 +78,12 @@
     (setf (slot-value this 'f_allBinaryGameLayerManagerP) (AllBinaryGameLayerManager.jm_getNullInstance_0))
     (setf (slot-value this 'f_isDraggable) nil)
     (setf (slot-value this 'f_isDragged) nil)
-    (setf (slot-value this 'f_isDropped) nil)
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_isDropped) nil) nil)
         (setf (slot-value this 'f_initWidth) (jm_getWidth_0 _layerInfo))
         (setf (slot-value this 'f_initHeight) (jm_getHeight_0 _layerInfo))
         (setf (slot-value this 'f_groupInterface) _groupInterface)
         (setf (slot-value this 'f_pickupBehavior) (PickupBehavior.jm_getNullInstance_0))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_initPosition_0) (defgeneric jm_initPosition_0 (this)))
@@ -112,7 +117,7 @@
   (declare (ignorable this _damage _damageType))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_getDamage_1) (defgeneric jm_getDamage_1 (this p1)))
@@ -120,7 +125,7 @@
   (declare (ignorable this _damageType))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_isDestroyed_0) (defgeneric jm_isDestroyed_0 (this)))
@@ -128,7 +133,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_getGroupInterface_0) (defgeneric jm_getGroupInterface_0 (this)))
@@ -155,7 +160,7 @@
         (setf (slot-value this 'f_allBinaryGameLayerManagerP) _allBinaryGameLayerManager)
         (if (null (slot-value this 'f_allBinaryGameLayerManagerP))
             (progn
-            (error (JR.newException "RuntimeException")))))))
+            (JR.throw (JR.newException "RuntimeException")))))))
 
     
 (unless (fboundp 'jm_isReadyForExplosion_0) (defgeneric jm_isReadyForExplosion_0 (this)))
@@ -425,6 +430,12 @@
         (setf _stringBuffer (StringMaker.jnew_0))
         (jm_toStringAppend_1 this _stringBuffer)
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
+(JR.inheritStatics "CollidableDestroyableDamageableLayer" "CollidableCompositeLayer")
+(JR.inheritStatics "CollidableDestroyableDamageableLayer" "DestroyableInterface")
+(JR.inheritStatics "CollidableDestroyableDamageableLayer" "DamageableInterface")
+(JR.inheritStatics "CollidableDestroyableDamageableLayer" "PickupCompositeInterface")
+(JR.inheritStatics "CollidableDestroyableDamageableLayer" "SpecialGameInputInterface")
 
 
+(JR.classPackage "CollidableDestroyableDamageableLayer" "org.allbinary.game.layer.special")
 

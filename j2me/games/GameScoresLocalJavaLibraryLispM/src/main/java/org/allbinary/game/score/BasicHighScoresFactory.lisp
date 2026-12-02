@@ -19,6 +19,12 @@
 (defun BasicHighScoresFactory.jnew_2 (_abeClientInformation _softwareInformation)
   (declare (ignorable _abeClientInformation _softwareInformation))
   (let ((this (make-instance 'BasicHighScoresFactory)))
+    (BasicHighScoresFactory.jinit_2 this _abeClientInformation _softwareInformation)
+    this))
+
+(defun BasicHighScoresFactory.jinit_2 (this _abeClientInformation _softwareInformation)
+  (declare (ignorable this _abeClientInformation _softwareInformation))
+  (JR.superInit "HighScoresBase" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
     (setf (slot-value this 'f_highScoresArray) (JR.newArray nil 1))
@@ -29,7 +35,7 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_abeClientInformation) _abeClientInformation)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_fetchHighScores_2) (defgeneric jm_fetchHighScores_2 (this p1 p2)))
@@ -49,8 +55,8 @@
         (handler-case (progn
             (setf (aref (slot-value this 'f_highScoresArray) 0) (RecordStoreHighScores.jm_getInstance_6 (slot-value this 'f_abeClientInformation) _gameInfo (slot-value this 'f_TOP) (slot-value this 'f_PERSONAL_HIGH_SCORES) (slot-value this 'f_SCORES) (ScoreComparator.jnew_1 t)))
             (jm_setHighScoresArray_1 _highScoresResultsListener (slot-value this 'f_highScoresArray)))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value this 'f_FETCH) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value this 'f_FETCH) _e)))))))
 
     
 (unless (fboundp 'jm_createHighScoresHelper_0) (defgeneric jm_createHighScoresHelper_0 (this)))
@@ -69,6 +75,8 @@
             (progn
             (return-from jreturn t)))
         (return-from jreturn nil))))
+(JR.inheritStatics "BasicHighScoresFactory" "HighScoresBase")
 
 
+(JR.classPackage "BasicHighScoresFactory" "org.allbinary.game.score")
 

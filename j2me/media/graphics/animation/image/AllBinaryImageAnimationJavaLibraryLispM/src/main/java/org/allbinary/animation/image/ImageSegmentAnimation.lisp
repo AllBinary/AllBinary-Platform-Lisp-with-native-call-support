@@ -30,22 +30,27 @@
 (defun ImageSegmentAnimation.jnew_3 (_image _sequenceArray _animationBehavior)
   (declare (ignorable _image _sequenceArray _animationBehavior))
   (let ((this (make-instance 'ImageSegmentAnimation)))
-    
-    
-    
-    
-    
-    
+    (ImageSegmentAnimation.jinit_3 this _image _sequenceArray _animationBehavior)
+    this))
+
+(defun ImageSegmentAnimation.jinit_3 (this _image _sequenceArray _animationBehavior)
+  (declare (ignorable this _image _sequenceArray _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "ImageAnimation" 2 this _image _animationBehavior)
+    
+    
+    
+    
+    
+     nil)
         (setf (slot-value this 'f_startX) 0)
         (setf (slot-value this 'f_startY) 0)
         (setf (slot-value this 'f_drawWidth) (jm_getWidth_0 (jm_getImage_0 this)))
         (setf (slot-value this 'f_drawHeight) (jm_getHeight_0 (jm_getImage_0 this)))
         (setf (slot-value this 'f_circularIndexUtil) (CircularIndexUtil.jm_createInstance_1 (slot-value this 'f_drawHeight)))
         (setf (slot-value this 'f_sequenceArray) _sequenceArray)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_nextFrame_0) (defgeneric jm_nextFrame_0 (this)))
@@ -173,6 +178,8 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_drawHeight) _drawHeight))))
+(JR.inheritStatics "ImageSegmentAnimation" "ImageAnimation")
 
 
+(JR.classPackage "ImageSegmentAnimation" "org.allbinary.animation.image")
 

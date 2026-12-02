@@ -23,13 +23,19 @@
 
 (defun TickableInterface.jnew_0 ()
   (let ((this (make-instance 'TickableInterface)))
+    (TickableInterface.jinit_0 this)
     this))
+
+(defun TickableInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_processTick_1) (defgeneric jm_processTick_1 (this p1)))
 (defmethod jm_processTick_1 ((this TickableInterface) _allBinaryLayerManager)
   (declare (ignorable this _allBinaryLayerManager))
   (error (JR.newException "AbstractMethodError" "processTick")))
+(JR.inheritStatics "TickableInterface" "NamedInterface")
 
 
+(JR.classPackage "TickableInterface" "org.allbinary.game.tick")
 

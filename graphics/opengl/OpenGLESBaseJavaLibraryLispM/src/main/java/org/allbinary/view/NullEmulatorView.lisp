@@ -29,7 +29,11 @@
 
 (defun NullEmulatorView.jnew_0 ()
   (let ((this (make-instance 'NullEmulatorView)))
+    (NullEmulatorView.jinit_0 this)
     this))
+
+(defun NullEmulatorView.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_setMidlet_1) (defgeneric jm_setMidlet_1 (this p1)))
@@ -51,6 +55,8 @@
   (declare (ignorable this _displayable))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NullEmulatorView" "EmulatorViewInterface")
 
 
+(JR.classPackage "NullEmulatorView" "org.allbinary.view")
 

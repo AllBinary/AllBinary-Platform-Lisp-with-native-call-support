@@ -37,10 +37,15 @@
 (defun PrimaryThreadPool.jnew_3 (_poolName _numThreads _priority)
   (declare (ignorable _poolName _numThreads _priority))
   (let ((this (make-instance 'PrimaryThreadPool)))
+    (PrimaryThreadPool.jinit_3 this _poolName _numThreads _priority)
+    this))
+
+(defun PrimaryThreadPool.jinit_3 (this _poolName _numThreads _priority)
+  (declare (ignorable this _poolName _numThreads _priority))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "ThreadPool" 3 this _poolName _numThreads _priority) nil)))
+  this)
 
     
 (unless (fboundp 'jm_runTask_1) (defgeneric jm_runTask_1 (this p1)))
@@ -66,6 +71,8 @@
   (let ()
     (block jreturn
         (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (slot-value this 'f_threadPoolStrings) 'f_COMPLETE_TASK)) (jm_toString_1 (StringUtil.jm_getInstance_0) _task))) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN)))))
+(JR.inheritStatics "PrimaryThreadPool" "ThreadPool")
 
 
+(JR.classPackage "PrimaryThreadPool" "org.allbinary.thread")
 

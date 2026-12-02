@@ -29,7 +29,11 @@
 
 (defun ColorFillPaintableFactory.jnew_0 ()
   (let ((this (make-instance 'ColorFillPaintableFactory)))
+    (ColorFillPaintableFactory.jinit_0 this)
     this))
+
+(defun ColorFillPaintableFactory.jinit_0 (this)
+  this)
 
     
 (defun ColorFillPaintableFactory.jm_getInstance_0 ()
@@ -52,4 +56,5 @@
             (return-from jreturn (ColorFillPaintable.jnew_1 _basicColor)))))))
 
 
+(JR.classPackage "ColorFillPaintableFactory" "org.allbinary.game.paint")
 

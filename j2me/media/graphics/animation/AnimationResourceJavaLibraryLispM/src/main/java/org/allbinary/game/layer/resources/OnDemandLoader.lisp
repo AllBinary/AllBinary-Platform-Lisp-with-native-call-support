@@ -27,6 +27,11 @@
 (defun OnDemandLoader.jnew_3 (_onDemandResourcesFactory _gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory _resourceAnimationInterfaceFactoryInterfaceFactory)
   (declare (ignorable _onDemandResourcesFactory _gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory _resourceAnimationInterfaceFactoryInterfaceFactory))
   (let ((this (make-instance 'OnDemandLoader)))
+    (OnDemandLoader.jinit_3 this _onDemandResourcesFactory _gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory _resourceAnimationInterfaceFactoryInterfaceFactory)
+    this))
+
+(defun OnDemandLoader.jinit_3 (this _onDemandResourcesFactory _gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory _resourceAnimationInterfaceFactoryInterfaceFactory)
+  (declare (ignorable this _onDemandResourcesFactory _gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory _resourceAnimationInterfaceFactoryInterfaceFactory))
     
     
     
@@ -35,7 +40,7 @@
         (setf (slot-value this 'f_onDemandResourcesFactory) _onDemandResourcesFactory)
         (setf (slot-value this 'f_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory) _gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory)
         (setf (slot-value this 'f_resourceAnimationInterfaceFactoryInterfaceFactory) _resourceAnimationInterfaceFactoryInterfaceFactory)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_3) (defgeneric jm_init_3 (this p1 p2 p3)))
@@ -98,4 +103,5 @@
                 (setf _index (jm_initAt_5 _onDemandResources _imageCache (slot-value this 'f_resourceAnimationInterfaceFactoryInterfaceFactory) _portion _loadingString _index)))))))))))
 
 
+(JR.classPackage "OnDemandLoader" "org.allbinary.game.layer.resources")
 

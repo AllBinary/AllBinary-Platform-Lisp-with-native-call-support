@@ -1,76 +1,69 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2002 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
 
-local GameInfo = require("org.allbinary.game.GameInfo")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellType = require("org.allbinary.media.graphics.geography.map.GeographicMapCellType")
-local GeographicMapCompositeInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface")
-local AllBinaryGameLayerManager = require("org.allbinary.game.layer.AllBinaryGameLayerManager")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(defclass FakeLayerManager (AllBinaryGameLayerManager)
+  ((f_geographicMapInterfaceArray :initform nil)
+   (f_cachedGeographicMapCellTypes :initform nil)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+    
+(defun FakeLayerManager.jnew_1 (_gameInfo)
+  (declare (ignorable _gameInfo))
+  (let ((this (make-instance 'FakeLayerManager)))
+    (FakeLayerManager.jinit_1 this _gameInfo)
+    this))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun FakeLayerManager.jinit_1 (this _gameInfo)
+  (declare (ignorable this _gameInfo))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "AllBinaryGameLayerManager" 3 this (slot-value (BasicColorFactory.jm_getInstance_0) 'f_BLACK) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_WHITE) _gameInfo)
+    (setf (slot-value this 'f_geographicMapInterfaceArray) (BasicGeographicMap.jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY))
+    (setf (slot-value this 'f_cachedGeographicMapCellTypes) (GeographicMapCellType.jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY)) nil)))
+  this)
 
-local FakeLayerManager = {}
-FakeLayerManager.__index = FakeLayerManager
-FakeLayerManager.className = "FakeLayerManager"
-setmetatable(FakeLayerManager, {__index = AllBinaryGameLayerManager})
+    
+(unless (fboundp 'jm_getGeographicMapInterface_0) (defgeneric jm_getGeographicMapInterface_0 (this)))
+(defmethod jm_getGeographicMapInterface_0 ((this FakeLayerManager))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_geographicMapInterfaceArray)))))
 
-function FakeLayerManager:_init_fields()
-    self.geographicMapInterfaceArray = BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY
-    self.geographicMapCellTypeArray = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY
-end
+    
+(unless (fboundp 'jm_setGeographicMapInterface_1) (defgeneric jm_setGeographicMapInterface_1 (this p1)))
+(defmethod jm_setGeographicMapInterface_1 ((this FakeLayerManager) _geographicMapInterfaceArray)
+  (declare (ignorable this _geographicMapInterfaceArray))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_geographicMapInterfaceArray) _geographicMapInterfaceArray)
+        (setf (slot-value this 'f_cachedGeographicMapCellTypes) (JR.newArray nil (length (slot-value this 'f_geographicMapInterfaceArray)))))))
 
-
-function FakeLayerManager.new(gameInfo)
-    local self = setmetatable(AllBinaryGameLayerManager.new(BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE, gameInfo), FakeLayerManager)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function FakeLayerManager:getGeographicMapInterface()
-        return self.geographicMapInterfaceArray
-end
-
-
-function FakeLayerManager:setGeographicMapInterface(geographicMapInterfaceArray)
-        self.geographicMapInterfaceArray = geographicMapInterfaceArray
-        self.geographicMapCellTypeArray = java_new_array(nil, (self.geographicMapInterfaceArray.n or #self.geographicMapInterfaceArray))
-end
+    
+(unless (fboundp 'jm_geographicMapCellTypeArray_0) (defgeneric jm_geographicMapCellTypeArray_0 (this)))
+(defmethod jm_geographicMapCellTypeArray_0 ((this FakeLayerManager))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_cachedGeographicMapCellTypes)))))
+(JR.inheritStatics "FakeLayerManager" "AllBinaryGameLayerManager")
+(JR.inheritStatics "FakeLayerManager" "GeographicMapCompositeInterface")
 
 
-function FakeLayerManager:geographicMapCellTypeArray()
-        return self.geographicMapCellTypeArray
-end
-
-return FakeLayerManager
+(JR.classPackage "FakeLayerManager" "org.allbinary.game.layer")
 

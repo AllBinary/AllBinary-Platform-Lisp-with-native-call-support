@@ -29,13 +29,20 @@
 
 (defun LayerManagerNoDebug.jnew_0 ()
   (let ((this (make-instance 'LayerManagerNoDebug)))
+    (LayerManagerNoDebug.jinit_0 this)
     this))
+
+(defun LayerManagerNoDebug.jinit_0 (this)
+  (JR.superInit "LayerManagerLoggingBase" 0 this)
+  this)
 
     
 (defun LayerManagerNoDebug.jm_getInstance_0 ()
   (let ()
     (block jreturn
         (return-from jreturn (LayerManagerNoDebug.jstatic_instance)))))
+(JR.inheritStatics "LayerManagerNoDebug" "LayerManagerLoggingBase")
 
 
+(JR.classPackage "LayerManagerNoDebug" "org.allbinary.layer")
 

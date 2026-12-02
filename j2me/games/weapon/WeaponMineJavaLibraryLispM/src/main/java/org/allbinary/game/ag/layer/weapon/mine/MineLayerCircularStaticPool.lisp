@@ -29,7 +29,11 @@
 
 (defun MineLayerCircularStaticPool.jnew_0 ()
   (let ((this (make-instance 'MineLayerCircularStaticPool)))
+    (MineLayerCircularStaticPool.jinit_0 this)
     this))
+
+(defun MineLayerCircularStaticPool.jinit_0 (this)
+  this)
 
     
 (defun MineLayerCircularStaticPool.jm_init_1 (_viewPositionFactoryInterface)
@@ -46,4 +50,5 @@
         (return-from jreturn (MineLayerCircularStaticPool.jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL)))))
 
 
+(JR.classPackage "MineLayerCircularStaticPool" "org.allbinary.game.ag.layer.weapon.mine")
 

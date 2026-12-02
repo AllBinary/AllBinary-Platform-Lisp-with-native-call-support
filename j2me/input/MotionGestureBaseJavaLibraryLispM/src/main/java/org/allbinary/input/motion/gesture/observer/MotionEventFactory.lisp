@@ -32,6 +32,11 @@
 (defun MotionEventFactory.jnew_2 (_source _id)
   (declare (ignorable _source _id))
   (let ((this (make-instance 'MotionEventFactory)))
+    (MotionEventFactory.jinit_2 this _source _id)
+    this))
+
+(defun MotionEventFactory.jinit_2 (this _source _id)
+  (declare (ignorable this _source _id))
     
     
   (let ()
@@ -39,7 +44,7 @@
         (setf (slot-value this 'f_source) _source)
         (setf (slot-value this 'f_id) _id)
         (setf (MotionEventFactory.jstatic_index) (jm_getId_0 (slot-value (TouchMotionGestureFactory.jm_getInstance_0) 'f_LAST_MOTION)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_0) (defgeneric jm_getInstance_0 (this)))
@@ -55,6 +60,8 @@
             (return-from jreturn (MotionGestureEvent.jnew_3 (slot-value this 'f_source) (slot-value this 'f_id) (slot-value (TouchMotionGestureFactory.jm_getInstance_0) 'f_NO_MOTION))))
             (progn
             (return-from jreturn (MotionGestureEvent.jnew_3 (slot-value this 'f_source) (slot-value this 'f_id) _input)))))))
+(JR.inheritStatics "MotionEventFactory" "AllBinaryEventObjectFactoryInterface")
 
 
+(JR.classPackage "MotionEventFactory" "org.allbinary.input.motion.gesture.observer")
 

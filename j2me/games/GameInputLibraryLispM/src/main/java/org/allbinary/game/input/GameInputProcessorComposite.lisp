@@ -27,15 +27,20 @@
 (defun GameInputProcessorComposite.jnew_2 (_name _gameInputProcessorInterface)
   (declare (ignorable _name _gameInputProcessorInterface))
   (let ((this (make-instance 'GameInputProcessorComposite)))
-    
-    
-    (setf (slot-value this 'f_NAME_LABEL) " GameInputProcessorInterface: ")
+    (GameInputProcessorComposite.jinit_2 this _name _gameInputProcessorInterface)
+    this))
+
+(defun GameInputProcessorComposite.jinit_2 (this _name _gameInputProcessorInterface)
+  (declare (ignorable this _name _gameInputProcessorInterface))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "PlayerGameInput" 3 this (BasicArrayListD.jnew_0) (BasicArrayListD.jnew_0) (JR.i32 (- 1)))
+    
+    
+    (setf (slot-value this 'f_NAME_LABEL) " GameInputProcessorInterface: ") nil)
         (setf (slot-value this 'f_name) _name)
         (setf (slot-value this 'f_gameInputProcessorInterface) _gameInputProcessorInterface)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_update_0) (defgeneric jm_update_0 (this)))
@@ -47,8 +52,8 @@
         (handler-case (progn
             (setf _list (jm_getGameKeyEventList_0 this))
             (jm_onInput_1 (slot-value this 'f_gameInputProcessorInterface) _list))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_UPDATE) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_UPDATE) _e)))))))
 
     
 (unless (fboundp 'jm_toString_0) (defgeneric jm_toString_0 (this)))
@@ -57,6 +62,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_toString_0 (jm_append_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (call-next-method this)) (slot-value this 'f_NAME_LABEL)) (slot-value this 'f_name)))))))
+(JR.inheritStatics "GameInputProcessorComposite" "PlayerGameInput")
 
 
+(JR.classPackage "GameInputProcessorComposite" "org.allbinary.game.input")
 

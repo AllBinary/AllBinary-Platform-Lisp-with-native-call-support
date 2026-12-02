@@ -30,9 +30,13 @@
 
 (defun RandomRotationFactory.jnew_0 ()
   (let ((this (make-instance 'RandomRotationFactory)))
+    (RandomRotationFactory.jinit_0 this)
+    this))
+
+(defun RandomRotationFactory.jinit_0 (this)
     (setf (slot-value this 'f_myRandomFactory) (MyRandomFactory.jm_getInstance_0))
     (setf (slot-value this 'f_angleFactory) (AngleFactory.jm_getInstance_0))
-    this))
+  this)
 
     
 (defun RandomRotationFactory.jm_getInstance_0 ()
@@ -61,4 +65,5 @@
         (return-from jreturn (jm_getNextInt_1 (slot-value this 'f_myRandomFactory) (JR.i32 (* _howMuch 10)))))))
 
 
+(JR.classPackage "RandomRotationFactory" "org.allbinary.graphics.pipeline")
 

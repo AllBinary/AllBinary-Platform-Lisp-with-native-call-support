@@ -25,11 +25,16 @@
 (defun PoolType.jnew_1 (_cacheType)
   (declare (ignorable _cacheType))
   (let ((this (make-instance 'PoolType)))
+    (PoolType.jinit_1 this _cacheType)
+    this))
+
+(defun PoolType.jinit_1 (this _cacheType)
+  (declare (ignorable this _cacheType))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_cacheType) _cacheType)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getCacheType_0) (defgeneric jm_getCacheType_0 (this)))
@@ -50,4 +55,5 @@
         (return-from jreturn (JR.concat _POOL_TYPE (jm_toString_0 (jm_getCacheType_0 this)))))))
 
 
+(JR.classPackage "PoolType" "org.allbinary.logic.util.cache")
 

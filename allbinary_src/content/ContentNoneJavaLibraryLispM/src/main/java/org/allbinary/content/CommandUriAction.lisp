@@ -29,8 +29,12 @@
 
 (defun CommandUriAction.jnew_0 ()
   (let ((this (make-instance 'CommandUriAction)))
-    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (CommandUriAction.jinit_0 this)
     this))
+
+(defun CommandUriAction.jinit_0 (this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+  this)
 
     
 (defun CommandUriAction.jm_getInstance_0 ()
@@ -53,4 +57,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "CommandUriAction" "org.allbinary.content")
 

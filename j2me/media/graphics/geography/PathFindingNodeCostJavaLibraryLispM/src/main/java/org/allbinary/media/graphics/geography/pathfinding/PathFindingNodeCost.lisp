@@ -1,117 +1,103 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2006 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2006 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.pathfinding
 
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local PathFindingNode = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingNode")
--- java.lang.Comparable has no Lua module
-local Comparable = {}
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(defclass PathFindingNodeCost (PathFindingNode)
+  ((f_commonSeps :initform nil)
+   (f_pathFindingNodeCostInfoP :initform nil)))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(defvar PathFindingNodeCost.jcell_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY :jnone)
+(defun PathFindingNodeCost.jstatic_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY ()
+  (when (eq PathFindingNodeCost.jcell_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY :jnone) (setf PathFindingNodeCost.jcell_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY (JR.newArray nil 0 0)))
+  PathFindingNodeCost.jcell_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY)
+(defun (setf PathFindingNodeCost.jstatic_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY) (value) (setf PathFindingNodeCost.jcell_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY value))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+    
+(defun PathFindingNodeCost.jnew_3 (_parent _geographicMapCellPosition _pathFindingNodeCostInfo)
+  (declare (ignorable _parent _geographicMapCellPosition _pathFindingNodeCostInfo))
+  (let ((this (make-instance 'PathFindingNodeCost)))
+    (PathFindingNodeCost.jinit_3 this _parent _geographicMapCellPosition _pathFindingNodeCostInfo)
+    this))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun PathFindingNodeCost.jinit_3 (this _parent _geographicMapCellPosition _pathFindingNodeCostInfo)
+  (declare (ignorable this _parent _geographicMapCellPosition _pathFindingNodeCostInfo))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "PathFindingNode" 2 this _parent _geographicMapCellPosition)
+    (setf (slot-value this 'f_commonSeps) (CommonSeps.jm_getInstance_0))
+     nil)
+        (setf (slot-value this 'f_pathFindingNodeCostInfoP) _pathFindingNodeCostInfo)
+        (if (null (slot-value this 'f_geographicMapCellPosition))
+            (progn
+            (JR.throw (JR.newException "Exception" "No GeographicMapCellPosition"))))
+        (if (null (jm_getPathFindingNodeCostInfo_0 this))
+            (progn
+            (JR.throw (JR.newException "Exception" "No PathFindingNodeCostInfo"))))))
+  this)
 
-local PathFindingNodeCost = {}
-PathFindingNodeCost.__index = PathFindingNodeCost
-PathFindingNodeCost.className = "PathFindingNodeCost"
-setmetatable(PathFindingNodeCost, {__index = PathFindingNode})
+    
+(unless (fboundp 'jm_getPathFindingNodeCostInfo_0) (defgeneric jm_getPathFindingNodeCostInfo_0 (this)))
+(defmethod jm_getPathFindingNodeCostInfo_0 ((this PathFindingNodeCost))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_pathFindingNodeCostInfoP)))))
 
-function PathFindingNodeCost:_init_fields()
-    self.commonSeps = CommonSeps.getInstance()
-    self.pathFindingNodeCostInfoP = nil
-end
+    
+(unless (fboundp 'jm_setPathFindingNodeCostInfo_1) (defgeneric jm_setPathFindingNodeCostInfo_1 (this p1)))
+(defmethod jm_setPathFindingNodeCostInfo_1 ((this PathFindingNodeCost) _pathFindingNodeCostInfo)
+  (declare (ignorable this _pathFindingNodeCostInfo))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_pathFindingNodeCostInfoP) _pathFindingNodeCostInfo))))
+
+    
+(unless (fboundp 'jm_compareTo_1) (defgeneric jm_compareTo_1 (this p1)))
+(defmethod jm_compareTo_1 ((this PathFindingNodeCost) _pathFindingNodeCost)
+  (declare (ignorable this _pathFindingNodeCost))
+  (let ()
+    (block jreturn
+        (return-from jreturn (jm_compareTo_1 (slot-value this 'f_pathFindingNodeCostInfoP) (slot-value _pathFindingNodeCost 'f_pathFindingNodeCostInfoP))))))
+
+    
+(unless (fboundp 'jm_toString_0) (defgeneric jm_toString_0 (this)))
+(defmethod jm_toString_0 ((this PathFindingNodeCost))
+  (declare (ignorable this))
+  (let (_stringBuffer _pathFindingNode)
+  (declare (ignorable _stringBuffer _pathFindingNode))
+    (block jreturn
+        (setf _stringBuffer (StringMaker.jnew_0))
+        (jm_append_1 _stringBuffer (JR.className this))
+        (jm_append_1 _stringBuffer (slot-value (CommonLabels.jm_getInstance_0) 'f_COLON_SEP))
+        (jm_append_1 _stringBuffer (jm_toString_0 (jm_getPathFindingNodeCostInfo_0 this)))
+        (jm_append_1 _stringBuffer " Path: ")
+        (jm_append_1 _stringBuffer (JR.toString (slot-value this 'f_geographicMapCellPosition)))
+        (setf _pathFindingNode (slot-value this 'f_parent))
+        (block jbreak (loop while (not (null _pathFindingNode)) do
+                (block jcontinue
+            (jm_append_1 _stringBuffer (JR.toString (slot-value _pathFindingNode 'f_geographicMapCellPosition)))
+            (jm_append_1 _stringBuffer (slot-value (slot-value this 'f_commonSeps) 'f_SPACE))
+            (setf _pathFindingNode (slot-value _pathFindingNode 'f_parent)))))
+        (return-from jreturn (jm_toString_0 _stringBuffer)))))
+(JR.inheritStatics "PathFindingNodeCost" "PathFindingNode")
+(JR.inheritStatics "PathFindingNodeCost" "Comparable")
 
 
-function PathFindingNodeCost.new(parent, geographicMapCellPosition, pathFindingNodeCostInfo)
-    local self = setmetatable(PathFindingNode.new(parent, geographicMapCellPosition), PathFindingNodeCost)
-    self:_init_fields()
-        -- super(...) made self above
-        self.pathFindingNodeCostInfoP = pathFindingNodeCostInfo
-        if self.geographicMapCellPosition == nil then
-            error(java_exception("Exception", "No GeographicMapCellPosition"), 0)
-        end
-        if self:getPathFindingNodeCostInfo() == nil then
-            error(java_exception("Exception", "No PathFindingNodeCostInfo"), 0)
-        end
-    return self
-end
-
-
-function PathFindingNodeCost:getPathFindingNodeCostInfo()
-        return self.pathFindingNodeCostInfoP
-end
-
-
-function PathFindingNodeCost:setPathFindingNodeCostInfo(pathFindingNodeCostInfo)
-        self.pathFindingNodeCostInfoP = pathFindingNodeCostInfo
-end
-
-
-function PathFindingNodeCost:compareTo(pathFindingNodeCost)
-        return self.pathFindingNodeCostInfoP:compareTo(pathFindingNodeCost.pathFindingNodeCostInfoP)
-end
-
-
-function PathFindingNodeCost:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(getmetatable(self).className)
-        stringBuffer:append(CommonLabels.getInstance().COLON_SEP)
-        stringBuffer:append(tostring(self:getPathFindingNodeCostInfo()))
-        stringBuffer:append(" Path: ")
-        stringBuffer:append(tostring(self.geographicMapCellPosition))
-        local pathFindingNode = self.parent
-        while pathFindingNode ~= nil do
-            stringBuffer:append(tostring(pathFindingNode.geographicMapCellPosition))
-            stringBuffer:append(self.commonSeps.SPACE)
-            pathFindingNode = pathFindingNode.parent
-        end
-        return tostring(stringBuffer)
-end
-PathFindingNodeCost.__tostring = function(self) return self:toString() end
-
-PathFindingNodeCost.NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = java_new_array(nil, 0, 0)
-
-return PathFindingNodeCost
+(JR.classPackage "PathFindingNodeCost" "org.allbinary.media.graphics.geography.pathfinding")
 

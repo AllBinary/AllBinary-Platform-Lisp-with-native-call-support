@@ -29,7 +29,12 @@
 
 (defun EarlySoundsFactory.jnew_0 ()
   (let ((this (make-instance 'EarlySoundsFactory)))
+    (EarlySoundsFactory.jinit_0 this)
     this))
+
+(defun EarlySoundsFactory.jinit_0 (this)
+  (JR.superInit "BaseSoundsFactory" 0 this)
+  this)
 
     
 (unless (fboundp 'jm_getSoundInterfaceArray_0) (defgeneric jm_getSoundInterfaceArray_0 (this)))
@@ -49,6 +54,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (EarlySoundsFactory.jstatic_instance)))))
+(JR.inheritStatics "EarlySoundsFactory" "BaseSoundsFactory")
 
 
+(JR.classPackage "EarlySoundsFactory" "org.allbinary.media.audio")
 

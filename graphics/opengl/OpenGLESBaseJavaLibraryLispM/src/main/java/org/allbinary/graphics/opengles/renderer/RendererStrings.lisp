@@ -33,12 +33,16 @@
 
 (defun RendererStrings.jnew_0 ()
   (let ((this (make-instance 'RendererStrings)))
+    (RendererStrings.jinit_0 this)
+    this))
+
+(defun RendererStrings.jinit_0 (this)
     (setf (slot-value this 'f_ON_SURFACE_CREATED) "onSurfaceCreated")
     (setf (slot-value this 'f_ON_SURFACE_CHANGED) "onSurfaceChanged")
     (setf (slot-value this 'f_ON_DRAW_FRAME) "onDrawFrame")
     (setf (slot-value this 'f_ON_DRAW_FRAME_THREED) "onDrawFrameThreed")
     (setf (slot-value this 'f_ON_DRAW_FRAME_2D) "onDrawFrame2d")
-    this))
+  this)
 
     
 (defun RendererStrings.jm_getInstance_0 ()
@@ -47,4 +51,5 @@
         (return-from jreturn (RendererStrings.jstatic_instance)))))
 
 
+(JR.classPackage "RendererStrings" "org.allbinary.graphics.opengles.renderer")
 

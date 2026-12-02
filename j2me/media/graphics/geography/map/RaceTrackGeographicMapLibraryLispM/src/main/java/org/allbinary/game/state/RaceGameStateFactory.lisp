@@ -1,56 +1,54 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.state
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2025 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.state
 
-local NullUtil = require("org.allbinary.logic.NullUtil")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass RaceGameStateFactory (JObject)
+  ((f_START_GAME_STATE :initform nil)
+   (f_YELLOW_LIGHT_GAME_STATE :initform nil)
+   (f_RED_LIGHT_GAME_STATE :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar RaceGameStateFactory.jcell_instance :jnone)
+(defun RaceGameStateFactory.jstatic_instance ()
+  (when (eq RaceGameStateFactory.jcell_instance :jnone) (setf RaceGameStateFactory.jcell_instance (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_OBJECT)))
+  RaceGameStateFactory.jcell_instance)
+(defun (setf RaceGameStateFactory.jstatic_instance) (value) (setf RaceGameStateFactory.jcell_instance value))
 
-local RaceGameStateFactory = {}
-RaceGameStateFactory.__index = RaceGameStateFactory
-RaceGameStateFactory.className = "RaceGameStateFactory"
+(defun RaceGameStateFactory.jnew_0 ()
+  (let ((this (make-instance 'RaceGameStateFactory)))
+    (RaceGameStateFactory.jinit_0 this)
+    this))
 
-function RaceGameStateFactory:_init_fields()
-    self.START_GAME_STATE = GameStateFactory.getInstance():createGameState("START_GAME_STATE")
-    self.YELLOW_LIGHT_GAME_STATE = GameStateFactory.getInstance():createGameState("YELLOW_LIGHT_GAME_STATE")
-    self.RED_LIGHT_GAME_STATE = GameStateFactory.getInstance():createGameState("RED_LIGHT_GAME_STATE")
-end
+(defun RaceGameStateFactory.jinit_0 (this)
+    (setf (slot-value this 'f_START_GAME_STATE) (jm_createGameState_1 (GameStateFactory.jm_getInstance_0) "START_GAME_STATE"))
+    (setf (slot-value this 'f_YELLOW_LIGHT_GAME_STATE) (jm_createGameState_1 (GameStateFactory.jm_getInstance_0) "YELLOW_LIGHT_GAME_STATE"))
+    (setf (slot-value this 'f_RED_LIGHT_GAME_STATE) (jm_createGameState_1 (GameStateFactory.jm_getInstance_0) "RED_LIGHT_GAME_STATE"))
+  this)
 
-function RaceGameStateFactory.new()
-    local self = setmetatable({}, RaceGameStateFactory)
-    self:_init_fields()
-    return self
-end
+    
+(defun RaceGameStateFactory.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (if (eq (RaceGameStateFactory.jstatic_instance) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_OBJECT))
+            (progn
+            (setf (RaceGameStateFactory.jstatic_instance) (RaceGameStateFactory.jnew_0))))
+        (return-from jreturn (RaceGameStateFactory.jstatic_instance)))))
 
 
-function RaceGameStateFactory.getInstance()
-        if RaceGameStateFactory.instance == NullUtil.getInstance().NULL_OBJECT then
-            RaceGameStateFactory.instance = RaceGameStateFactory.new()
-        end
-        return RaceGameStateFactory.instance
-end
-
-RaceGameStateFactory.instance = NullUtil.getInstance().NULL_OBJECT
-
-return RaceGameStateFactory
+(JR.classPackage "RaceGameStateFactory" "org.allbinary.game.state")
 

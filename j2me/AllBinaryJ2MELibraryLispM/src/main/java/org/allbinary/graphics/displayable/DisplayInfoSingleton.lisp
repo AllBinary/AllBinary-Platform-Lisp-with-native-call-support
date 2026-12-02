@@ -73,6 +73,11 @@
     
 (defun DisplayInfoSingleton.jnew_0 ()
   (let ((this (make-instance 'DisplayInfoSingleton)))
+    (DisplayInfoSingleton.jinit_0 this)
+    this))
+
+(defun DisplayInfoSingleton.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonLabels) (CommonLabels.jm_getInstance_0))
     (setf (slot-value this 'f_commonSeps) (CommonSeps.jm_getInstance_0))
@@ -80,9 +85,9 @@
     (setf (slot-value this 'f_ORIENTATION) "ORIENTATION")
     (setf (slot-value this 'f_ADJUSTING_FOR_SCALING_IN_PORTRAIT) "Adjusting for Scaling in portrait display ratio: ")
     (setf (slot-value this 'f_ADJUSTING_FOR_SCALING_IN_LANDSCAPE) "Adjusting for Scaling in landscape display ratio: ")
-    (setf (slot-value this 'f_last) (JR.newArray 0 4))
-    (setf (slot-value this 'f_lastHalf) (JR.newArray 0 4))
-    (setf (slot-value this 'f_full) (JR.newArray 0 4))
+    (setf (slot-value this 'f_last) (JR.tagArray "I" (JR.newArray 0 4)))
+    (setf (slot-value this 'f_lastHalf) (JR.tagArray "I" (JR.newArray 0 4)))
+    (setf (slot-value this 'f_full) (JR.tagArray "I" (JR.newArray 0 4)))
     
     
     
@@ -128,7 +133,7 @@
             (setf (slot-value this 'f_scaleLargestTo) 640.0f0))
             (progn
             (setf (slot-value this 'f_scaleLargestTo) 1080.0f0)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getLastHalf_0) (defgeneric jm_getLastHalf_0 (this)))
@@ -286,8 +291,8 @@
                 (progn
                 (jm_processForced_0 this)))
             (jm_clear_0 (slot-value this 'f_list)))
-            (error (_e) (declare (ignorable _e))
-            (PreLogUtil.jm_putOE_4 (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value this 'f_FIRE_METHOD_NAME) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (PreLogUtil.jm_putOE_4 (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value this 'f_FIRE_METHOD_NAME) _e)))))))
 
     
 (unless (fboundp 'jm_processForced_0) (defgeneric jm_processForced_0 (this)))
@@ -302,8 +307,8 @@
             (jm_fireEvent_1 (DisplayChangeEventHandler.jm_getInstance_0) (slot-value this 'f_displayChangeEvent))
             (jm_fireEvent_1 (LastDisplayChangeEventHandler.jm_getInstance_0) (slot-value this 'f_displayChangeEvent))
             (jm_onSurfaceChanged_0 _swtJOGLProcessor))
-            (error (_e) (declare (ignorable _e))
-            (PreLogUtil.jm_putOE_4 (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value this 'f_FIRE_METHOD_NAME) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (PreLogUtil.jm_putOE_4 (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value this 'f_FIRE_METHOD_NAME) _e)))))))
 
     
 (unless (fboundp 'jm_update_2) (defgeneric jm_update_2 (this p1 p2)))
@@ -567,4 +572,5 @@
         (return-from jreturn (slot-value this 'f_yOffset)))))
 
 
+(JR.classPackage "DisplayInfoSingleton" "org.allbinary.graphics.displayable")
 

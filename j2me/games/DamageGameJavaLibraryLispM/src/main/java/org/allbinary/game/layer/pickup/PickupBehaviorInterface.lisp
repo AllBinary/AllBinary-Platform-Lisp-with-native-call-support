@@ -23,7 +23,11 @@
 
 (defun PickupBehaviorInterface.jnew_0 ()
   (let ((this (make-instance 'PickupBehaviorInterface)))
+    (PickupBehaviorInterface.jinit_0 this)
     this))
+
+(defun PickupBehaviorInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_doPickup_1) (defgeneric jm_doPickup_1 (this p1)))
@@ -38,4 +42,5 @@
   (error (JR.newException "AbstractMethodError" "doPickupLayer")))
 
 
+(JR.classPackage "PickupBehaviorInterface" "org.allbinary.game.layer.pickup")
 

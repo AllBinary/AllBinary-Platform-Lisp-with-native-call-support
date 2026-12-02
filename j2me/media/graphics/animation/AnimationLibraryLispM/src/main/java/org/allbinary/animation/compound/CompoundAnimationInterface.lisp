@@ -23,7 +23,11 @@
 
 (defun CompoundAnimationInterface.jnew_0 ()
   (let ((this (make-instance 'CompoundAnimationInterface)))
+    (CompoundAnimationInterface.jinit_0 this)
     this))
+
+(defun CompoundAnimationInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_nextAnimation_0) (defgeneric jm_nextAnimation_0 (this)))
@@ -48,6 +52,8 @@
 (defmethod jm_getCurrentAnimation_0 ((this CompoundAnimationInterface))
   (declare (ignorable this))
   (error (JR.newException "AbstractMethodError" "getCurrentAnimation")))
+(JR.inheritStatics "CompoundAnimationInterface" "AnimationInterface")
 
 
+(JR.classPackage "CompoundAnimationInterface" "org.allbinary.animation.compound")
 

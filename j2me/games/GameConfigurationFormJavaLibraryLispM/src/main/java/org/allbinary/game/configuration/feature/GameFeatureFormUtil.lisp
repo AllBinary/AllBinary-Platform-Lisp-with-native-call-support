@@ -30,9 +30,13 @@
 
 (defun GameFeatureFormUtil.jnew_0 ()
   (let ((this (make-instance 'GameFeatureFormUtil)))
+    (GameFeatureFormUtil.jinit_0 this)
+    this))
+
+(defun GameFeatureFormUtil.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_meUtil) (MIDPUtil.jm_getInstance_0))
-    this))
+  this)
 
     
 (defun GameFeatureFormUtil.jm_getInstance_0 ()
@@ -113,4 +117,5 @@
                 (setf _index (JR.i32 (+ _index 1)))))))))
 
 
+(JR.classPackage "GameFeatureFormUtil" "org.allbinary.game.configuration.feature")
 

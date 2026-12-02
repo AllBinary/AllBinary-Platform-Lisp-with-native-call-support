@@ -26,14 +26,19 @@
 (defun HackRotationSpriteIndexedAnimation.jnew_4 (_sprite _image _angleInfo _animationBehavior)
   (declare (ignorable _sprite _image _angleInfo _animationBehavior))
   (let ((this (make-instance 'HackRotationSpriteIndexedAnimation)))
-    
-    
+    (HackRotationSpriteIndexedAnimation.jinit_4 this _sprite _image _angleInfo _animationBehavior)
+    this))
+
+(defun HackRotationSpriteIndexedAnimation.jinit_4 (this _sprite _image _angleInfo _animationBehavior)
+  (declare (ignorable this _sprite _image _angleInfo _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "RotationAnimation" 3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv 360 (jm_getAngleIncrement_0 (jm_getAngleIncrementInfo_0 _angleInfo)))) _animationBehavior)
+    
+     nil)
         (setf (slot-value this 'f_sprite) _sprite)
         (setf (slot-value this 'f_image) _image)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getAnimationSize_0) (defgeneric jm_getAnimationSize_0 (this)))
@@ -123,6 +128,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (PrimitiveIntUtil.jm_getArrayInstance_0)))))
+(JR.inheritStatics "HackRotationSpriteIndexedAnimation" "RotationAnimation")
 
 
+(JR.classPackage "HackRotationSpriteIndexedAnimation" "org.allbinary.animation.image.sprite")
 

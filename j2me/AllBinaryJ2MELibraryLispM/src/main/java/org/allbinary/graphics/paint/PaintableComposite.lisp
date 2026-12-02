@@ -25,11 +25,17 @@
 (defun PaintableComposite.jnew_1 (_paintableArray)
   (declare (ignorable _paintableArray))
   (let ((this (make-instance 'PaintableComposite)))
+    (PaintableComposite.jinit_1 this _paintableArray)
+    this))
+
+(defun PaintableComposite.jinit_1 (this _paintableArray)
+  (declare (ignorable this _paintableArray))
+  (JR.superInit "Paintable" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_paintableArray) _paintableArray)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -58,6 +64,8 @@
                 (block jcontinue
             (jm_paintThreed_1 (aref (slot-value this 'f_paintableArray) _index) _graphics))
                 (setf _index (JR.i32 (- _index 1)))))))))
+(JR.inheritStatics "PaintableComposite" "Paintable")
 
 
+(JR.classPackage "PaintableComposite" "org.allbinary.graphics.paint")
 

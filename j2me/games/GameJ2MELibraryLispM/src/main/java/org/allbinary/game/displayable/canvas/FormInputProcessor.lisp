@@ -32,6 +32,12 @@
 (defun FormInputProcessor.jnew_1 (_allBinaryGameCanvas)
   (declare (ignorable _allBinaryGameCanvas))
   (let ((this (make-instance 'FormInputProcessor)))
+    (FormInputProcessor.jinit_1 this _allBinaryGameCanvas)
+    this))
+
+(defun FormInputProcessor.jinit_1 (this _allBinaryGameCanvas)
+  (declare (ignorable this _allBinaryGameCanvas))
+  (JR.superInit "InputProcessor" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_gameKeyEventFactory) (GameKeyEventFactory.jm_getInstance_0))
@@ -43,7 +49,7 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_allBinaryGameCanvas) _allBinaryGameCanvas)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_keyPressedByDevice_2) (defgeneric jm_keyPressedByDevice_2 (this p1 p2)))
@@ -57,8 +63,8 @@
             (setf _input (jm_getInstanceById_1 (slot-value this 'f_inputFactory) _keyCode))
             (setf _gameKeyEvent (jm_getInstanceForInput_2 (slot-value this 'f_gameKeyEventFactory) (slot-value this 'f_allBinaryGameCanvas) _input))
             (jm_fireEventForGameKeyEvent_1 (slot-value this 'f_downKeyEventHandler) _gameKeyEvent))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_gameInputStrings) 'f_ADD_KEY_EVENT) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_gameInputStrings) 'f_ADD_KEY_EVENT) _e)))))))
 
     
 (unless (fboundp 'jm_keyReleasedByDevice_3) (defgeneric jm_keyReleasedByDevice_3 (this p1 p2 p3)))
@@ -77,8 +83,10 @@
                 (setf _gameKeyEvent (jm_getInstanceForInput_2 (slot-value this 'f_gameKeyEventFactory) _gameKeyEventSourceInterface _gameKey))
                 (jm_fireEvent_1 (slot-value this 'f_upGameKeyEventHandler) _gameKeyEvent)
                 (jm_fireEvent_1 (jm_getInstanceForDevice_1 (slot-value this 'f_upGameKeyEventHandler) _deviceId) _gameKeyEvent))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_gameInputStrings) 'f_ADD_KEY_EVENT) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_gameInputStrings) 'f_ADD_KEY_EVENT) _e)))))))
+(JR.inheritStatics "FormInputProcessor" "InputProcessor")
 
 
+(JR.classPackage "FormInputProcessor" "org.allbinary.game.displayable.canvas")
 

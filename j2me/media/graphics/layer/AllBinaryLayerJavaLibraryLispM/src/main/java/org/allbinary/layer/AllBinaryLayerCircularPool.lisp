@@ -24,9 +24,15 @@
     
 (defun AllBinaryLayerCircularPool.jnew_0 ()
   (let ((this (make-instance 'AllBinaryLayerCircularPool)))
+    (AllBinaryLayerCircularPool.jinit_0 this)
+    this))
+
+(defun AllBinaryLayerCircularPool.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BaseCircularPool" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_initAllBinaryLayerCircularPool_2) (defgeneric jm_initAllBinaryLayerCircularPool_2 (this p1 p2)))
@@ -43,6 +49,8 @@
                 (block jcontinue
             (setf (aref (slot-value this 'f_OBJECT_ARRAY) _localIndex) (jm_getInstance_0 _allbinaryLayerFactoryInterface)))
                 (setf _localIndex (JR.i32 (+ _localIndex 1)))))))))
+(JR.inheritStatics "AllBinaryLayerCircularPool" "BaseCircularPool")
 
 
+(JR.classPackage "AllBinaryLayerCircularPool" "org.allbinary.layer")
 

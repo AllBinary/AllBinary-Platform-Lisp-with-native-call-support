@@ -30,9 +30,13 @@
 
 (defun PartnerIdentifierFileUtil.jnew_0 ()
   (let ((this (make-instance 'PartnerIdentifierFileUtil)))
+    (PartnerIdentifierFileUtil.jinit_0 this)
+    this))
+
+(defun PartnerIdentifierFileUtil.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_FILE_NAME) "partner.txt")
-    this))
+  this)
 
     
 (defun PartnerIdentifierFileUtil.jm_getInstance_0 ()
@@ -51,7 +55,7 @@
             (setf _resourceUtil (ResourceUtil.jm_getInstance_0))
             (setf _inputStream (jm_getResourceAsStream_1 _resourceUtil (slot-value this 'f_FILE_NAME)))
             (setf _inputStreamReader (InputStreamReader.jnew_1 _inputStream))
-            (setf _chars (JR.newArray 0 30))
+            (setf _chars (JR.tagArray "C" (JR.newArray 0 30)))
             (setf _size (jm_read_1 _inputStreamReader _chars))
             (setf _partnerString (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
             (if (> _size 0)
@@ -59,10 +63,11 @@
                 (setf _partnerString (JR.fromChars _chars 0 _size))))
             (jm_close_0 _inputStreamReader)
             (return-from jreturn _partnerString))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
             (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_GET) _e)
-            (return-from jreturn (slot-value (StringUtil.jm_getInstance_0) 'f_NULL_STRING)))))))
+            (return-from jreturn (slot-value (StringUtil.jm_getInstance_0) 'f_NULL_STRING))))))))
 
 
+(JR.classPackage "PartnerIdentifierFileUtil" "org.allbinary.logic.system.security.licensing")
 

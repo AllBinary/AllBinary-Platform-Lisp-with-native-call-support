@@ -23,7 +23,12 @@
 
 (defun MediaInterface.jnew_0 ()
   (let ((this (make-instance 'MediaInterface)))
+    (MediaInterface.jinit_0 this)
     this))
 
+(defun MediaInterface.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "MediaInterface" "org.allbinary.logic.system.hardware.components.interfaces")
 

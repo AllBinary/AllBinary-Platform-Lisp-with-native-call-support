@@ -36,9 +36,14 @@
     
 (defun ByteUtil.jnew_0 ()
   (let ((this (make-instance 'ByteUtil)))
+    (ByteUtil.jinit_0 this)
+    this))
+
+(defun ByteUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_xor_2) (defgeneric jm_xor_2 (this p1 p2)))
@@ -47,7 +52,7 @@
   (let (_bytes _size _index _currentByte)
   (declare (ignorable _bytes _size _index _currentByte))
     (block jreturn
-        (setf _bytes (JR.newArray 0 (length _array)))
+        (setf _bytes (JR.tagArray "B" (JR.newArray 0 (length _array))))
         (setf _size (length _array))
         (setf _index 0)
         (setf _currentByte 0)
@@ -65,7 +70,7 @@
   (let (_bytes _size _index)
   (declare (ignorable _bytes _size _index))
     (block jreturn
-        (setf _bytes (JR.newArray 0 (length _array)))
+        (setf _bytes (JR.tagArray "B" (JR.newArray 0 (length _array))))
         (setf _size (length _array))
         (setf _index 0)
         (block jbreak (loop while (< _index _size) do
@@ -160,4 +165,5 @@
         (return-from jreturn t))))
 
 
+(JR.classPackage "ByteUtil" "org.allbinary.logic.java.byteutil")
 

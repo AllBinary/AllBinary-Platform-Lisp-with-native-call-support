@@ -30,9 +30,15 @@
     
 (defun FeaturedAnimationInterfaceFactoryInterfaceFactory.jnew_0 ()
   (let ((this (make-instance 'FeaturedAnimationInterfaceFactoryInterfaceFactory)))
+    (FeaturedAnimationInterfaceFactoryInterfaceFactory.jinit_0 this)
+    this))
+
+(defun FeaturedAnimationInterfaceFactoryInterfaceFactory.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "FeaturedResourceFactory" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0 ()
@@ -71,7 +77,7 @@
                     (progn
                     (return-from jreturn (Rectangle.jnew_3 (jm_createXY_2 _pointFactory _x _y) (ash (JR.i32 (* (jm_getWidth_0 _rectangle) _scale)) (- (logand 1 31))) (ash (JR.i32 (* (jm_getHeight_0 _rectangle) _scale)) (- (logand 1 31))))))))))
                 (setf _index (JR.i32 (+ _index 1))))))
-        (error (JR.newException "Exception" (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "No rectangle available for current feature selection or Resource: ") _resource)))))))
+        (JR.throw (JR.newException "Exception" (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "No rectangle available for current feature selection or Resource: ") _resource)))))))
 
     
 (unless (fboundp 'jm_getProcedural_1) (defgeneric jm_getProcedural_1 (this p1)))
@@ -150,7 +156,7 @@
                     (jm_appendint_1 _stringBuffer (jm_size_0 (jm_getHashtable_0 _featureInterface)))
                     (jm_append_1 _stringBuffer _RESOURCES_LABEL))))
                     (setf _index (JR.i32 (+ _index 1))))))
-            (error (JR.newException "Exception" (jm_toString_0 _stringBuffer))))
+            (JR.throw (JR.newException "Exception" (jm_toString_0 _stringBuffer))))
             (progn
             (setf _stringBuffer (StringMaker.jnew_0))
             (progn
@@ -163,7 +169,9 @@
                     (setf _index (JR.i32 (+ _index 1))))))
             (setf _result (jm_toString_0 _stringBuffer))
             (jm_delete_2 _stringBuffer 0 (jm_length_0 _stringBuffer))
-            (error (JR.newException "Exception" (jm_toString_0 (jm_append_1 (jm_append_1 (jm_append_1 (jm_append_1 _stringBuffer "No feature resource type available for Resource: ") _resource) " Resource Factories Available: ") _result)))))))))
+            (JR.throw (JR.newException "Exception" (jm_toString_0 (jm_append_1 (jm_append_1 (jm_append_1 (jm_append_1 _stringBuffer "No feature resource type available for Resource: ") _resource) " Resource Factories Available: ") _result)))))))))
+(JR.inheritStatics "FeaturedAnimationInterfaceFactoryInterfaceFactory" "FeaturedResourceFactory")
 
 
+(JR.classPackage "FeaturedAnimationInterfaceFactoryInterfaceFactory" "org.allbinary.animation")
 

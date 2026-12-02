@@ -29,8 +29,12 @@
 
 (defun LockedResources.jnew_0 ()
   (let ((this (make-instance 'LockedResources)))
-    (setf (slot-value this 'f_LOCKED_DEMO_GAME_FEATURE_RESOURCE) "/locked_demo_game_feature_64_by_64.png")
+    (LockedResources.jinit_0 this)
     this))
+
+(defun LockedResources.jinit_0 (this)
+    (setf (slot-value this 'f_LOCKED_DEMO_GAME_FEATURE_RESOURCE) "/locked_demo_game_feature_64_by_64.png")
+  this)
 
     
 (defun LockedResources.jm_getInstance_0 ()
@@ -39,4 +43,5 @@
         (return-from jreturn (LockedResources.jstatic_instance)))))
 
 
+(JR.classPackage "LockedResources" "org.allbinary.logic.system.security.licensing")
 

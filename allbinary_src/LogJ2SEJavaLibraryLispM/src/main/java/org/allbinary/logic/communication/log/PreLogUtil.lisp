@@ -31,9 +31,14 @@
     
 (defun PreLogUtil.jnew_0 ()
   (let ((this (make-instance 'PreLogUtil)))
+    (PreLogUtil.jinit_0 this)
+    this))
+
+(defun PreLogUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun PreLogUtil.jm_put_3 (_specialMessage _anyType _functionName)
@@ -53,7 +58,7 @@
             (progn
             (setf _className (JR.className _anyType))))
         (setf _message (jm_get_4 (LogFormatUtil.jm_getInstance_0) _className _functionName _specialMessage _exception))
-        (JR.print (JR.str (PreLogUtil.jstatic_LOG_SUCCESS)))
+        (JR.print (PreLogUtil.jstatic_LOG_SUCCESS))
         (JR.println _message))))
 
     
@@ -70,8 +75,9 @@
   (declare (ignorable _message))
     (block jreturn
         (setf _message (jm_get_4 (LogFormatUtil.jm_getInstance_0) _className _functionName _specialMessage _exception))
-        (JR.print (JR.str (PreLogUtil.jstatic_LOG_SUCCESS)))
+        (JR.print (PreLogUtil.jstatic_LOG_SUCCESS))
         (JR.println _message))))
 
 
+(JR.classPackage "PreLogUtil" "org.allbinary.logic.communication.log")
 

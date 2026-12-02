@@ -24,9 +24,14 @@
     
 (defun Tracking.jnew_0 ()
   (let ((this (make-instance 'Tracking)))
+    (Tracking.jinit_0 this)
+    this))
+
+(defun Tracking.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -36,4 +41,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "Tracking" "org.allbinary.game.tracking")
 

@@ -1,103 +1,108 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local RotationAnimation = require("org.allbinary.animation.RotationAnimation")
-local LayerInterface = require("org.allbinary.layer.LayerInterface")
-local BasicDecimal = require("org.allbinary.logic.math.BasicDecimal")
-local GeographicMapCellHistory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellHistory")
-local GeographicMapCellPositionTracking = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking")
-local VehiclePropertiesCompositeInterface = require("org.allbinary.game.layer.VehiclePropertiesCompositeInterface")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass VehicleLayerInterface (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun VehicleLayerInterface.jnew_0 ()
+  (let ((this (make-instance 'VehicleLayerInterface)))
+    (VehicleLayerInterface.jinit_0 this)
+    this))
 
--- Java interface
-local VehicleLayerInterface = {}
-VehicleLayerInterface.__index = VehicleLayerInterface
-VehicleLayerInterface.className = "VehicleLayerInterface"
-setmetatable(VehicleLayerInterface, {__index = LayerInterface})
+(defun VehicleLayerInterface.jinit_0 (this)
+  this)
+
+    
+(unless (fboundp 'jm_getGameKeyEventList_0) (defgeneric jm_getGameKeyEventList_0 (this)))
+(defmethod jm_getGameKeyEventList_0 ((this VehicleLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getGameKeyEventList")))
+
+    
+(unless (fboundp 'jm_getSpeedBasicDecimal_0) (defgeneric jm_getSpeedBasicDecimal_0 (this)))
+(defmethod jm_getSpeedBasicDecimal_0 ((this VehicleLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getSpeedBasicDecimal")))
+
+    
+(unless (fboundp 'jm_isReadyForExplosion_0) (defgeneric jm_isReadyForExplosion_0 (this)))
+(defmethod jm_isReadyForExplosion_0 ((this VehicleLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "isReadyForExplosion")))
+
+    
+(unless (fboundp 'jm_getRotationAnimationInterface_0) (defgeneric jm_getRotationAnimationInterface_0 (this)))
+(defmethod jm_getRotationAnimationInterface_0 ((this VehicleLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getRotationAnimationInterface")))
+
+    
+(unless (fboundp 'jm_setRotationAnimationInterface_1) (defgeneric jm_setRotationAnimationInterface_1 (this p1)))
+(defmethod jm_setRotationAnimationInterface_1 ((this VehicleLayerInterface) _animationInterface)
+  (declare (ignorable this _animationInterface))
+  (error (JR.newException "AbstractMethodError" "setRotationAnimationInterface")))
+
+    
+(unless (fboundp 'jm_isDestroyed_0) (defgeneric jm_isDestroyed_0 (this)))
+(defmethod jm_isDestroyed_0 ((this VehicleLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "isDestroyed")))
+
+    
+(unless (fboundp 'jm_isFinish_0) (defgeneric jm_isFinish_0 (this)))
+(defmethod jm_isFinish_0 ((this VehicleLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "isFinish")))
+
+    
+(unless (fboundp 'jm_getFinalPosition_0) (defgeneric jm_getFinalPosition_0 (this)))
+(defmethod jm_getFinalPosition_0 ((this VehicleLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getFinalPosition")))
+
+    
+(unless (fboundp 'jm_handleFinish_0) (defgeneric jm_handleFinish_0 (this)))
+(defmethod jm_handleFinish_0 ((this VehicleLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "handleFinish")))
+
+    
+(unless (fboundp 'jm_getGeographicMapCellPositionTracking_0) (defgeneric jm_getGeographicMapCellPositionTracking_0 (this)))
+(defmethod jm_getGeographicMapCellPositionTracking_0 ((this VehicleLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getGeographicMapCellPositionTracking")))
+
+    
+(unless (fboundp 'jm_getGeographicMapCellHistoryArray_0) (defgeneric jm_getGeographicMapCellHistoryArray_0 (this)))
+(defmethod jm_getGeographicMapCellHistoryArray_0 ((this VehicleLayerInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getGeographicMapCellHistoryArray")))
+
+    
+(unless (fboundp 'jm_setGeographicMapCellHistoryArray_1) (defgeneric jm_setGeographicMapCellHistoryArray_1 (this p1)))
+(defmethod jm_setGeographicMapCellHistoryArray_1 ((this VehicleLayerInterface) _geographicMapCellHistory)
+  (declare (ignorable this _geographicMapCellHistory))
+  (error (JR.newException "AbstractMethodError" "setGeographicMapCellHistoryArray")))
+(JR.inheritStatics "VehicleLayerInterface" "LayerInterface")
+(JR.inheritStatics "VehicleLayerInterface" "VehiclePropertiesCompositeInterface")
 
 
-function VehicleLayerInterface:getGameKeyEventList()
-    error("abstract method getGameKeyEventList")
-end
-
-
-function VehicleLayerInterface:getSpeedBasicDecimal()
-    error("abstract method getSpeedBasicDecimal")
-end
-
-
-function VehicleLayerInterface:isReadyForExplosion()
-    error("abstract method isReadyForExplosion")
-end
-
-
-function VehicleLayerInterface:getRotationAnimationInterface()
-    error("abstract method getRotationAnimationInterface")
-end
-
-
-function VehicleLayerInterface:setRotationAnimationInterface(animationInterface)
-    error("abstract method setRotationAnimationInterface")
-end
-
-
-function VehicleLayerInterface:isDestroyed()
-    error("abstract method isDestroyed")
-end
-
-
-function VehicleLayerInterface:isFinish()
-    error("abstract method isFinish")
-end
-
-
-function VehicleLayerInterface:getFinalPosition()
-    error("abstract method getFinalPosition")
-end
-
-
--- throws Exception
-function VehicleLayerInterface:handleFinish()
-    error("abstract method handleFinish")
-end
-
-
-function VehicleLayerInterface:getGeographicMapCellPositionTracking()
-    error("abstract method getGeographicMapCellPositionTracking")
-end
-
-
-function VehicleLayerInterface:getGeographicMapCellHistoryArray()
-    error("abstract method getGeographicMapCellHistoryArray")
-end
-
-
-function VehicleLayerInterface:setGeographicMapCellHistoryArray(geographicMapCellHistory)
-    error("abstract method setGeographicMapCellHistoryArray")
-end
-
-return VehicleLayerInterface
+(JR.classPackage "VehicleLayerInterface" "org.allbinary.game.layer")
 

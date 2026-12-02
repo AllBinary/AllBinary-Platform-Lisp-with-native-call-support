@@ -23,7 +23,11 @@
 
 (defun DiveAndDirectionalTrackingAICompositeVisitorFactory.jnew_0 ()
   (let ((this (make-instance 'DiveAndDirectionalTrackingAICompositeVisitorFactory)))
+    (DiveAndDirectionalTrackingAICompositeVisitorFactory.jinit_0 this)
     this))
+
+(defun DiveAndDirectionalTrackingAICompositeVisitorFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -34,4 +38,5 @@
         (return-from jreturn (Visitor.jm_getInstance_0)))))
 
 
+(JR.classPackage "DiveAndDirectionalTrackingAICompositeVisitorFactory" "org.allbinary.game.ag.ai")
 

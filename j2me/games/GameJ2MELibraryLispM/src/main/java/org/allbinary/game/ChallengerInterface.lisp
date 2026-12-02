@@ -15,7 +15,11 @@
 
 (defun ChallengerInterface.jnew_0 ()
   (let ((this (make-instance 'ChallengerInterface)))
+    (ChallengerInterface.jinit_0 this)
     this))
+
+(defun ChallengerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_setWinner_1) (defgeneric jm_setWinner_1 (this p1)))
@@ -24,4 +28,5 @@
   (error (JR.newException "AbstractMethodError" "setWinner")))
 
 
+(JR.classPackage "ChallengerInterface" "org.allbinary.game")
 

@@ -31,9 +31,14 @@
 (defun MultiplayerBehavior.jnew_1 (_username)
   (declare (ignorable _username))
   (let ((this (make-instance 'MultiplayerBehavior)))
+    (MultiplayerBehavior.jinit_1 this _username)
+    this))
+
+(defun MultiplayerBehavior.jinit_1 (this _username)
+  (declare (ignorable this _username))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_startTick_0) (defgeneric jm_startTick_0 (this)))
@@ -58,4 +63,5 @@
         (return-from jreturn 0))))
 
 
+(JR.classPackage "MultiplayerBehavior" "org.allbinary.game.multiplayer.layer")
 

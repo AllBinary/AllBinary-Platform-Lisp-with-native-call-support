@@ -28,6 +28,11 @@
 (defun Sounds.jnew_1 (_soundsFactoryInterface)
   (declare (ignorable _soundsFactoryInterface))
   (let ((this (make-instance 'Sounds)))
+    (Sounds.jinit_1 this _soundsFactoryInterface)
+    this))
+
+(defun Sounds.jinit_1 (this _soundsFactoryInterface)
+  (declare (ignorable this _soundsFactoryInterface))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_soundStrings) (SoundStrings.jm_getInstance_0))
@@ -35,7 +40,7 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_soundsFactoryInterface) _soundsFactoryInterface)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -123,4 +128,5 @@
                 (setf _index (JR.i32 (+ _index 1)))))))))
 
 
+(JR.classPackage "Sounds" "org.allbinary.media.audio")
 

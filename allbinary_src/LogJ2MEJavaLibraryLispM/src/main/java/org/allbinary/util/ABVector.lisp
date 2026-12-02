@@ -23,7 +23,14 @@
 
 (defun ABVector.jnew_0 ()
   (let ((this (make-instance 'ABVector)))
+    (ABVector.jinit_0 this)
     this))
 
+(defun ABVector.jinit_0 (this)
+  (JR.superInit "Vector" 0 this)
+  this)
+(JR.inheritStatics "ABVector" "Vector")
 
+
+(JR.classPackage "ABVector" "org.allbinary.util")
 

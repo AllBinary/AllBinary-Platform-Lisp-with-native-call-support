@@ -36,9 +36,14 @@
     
 (defun ImageCreationUtil.jnew_0 ()
   (let ((this (make-instance 'ImageCreationUtil)))
+    (ImageCreationUtil.jinit_0 this)
+    this))
+
+(defun ImageCreationUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_createImageWH_2) (defgeneric jm_createImageWH_2 (this p1 p2)))
@@ -61,4 +66,5 @@
         (return-from jreturn _image))))
 
 
+(JR.classPackage "ImageCreationUtil" "org.allbinary.media.image")
 

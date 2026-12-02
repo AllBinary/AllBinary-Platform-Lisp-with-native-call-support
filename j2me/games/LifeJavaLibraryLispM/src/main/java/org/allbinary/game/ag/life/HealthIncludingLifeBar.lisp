@@ -35,6 +35,12 @@
 (defun HealthIncludingLifeBar.jnew_5 (_layerInterface _life _healthInterface _animationInterface _direction)
   (declare (ignorable _layerInterface _life _healthInterface _animationInterface _direction))
   (let ((this (make-instance 'HealthIncludingLifeBar)))
+    (HealthIncludingLifeBar.jinit_5 this _layerInterface _life _healthInterface _animationInterface _direction)
+    this))
+
+(defun HealthIncludingLifeBar.jinit_5 (this _layerInterface _life _healthInterface _animationInterface _direction)
+  (declare (ignorable this _layerInterface _life _healthInterface _animationInterface _direction))
+  (JR.superInit "Paintable" 0 this)
     
     
     
@@ -47,7 +53,7 @@
         (setf (slot-value this 'f_healthInterface) _healthInterface)
         (jm_addListener_1 (slot-value this 'f_healthInterface) this)
         (jm_onHealthChange_0 this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_onHealthChange_0) (defgeneric jm_onHealthChange_0 (this)))
@@ -72,6 +78,9 @@
   (let ()
     (block jreturn
         (jm_paintThreedXYZ_4 (slot-value this 'f_animationInterface) _graphics 0 0 0))))
+(JR.inheritStatics "HealthIncludingLifeBar" "Paintable")
+(JR.inheritStatics "HealthIncludingLifeBar" "HealthListenerInterface")
 
 
+(JR.classPackage "HealthIncludingLifeBar" "org.allbinary.game.ag.life")
 

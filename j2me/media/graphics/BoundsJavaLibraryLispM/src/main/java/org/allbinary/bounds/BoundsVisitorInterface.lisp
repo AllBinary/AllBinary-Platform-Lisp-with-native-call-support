@@ -23,7 +23,11 @@
 
 (defun BoundsVisitorInterface.jnew_0 ()
   (let ((this (make-instance 'BoundsVisitorInterface)))
+    (BoundsVisitorInterface.jinit_0 this)
     this))
+
+(defun BoundsVisitorInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getX_0) (defgeneric jm_getX_0 (this)))
@@ -62,4 +66,5 @@
   (error (JR.newException "AbstractMethodError" "minY")))
 
 
+(JR.classPackage "BoundsVisitorInterface" "org.allbinary.bounds")
 

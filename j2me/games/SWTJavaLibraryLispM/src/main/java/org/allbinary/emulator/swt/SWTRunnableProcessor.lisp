@@ -36,9 +36,15 @@
     
 (defun SWTRunnableProcessor.jnew_0 ()
   (let ((this (make-instance 'SWTRunnableProcessor)))
+    (SWTRunnableProcessor.jinit_0 this)
+    this))
+
+(defun SWTRunnableProcessor.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "SWTProcessor" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_1) (defgeneric jm_process_1 (this p1)))
@@ -47,6 +53,8 @@
   (let ()
     (block jreturn
         (jm_run_0 (slot-value this 'f_runnable)))))
+(JR.inheritStatics "SWTRunnableProcessor" "SWTProcessor")
 
 
+(JR.classPackage "SWTRunnableProcessor" "org.allbinary.emulator.swt")
 

@@ -52,6 +52,11 @@
     
 (defun TouchMotionGestureFactory.jnew_0 ()
   (let ((this (make-instance 'TouchMotionGestureFactory)))
+    (TouchMotionGestureFactory.jinit_0 this)
+    this))
+
+(defun TouchMotionGestureFactory.jinit_0 (this)
+  (declare (ignorable this))
     
     
     
@@ -84,7 +89,8 @@
         (setf (slot-value this 'f_SCROLL_DOWN) (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 14)) "Scroll Down"))
         (setf (slot-value this 'f_NO_MOTION) (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 2)) "No Motion"))
         (setf (slot-value this 'f_LAST_MOTION) (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 19)) "Last Motion"))))
-    this))
+  this)
 
 
+(JR.classPackage "TouchMotionGestureFactory" "org.allbinary.input.motion.gesture")
 

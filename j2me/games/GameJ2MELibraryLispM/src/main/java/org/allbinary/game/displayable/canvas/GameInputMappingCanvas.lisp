@@ -51,6 +51,14 @@
 (defun GameInputMappingCanvas.jnew_4 (_abeClientInformation _commandListener _allBinaryGameLayerManager _helpPaintable)
   (declare (ignorable _abeClientInformation _commandListener _allBinaryGameLayerManager _helpPaintable))
   (let ((this (make-instance 'GameInputMappingCanvas)))
+    (GameInputMappingCanvas.jinit_4 this _abeClientInformation _commandListener _allBinaryGameLayerManager _helpPaintable)
+    this))
+
+(defun GameInputMappingCanvas.jinit_4 (this _abeClientInformation _commandListener _allBinaryGameLayerManager _helpPaintable)
+  (declare (ignorable this _abeClientInformation _commandListener _allBinaryGameLayerManager _helpPaintable))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "GameCommandCanvas" 4 this _commandListener (GameInputMappingCanvas.jstatic_NAME) (jm_getBackgroundBasicColor_0 _allBinaryGameLayerManager) (jm_getForegroundBasicColor_0 _allBinaryGameLayerManager))
     
     
     
@@ -59,20 +67,17 @@
     
     (setf (slot-value this 'f_selectedGameKey) (slot-value this 'f_NONE))
     (setf (slot-value this 'f_selectedInput) (slot-value this 'f_NONE))
-    (setf (slot-value this 'f_inputFactory) (InputFactory.jm_getInstance_0))
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_inputFactory) (InputFactory.jm_getInstance_0)) nil)
         (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))
         (if (null _helpPaintable)
             (progn
-            (error (JR.newException "Exception" "Help Paintable Exception"))))
+            (JR.throw (JR.newException "Exception" "Help Paintable Exception"))))
         (setf (slot-value this 'f_abeClientInformation) _abeClientInformation)
         (setf (slot-value this 'f_helpPaintable) _helpPaintable)
         (setf (slot-value this 'f_inputMapping) (jm_getPersistentInputMappingInstance_0 (PlatformInputMappingFactory.jm_getInstance_0)))
         (setf (slot-value this 'f_paintable) (ProcessPaintable.jnew_0))
         (setf (slot-value this 'f_colorFillPaintable) (jm_getInstance_2 (ColorFillPaintableFactory.jm_getInstance_0) (jm_getBackgroundBasicColor_0 _allBinaryGameLayerManager) nil))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_close_0) (defgeneric jm_close_0 (this)))
@@ -143,8 +148,8 @@
             (setf _gameKey (jm_getInstanceForCanvas_2 (slot-value this 'f_inputToGameKeyMapping) this _keyCode))
             (setf _input (jm_getInstanceById_1 (slot-value this 'f_inputFactory) _keyCode))
             (jm_processInputMapping_2 this _gameKey _input))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) "Key Event Error" this (slot-value (slot-value this 'f_gameInputStrings) 'f_ADD_KEY_EVENT) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) "Key Event Error" this (slot-value (slot-value this 'f_gameInputStrings) 'f_ADD_KEY_EVENT) _e)))))))
 
     
 (unless (fboundp 'jm_processInputMapping_2) (defgeneric jm_processInputMapping_2 (this p1 p2)))
@@ -287,6 +292,9 @@
         (jm_paint_1 (slot-value this 'f_helpPaintable) _graphics)
         (jm_paint_1 (slot-value this 'f_paintable) _graphics)
         (call-next-method this _graphics))))
+(JR.inheritStatics "GameInputMappingCanvas" "GameCommandCanvas")
+(JR.inheritStatics "GameInputMappingCanvas" "InputMappingInterface")
 
 
+(JR.classPackage "GameInputMappingCanvas" "org.allbinary.game.displayable.canvas")
 

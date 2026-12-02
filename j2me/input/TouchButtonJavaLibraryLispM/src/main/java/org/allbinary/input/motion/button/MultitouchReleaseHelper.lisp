@@ -25,10 +25,15 @@
 (defun MultitouchReleaseHelper.jnew_1 (_touchButtonRecognizer)
   (declare (ignorable _touchButtonRecognizer))
   (let ((this (make-instance 'MultitouchReleaseHelper)))
+    (MultitouchReleaseHelper.jinit_1 this _touchButtonRecognizer)
+    this))
+
+(defun MultitouchReleaseHelper.jinit_1 (this _touchButtonRecognizer)
+  (declare (ignorable this _touchButtonRecognizer))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "ReleaseHelper" 1 this _touchButtonRecognizer) nil)))
+  this)
 
     
 (unless (fboundp 'jm_release_2) (defgeneric jm_release_2 (this p1 p2)))
@@ -52,6 +57,8 @@
                 (jm_fireEvent_1 (jm_getInstanceForDevice_1 (slot-value (slot-value this 'f_touchButtonRecognizer) 'f_upGameKeyEventHandler) _deviceId) _gameKeyEvent)
                 (jm_removeAt_1 (slot-value (slot-value this 'f_touchButtonRecognizer) 'f_currentlyPressedTouchButtonSingleton) _index))))
                 (setf _index (JR.i32 (- _index 1)))))))))
+(JR.inheritStatics "MultitouchReleaseHelper" "ReleaseHelper")
 
 
+(JR.classPackage "MultitouchReleaseHelper" "org.allbinary.input.motion.button")
 

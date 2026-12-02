@@ -29,7 +29,12 @@
 
 (defun CaptionResources.jnew_0 ()
   (let ((this (make-instance 'CaptionResources)))
+    (CaptionResources.jinit_0 this)
     this))
 
+(defun CaptionResources.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "CaptionResources" "org.allbinary.animation.caption")
 

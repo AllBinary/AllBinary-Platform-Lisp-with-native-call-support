@@ -25,11 +25,16 @@
 (defun KeyValuePersistance.jnew_1 (_recordId)
   (declare (ignorable _recordId))
   (let ((this (make-instance 'KeyValuePersistance)))
-    (setf (slot-value this 'f_tsUtil) (TsUtil.jm_getInstance_0))
+    (KeyValuePersistance.jinit_1 this _recordId)
+    this))
+
+(defun KeyValuePersistance.jinit_1 (this _recordId)
+  (declare (ignorable this _recordId))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "BasicPersitance" 1 this _recordId)
+    (setf (slot-value this 'f_tsUtil) (TsUtil.jm_getInstance_0)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_loadAll_1) (defgeneric jm_loadAll_1 (this p1)))
@@ -80,8 +85,8 @@
                             (setf _index (JR.i32 (+ _index 1))))))
                     (jm_add_1 (slot-value this 'f_valueList) _hashtable)
                     (jm_add_1 (slot-value this 'f_idList) (jm_getAt_1 _smallIntegerSingletonFactory _id))))))))
-            (error (_e) (declare (ignorable _e))
-            (error _e)))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (JR.throw _e))))
             (progn
             (if (not (null _recordStore))
                 (progn
@@ -119,8 +124,8 @@
             (setf _tsUtil (TsUtil.jm_getInstance_0))
             (setf _savedGameBytes (jm_getByteArray_1 _tsUtil (jm_toString_0 _byteArrayOutputStream)))
             (jm_addRecord_3 _recordStore _savedGameBytes 0 (length _savedGameBytes)))
-            (error (_e) (declare (ignorable _e))
-            (error _e)))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (JR.throw _e))))
             (progn
             (if (not (null _recordStore))
                 (progn
@@ -136,6 +141,8 @@
     (block jreturn
         (setf _hashtable (aref (slot-value (slot-value this 'f_valueList) 'f_objectArray) _index))
         (return-from jreturn _hashtable))))
+(JR.inheritStatics "KeyValuePersistance" "BasicPersitance")
 
 
+(JR.classPackage "KeyValuePersistance" "org.allbinary.game.configuration.persistance")
 

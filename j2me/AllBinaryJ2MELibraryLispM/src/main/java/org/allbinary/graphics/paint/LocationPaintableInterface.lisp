@@ -23,7 +23,11 @@
 
 (defun LocationPaintableInterface.jnew_0 ()
   (let ((this (make-instance 'LocationPaintableInterface)))
+    (LocationPaintableInterface.jinit_0 this)
     this))
+
+(defun LocationPaintableInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_paintXY_3) (defgeneric jm_paintXY_3 (this p1 p2 p3)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "paintXY")))
 
 
+(JR.classPackage "LocationPaintableInterface" "org.allbinary.graphics.paint")
 

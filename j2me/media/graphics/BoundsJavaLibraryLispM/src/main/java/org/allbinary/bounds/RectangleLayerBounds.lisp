@@ -25,10 +25,15 @@
 (defun RectangleLayerBounds.jnew_1 (_rectangle)
   (declare (ignorable _rectangle))
   (let ((this (make-instance 'RectangleLayerBounds)))
+    (RectangleLayerBounds.jinit_1 this _rectangle)
+    this))
+
+(defun RectangleLayerBounds.jinit_1 (this _rectangle)
+  (declare (ignorable this _rectangle))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "LayerBounds" 1 this _rectangle) nil)))
+  this)
 
     
 (unless (fboundp 'jm_visit_1) (defgeneric jm_visit_1 (this p1)))
@@ -48,6 +53,8 @@
         (if (< (jm_getY_0 _boundsVisitorInterface) (jm_getY_0 (jm_getPoint_0 (slot-value this 'f_rectangle))))
             (progn
             (jm_minY_0 _boundsVisitorInterface))))))
+(JR.inheritStatics "RectangleLayerBounds" "LayerBounds")
 
 
+(JR.classPackage "RectangleLayerBounds" "org.allbinary.bounds")
 

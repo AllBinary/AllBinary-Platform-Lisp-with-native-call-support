@@ -30,7 +30,11 @@
 
 (defun ImageFactory.jnew_0 ()
   (let ((this (make-instance 'ImageFactory)))
+    (ImageFactory.jinit_0 this)
     this))
+
+(defun ImageFactory.jinit_0 (this)
+  this)
 
     
 (defun ImageFactory.jm_getInstance_0 ()
@@ -73,4 +77,5 @@
         (return-from jreturn (jm_createImageFromInputStream_1 (MIDPUtil.jm_getInstance_0) _inputStream)))))
 
 
+(JR.classPackage "ImageFactory" "org.allbinary.image")
 

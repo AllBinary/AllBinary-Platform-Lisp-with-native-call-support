@@ -1,64 +1,62 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
 
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local PositionStrings = require("org.allbinary.math.PositionStrings")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass LayerUtil (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar LayerUtil.jcell_HASHTABLE :jnone)
+(defun LayerUtil.jstatic_HASHTABLE ()
+  (when (eq LayerUtil.jcell_HASHTABLE :jnone) (setf LayerUtil.jcell_HASHTABLE "Hashtable: "))
+  LayerUtil.jcell_HASHTABLE)
+(defun (setf LayerUtil.jstatic_HASHTABLE) (value) (setf LayerUtil.jcell_HASHTABLE value))
 
-local LayerUtil = {}
-LayerUtil.__index = LayerUtil
-LayerUtil.className = "LayerUtil"
+(defun LayerUtil.jnew_0 ()
+  (let ((this (make-instance 'LayerUtil)))
+    (LayerUtil.jinit_0 this)
+    this))
 
-function LayerUtil.new()
-    local self = setmetatable({}, LayerUtil)
-    return self
-end
+(defun LayerUtil.jinit_0 (this)
+  this)
+
+    
+(defun LayerUtil.jm_toString_4 (_hashtable _x _y _z)
+  (declare (ignorable _hashtable _x _y _z))
+  (let (_commonSeps _positionStrings _stringBuffer)
+  (declare (ignorable _commonSeps _positionStrings _stringBuffer))
+    (block jreturn
+        (setf _commonSeps (CommonSeps.jm_getInstance_0))
+        (setf _positionStrings (PositionStrings.jm_getInstance_0))
+        (setf _stringBuffer (StringMaker.jnew_0))
+        (jm_append_1 _stringBuffer (LayerUtil.jstatic_HASHTABLE))
+        (jm_append_1 _stringBuffer (jm_toString_1 (StringUtil.jm_getInstance_0) _hashtable))
+        (jm_append_1 _stringBuffer (slot-value _commonSeps 'f_SPACE))
+        (jm_append_1 _stringBuffer (slot-value _positionStrings 'f_X_LABEL))
+        (jm_appendint_1 _stringBuffer _x)
+        (jm_append_1 _stringBuffer (slot-value _commonSeps 'f_SPACE))
+        (jm_append_1 _stringBuffer (slot-value _positionStrings 'f_Y_LABEL))
+        (jm_appendint_1 _stringBuffer _y)
+        (jm_append_1 _stringBuffer (slot-value _commonSeps 'f_SPACE))
+        (jm_append_1 _stringBuffer (slot-value _positionStrings 'f_Z_LABEL))
+        (jm_appendint_1 _stringBuffer _z)
+        (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
-function LayerUtil.toString(hashtable, x, y, z)
-        local commonSeps = CommonSeps.getInstance()
-        local positionStrings = PositionStrings.getInstance()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(LayerUtil.HASHTABLE)
-        stringBuffer:append(StringUtil.getInstance():toString(hashtable))
-        stringBuffer:append(commonSeps.SPACE)
-        stringBuffer:append(positionStrings.X_LABEL)
-        stringBuffer:appendint(x)
-        stringBuffer:append(commonSeps.SPACE)
-        stringBuffer:append(positionStrings.Y_LABEL)
-        stringBuffer:appendint(y)
-        stringBuffer:append(commonSeps.SPACE)
-        stringBuffer:append(positionStrings.Z_LABEL)
-        stringBuffer:appendint(z)
-        return tostring(stringBuffer)
-end
-
-LayerUtil.HASHTABLE = "Hashtable: "
-
-return LayerUtil
+(JR.classPackage "LayerUtil" "org.allbinary.game.layer")
 

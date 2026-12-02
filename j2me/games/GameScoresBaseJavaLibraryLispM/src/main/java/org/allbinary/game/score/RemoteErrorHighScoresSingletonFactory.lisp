@@ -29,7 +29,11 @@
 
 (defun RemoteErrorHighScoresSingletonFactory.jnew_0 ()
   (let ((this (make-instance 'RemoteErrorHighScoresSingletonFactory)))
+    (RemoteErrorHighScoresSingletonFactory.jinit_0 this)
     this))
+
+(defun RemoteErrorHighScoresSingletonFactory.jinit_0 (this)
+  this)
 
     
 (defun RemoteErrorHighScoresSingletonFactory.jm_getInstance_0 ()
@@ -38,4 +42,5 @@
         (return-from jreturn (RemoteErrorHighScoresSingletonFactory.jstatic_SINGLETON)))))
 
 
+(JR.classPackage "RemoteErrorHighScoresSingletonFactory" "org.allbinary.game.score")
 

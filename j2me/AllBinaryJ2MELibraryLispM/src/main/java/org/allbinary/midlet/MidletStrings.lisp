@@ -29,8 +29,12 @@
 
 (defun MidletStrings.jnew_0 ()
   (let ((this (make-instance 'MidletStrings)))
-    (setf (slot-value this 'f_COMMAND_ACTION) "commandAction")
+    (MidletStrings.jinit_0 this)
     this))
+
+(defun MidletStrings.jinit_0 (this)
+    (setf (slot-value this 'f_COMMAND_ACTION) "commandAction")
+  this)
 
     
 (defun MidletStrings.jm_getInstance_0 ()
@@ -39,4 +43,5 @@
         (return-from jreturn (MidletStrings.jstatic_instance)))))
 
 
+(JR.classPackage "MidletStrings" "org.allbinary.midlet")
 

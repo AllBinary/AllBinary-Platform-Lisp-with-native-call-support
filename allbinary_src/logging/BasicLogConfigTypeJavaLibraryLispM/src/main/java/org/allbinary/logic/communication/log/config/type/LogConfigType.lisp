@@ -26,13 +26,18 @@
 (defun LogConfigType.jnew_2 (_name _description)
   (declare (ignorable _name _description))
   (let ((this (make-instance 'LogConfigType)))
+    (LogConfigType.jinit_2 this _name _description)
+    this))
+
+(defun LogConfigType.jinit_2 (this _name _description)
+  (declare (ignorable this _name _description))
     
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_name) _name)
         (setf (slot-value this 'f_description) _description)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getName_0) (defgeneric jm_getName_0 (this)))
@@ -67,4 +72,5 @@
         (setf (slot-value this 'f_description) _value))))
 
 
+(JR.classPackage "LogConfigType" "org.allbinary.logic.communication.log.config.type")
 

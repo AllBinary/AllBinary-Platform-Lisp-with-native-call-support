@@ -26,14 +26,19 @@
 (defun AdjustedVectorAnimation.jnew_5 (_currentPoints _basicColor _dx _dy _animationBehavior)
   (declare (ignorable _currentPoints _basicColor _dx _dy _animationBehavior))
   (let ((this (make-instance 'AdjustedVectorAnimation)))
-    
-    
+    (AdjustedVectorAnimation.jinit_5 this _currentPoints _basicColor _dx _dy _animationBehavior)
+    this))
+
+(defun AdjustedVectorAnimation.jinit_5 (this _currentPoints _basicColor _dx _dy _animationBehavior)
+  (declare (ignorable this _currentPoints _basicColor _dx _dy _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "VectorAnimation" 3 this _currentPoints _basicColor _animationBehavior)
+    
+     nil)
         (setf (slot-value this 'f_dx) _dx)
         (setf (slot-value this 'f_dy) _dy)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paintXY_3) (defgeneric jm_paintXY_3 (this p1 p2 p3)))
@@ -42,6 +47,8 @@
   (let ()
     (block jreturn
         (call-next-method this _graphics (JR.i32 (+ _x (slot-value this 'f_dx))) (JR.i32 (+ _y (slot-value this 'f_dy)))))))
+(JR.inheritStatics "AdjustedVectorAnimation" "VectorAnimation")
 
 
+(JR.classPackage "AdjustedVectorAnimation" "org.allbinary.animation")
 

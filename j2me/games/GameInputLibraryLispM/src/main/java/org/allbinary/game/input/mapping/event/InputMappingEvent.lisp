@@ -25,11 +25,16 @@
 (defun InputMappingEvent.jnew_1 (_anyType)
   (declare (ignorable _anyType))
   (let ((this (make-instance 'InputMappingEvent)))
-    (setf (slot-value this 'f_inputToGameKeyMapping) (InputToGameKeyMapping.jm_getNullInstance_0))
+    (InputMappingEvent.jinit_1 this _anyType)
+    this))
+
+(defun InputMappingEvent.jinit_1 (this _anyType)
+  (declare (ignorable this _anyType))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "AllBinaryEventObject" 1 this _anyType)
+    (setf (slot-value this 'f_inputToGameKeyMapping) (InputToGameKeyMapping.jm_getNullInstance_0)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_setInputToGameKeyMapping_1) (defgeneric jm_setInputToGameKeyMapping_1 (this p1)))
@@ -46,6 +51,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_inputToGameKeyMapping)))))
+(JR.inheritStatics "InputMappingEvent" "AllBinaryEventObject")
 
 
+(JR.classPackage "InputMappingEvent" "org.allbinary.game.input.mapping.event")
 

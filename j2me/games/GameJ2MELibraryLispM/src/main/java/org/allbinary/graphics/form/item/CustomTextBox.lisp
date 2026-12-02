@@ -26,18 +26,23 @@
 (defun CustomTextBox.jnew_8 (_cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor)
   (declare (ignorable _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'CustomTextBox)))
-    
-    (setf (slot-value this 'f_inputFactory) (InputFactory.jm_getInstance_0))
+    (CustomTextBox.jinit_8 this _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor)
+    this))
+
+(defun CustomTextBox.jinit_8 (this _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor)
+  (declare (ignorable this _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor))
   (let (_stringUtil _textFieldItem)
   (declare (ignorable _stringUtil _textFieldItem))
     (block jreturn
-        nil
+        (progn (JR.superInit "GameCommandCanvas" 4 this _cmdListener _label _backgroundBasicColor _foregroundBasicColor)
+    
+    (setf (slot-value this 'f_inputFactory) (InputFactory.jm_getInstance_0)) nil)
         (setf _stringUtil (StringUtil.jm_getInstance_0))
         (setf _textFieldItem (ABTextFieldItem.jnew_10 this (TextItemVisitor.jnew_0) (slot-value _stringUtil 'f_EMPTY_STRING) (slot-value _stringUtil 'f_EMPTY_STRING) _maxSize 0 (slot-value _stringUtil 'f_EMPTY_STRING) _font _backgroundBasicColor _foregroundBasicColor))
         (jm_setString_1 _textFieldItem _text)
         (setf (slot-value this 'f_textFieldItem) _textFieldItem)
         (jm_setTitle_1 this _label)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_submit_0) (defgeneric jm_submit_0 (this)))
@@ -95,8 +100,8 @@
                 (jm_submit_0 this))
                 (progn
                 (jm_keyPressed_1 (slot-value this 'f_textFieldItem) _keyCode))))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_gameInputStrings) 'f_KEY_PRESSED) _e))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_gameInputStrings) 'f_KEY_PRESSED) _e)))))))
 
     
 (unless (fboundp 'jm_keyReleasedByDevice_2) (defgeneric jm_keyReleasedByDevice_2 (this p1 p2)))
@@ -135,6 +140,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_textFieldItem)))))
+(JR.inheritStatics "CustomTextBox" "GameCommandCanvas")
+(JR.inheritStatics "CustomTextBox" "RawKeyEventListener")
 
 
+(JR.classPackage "CustomTextBox" "org.allbinary.graphics.form.item")
 

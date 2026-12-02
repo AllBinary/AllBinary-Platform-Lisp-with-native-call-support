@@ -23,13 +23,19 @@
 
 (defun InputMappingEventListenerInterface.jnew_0 ()
   (let ((this (make-instance 'InputMappingEventListenerInterface)))
+    (InputMappingEventListenerInterface.jinit_0 this)
     this))
+
+(defun InputMappingEventListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onInputMappingEvent_1) (defgeneric jm_onInputMappingEvent_1 (this p1)))
 (defmethod jm_onInputMappingEvent_1 ((this InputMappingEventListenerInterface) _inputMappingEvent)
   (declare (ignorable this _inputMappingEvent))
   (error (JR.newException "AbstractMethodError" "onInputMappingEvent")))
+(JR.inheritStatics "InputMappingEventListenerInterface" "EventListenerInterface")
 
 
+(JR.classPackage "InputMappingEventListenerInterface" "org.allbinary.game.input.mapping.event")
 

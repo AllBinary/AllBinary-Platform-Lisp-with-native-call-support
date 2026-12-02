@@ -27,14 +27,19 @@
 (defun ImageArraySpecialAnimation.jnew_2 (_imageArray _animationBehavior)
   (declare (ignorable _imageArray _animationBehavior))
   (let ((this (make-instance 'ImageArraySpecialAnimation)))
-    (setf (slot-value this 'f_timeDelayHelper) (TimeDelayHelper.jnew_1 270))
-    (setf (slot-value this 'f_loopCount) 0)
-    (setf (slot-value this 'f_loopCountTotal) 1)
+    (ImageArraySpecialAnimation.jinit_2 this _imageArray _animationBehavior)
+    this))
+
+(defun ImageArraySpecialAnimation.jinit_2 (this _imageArray _animationBehavior)
+  (declare (ignorable this _imageArray _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "ImageArrayAnimation" 2 this _imageArray _animationBehavior)
+    (setf (slot-value this 'f_timeDelayHelper) (TimeDelayHelper.jnew_1 270))
+    (setf (slot-value this 'f_loopCount) 0)
+    (setf (slot-value this 'f_loopCountTotal) 1) nil)
         (jm_reset_0 this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getLoopCount_0) (defgeneric jm_getLoopCount_0 (this)))
@@ -72,7 +77,7 @@
             (if (jm_isTime_1 (slot-value this 'f_timeDelayHelper) (slot-value (GameTickTimeDelayHelperFactory.jm_getInstance_0) 'f_startTime))
                 (progn
                 (jm_previousFrame_0 this)
-                (if (eq (jm_getFrame_0 this) 0)
+                (if (= (jm_getFrame_0 this) 0)
                     (progn
                     (setf (slot-value this 'f_loopCount) (JR.i32 (+ (slot-value this 'f_loopCount) 1))))))))))))
 
@@ -82,7 +87,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (if (or (< (slot-value this 'f_loopCount) (slot-value this 'f_loopCountTotal)) (not (eq (jm_getFrame_0 this) 0)))
+        (if (or (< (slot-value this 'f_loopCount) (slot-value this 'f_loopCountTotal)) (/= (jm_getFrame_0 this) 0))
             (progn
             (return-from jreturn nil))
             (progn
@@ -97,6 +102,9 @@
         (setf _x (JR.i32 (- (jm_getLastHalfWidth_0 (DisplayInfoSingleton.jm_getInstance_0)) (ash (jm_getWidth_0 (jm_getImage_1 this (jm_getIndex_0 (slot-value this 'f_circularIndexUtil)))) (- (logand 1 31))))))
         (setf _y 5)
         (call-next-method this _graphics _x _y))))
+(JR.inheritStatics "ImageArraySpecialAnimation" "ImageArrayAnimation")
+(JR.inheritStatics "ImageArraySpecialAnimation" "SpecialAnimationInterface")
 
 
+(JR.classPackage "ImageArraySpecialAnimation" "org.allbinary.animation.image")
 

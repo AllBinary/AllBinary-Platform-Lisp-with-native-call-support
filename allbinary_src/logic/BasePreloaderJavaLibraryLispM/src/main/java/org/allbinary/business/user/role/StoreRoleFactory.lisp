@@ -38,6 +38,11 @@
     
 (defun StoreRoleFactory.jnew_0 ()
   (let ((this (make-instance 'StoreRoleFactory)))
+    (StoreRoleFactory.jinit_0 this)
+    this))
+
+(defun StoreRoleFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_roles) (BasicArrayListD.jnew_0))
     (setf (slot-value this 'f_subscriberRoles) (BasicArrayListD.jnew_0))
     (setf (slot-value this 'f_wholesaleRoles) (BasicArrayListD.jnew_0))
@@ -50,7 +55,7 @@
         (jm_add_1 (slot-value this 'f_roles) (slot-value _basicUserRoleFactory 'f_WHOLESALECUSTOMER))
         (jm_add_1 (slot-value this 'f_subscriberRoles) (slot-value _basicUserRoleFactory 'f_SUBSCRIBERCUSTOMER))
         (jm_add_1 (slot-value this 'f_wholesaleRoles) (slot-value _basicUserRoleFactory 'f_WHOLESALECUSTOMER))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getRoles_0) (defgeneric jm_getRoles_0 (this)))
@@ -77,4 +82,5 @@
         (return-from jreturn (slot-value this 'f_wholesaleRoles)))))
 
 
+(JR.classPackage "StoreRoleFactory" "org.allbinary.business.user.role")
 

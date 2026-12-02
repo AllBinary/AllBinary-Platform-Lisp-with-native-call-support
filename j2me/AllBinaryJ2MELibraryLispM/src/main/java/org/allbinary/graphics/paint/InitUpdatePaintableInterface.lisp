@@ -23,7 +23,15 @@
 
 (defun InitUpdatePaintableInterface.jnew_0 ()
   (let ((this (make-instance 'InitUpdatePaintableInterface)))
+    (InitUpdatePaintableInterface.jinit_0 this)
     this))
 
+(defun InitUpdatePaintableInterface.jinit_0 (this)
+  this)
+(JR.inheritStatics "InitUpdatePaintableInterface" "InitInterface")
+(JR.inheritStatics "InitUpdatePaintableInterface" "UpdateInterface")
+(JR.inheritStatics "InitUpdatePaintableInterface" "PaintableInterface")
 
+
+(JR.classPackage "InitUpdatePaintableInterface" "org.allbinary.graphics.paint")
 

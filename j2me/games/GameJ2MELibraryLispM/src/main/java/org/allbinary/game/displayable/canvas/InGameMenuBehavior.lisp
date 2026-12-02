@@ -29,7 +29,12 @@
 
 (defun InGameMenuBehavior.jnew_0 ()
   (let ((this (make-instance 'InGameMenuBehavior)))
+    (InGameMenuBehavior.jinit_0 this)
     this))
+
+(defun InGameMenuBehavior.jinit_0 (this)
+  (JR.superInit "BaseMenuBehavior" 0 this)
+  this)
 
     
 (defun InGameMenuBehavior.jm_getInstance_0 ()
@@ -84,6 +89,8 @@
   (let ()
     (block jreturn
         (jm_closeMenu2_0 _allBinaryGameCanvas))))
+(JR.inheritStatics "InGameMenuBehavior" "BaseMenuBehavior")
 
 
+(JR.classPackage "InGameMenuBehavior" "org.allbinary.game.displayable.canvas")
 

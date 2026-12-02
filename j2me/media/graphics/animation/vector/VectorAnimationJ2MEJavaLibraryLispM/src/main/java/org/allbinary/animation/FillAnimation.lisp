@@ -15,16 +15,21 @@
 (defun FillAnimation.jnew_4 (_pixelBuffer _width _height _animationBehavior)
   (declare (ignorable _pixelBuffer _width _height _animationBehavior))
   (let ((this (make-instance 'FillAnimation)))
-    
-    
-    
+    (FillAnimation.jinit_4 this _pixelBuffer _width _height _animationBehavior)
+    this))
+
+(defun FillAnimation.jinit_4 (this _pixelBuffer _width _height _animationBehavior)
+  (declare (ignorable this _pixelBuffer _width _height _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "IndexedAnimation" 1 this _animationBehavior)
+    
+    
+     nil)
         (setf (slot-value this 'f_width) 100)
         (setf (slot-value this 'f_height) 100)
         (setf (slot-value this 'f_pixelBuffer) _pixelBuffer)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setBasicColorP_1) (defgeneric jm_setBasicColorP_1 (this p1)))
@@ -34,7 +39,7 @@
   (declare (ignorable _changed))
     (block jreturn
         (setf _changed nil)
-        (if (or (null (jm_getBasicColorP_0 this)) (not (eq (jm_intValue_0 (jm_getBasicColorP_0 this)) (jm_intValue_0 _basicColor))))
+        (if (or (null (jm_getBasicColorP_0 this)) (/= (jm_intValue_0 (jm_getBasicColorP_0 this)) (jm_intValue_0 _basicColor)))
             (progn
             (setf _changed t)))
         (call-next-method this _basicColor)
@@ -50,7 +55,7 @@
   (declare (ignorable _changed))
     (block jreturn
         (setf _changed nil)
-        (if (or (null (jm_getChangeBasicColor_0 this)) (not (eq (jm_intValue_0 (jm_getChangeBasicColor_0 this)) (jm_intValue_0 _basicColor))))
+        (if (or (null (jm_getChangeBasicColor_0 this)) (/= (jm_intValue_0 (jm_getChangeBasicColor_0 this)) (jm_intValue_0 _basicColor)))
             (progn
             (setf _changed t)))
         (call-next-method this _basicColor)
@@ -102,6 +107,8 @@
   (let ()
     (block jreturn
         (jm_drawRGB_8 _g (slot-value this 'f_pixelBuffer) 0 (slot-value this 'f_width) 0 0 (slot-value this 'f_width) (slot-value this 'f_height) t))))
+(JR.inheritStatics "FillAnimation" "IndexedAnimation")
 
 
+(JR.classPackage "FillAnimation" "org.allbinary.animation")
 

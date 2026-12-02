@@ -24,9 +24,13 @@
 
 (defun HighScoresHelperBase.jnew_0 ()
   (let ((this (make-instance 'HighScoresHelperBase)))
+    (HighScoresHelperBase.jinit_0 this)
+    this))
+
+(defun HighScoresHelperBase.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_highScoresArrayP) (slot-value (LastFetchHighScoresFactory.jm_getInstance_0) 'f_highScoresArray))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setHighScoresArray_1) (defgeneric jm_setHighScoresArray_1 (this p1)))
@@ -58,7 +62,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_setSelectedHighScores_1) (defgeneric jm_setSelectedHighScores_1 (this p1)))
@@ -89,6 +93,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "HighScoresHelperBase" "HighScoresHelperBaseInterface")
 
 
+(JR.classPackage "HighScoresHelperBase" "org.allbinary.game.score")
 

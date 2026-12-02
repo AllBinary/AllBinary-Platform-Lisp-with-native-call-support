@@ -39,13 +39,18 @@
     
 (defun OperatingSystemFactory.jnew_0 ()
   (let ((this (make-instance 'OperatingSystemFactory)))
+    (OperatingSystemFactory.jinit_0 this)
+    this))
+
+(defun OperatingSystemFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_genericOperatingSystem) (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM))
     (setf (slot-value this 'f_hasDetected) nil)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getOperatingSystemInstance_0) (defgeneric jm_getOperatingSystemInstance_0 (this)))
@@ -83,16 +88,17 @@
                         (jm_putF_3 (slot-value this 'f_logUtil) "Found a Solaris OS" this (slot-value (slot-value this 'f_commonStrings) 'f_GET_INSTANCE))))
                     (setf (slot-value this 'f_genericOperatingSystem) (jm_getOperatingSystemInstance_0 (SolarisOperatingSystemFactory.jm_getInstance_0))))
                     (progn
-                    (error (JR.newException "Exception" (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "OS Not Supported: ") _osName))))))))
+                    (JR.throw (JR.newException "Exception" (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "OS Not Supported: ") _osName))))))))
                 (setf _log (LogFactory.jm_getInstanceF_3 (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "OperatingSystem Info: ") (jm_toString_1 (StringUtil.jm_getInstance_0) (slot-value this 'f_genericOperatingSystem)))) this (slot-value (slot-value this 'f_commonStrings) 'f_GET_INSTANCE)))
                 (JR.println (jm_toString_0 _log))
                 (jm_putL_1 (slot-value this 'f_logUtil) _log)))
             (return-from jreturn (slot-value this 'f_genericOperatingSystem)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (if (jm_contains_1 (LogConfigTypes.jstatic_LOGGING) (slot-value (LogConfigTypeFactory.jm_getInstance_0) 'f_FACTORYERROR))
                 (progn
                 (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_GET_INSTANCE) _e)))
-            (return-from jreturn (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM)))))))
+            (return-from jreturn (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM))))))))
 
 
+(JR.classPackage "OperatingSystemFactory" "org.allbinary.logic.system.os")
 

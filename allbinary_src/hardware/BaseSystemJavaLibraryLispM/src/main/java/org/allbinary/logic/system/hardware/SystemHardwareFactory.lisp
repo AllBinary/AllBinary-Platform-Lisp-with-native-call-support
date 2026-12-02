@@ -38,12 +38,17 @@
     
 (defun SystemHardwareFactory.jnew_0 ()
   (let ((this (make-instance 'SystemHardwareFactory)))
+    (SystemHardwareFactory.jinit_0 this)
+    this))
+
+(defun SystemHardwareFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_hardwareInterface) (NoHardware.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -56,8 +61,8 @@
                 (progn
                 (setf (slot-value this 'f_hardwareInterface) (jm_getInstance_1 (HardwareFactory.jm_getInstance_0) _operatingSystemInterface))))
             (jm_putF_3 (slot-value this 'f_logUtil) "Found Hardware" this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR)))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR) _e)))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR) _e))))
         (return-from jreturn (slot-value this 'f_hardwareInterface)))))
 
     
@@ -76,4 +81,5 @@
         (return-from jreturn (jm_toString_0 _osBuffer)))))
 
 
+(JR.classPackage "SystemHardwareFactory" "org.allbinary.logic.system.hardware")
 

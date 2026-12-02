@@ -36,9 +36,14 @@
     
 (defun ImageScaleUtil.jnew_0 ()
   (let ((this (make-instance 'ImageScaleUtil)))
+    (ImageScaleUtil.jinit_0 this)
+    this))
+
+(defun ImageScaleUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_createImage2_7) (defgeneric jm_createImage2_7 (this p1 p2 p3 p4 p5 p6 p7)))
@@ -57,4 +62,5 @@
         (return-from jreturn _originalImage))))
 
 
+(JR.classPackage "ImageScaleUtil" "org.allbinary.media.image")
 

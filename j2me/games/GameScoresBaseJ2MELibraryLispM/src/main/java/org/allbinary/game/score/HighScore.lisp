@@ -29,6 +29,11 @@
 (defun HighScore.jnew_4 (_id _name _gameInfo _score)
   (declare (ignorable _id _name _gameInfo _score))
   (let ((this (make-instance 'HighScore)))
+    (HighScore.jinit_4 this _id _name _gameInfo _score)
+    this))
+
+(defun HighScore.jinit_4 (this _id _name _gameInfo _score)
+  (declare (ignorable this _id _name _gameInfo _score))
     
     
     
@@ -41,7 +46,7 @@
         (setf (slot-value this 'f_gameInfo) _gameInfo)
         (setf (slot-value this 'f_score) _score)
         (setf (slot-value this 'f_scoreString) (JR.str (slot-value this 'f_score)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getId_0) (defgeneric jm_getId_0 (this)))
@@ -115,4 +120,5 @@
         (return-from jreturn (jm_toString_0 (jm_append_1 (jm_append_1 (jm_appendlong_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (slot-value this 'f_name)) (slot-value _commonSeps 'f_COLON)) (slot-value this 'f_score)) (slot-value _commonSeps 'f_FORWARD_SLASH)) (slot-value this 'f_scoreString)))))))
 
 
+(JR.classPackage "HighScore" "org.allbinary.game.score")
 

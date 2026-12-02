@@ -29,7 +29,12 @@
 
 (defun DamageFloaters.jnew_0 ()
   (let ((this (make-instance 'DamageFloaters)))
+    (DamageFloaters.jinit_0 this)
     this))
+
+(defun DamageFloaters.jinit_0 (this)
+  (JR.superInit "Paintable" 0 this)
+  this)
 
     
 (defun DamageFloaters.jm_getInstance_0 ()
@@ -43,6 +48,8 @@
   (declare (ignorable this _damage))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "DamageFloaters" "Paintable")
 
 
+(JR.classPackage "DamageFloaters" "org.allbinary.game.combat.damage")
 

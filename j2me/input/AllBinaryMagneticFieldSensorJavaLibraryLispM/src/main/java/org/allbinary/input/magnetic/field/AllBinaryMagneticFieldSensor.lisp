@@ -24,9 +24,17 @@
     
 (defun AllBinaryMagneticFieldSensor.jnew_0 ()
   (let ((this (make-instance 'AllBinaryMagneticFieldSensor)))
-  (let ()
-    (block jreturn nil))
+    (AllBinaryMagneticFieldSensor.jinit_0 this)
     this))
 
+(defun AllBinaryMagneticFieldSensor.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "AllBinarySensor" 0 this)
+  (let ()
+    (block jreturn nil))
+  this)
+(JR.inheritStatics "AllBinaryMagneticFieldSensor" "AllBinarySensor")
 
+
+(JR.classPackage "AllBinaryMagneticFieldSensor" "org.allbinary.input.magnetic.field")
 

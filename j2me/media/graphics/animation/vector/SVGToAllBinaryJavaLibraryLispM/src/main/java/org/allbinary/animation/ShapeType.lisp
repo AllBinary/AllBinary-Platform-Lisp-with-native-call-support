@@ -1,50 +1,49 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2026 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.animation
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2026 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.animation
+
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
+
+(defclass ShapeType (JObject)
+  ((f_name :initform nil)))
+
+    
+(defun ShapeType.jnew_1 (_name)
+  (declare (ignorable _name))
+  (let ((this (make-instance 'ShapeType)))
+    (ShapeType.jinit_1 this _name)
+    this))
+
+(defun ShapeType.jinit_1 (this _name)
+  (declare (ignorable this _name))
+    
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_name) _name)))
+  this)
+
+    
+(unless (fboundp 'jm_getName_0) (defgeneric jm_getName_0 (this)))
+(defmethod jm_getName_0 ((this ShapeType))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_name)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ShapeType = {}
-ShapeType.__index = ShapeType
-ShapeType.className = "ShapeType"
-
-function ShapeType:_init_fields()
-    self.name = nil
-end
-
-
-function ShapeType.new(name)
-    local self = setmetatable({}, ShapeType)
-    self:_init_fields()
-        self.name = name
-    return self
-end
-
-
-function ShapeType:getName()
-        return self.name
-end
-
-return ShapeType
+(JR.classPackage "ShapeType" "org.allbinary.animation")
 

@@ -23,7 +23,11 @@
 
 (defun GameFeatureControlledInterface.jnew_0 ()
   (let ((this (make-instance 'GameFeatureControlledInterface)))
+    (GameFeatureControlledInterface.jinit_0 this)
     this))
+
+(defun GameFeatureControlledInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_init_1) (defgeneric jm_init_1 (this p1)))
@@ -44,4 +48,5 @@
   (error (JR.newException "AbstractMethodError" "isLoadingLevel")))
 
 
+(JR.classPackage "GameFeatureControlledInterface" "org.allbinary.game.configuration.feature")
 

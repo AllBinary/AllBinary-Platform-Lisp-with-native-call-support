@@ -30,11 +30,16 @@
     
 (defun AllMotionRecognizer.jnew_0 ()
   (let ((this (make-instance 'AllMotionRecognizer)))
+    (AllMotionRecognizer.jinit_0 this)
+    this))
+
+(defun AllMotionRecognizer.jinit_0 (this)
+  (declare (ignorable this))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_id) (prog1 (AllMotionRecognizer.jstatic_index) (setf (AllMotionRecognizer.jstatic_index) (JR.i32 (+ (AllMotionRecognizer.jstatic_index) 1)))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processStartMotionEvent_4) (defgeneric jm_processStartMotionEvent_4 (this p1 p2 p3 p4)))
@@ -80,4 +85,5 @@
         (return-from jreturn (slot-value this 'f_id)))))
 
 
+(JR.classPackage "AllMotionRecognizer" "org.allbinary.input.motion")
 

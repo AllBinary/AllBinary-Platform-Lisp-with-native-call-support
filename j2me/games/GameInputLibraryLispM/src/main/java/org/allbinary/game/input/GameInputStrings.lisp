@@ -44,6 +44,10 @@
 
 (defun GameInputStrings.jnew_0 ()
   (let ((this (make-instance 'GameInputStrings)))
+    (GameInputStrings.jinit_0 this)
+    this))
+
+(defun GameInputStrings.jinit_0 (this)
     (setf (slot-value this 'f_PROCESS_INPUT) "processInput")
     (setf (slot-value this 'f_KEY_PRESSED) "keyPressed")
     (setf (slot-value this 'f_KEY_RELEASED) "keyReleased")
@@ -60,7 +64,7 @@
     (setf (slot-value this 'f_UDPATE_CURRENT_TOUCH_INPUT_FACTORY) "updateCurrentTouchInputFactory")
     (setf (slot-value this 'f_ENABLE_PLAYER_GAME_INPUTS) "Enabling PlayerGameInputs: ")
     (setf (slot-value this 'f_ENABLE_PLAYER_GAME_INPUT) "Enabling PlayerGameInput: ")
-    this))
+  this)
 
     
 (defun GameInputStrings.jm_getInstance_0 ()
@@ -69,4 +73,5 @@
         (return-from jreturn (GameInputStrings.jstatic_instance)))))
 
 
+(JR.classPackage "GameInputStrings" "org.allbinary.game.input")
 

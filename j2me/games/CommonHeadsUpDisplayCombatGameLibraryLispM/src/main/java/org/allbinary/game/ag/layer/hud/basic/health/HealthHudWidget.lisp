@@ -34,6 +34,14 @@
 (defun HealthHudWidget.jnew_4 (_animationInterface _healthInterface _location _direction)
   (declare (ignorable _animationInterface _healthInterface _location _direction))
   (let ((this (make-instance 'HealthHudWidget)))
+    (HealthHudWidget.jinit_4 this _animationInterface _healthInterface _location _direction)
+    this))
+
+(defun HealthHudWidget.jinit_4 (this _animationInterface _healthInterface _location _direction)
+  (declare (ignorable this _animationInterface _healthInterface _location _direction))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "BasicHud" 4 this _location _direction 2 (slot-value (BasicColorFactory.jm_getInstance_0) 'f_WHITE))
     
     
     
@@ -43,10 +51,7 @@
     (setf (slot-value this 'f_timeDelayHelper) (NoTimeDelayHelper.jstatic_SINGLETON))
     (setf (slot-value this 'f_slowBeatTimeDelayHelper) (TimeDelayHelper.jnew_1 1280))
     (setf (slot-value this 'f_mediumBeatTimeDelayHelper) (TimeDelayHelper.jnew_1 640))
-    (setf (slot-value this 'f_fastBeatTimeDelayHelper) (TimeDelayHelper.jnew_1 320))
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_fastBeatTimeDelayHelper) (TimeDelayHelper.jnew_1 320)) nil)
         (setf (slot-value this 'f_animationInterface) _animationInterface)
         (setf (slot-value this 'f_healthInterface) _healthInterface)
         (jm_addListener_1 (slot-value this 'f_healthInterface) this)
@@ -54,9 +59,9 @@
         (jm_onHealthChange_0 this)
         (setf (slot-value this 'f_updateMaxWidth) (JR.i32 (* (jm_getMaxHealth_0 _healthInterface) 16)))
         (setf (slot-value this 'f_updateMaxHeight) 16)
-        (setf (slot-value this 'f_xArray) (JR.newArray 0 30))
+        (setf (slot-value this 'f_xArray) (JR.tagArray "I" (JR.newArray 0 30)))
         (jm_update_0 this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_update_0) (defgeneric jm_update_0 (this)))
@@ -126,6 +131,10 @@
   (declare (ignorable this _graphics))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "HealthHudWidget" "BasicHud")
+(JR.inheritStatics "HealthHudWidget" "PaintableInterface")
+(JR.inheritStatics "HealthHudWidget" "HealthListenerInterface")
 
 
+(JR.classPackage "HealthHudWidget" "org.allbinary.game.ag.layer.hud.basic.health")
 

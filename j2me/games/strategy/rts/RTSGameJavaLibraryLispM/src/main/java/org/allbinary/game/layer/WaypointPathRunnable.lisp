@@ -1,93 +1,71 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local WaypointPathRunnableBase = require("org.allbinary.game.layer.WaypointPathRunnableBase")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(defclass WaypointPathRunnable (WaypointPathRunnableBase)
+  ((f_logUtil :initform nil)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+    
+(defun WaypointPathRunnable.jnew_0 ()
+  (let ((this (make-instance 'WaypointPathRunnable)))
+    (WaypointPathRunnable.jinit_0 this)
+    this))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun WaypointPathRunnable.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "WaypointPathRunnableBase" 0 this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+  (let ()
+    (block jreturn nil))
+  this)
 
-local function java_sleep(milliseconds)
-    local finish = os.clock() + milliseconds / 1000
-    while os.clock() < finish do end
-end
+    
+(unless (fboundp 'jm_run_0) (defgeneric jm_run_0 (this)))
+(defmethod jm_run_0 ((this WaypointPathRunnable))
+  (declare (ignorable this))
+  (let (_waypointBehavior _geographicMapCellPosition _commonStrings)
+  (declare (ignorable _waypointBehavior _geographicMapCellPosition _commonStrings))
+    (block jreturn
+        (handler-case (progn
+            (jm_start_1 (jm_getWaypointRunnableLogHelper_0 (slot-value this 'f_pathFindingLayer)) (slot-value this 'f_pathFindingLayer))
+            (setf _waypointBehavior (jm_getWaypointBehavior_0 (slot-value this 'f_pathFindingLayer)))
+            (setf _geographicMapCellPosition (jm_getCurrentGeographicMapCellPosition_0 (slot-value this 'f_pathFindingLayer)))
+            (if (null _geographicMapCellPosition)
+                (progn
+                (JR.throw (JR.newException "Exception" "Should never be running here"))))
+            (jm_setWaypointPathsList_1 _waypointBehavior (jm_getPathsListRunnable_1 (jm_getWaypoint_0 (jm_getWaypointBehavior_0 (slot-value this 'f_targetPathFindingLayer))) _geographicMapCellPosition))
+            (jm_end_1 (jm_getWaypointRunnableLogHelper_0 (slot-value this 'f_pathFindingLayer)) (slot-value this 'f_pathFindingLayer))
+            (Thread.jm_sleep_1 (JR.i64 (+ 15 (JR.i32 (* (slot-value this 'f_priorityP) 2))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (setf _commonStrings (CommonStrings.jm_getInstance_0))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_RUN) _e)
+            (jm_setRunning_1 this nil)))))))
 
-local WaypointPathRunnable = {}
-WaypointPathRunnable.__index = WaypointPathRunnable
-WaypointPathRunnable.className = "WaypointPathRunnable"
-setmetatable(WaypointPathRunnable, {__index = WaypointPathRunnableBase})
-
-function WaypointPathRunnable:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function WaypointPathRunnable.new()
-    local self = setmetatable(WaypointPathRunnableBase.new(), WaypointPathRunnable)
-    self:_init_fields()
-    return self
-end
-
-
-function WaypointPathRunnable:run()
-        local try_ok, try_error = pcall(function()
-            self.pathFindingLayer:getWaypointRunnableLogHelper():start(self.pathFindingLayer)
-            local waypointBehavior = self.pathFindingLayer:getWaypointBehavior()
-            local geographicMapCellPosition = self.pathFindingLayer:getCurrentGeographicMapCellPosition()
-            if geographicMapCellPosition == nil then
-                error(java_exception("Exception", "Should never be running here"), 0)
-            end
-            waypointBehavior:setWaypointPathsList(self.targetPathFindingLayer:getWaypointBehavior():getWaypoint():getPathsListRunnable(geographicMapCellPosition))
-            self.pathFindingLayer:getWaypointRunnableLogHelper():end_(self.pathFindingLayer)
-            java_sleep(15 + (self.priorityP * 2))
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-            self:setRunning(false)
-        end
-end
+    
+(unless (fboundp 'jm_isDone_0) (defgeneric jm_isDone_0 (this)))
+(defmethod jm_isDone_0 ((this WaypointPathRunnable))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn t))))
+(JR.inheritStatics "WaypointPathRunnable" "WaypointPathRunnableBase")
 
 
-function WaypointPathRunnable:isDone()
-        return true
-end
-
-return WaypointPathRunnable
+(JR.classPackage "WaypointPathRunnable" "org.allbinary.game.layer")
 

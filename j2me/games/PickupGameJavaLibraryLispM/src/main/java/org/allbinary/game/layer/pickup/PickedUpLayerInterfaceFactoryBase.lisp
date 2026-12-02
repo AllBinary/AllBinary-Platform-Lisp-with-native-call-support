@@ -29,7 +29,11 @@
 
 (defun PickedUpLayerInterfaceFactoryBase.jnew_0 ()
   (let ((this (make-instance 'PickedUpLayerInterfaceFactoryBase)))
+    (PickedUpLayerInterfaceFactoryBase.jinit_0 this)
     this))
+
+(defun PickedUpLayerInterfaceFactoryBase.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getIconLayer_0) (defgeneric jm_getIconLayer_0 (this)))
@@ -37,7 +41,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getAnimationInterface_0) (defgeneric jm_getAnimationInterface_0 (this)))
@@ -45,7 +49,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getPickedUpLayerType_0) (defgeneric jm_getPickedUpLayerType_0 (this)))
@@ -53,7 +57,9 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
+(JR.inheritStatics "PickedUpLayerInterfaceFactoryBase" "PickedUpLayerInterfaceFactoryInterface")
 
 
+(JR.classPackage "PickedUpLayerInterfaceFactoryBase" "org.allbinary.game.layer.pickup")
 

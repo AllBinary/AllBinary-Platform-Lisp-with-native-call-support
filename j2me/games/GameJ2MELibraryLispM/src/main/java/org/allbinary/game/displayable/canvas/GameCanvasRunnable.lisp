@@ -28,6 +28,12 @@
 (defun GameCanvasRunnable.jnew_1 (_allBinaryGameCanvas)
   (declare (ignorable _allBinaryGameCanvas))
   (let ((this (make-instance 'GameCanvasRunnable)))
+    (GameCanvasRunnable.jinit_1 this _allBinaryGameCanvas)
+    this))
+
+(defun GameCanvasRunnable.jinit_1 (this _allBinaryGameCanvas)
+  (declare (ignorable this _allBinaryGameCanvas))
+  (JR.superInit "GameRunnable" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_gameTickDisplayInfoSingleton) (GameTickDisplayInfoSingleton.jm_getInstance_0))
     
@@ -35,7 +41,7 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_allBinaryGameCanvas) _allBinaryGameCanvas)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_run_0) (defgeneric jm_run_0 (this)))
@@ -48,9 +54,9 @@
             (jm_setStartTime_1 (jm_getLoopTimeHelperP_0 (slot-value this 'f_allBinaryGameCanvas)) (jm_setStartTime_0 (slot-value this 'f_gameTickTimeDelayHelper)))
             (jm_update_0 (slot-value this 'f_gameTickDisplayInfoSingleton))
             (jm_processGame_0 (slot-value this 'f_allBinaryGameCanvas)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_RUN) _e))))))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_RUN) _e)))))))
 
     
 (unless (fboundp 'jm_processLoopSleep_0) (defgeneric jm_processLoopSleep_0 (this)))
@@ -59,6 +65,8 @@
   (let ()
     (block jreturn
         (jm_processLoopSleep_0 (slot-value this 'f_allBinaryGameCanvas)))))
+(JR.inheritStatics "GameCanvasRunnable" "GameRunnable")
 
 
+(JR.classPackage "GameCanvasRunnable" "org.allbinary.game.displayable.canvas")
 

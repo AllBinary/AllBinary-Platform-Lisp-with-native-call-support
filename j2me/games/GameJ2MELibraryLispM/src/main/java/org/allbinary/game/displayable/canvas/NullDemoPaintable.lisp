@@ -29,7 +29,11 @@
 
 (defun NullDemoPaintable.jnew_0 ()
   (let ((this (make-instance 'NullDemoPaintable)))
+    (NullDemoPaintable.jinit_0 this)
     this))
+
+(defun NullDemoPaintable.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_showGamePaintable_0) (defgeneric jm_showGamePaintable_0 (this)))
@@ -37,6 +41,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NullDemoPaintable" "DemoPaintableInterface")
 
 
+(JR.classPackage "NullDemoPaintable" "org.allbinary.game.displayable.canvas")
 

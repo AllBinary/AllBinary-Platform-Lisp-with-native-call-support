@@ -23,7 +23,11 @@
 
 (defun NullPriorityRunnable.jnew_0 ()
   (let ((this (make-instance 'NullPriorityRunnable)))
+    (NullPriorityRunnable.jinit_0 this)
     this))
+
+(defun NullPriorityRunnable.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getPriority_0) (defgeneric jm_getPriority_0 (this)))
@@ -54,6 +58,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NullPriorityRunnable" "PriorityRunnable")
 
 
+(JR.classPackage "NullPriorityRunnable" "org.allbinary.thread")
 

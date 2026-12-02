@@ -45,6 +45,10 @@
 
 (defun CommonPhoneStrings.jnew_0 ()
   (let ((this (make-instance 'CommonPhoneStrings)))
+    (CommonPhoneStrings.jinit_0 this)
+    this))
+
+(defun CommonPhoneStrings.jinit_0 (this)
     (setf (slot-value this 'f_UP) "UP")
     (setf (slot-value this 'f_DOWN) "DOWN")
     (setf (slot-value this 'f_LEFT) "LEFT")
@@ -62,7 +66,7 @@
     (setf (slot-value this 'f_POUND) "#")
     (setf (slot-value this 'f_STAR) "*")
     (setf (slot-value this 'f_FIRE) "FIRE")
-    this))
+  this)
 
     
 (defun CommonPhoneStrings.jm_getInstance_0 ()
@@ -71,4 +75,5 @@
         (return-from jreturn (CommonPhoneStrings.jstatic_instance)))))
 
 
+(JR.classPackage "CommonPhoneStrings" "org.allbinary.string")
 

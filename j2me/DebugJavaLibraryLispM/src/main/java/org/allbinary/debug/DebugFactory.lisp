@@ -23,7 +23,11 @@
 
 (defun DebugFactory.jnew_0 ()
   (let ((this (make-instance 'DebugFactory)))
+    (DebugFactory.jinit_0 this)
     this))
+
+(defun DebugFactory.jinit_0 (this)
+  this)
 
     
 (defun DebugFactory.jm_getInstance_0 ()
@@ -32,4 +36,5 @@
         (return-from jreturn (NoDebug.jm_getInstance_0)))))
 
 
+(JR.classPackage "DebugFactory" "org.allbinary.debug")
 

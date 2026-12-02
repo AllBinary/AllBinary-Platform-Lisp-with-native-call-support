@@ -25,11 +25,16 @@
 (defun DelayedConstantVelocityMovement.jnew_2 (_basicDecimal _velocityProperties)
   (declare (ignorable _basicDecimal _velocityProperties))
   (let ((this (make-instance 'DelayedConstantVelocityMovement)))
-    (setf (slot-value this 'f_timeDelayHelper) (TimeDelayHelper.jnew_1 60))
+    (DelayedConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
+    this))
+
+(defun DelayedConstantVelocityMovement.jinit_2 (this _basicDecimal _velocityProperties)
+  (declare (ignorable this _basicDecimal _velocityProperties))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "BasicConstantVelocityMovement" 2 this _basicDecimal _velocityProperties)
+    (setf (slot-value this 'f_timeDelayHelper) (TimeDelayHelper.jnew_1 60)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_init_3) (defgeneric jm_init_3 (this p1 p2 p3)))
@@ -47,6 +52,8 @@
         (if (jm_isTime_1 (slot-value this 'f_timeDelayHelper) (slot-value (GameTickTimeDelayHelperFactory.jm_getInstance_0) 'f_startTime))
             (progn
             (call-next-method this _layer))))))
+(JR.inheritStatics "DelayedConstantVelocityMovement" "BasicConstantVelocityMovement")
 
 
+(JR.classPackage "DelayedConstantVelocityMovement" "org.allbinary.physics.movement")
 

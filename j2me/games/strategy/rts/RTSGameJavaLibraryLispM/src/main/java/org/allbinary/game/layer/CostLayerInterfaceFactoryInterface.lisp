@@ -1,42 +1,41 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
 
-local LayerInterfaceFactoryInterface = require("org.allbinary.layer.LayerInterfaceFactoryInterface")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass CostLayerInterfaceFactoryInterface (JObject)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun CostLayerInterfaceFactoryInterface.jnew_0 ()
+  (let ((this (make-instance 'CostLayerInterfaceFactoryInterface)))
+    (CostLayerInterfaceFactoryInterface.jinit_0 this)
+    this))
 
--- Java interface
-local CostLayerInterfaceFactoryInterface = {}
-CostLayerInterfaceFactoryInterface.__index = CostLayerInterfaceFactoryInterface
-CostLayerInterfaceFactoryInterface.className = "CostLayerInterfaceFactoryInterface"
-setmetatable(CostLayerInterfaceFactoryInterface, {__index = LayerInterfaceFactoryInterface})
+(defun CostLayerInterfaceFactoryInterface.jinit_0 (this)
+  this)
+
+    
+(unless (fboundp 'jm_getCost_0) (defgeneric jm_getCost_0 (this)))
+(defmethod jm_getCost_0 ((this CostLayerInterfaceFactoryInterface))
+  (declare (ignorable this))
+  (error (JR.newException "AbstractMethodError" "getCost")))
+(JR.inheritStatics "CostLayerInterfaceFactoryInterface" "LayerInterfaceFactoryInterface")
 
 
--- throws Exception
-function CostLayerInterfaceFactoryInterface:getCost()
-    error("abstract method getCost")
-end
-
-return CostLayerInterfaceFactoryInterface
+(JR.classPackage "CostLayerInterfaceFactoryInterface" "org.allbinary.game.layer")
 

@@ -13,12 +13,17 @@
 (defun ABTextFieldItem.jnew_10 (_canvas _visitor _label _value _maxSize _layout _altText _font _backgroundBasicColor _foregroundBasicColor)
   (declare (ignorable _canvas _visitor _label _value _maxSize _layout _altText _font _backgroundBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'ABTextFieldItem)))
-    
+    (ABTextFieldItem.jinit_10 this _canvas _visitor _label _value _maxSize _layout _altText _font _backgroundBasicColor _foregroundBasicColor)
+    this))
+
+(defun ABTextFieldItem.jinit_10 (this _canvas _visitor _label _value _maxSize _layout _altText _font _backgroundBasicColor _foregroundBasicColor)
+  (declare (ignorable this _canvas _visitor _label _value _maxSize _layout _altText _font _backgroundBasicColor _foregroundBasicColor))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "ABTextItem" 5 this _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
+     nil)
         (setf (slot-value this 'f_font) _font)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getLabel_0) (defgeneric jm_getLabel_0 (this)))
@@ -78,6 +83,8 @@
   (declare (ignorable this _basicColor))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "ABTextFieldItem" "ABTextItem")
 
 
+(JR.classPackage "ABTextFieldItem" "org.allbinary.graphics.form.item")
 

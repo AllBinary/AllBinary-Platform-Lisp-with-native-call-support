@@ -29,8 +29,12 @@
 
 (defun InitEmulatorFactory.jnew_0 ()
   (let ((this (make-instance 'InitEmulatorFactory)))
-    (setf (slot-value this 'f_initEmulator) nil)
+    (InitEmulatorFactory.jinit_0 this)
     this))
+
+(defun InitEmulatorFactory.jinit_0 (this)
+    (setf (slot-value this 'f_initEmulator) nil)
+  this)
 
     
 (defun InitEmulatorFactory.jm_getInstance_0 ()
@@ -55,4 +59,5 @@
         (return-from jreturn (slot-value this 'f_initEmulator)))))
 
 
+(JR.classPackage "InitEmulatorFactory" "org.allbinary.emulator")
 

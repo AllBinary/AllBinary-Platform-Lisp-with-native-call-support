@@ -29,7 +29,11 @@
 
 (defun AnalogInputBuilder.jnew_0 ()
   (let ((this (make-instance 'AnalogInputBuilder)))
+    (AnalogInputBuilder.jinit_0 this)
     this))
+
+(defun AnalogInputBuilder.jinit_0 (this)
+  this)
 
     
 (defun AnalogInputBuilder.jm_getInstance_0 ()
@@ -64,4 +68,5 @@
         (setf (aref _inputProcessorArray (Canvas.jstatic_KEY_NUM5)) (SpecialAnalogRightTriggerGameInputProcessor.jnew_1 _collidableDestroyableDamageableLayer)))))
 
 
+(JR.classPackage "AnalogInputBuilder" "org.allbinary.game.layer.special")
 

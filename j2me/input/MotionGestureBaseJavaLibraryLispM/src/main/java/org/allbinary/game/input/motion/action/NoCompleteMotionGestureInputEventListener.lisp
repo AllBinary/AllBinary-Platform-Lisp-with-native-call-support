@@ -30,9 +30,15 @@
     
 (defun NoCompleteMotionGestureInputEventListener.jnew_0 ()
   (let ((this (make-instance 'NoCompleteMotionGestureInputEventListener)))
+    (NoCompleteMotionGestureInputEventListener.jinit_0 this)
+    this))
+
+(defun NoCompleteMotionGestureInputEventListener.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "CompleteMotionGestureInputEventListener" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_onEvent_1) (defgeneric jm_onEvent_1 (this p1)))
@@ -54,6 +60,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (NoCompleteMotionGestureInputEventListener.jstatic_instance)))))
+(JR.inheritStatics "NoCompleteMotionGestureInputEventListener" "CompleteMotionGestureInputEventListener")
 
 
+(JR.classPackage "NoCompleteMotionGestureInputEventListener" "org.allbinary.game.input.motion.action")
 

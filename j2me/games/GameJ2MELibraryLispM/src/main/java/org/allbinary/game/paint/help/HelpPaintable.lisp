@@ -34,6 +34,12 @@
 (defun HelpPaintable.jnew_3 (_title _backgroundBasicColor _basicColor)
   (declare (ignorable _title _backgroundBasicColor _basicColor))
   (let ((this (make-instance 'HelpPaintable)))
+    (HelpPaintable.jinit_3 this _title _backgroundBasicColor _basicColor)
+    this))
+
+(defun HelpPaintable.jinit_3 (this _title _backgroundBasicColor _basicColor)
+  (declare (ignorable this _title _backgroundBasicColor _basicColor))
+  (JR.superInit "Paintable" 0 this)
     (setf (slot-value this 'f_displayInfo) (DisplayInfoSingleton.jm_getInstance_0))
     (setf (slot-value this 'f_updateMyFontProcessor) (UpdateMyFontProcessor.jnew_1 this))
     (setf (slot-value this 'f_myFontProcessor) (slot-value this 'f_updateMyFontProcessor))
@@ -48,7 +54,7 @@
     (block jreturn
         (setf (slot-value this 'f_title) _title)
         (setf (slot-value this 'f_basicColor) _basicColor)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -76,7 +82,7 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_inputInfo) _inputInfo)
-        (setf (slot-value this 'f_beginWidthArray) (JR.newArray 0 (length (slot-value this 'f_inputInfo))))
+        (setf (slot-value this 'f_beginWidthArray) (JR.tagArray "I" (JR.newArray 0 (length (slot-value this 'f_inputInfo)))))
         (setf (slot-value this 'f_myFontProcessor) (slot-value this 'f_updateMyFontProcessor)))))
 
     
@@ -97,6 +103,9 @@
                 (block jcontinue
             (jm_drawString_4 _graphics (aref (slot-value this 'f_inputInfo) _index) (JR.i32 (- _halfWidth (aref (slot-value this 'f_beginWidthArray) _index))) (JR.i32 (* (JR.i32 (+ _index 3)) (slot-value this 'f_charHeight))) (slot-value this 'f_anchor)))
                 (setf _index (JR.i32 (+ _index 1)))))))))
+(JR.inheritStatics "HelpPaintable" "Paintable")
+(JR.inheritStatics "HelpPaintable" "UpdateMyFontInterface")
 
 
+(JR.classPackage "HelpPaintable" "org.allbinary.game.paint.help")
 

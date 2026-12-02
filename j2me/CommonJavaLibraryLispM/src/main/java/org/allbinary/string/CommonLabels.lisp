@@ -43,6 +43,10 @@
 
 (defun CommonLabels.jnew_0 ()
   (let ((this (make-instance 'CommonLabels)))
+    (CommonLabels.jinit_0 this)
+    this))
+
+(defun CommonLabels.jinit_0 (this)
     (setf (slot-value this 'f_WIDTH_LABEL) " Width: ")
     (setf (slot-value this 'f_HEIGHT_LABEL) " Height: ")
     (setf (slot-value this 'f_END_LABEL) "End: ")
@@ -58,7 +62,7 @@
     (setf (slot-value this 'f_ITEM_LABEL) "Item: ")
     (setf (slot-value this 'f_RESULT_) "Result: ")
     (setf (slot-value this 'f_COLON_SEP) ": ")
-    this))
+  this)
 
     
 (defun CommonLabels.jm_getInstance_0 ()
@@ -67,4 +71,5 @@
         (return-from jreturn (CommonLabels.jstatic_instance)))))
 
 
+(JR.classPackage "CommonLabels" "org.allbinary.string")
 

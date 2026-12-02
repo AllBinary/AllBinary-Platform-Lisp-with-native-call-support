@@ -1,51 +1,55 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.map.racetrack
 
-local RaceTrackGeographicMapCellTypeFactory = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass NormalRaceTrackGeographicMapCellTypeFactory (RaceTrackGeographicMapCellTypeFactory)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar NormalRaceTrackGeographicMapCellTypeFactory.jcell_instanceC :jnone)
+(defun NormalRaceTrackGeographicMapCellTypeFactory.jstatic_instanceC ()
+  (when (eq NormalRaceTrackGeographicMapCellTypeFactory.jcell_instanceC :jnone) (setf NormalRaceTrackGeographicMapCellTypeFactory.jcell_instanceC (NormalRaceTrackGeographicMapCellTypeFactory.jnew_0)))
+  NormalRaceTrackGeographicMapCellTypeFactory.jcell_instanceC)
+(defun (setf NormalRaceTrackGeographicMapCellTypeFactory.jstatic_instanceC) (value) (setf NormalRaceTrackGeographicMapCellTypeFactory.jcell_instanceC value))
 
-local NormalRaceTrackGeographicMapCellTypeFactory = {}
-NormalRaceTrackGeographicMapCellTypeFactory.__index = NormalRaceTrackGeographicMapCellTypeFactory
-NormalRaceTrackGeographicMapCellTypeFactory.className = "NormalRaceTrackGeographicMapCellTypeFactory"
-setmetatable(NormalRaceTrackGeographicMapCellTypeFactory, {__index = RaceTrackGeographicMapCellTypeFactory})
+    
+(defun NormalRaceTrackGeographicMapCellTypeFactory.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (NormalRaceTrackGeographicMapCellTypeFactory.jstatic_instanceC)))))
+
+    
+(defun NormalRaceTrackGeographicMapCellTypeFactory.jnew_0 ()
+  (let ((this (make-instance 'NormalRaceTrackGeographicMapCellTypeFactory)))
+    (NormalRaceTrackGeographicMapCellTypeFactory.jinit_0 this)
+    this))
+
+(defun NormalRaceTrackGeographicMapCellTypeFactory.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "RaceTrackGeographicMapCellTypeFactory" 0 this)
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_EMPTY_CELL_TYPE) (slot-value (EmptyRaceRaceTrackGeographicMapCellTypeFactory.jm_getInstance_0) 'f_EMPTY_CELL_TYPE))
+        (setf (slot-value this 'f_EASY_CELL_TYPE) (slot-value this 'f_EMPTY_CELL_TYPE))
+        (setf (slot-value this 'f_FINISH_LINE_ROAD_CELL_TYPE) (slot-value this 'f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE))))
+  this)
+(JR.inheritStatics "NormalRaceTrackGeographicMapCellTypeFactory" "RaceTrackGeographicMapCellTypeFactory")
 
 
-function NormalRaceTrackGeographicMapCellTypeFactory.getInstance()
-        return NormalRaceTrackGeographicMapCellTypeFactory.instanceC
-end
-
-
-function NormalRaceTrackGeographicMapCellTypeFactory.new()
-    local self = setmetatable(RaceTrackGeographicMapCellTypeFactory.new(), NormalRaceTrackGeographicMapCellTypeFactory)
-        self.EMPTY_CELL_TYPE = EmptyRaceRaceTrackGeographicMapCellTypeFactory.getInstance().EMPTY_CELL_TYPE
-        self.EASY_CELL_TYPE = self.EMPTY_CELL_TYPE
-        self.FINISH_LINE_ROAD_CELL_TYPE = self.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
-    return self
-end
-
-NormalRaceTrackGeographicMapCellTypeFactory.instanceC = NormalRaceTrackGeographicMapCellTypeFactory.new()
-
-return NormalRaceTrackGeographicMapCellTypeFactory
+(JR.classPackage "NormalRaceTrackGeographicMapCellTypeFactory" "org.allbinary.media.graphics.geography.map.racetrack")
 

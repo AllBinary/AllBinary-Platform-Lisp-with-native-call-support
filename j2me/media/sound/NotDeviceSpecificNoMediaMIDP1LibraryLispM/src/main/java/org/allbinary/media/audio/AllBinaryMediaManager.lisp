@@ -31,9 +31,14 @@
     
 (defun AllBinaryMediaManager.jnew_0 ()
   (let ((this (make-instance 'AllBinaryMediaManager)))
+    (AllBinaryMediaManager.jinit_0 this)
+    this))
+
+(defun AllBinaryMediaManager.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun AllBinaryMediaManager.jm_isMuted_0 ()
@@ -117,4 +122,5 @@
         (return-from jreturn (jm_getArrayInstance_0 (StringUtil.jm_getInstance_0))))))
 
 
+(JR.classPackage "AllBinaryMediaManager" "org.allbinary.media.audio")
 

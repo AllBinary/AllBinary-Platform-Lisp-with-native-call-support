@@ -28,6 +28,12 @@
 (defun CaptionAnimationHelper.jnew_5 (_captionAnimation _captionDx _captionDy _dx _dy)
   (declare (ignorable _captionAnimation _captionDx _captionDy _dx _dy))
   (let ((this (make-instance 'CaptionAnimationHelper)))
+    (CaptionAnimationHelper.jinit_5 this _captionAnimation _captionDx _captionDy _dx _dy)
+    this))
+
+(defun CaptionAnimationHelper.jinit_5 (this _captionAnimation _captionDx _captionDy _dx _dy)
+  (declare (ignorable this _captionAnimation _captionDx _captionDy _dx _dy))
+  (JR.superInit "CaptionAnimationHelperBase" 0 this)
     (setf (slot-value this 'f_timeHelper) (TimeDelayHelper.jnew_1 620))
     (setf (slot-value this 'f_textAnimation) (TextAnimation.jnew_2 (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (AnimationBehavior.jm_getInstance_0)))
     
@@ -35,7 +41,7 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_captionAnimation) (CaptionAnimation.jnew_6 _captionAnimation (slot-value this 'f_textAnimation) _captionDx _captionDy _dx _dy))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_isShowing_0) (defgeneric jm_isShowing_0 (this)))
@@ -77,6 +83,8 @@
   (let ()
     (block jreturn
         (jm_paintXY_3 (slot-value this 'f_animation) _graphics _x _y))))
+(JR.inheritStatics "CaptionAnimationHelper" "CaptionAnimationHelperBase")
 
 
+(JR.classPackage "CaptionAnimationHelper" "org.allbinary.animation.caption")
 

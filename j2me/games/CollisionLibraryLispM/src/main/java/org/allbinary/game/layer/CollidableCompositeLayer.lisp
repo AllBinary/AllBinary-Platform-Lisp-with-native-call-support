@@ -40,14 +40,19 @@
 (defun CollidableCompositeLayer.jnew_4 (_name _layerInfo _viewPosition _collidableBaseBehaviorFactory)
   (declare (ignorable _name _layerInfo _viewPosition _collidableBaseBehaviorFactory))
   (let ((this (make-instance 'CollidableCompositeLayer)))
-    (setf (slot-value this 'f_collidableInferface) (jm_createBehavior_0 (CollidableNeverCollideBehaviorFactory.jm_getInstance_0)))
+    (CollidableCompositeLayer.jinit_4 this _name _layerInfo _viewPosition _collidableBaseBehaviorFactory)
+    this))
+
+(defun CollidableCompositeLayer.jinit_4 (this _name _layerInfo _viewPosition _collidableBaseBehaviorFactory)
+  (declare (ignorable this _name _layerInfo _viewPosition _collidableBaseBehaviorFactory))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "AllBinaryGameLayer" 3 this _name _layerInfo _viewPosition)
+    (setf (slot-value this 'f_collidableInferface) (jm_createBehavior_0 (CollidableNeverCollideBehaviorFactory.jm_getInstance_0))) nil)
         (if (not (eq _collidableBaseBehaviorFactory (CollidableNeverCollideBehaviorFactory.jm_getInstance_0)))
             (progn
             (jm_setCollidableInferface_1 this (jm_createBehavior_0 _collidableBaseBehaviorFactory))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getArtificialIntelligenceInterface_0) (defgeneric jm_getArtificialIntelligenceInterface_0 (this)))
@@ -104,6 +109,9 @@
         (setf _stringBuffer (StringMaker.jnew_0))
         (jm_toStringAppend_1 this _stringBuffer)
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
+(JR.inheritStatics "CollidableCompositeLayer" "AllBinaryGameLayer")
+(JR.inheritStatics "CollidableCompositeLayer" "CollidableInterfaceCompositeInterface")
 
 
+(JR.classPackage "CollidableCompositeLayer" "org.allbinary.game.layer")
 

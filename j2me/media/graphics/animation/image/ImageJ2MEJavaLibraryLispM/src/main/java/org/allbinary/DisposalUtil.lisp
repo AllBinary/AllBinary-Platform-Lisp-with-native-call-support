@@ -29,7 +29,11 @@
 
 (defun DisposalUtil.jnew_0 ()
   (let ((this (make-instance 'DisposalUtil)))
+    (DisposalUtil.jinit_0 this)
     this))
+
+(defun DisposalUtil.jinit_0 (this)
+  this)
 
     
 (defun DisposalUtil.jm_getInstance_0 ()
@@ -55,4 +59,5 @@
             (jm_dispose_0 _resource))))))
 
 
+(JR.classPackage "DisposalUtil" "org.allbinary")
 

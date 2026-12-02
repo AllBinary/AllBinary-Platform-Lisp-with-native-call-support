@@ -31,11 +31,16 @@
     
 (defun NullRotationAnimationFactory.jnew_0 ()
   (let ((this (make-instance 'NullRotationAnimationFactory)))
+    (NullRotationAnimationFactory.jinit_0 this)
+    this))
+
+(defun NullRotationAnimationFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_NULL_ROTATION_ANIMATION_ARRAY) (JR.newArray nil 0))
     (setf (slot-value this 'f_NULL_ANIMATION) (NullRotationAnimation2.jnew_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun NullRotationAnimationFactory.jm_getFactoryInstance_0 ()
@@ -65,6 +70,9 @@
   (declare (ignorable this _scaleProperties))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NullRotationAnimationFactory" "AnimationInterfaceFactoryInterface")
+(JR.inheritStatics "NullRotationAnimationFactory" "ProceduralAnimationInterfaceFactoryInterface")
 
 
+(JR.classPackage "NullRotationAnimationFactory" "org.allbinary.animation")
 

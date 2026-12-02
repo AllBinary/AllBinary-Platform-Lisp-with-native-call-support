@@ -23,7 +23,12 @@
 
 (defun BridgeInterface.jnew_0 ()
   (let ((this (make-instance 'BridgeInterface)))
+    (BridgeInterface.jinit_0 this)
     this))
 
+(defun BridgeInterface.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "BridgeInterface" "org.allbinary.logic.system.hardware.components.interfaces")
 

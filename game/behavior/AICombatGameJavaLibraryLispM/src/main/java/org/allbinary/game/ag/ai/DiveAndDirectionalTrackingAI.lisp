@@ -40,6 +40,15 @@
 (defun DiveAndDirectionalTrackingAI.jnew_4 (_ownerLayerInterface _artificialIntelligenceInterface _gameInput _visitor)
   (declare (ignorable _ownerLayerInterface _artificialIntelligenceInterface _gameInput _visitor))
   (let ((this (make-instance 'DiveAndDirectionalTrackingAI)))
+    (DiveAndDirectionalTrackingAI.jinit_4 this _ownerLayerInterface _artificialIntelligenceInterface _gameInput _visitor)
+    this))
+
+(defun DiveAndDirectionalTrackingAI.jinit_4 (this _ownerLayerInterface _artificialIntelligenceInterface _gameInput _visitor)
+  (declare (ignorable this _ownerLayerInterface _artificialIntelligenceInterface _gameInput _visitor))
+  (let (_directionalCompositeInterface _velocityInterfaceCompositeInterface)
+  (declare (ignorable _directionalCompositeInterface _velocityInterfaceCompositeInterface))
+    (block jreturn
+        (progn (JR.superInit "BasicAI" 2 this _ownerLayerInterface _gameInput)
     (setf (slot-value this 'f_mathUtil) (MathUtil.jm_getInstance_0))
     (setf (slot-value this 'f_directionFactory) (DirectionFactory.jm_getInstance_0))
     (setf (slot-value this 'f_gameTickTimeDelayHelper) (GameTickTimeDelayHelperFactory.jm_getInstance_0))
@@ -55,11 +64,7 @@
     (setf (slot-value this 'f_lastTrackingLayerInterface) (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
     
     
-    (setf (slot-value this 'f_lastDirection) (slot-value (DirectionFactory.jm_getInstance_0) 'f_NO_DIRECTION))
-  (let (_directionalCompositeInterface _velocityInterfaceCompositeInterface)
-  (declare (ignorable _directionalCompositeInterface _velocityInterfaceCompositeInterface))
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_lastDirection) (slot-value (DirectionFactory.jm_getInstance_0) 'f_NO_DIRECTION)) nil)
         (setf (slot-value this 'f_aiVistor) _visitor)
         (setf (slot-value this 'f_artificialIntelligenceInterface) _artificialIntelligenceInterface)
         (setf _directionalCompositeInterface (jm_getOwnerLayerInterface_0 this))
@@ -68,7 +73,7 @@
         (setf (slot-value this 'f_velocityInterface) (jm_getVelocityProperties_0 _velocityInterfaceCompositeInterface))
         (jm_addListenerInterface_1 (DestroyedEventHandler.jm_getInstance_0) this)
         (jm_init_0 this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
@@ -349,16 +354,16 @@
   (let ()
     (block jreturn
         (call-next-method this _lastKey)
-        (if (eq (jm_getLastKey_0 this) (Canvas.jstatic_LEFT))
+        (if (= (jm_getLastKey_0 this) (Canvas.jstatic_LEFT))
             (progn
             (setf (slot-value this 'f_lastDirection) (slot-value (DirectionFactory.jm_getInstance_0) 'f_LEFT)))
-            (if (eq (jm_getLastKey_0 this) (Canvas.jstatic_DOWN))
+            (if (= (jm_getLastKey_0 this) (Canvas.jstatic_DOWN))
             (progn
             (setf (slot-value this 'f_lastDirection) (slot-value (DirectionFactory.jm_getInstance_0) 'f_DOWN)))
-            (if (eq (jm_getLastKey_0 this) (Canvas.jstatic_UP))
+            (if (= (jm_getLastKey_0 this) (Canvas.jstatic_UP))
             (progn
             (setf (slot-value this 'f_lastDirection) (slot-value (DirectionFactory.jm_getInstance_0) 'f_UP)))
-            (if (eq (jm_getLastKey_0 this) (Canvas.jstatic_RIGHT))
+            (if (= (jm_getLastKey_0 this) (Canvas.jstatic_RIGHT))
             (progn
             (setf (slot-value this 'f_lastDirection) (slot-value (DirectionFactory.jm_getInstance_0) 'f_RIGHT))))))))))
 
@@ -382,6 +387,10 @@
         (jm_append_1 _stringBuffer " LastDirection: ")
         (jm_append_1 _stringBuffer (jm_toString_1 (StringUtil.jm_getInstance_0) (jm_getLastDirection_0 this)))
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
+(JR.inheritStatics "DiveAndDirectionalTrackingAI" "BasicAI")
+(JR.inheritStatics "DiveAndDirectionalTrackingAI" "TrackingEventListenerInterface")
+(JR.inheritStatics "DiveAndDirectionalTrackingAI" "DestroyedEventListenerInterface")
 
 
+(JR.classPackage "DiveAndDirectionalTrackingAI" "org.allbinary.game.ag.ai")
 

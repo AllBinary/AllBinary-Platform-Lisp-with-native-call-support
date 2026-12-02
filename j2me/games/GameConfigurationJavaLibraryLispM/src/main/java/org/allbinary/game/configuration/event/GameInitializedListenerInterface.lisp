@@ -23,13 +23,19 @@
 
 (defun GameInitializedListenerInterface.jnew_0 ()
   (let ((this (make-instance 'GameInitializedListenerInterface)))
+    (GameInitializedListenerInterface.jinit_0 this)
     this))
+
+(defun GameInitializedListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onGameInitialized_1) (defgeneric jm_onGameInitialized_1 (this p1)))
 (defmethod jm_onGameInitialized_1 ((this GameInitializedListenerInterface) _gameInitializedEvent)
   (declare (ignorable this _gameInitializedEvent))
   (error (JR.newException "AbstractMethodError" "onGameInitialized")))
+(JR.inheritStatics "GameInitializedListenerInterface" "EventListenerInterface")
 
 
+(JR.classPackage "GameInitializedListenerInterface" "org.allbinary.game.configuration.event")
 

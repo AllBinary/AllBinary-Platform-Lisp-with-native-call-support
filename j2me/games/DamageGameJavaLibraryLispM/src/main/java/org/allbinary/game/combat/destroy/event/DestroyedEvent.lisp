@@ -26,13 +26,18 @@
 (defun DestroyedEvent.jnew_1 (_combatGameCanvas)
   (declare (ignorable _combatGameCanvas))
   (let ((this (make-instance 'DestroyedEvent)))
-    (setf (slot-value this 'f_allBinaryGameCanvas) (NullGameCanvas.jm_getInstance_0))
-    (setf (slot-value this 'f_allBinaryLayerInterface) (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
+    (DestroyedEvent.jinit_1 this _combatGameCanvas)
+    this))
+
+(defun DestroyedEvent.jinit_1 (this _combatGameCanvas)
+  (declare (ignorable this _combatGameCanvas))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "AllBinaryEventObject" 1 this (DestroyedEventHandler.jm_getInstance_0))
+    (setf (slot-value this 'f_allBinaryGameCanvas) (NullGameCanvas.jm_getInstance_0))
+    (setf (slot-value this 'f_allBinaryLayerInterface) (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER)) nil)
         (jm_setAllBinaryGameCanvas_1 this _combatGameCanvas)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getAllBinaryGameCanvas_0) (defgeneric jm_getAllBinaryGameCanvas_0 (this)))
@@ -80,6 +85,8 @@
         (jm_append_1 _stringBuffer (JR.unescape "\\nAllBinaryGameCanvas: "))
         (jm_append_1 _stringBuffer (jm_toString_1 (StringUtil.jm_getInstance_0) (jm_getAllBinaryGameCanvas_0 this)))
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
+(JR.inheritStatics "DestroyedEvent" "AllBinaryEventObject")
 
 
+(JR.classPackage "DestroyedEvent" "org.allbinary.game.combat.destroy.event")
 

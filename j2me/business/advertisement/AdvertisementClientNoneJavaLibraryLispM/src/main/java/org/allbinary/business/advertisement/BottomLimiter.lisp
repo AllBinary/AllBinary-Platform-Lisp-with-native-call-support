@@ -39,13 +39,18 @@
     
 (defun BottomLimiter.jnew_0 ()
   (let ((this (make-instance 'BottomLimiter)))
+    (BottomLimiter.jinit_0 this)
+    this))
+
+(defun BottomLimiter.jinit_0 (this)
+  (declare (ignorable this))
     
     
     
     
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_2) (defgeneric jm_init_2 (this p1 p2)))
@@ -89,4 +94,5 @@
         (return-from jreturn (slot-value this 'f_bottom)))))
 
 
+(JR.classPackage "BottomLimiter" "org.allbinary.business.advertisement")
 

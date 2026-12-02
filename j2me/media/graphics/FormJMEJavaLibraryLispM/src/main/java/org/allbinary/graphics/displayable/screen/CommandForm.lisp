@@ -43,19 +43,24 @@
 (defun CommandForm.jnew_4 (_commandListener _formTitle _backgrounBasicColor _foregroundBasicColor)
   (declare (ignorable _commandListener _formTitle _backgrounBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'CommandForm)))
+    (CommandForm.jinit_4 this _commandListener _formTitle _backgrounBasicColor _foregroundBasicColor)
+    this))
+
+(defun CommandForm.jinit_4 (this _commandListener _formTitle _backgrounBasicColor _foregroundBasicColor)
+  (declare (ignorable this _commandListener _formTitle _backgrounBasicColor _foregroundBasicColor))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "Form" 1 this _formTitle)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_repaintProcessor) (jm_create_1 (ScreenRepaintProcessorFactory.jm_getInstance_0) this))
-    
-  (let ()
-    (block jreturn
-        nil
+     nil)
         (setf (slot-value this 'f_commandStack) (jm_createStack_0 (StdUtil.jm_getInstance_0)))
         (handler-case (progn
             (jm_process_0 (slot-value this 'f_repaintProcessor)))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR) _e)))))
-    this))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR) _e))))))
+  this)
 
     
 (unless (fboundp 'jm_initCommands_1) (defgeneric jm_initCommands_1 (this p1)))
@@ -119,6 +124,10 @@
                 (block jcontinue
             (jm_removeCommand_1 this (jm_pop_0 (slot-value this 'f_commandStack))))
                 (setf _index (JR.i32 (+ _index 1)))))))))
+(JR.inheritStatics "CommandForm" "Form")
+(JR.inheritStatics "CommandForm" "MyCommandInterface")
+(JR.inheritStatics "CommandForm" "MenuListener")
 
 
+(JR.classPackage "CommandForm" "org.allbinary.graphics.displayable.screen")
 

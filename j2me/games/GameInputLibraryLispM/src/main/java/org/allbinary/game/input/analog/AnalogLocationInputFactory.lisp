@@ -24,10 +24,15 @@
     
 (defun AnalogLocationInputFactory.jnew_0 ()
   (let ((this (make-instance 'AnalogLocationInputFactory)))
+    (AnalogLocationInputFactory.jinit_0 this)
+    this))
+
+(defun AnalogLocationInputFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_addPlayer_1) (defgeneric jm_addPlayer_1 (this p1)))
@@ -62,4 +67,5 @@
         (return-from jreturn (slot-value this 'f_list)))))
 
 
+(JR.classPackage "AnalogLocationInputFactory" "org.allbinary.game.input.analog")
 

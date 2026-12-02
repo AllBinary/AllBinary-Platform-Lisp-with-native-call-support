@@ -24,10 +24,17 @@
     
 (defun SingleLayerLayerManager.jnew_0 ()
   (let ((this (make-instance 'SingleLayerLayerManager)))
-  (let ()
-    (block jreturn
-        nil))
+    (SingleLayerLayerManager.jinit_0 this)
     this))
 
+(defun SingleLayerLayerManager.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "LayerManager" 1 this (LayerManagerNoDebug.jm_getInstance_0)) nil)))
+  this)
+(JR.inheritStatics "SingleLayerLayerManager" "LayerManager")
 
+
+(JR.classPackage "SingleLayerLayerManager" "org.allbinary.layer")
 

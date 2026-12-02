@@ -25,10 +25,15 @@
 (defun StaticViewPosition.jnew_3 (_x _y _z)
   (declare (ignorable _x _y _z))
   (let ((this (make-instance 'StaticViewPosition)))
+    (StaticViewPosition.jinit_3 this _x _y _z)
+    this))
+
+(defun StaticViewPosition.jinit_3 (this _x _y _z)
+  (declare (ignorable this _x _y _z))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "ViewPosition" 3 this _x _y _z) nil)))
+  this)
 
     
 (unless (fboundp 'jm_getX_0) (defgeneric jm_getX_0 (this)))
@@ -53,6 +58,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_getRawZ_0 this)))))
+(JR.inheritStatics "StaticViewPosition" "ViewPosition")
 
 
+(JR.classPackage "StaticViewPosition" "org.allbinary.view")
 

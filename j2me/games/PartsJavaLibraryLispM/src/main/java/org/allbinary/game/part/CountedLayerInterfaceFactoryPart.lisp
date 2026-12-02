@@ -38,6 +38,11 @@
 (defun CountedLayerInterfaceFactoryPart.jnew_2 (_total _countedPickedUpLayerInterfaceFactory)
   (declare (ignorable _total _countedPickedUpLayerInterfaceFactory))
   (let ((this (make-instance 'CountedLayerInterfaceFactoryPart)))
+    (CountedLayerInterfaceFactoryPart.jinit_2 this _total _countedPickedUpLayerInterfaceFactory)
+    this))
+
+(defun CountedLayerInterfaceFactoryPart.jinit_2 (this _total _countedPickedUpLayerInterfaceFactory)
+  (declare (ignorable this _total _countedPickedUpLayerInterfaceFactory))
     (setf (slot-value this 'f_updateMyFontProcessor) (UpdateMyFontProcessor.jnew_1 this))
     (setf (slot-value this 'f_myFontProcessor) (slot-value this 'f_updateMyFontProcessor))
     (setf (slot-value this 'f_animationInterface) (jm_getInstance_1 (NullAnimationFactory.jm_getFactoryInstance_0) 0))
@@ -50,7 +55,7 @@
     (block jreturn
         (setf (slot-value this 'f_primitiveLongUtil) (PrimitiveLongUtil.jm_createPowerOfTen_1 1000))
         (jm_init_2 this _total _countedPickedUpLayerInterfaceFactory)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -83,7 +88,7 @@
             (jm_setTotal_1 this (JR.i32 (- (slot-value this 'f_total) 1)))
             (return-from jreturn (jm_getNextInstance_4 (jm_getCountedPickedUpLayerInterfaceFactory_0 this) _hashtable _x _y _z)))
             (progn
-            (error (JR.newException "Exception" "No more left. Could use a listener to automatically remove")))))))
+            (JR.throw (JR.newException "Exception" "No more left. Could use a listener to automatically remove")))))))
 
     
 (unless (fboundp 'jm_getTotal_0) (defgeneric jm_getTotal_0 (this)))
@@ -173,6 +178,9 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_countedPickedUpLayerInterfaceFactory) _countedPickedUpLayerInterfaceFactory))))
+(JR.inheritStatics "CountedLayerInterfaceFactoryPart" "PartInterface")
+(JR.inheritStatics "CountedLayerInterfaceFactoryPart" "UpdateMyFontInterface")
 
 
+(JR.classPackage "CountedLayerInterfaceFactoryPart" "org.allbinary.game.part")
 

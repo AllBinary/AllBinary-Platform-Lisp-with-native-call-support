@@ -23,7 +23,11 @@
 
 (defun IntermissionCompositeInterface.jnew_0 ()
   (let ((this (make-instance 'IntermissionCompositeInterface)))
+    (IntermissionCompositeInterface.jinit_0 this)
     this))
+
+(defun IntermissionCompositeInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getStartIntermissionInterface_0) (defgeneric jm_getStartIntermissionInterface_0 (this)))
@@ -38,4 +42,5 @@
   (error (JR.newException "AbstractMethodError" "getEndLevelIntermissionInterface")))
 
 
+(JR.classPackage "IntermissionCompositeInterface" "org.allbinary.game")
 

@@ -29,7 +29,11 @@
 
 (defun GyroSensorFactory.jnew_0 ()
   (let ((this (make-instance 'GyroSensorFactory)))
+    (GyroSensorFactory.jinit_0 this)
     this))
+
+(defun GyroSensorFactory.jinit_0 (this)
+  this)
 
     
 (defun GyroSensorFactory.jm_init_0 ()
@@ -44,4 +48,5 @@
         (return-from jreturn (GyroSensorFactory.jstatic_allBinaryGyroSensor)))))
 
 
+(JR.classPackage "GyroSensorFactory" "org.allbinary.input.gyro")
 

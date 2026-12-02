@@ -29,7 +29,12 @@
 
 (defun NullABRunnable.jnew_0 ()
   (let ((this (make-instance 'NullABRunnable)))
+    (NullABRunnable.jinit_0 this)
     this))
+
+(defun NullABRunnable.jinit_0 (this)
+  (JR.superInit "ABRunnable" 0 this)
+  this)
 
     
 (defun NullABRunnable.jm_getInstance_0 ()
@@ -44,6 +49,8 @@
   (let ()
     (block jreturn
         (return-from jreturn nil))))
+(JR.inheritStatics "NullABRunnable" "ABRunnable")
 
 
+(JR.classPackage "NullABRunnable" "org.allbinary.thread")
 

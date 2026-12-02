@@ -26,12 +26,17 @@
 (defun GameInitializedEvent.jnew_1 (_anyType)
   (declare (ignorable _anyType))
   (let ((this (make-instance 'GameInitializedEvent)))
-    (setf (slot-value this 'f_resourceLoadingLevel) (slot-value (ResourceLoadingLevelFactory.jm_getInstance_0) 'f_LEVEL))
-    
+    (GameInitializedEvent.jinit_1 this _anyType)
+    this))
+
+(defun GameInitializedEvent.jinit_1 (this _anyType)
+  (declare (ignorable this _anyType))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "AllBinaryEventObject" 1 this _anyType)
+    (setf (slot-value this 'f_resourceLoadingLevel) (slot-value (ResourceLoadingLevelFactory.jm_getInstance_0) 'f_LEVEL))
+     nil)))
+  this)
 
     
 (unless (fboundp 'jm_setLevel_1) (defgeneric jm_setLevel_1 (this p1)))
@@ -66,6 +71,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_resourceLoadingLevel)))))
+(JR.inheritStatics "GameInitializedEvent" "AllBinaryEventObject")
 
 
+(JR.classPackage "GameInitializedEvent" "org.allbinary.game.configuration.event")
 

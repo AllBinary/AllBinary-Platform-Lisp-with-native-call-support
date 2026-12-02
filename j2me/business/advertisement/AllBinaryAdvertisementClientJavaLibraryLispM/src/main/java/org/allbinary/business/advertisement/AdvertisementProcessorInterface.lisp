@@ -23,7 +23,11 @@
 
 (defun AdvertisementProcessorInterface.jnew_0 ()
   (let ((this (make-instance 'AdvertisementProcessorInterface)))
+    (AdvertisementProcessorInterface.jinit_0 this)
     this))
+
+(defun AdvertisementProcessorInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_process_0) (defgeneric jm_process_0 (this)))
@@ -47,4 +51,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "AdvertisementProcessorInterface" "org.allbinary.business.advertisement")
 

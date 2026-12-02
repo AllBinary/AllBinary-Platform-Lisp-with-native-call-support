@@ -26,12 +26,17 @@
     
 (defun BasicGameInfoFactory.jnew_0 ()
   (let ((this (make-instance 'BasicGameInfoFactory)))
+    (BasicGameInfoFactory.jinit_0 this)
+    this))
+
+(defun BasicGameInfoFactory.jinit_0 (this)
+  (declare (ignorable this))
     
     
     
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_1) (defgeneric jm_init_1 (this p1)))
@@ -64,4 +69,5 @@
         (return-from jreturn (JR.i32 (- (slot-value this 'f_total) (slot-value this 'f_currentDestroyIndex)))))))
 
 
+(JR.classPackage "BasicGameInfoFactory" "org.allbinary.game")
 

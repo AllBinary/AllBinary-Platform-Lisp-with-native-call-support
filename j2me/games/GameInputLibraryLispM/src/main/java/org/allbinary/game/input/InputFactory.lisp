@@ -45,6 +45,11 @@
     
 (defun InputFactory.jnew_0 ()
   (let ((this (make-instance 'InputFactory)))
+    (InputFactory.jinit_0 this)
+    this))
+
+(defun InputFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_KEY_CODE_LABEL) "KeyCode: ")
@@ -62,7 +67,7 @@
                 (block jcontinue
             (setf (aref (slot-value this 'f_inputIntegerArray) _index) (slot-value this 'f_NO_INPUT)))
                 (setf _index (JR.i32 (+ _index 1))))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_add_2) (defgeneric jm_add_2 (this p1 p2)))
@@ -88,4 +93,5 @@
         (return-from jreturn (aref (slot-value this 'f_inputIntegerArray) _id)))))
 
 
+(JR.classPackage "InputFactory" "org.allbinary.game.input")
 

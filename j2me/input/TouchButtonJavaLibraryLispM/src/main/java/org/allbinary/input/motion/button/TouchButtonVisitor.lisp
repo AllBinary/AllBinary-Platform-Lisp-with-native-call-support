@@ -23,7 +23,11 @@
 
 (defun TouchButtonVisitor.jnew_0 ()
   (let ((this (make-instance 'TouchButtonVisitor)))
+    (TouchButtonVisitor.jinit_0 this)
     this))
+
+(defun TouchButtonVisitor.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_process_2) (defgeneric jm_process_2 (this p1 p2)))
@@ -33,4 +37,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "TouchButtonVisitor" "org.allbinary.input.motion.button")
 

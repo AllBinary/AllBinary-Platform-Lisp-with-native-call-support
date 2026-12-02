@@ -23,7 +23,11 @@
 
 (defun GameEventHandlerUtil.jnew_0 ()
   (let ((this (make-instance 'GameEventHandlerUtil)))
+    (GameEventHandlerUtil.jinit_0 this)
     this))
+
+(defun GameEventHandlerUtil.jinit_0 (this)
+  this)
 
     
 (defun GameEventHandlerUtil.jm_removeAllListeners_0 ()
@@ -33,4 +37,5 @@
         (jm_removeAllListeners_0 (DownGameKeyEventHandler.jm_getInstance_0)))))
 
 
+(JR.classPackage "GameEventHandlerUtil" "org.allbinary.game.displayable.canvas")
 

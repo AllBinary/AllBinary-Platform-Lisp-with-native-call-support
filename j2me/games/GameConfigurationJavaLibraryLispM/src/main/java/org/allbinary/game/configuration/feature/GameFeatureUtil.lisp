@@ -33,12 +33,16 @@
 
 (defun GameFeatureUtil.jnew_0 ()
   (let ((this (make-instance 'GameFeatureUtil)))
+    (GameFeatureUtil.jinit_0 this)
+    this))
+
+(defun GameFeatureUtil.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_tsUtil) (TsUtil.jm_getInstance_0))
     (setf (slot-value this 'f_enumerationUtil) (EnumerationUtil.jm_getInstance_0))
     (setf (slot-value this 'f_ON_GAME_FEATURE_CHANGE) "onGameFeatureChange")
     (setf (slot-value this 'f_GAME_FEATURE_CHANGED) "Game Feature Changed: ")
-    this))
+  this)
 
     
 (defun GameFeatureUtil.jm_getInstance_0 ()
@@ -57,7 +61,7 @@
         (setf _METHOD_NAME "setDefault")
         (setf _SELECTED_ARRAY_RETURN "selectedArray_return[")
         (setf _SELECTED_SEP "] = ")
-        (setf _selectedArray_return (JR.newArray nil (jm_size_0 _choiceGroup)))
+        (setf _selectedArray_return (JR.tagArray "Z" (JR.newArray nil (jm_size_0 _choiceGroup))))
         (setf _total (jm_getSelectedFlags_1 _choiceGroup _selectedArray_return))
         (jm_append_1 _stringBuffer "Multiple Total Choices: ")
         (jm_appendint_1 _stringBuffer _total)
@@ -96,7 +100,7 @@
         (setf _METHOD_NAME "updateMultiple")
         (setf _SELECTED_ARRAY_RETURN "selectedArray_return[")
         (setf _SELECTED_SEP "] = ")
-        (setf _selectedArray_return (JR.newArray nil (jm_size_0 _choiceGroup)))
+        (setf _selectedArray_return (JR.tagArray "Z" (JR.newArray nil (jm_size_0 _choiceGroup))))
         (setf _total (jm_getSelectedFlags_1 _choiceGroup _selectedArray_return))
         (jm_append_1 _stringBuffer "Multiple Total Choices: ")
         (jm_appendint_1 _stringBuffer _total)
@@ -134,7 +138,7 @@
         (setf _METHOD_NAME "updateExclusive")
         (setf _SELECTED_ARRAY_RETURN "selectedArray_return[")
         (setf _SELECTED_SEP "] = ")
-        (setf _selectedArray_return (JR.newArray nil (jm_size_0 _choiceGroup)))
+        (setf _selectedArray_return (JR.tagArray "Z" (JR.newArray nil (jm_size_0 _choiceGroup))))
         (setf _total (jm_getSelectedFlags_1 _choiceGroup _selectedArray_return))
         (jm_append_1 _stringBuffer "Exclusive Total Choices: 1==")
         (jm_appendint_1 _stringBuffer _total)
@@ -168,7 +172,7 @@
         (block jbreak (loop while (jm_hasMoreElements_1 (slot-value this 'f_enumerationUtil) _enumeration) do
                 (block jcontinue
             (setf _name (jm_nextElement_1 (slot-value this 'f_enumerationUtil) _enumeration))
-            (if (eq (jm_compareTo_2 (slot-value this 'f_tsUtil) _itemLabel _name) 0)
+            (if (= (jm_compareTo_2 (slot-value this 'f_tsUtil) _itemLabel _name) 0)
                 (progn
                 (return-from jreturn t))))))
         (return-from jreturn nil))))
@@ -220,4 +224,5 @@
                     (setf _index (JR.i32 (+ _index 1)))))))))))
 
 
+(JR.classPackage "GameFeatureUtil" "org.allbinary.game.configuration.feature")
 

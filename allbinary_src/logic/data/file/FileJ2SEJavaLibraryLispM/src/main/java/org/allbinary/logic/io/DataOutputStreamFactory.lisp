@@ -29,7 +29,11 @@
 
 (defun DataOutputStreamFactory.jnew_0 ()
   (let ((this (make-instance 'DataOutputStreamFactory)))
+    (DataOutputStreamFactory.jinit_0 this)
     this))
+
+(defun DataOutputStreamFactory.jinit_0 (this)
+  this)
 
     
 (defun DataOutputStreamFactory.jm_getInstance_0 ()
@@ -61,4 +65,5 @@
         (return-from jreturn _idOutData))))
 
 
+(JR.classPackage "DataOutputStreamFactory" "org.allbinary.logic.io")
 

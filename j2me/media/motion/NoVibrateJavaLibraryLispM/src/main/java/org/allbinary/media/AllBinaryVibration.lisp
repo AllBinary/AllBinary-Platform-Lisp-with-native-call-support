@@ -30,9 +30,15 @@
     
 (defun AllBinaryVibration.jnew_0 ()
   (let ((this (make-instance 'AllBinaryVibration)))
+    (AllBinaryVibration.jinit_0 this)
+    this))
+
+(defun AllBinaryVibration.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "AllBinaryVibrationME" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun AllBinaryVibration.jm_getInstance_0 ()
@@ -56,6 +62,8 @@
   (declare (ignorable this _duration _type _volume))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "AllBinaryVibration" "AllBinaryVibrationME")
 
 
+(JR.classPackage "AllBinaryVibration" "org.allbinary.media")
 

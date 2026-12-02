@@ -24,9 +24,14 @@
     
 (defun GameLayerUtil.jnew_0 ()
   (let ((this (make-instance 'GameLayerUtil)))
+    (GameLayerUtil.jinit_0 this)
+    this))
+
+(defun GameLayerUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun GameLayerUtil.jm_isOnScreen_1 (_layer)
@@ -50,4 +55,5 @@
             (return-from jreturn nil))))))
 
 
+(JR.classPackage "GameLayerUtil" "org.allbinary.game.layer")
 

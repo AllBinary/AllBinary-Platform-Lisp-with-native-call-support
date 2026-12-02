@@ -23,7 +23,11 @@
 
 (defun DemoPaintableInterface.jnew_0 ()
   (let ((this (make-instance 'DemoPaintableInterface)))
+    (DemoPaintableInterface.jinit_0 this)
     this))
+
+(defun DemoPaintableInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_showGamePaintable_0) (defgeneric jm_showGamePaintable_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "showGamePaintable")))
 
 
+(JR.classPackage "DemoPaintableInterface" "org.allbinary.game.displayable.canvas")
 

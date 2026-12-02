@@ -29,7 +29,11 @@
 
 (defun NullAllBinaryGameCanvas.jnew_0 ()
   (let ((this (make-instance 'NullAllBinaryGameCanvas)))
+    (NullAllBinaryGameCanvas.jinit_0 this)
     this))
+
+(defun NullAllBinaryGameCanvas.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getLayerManager_0) (defgeneric jm_getLayerManager_0 (this)))
@@ -37,7 +41,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_addCommand_1) (defgeneric jm_addCommand_1 (this p1)))
@@ -45,7 +49,7 @@
   (declare (ignorable this _cmd))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getHeight_0) (defgeneric jm_getHeight_0 (this)))
@@ -53,7 +57,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getWidth_0) (defgeneric jm_getWidth_0 (this)))
@@ -61,7 +65,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_removeCommand_1) (defgeneric jm_removeCommand_1 (this p1)))
@@ -69,7 +73,7 @@
   (declare (ignorable this _cmd))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_setCommandListener_1) (defgeneric jm_setCommandListener_1 (this p1)))
@@ -77,7 +81,9 @@
   (declare (ignorable this _l))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
+(JR.inheritStatics "NullAllBinaryGameCanvas" "AllBinaryGameCanvasInterface")
 
 
+(JR.classPackage "NullAllBinaryGameCanvas" "org.allbinary.game.displayable.canvas")
 

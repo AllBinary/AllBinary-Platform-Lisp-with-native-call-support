@@ -36,11 +36,16 @@
     
 (defun HealPickedUpLayerInterfaceFactory.jnew_0 ()
   (let ((this (make-instance 'HealPickedUpLayerInterfaceFactory)))
-    (setf (slot-value this 'f_pool) (HealLayerCircularStaticPool.jnew_2 (HealLayerFactory.jnew_0) 1))
+    (HealPickedUpLayerInterfaceFactory.jinit_0 this)
+    this))
+
+(defun HealPickedUpLayerInterfaceFactory.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "PickedUpLayerInterfaceFactory" 3 this (slot-value (PickedUpLayerTypeFactory.jm_getInstance_0) 'f_HEAL) (IconLayerFactory.jm_getInstance_3 (jm_getInstance_1 (jm_get_1 (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) (slot-value (HealthResources.jm_getInstance_0) 'f_RESOURCE)) 0) 10 10) (jm_getInstance_1 (jm_get_1 (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) (slot-value (HealthResources.jm_getInstance_0) 'f_RESOURCE)) 0))
+    (setf (slot-value this 'f_pool) (HealLayerCircularStaticPool.jnew_2 (HealLayerFactory.jnew_0) 1)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_getTotal_0) (defgeneric jm_getTotal_0 (this)))
@@ -63,6 +68,9 @@
   (let ()
     (block jreturn
         (jm_visit_1 (slot-value this 'f_pool) _sourceLayerInterface))))
+(JR.inheritStatics "HealPickedUpLayerInterfaceFactory" "PickedUpLayerInterfaceFactory")
+(JR.inheritStatics "HealPickedUpLayerInterfaceFactory" "PickupProcessorInterface")
 
 
+(JR.classPackage "HealPickedUpLayerInterfaceFactory" "org.allbinary.game.ag.layer.pickup.health")
 

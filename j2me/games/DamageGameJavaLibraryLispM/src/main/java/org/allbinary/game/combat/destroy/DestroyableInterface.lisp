@@ -23,13 +23,19 @@
 
 (defun DestroyableInterface.jnew_0 ()
   (let ((this (make-instance 'DestroyableInterface)))
+    (DestroyableInterface.jinit_0 this)
     this))
+
+(defun DestroyableInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_isDestroyed_0) (defgeneric jm_isDestroyed_0 (this)))
 (defmethod jm_isDestroyed_0 ((this DestroyableInterface))
   (declare (ignorable this))
   (error (JR.newException "AbstractMethodError" "isDestroyed")))
+(JR.inheritStatics "DestroyableInterface" "NamedInterface")
 
 
+(JR.classPackage "DestroyableInterface" "org.allbinary.game.combat.destroy")
 

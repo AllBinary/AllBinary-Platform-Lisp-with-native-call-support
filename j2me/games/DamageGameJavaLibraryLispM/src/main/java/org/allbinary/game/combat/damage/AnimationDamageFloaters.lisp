@@ -30,6 +30,12 @@
 (defun AnimationDamageFloaters.jnew_4 (_layerInterface _animationInterfaceArray _dx _dy)
   (declare (ignorable _layerInterface _animationInterfaceArray _dx _dy))
   (let ((this (make-instance 'AnimationDamageFloaters)))
+    (AnimationDamageFloaters.jinit_4 this _layerInterface _animationInterfaceArray _dx _dy)
+    this))
+
+(defun AnimationDamageFloaters.jinit_4 (this _layerInterface _animationInterfaceArray _dx _dy)
+  (declare (ignorable this _layerInterface _animationInterfaceArray _dx _dy))
+  (JR.superInit "DamageFloaters" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
     
@@ -50,7 +56,7 @@
         (setf (slot-value this 'f_circularIndexUtil) (CircularIndexUtil.jm_createInstance_1 (length (slot-value this 'f_animationInterfaceArray))))
         (setf (slot-value this 'f_dx) _dx)
         (setf (slot-value this 'f_dy) _dy)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_add_1) (defgeneric jm_add_1 (this p1)))
@@ -85,10 +91,12 @@
                     (jm_paintXY_3 _animationInterface _graphics (JR.i32 (+ _x (slot-value this 'f_dx))) (JR.i32 (+ (JR.i32 (- _y _delta)) (slot-value this 'f_dy))))
                     (jm_nextFrame_0 _animationInterface))))
                     (setf _index (JR.i32 (+ _index 1)))))))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
             (setf _canvasStrings (CanvasStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _canvasStrings 'f_PAINT) _e))))))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _canvasStrings 'f_PAINT) _e)))))))
+(JR.inheritStatics "AnimationDamageFloaters" "DamageFloaters")
 
 
+(JR.classPackage "AnimationDamageFloaters" "org.allbinary.game.combat.damage")
 

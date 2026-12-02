@@ -23,7 +23,11 @@
 
 (defun GameInputProcessorUtil.jnew_0 ()
   (let ((this (make-instance 'GameInputProcessorUtil)))
+    (GameInputProcessorUtil.jinit_0 this)
     this))
+
+(defun GameInputProcessorUtil.jinit_0 (this)
+  this)
 
     
 (defun GameInputProcessorUtil.jm_init_1 (_inputProcessorArray)
@@ -44,4 +48,5 @@
                 (setf _index (JR.i32 (+ _index 1)))))))))
 
 
+(JR.classPackage "GameInputProcessorUtil" "org.allbinary.game.input")
 

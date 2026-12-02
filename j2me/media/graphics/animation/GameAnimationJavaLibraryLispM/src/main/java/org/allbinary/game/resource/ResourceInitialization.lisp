@@ -23,7 +23,14 @@
 
 (defun ResourceInitialization.jnew_0 ()
   (let ((this (make-instance 'ResourceInitialization)))
+    (ResourceInitialization.jinit_0 this)
     this))
 
+(defun ResourceInitialization.jinit_0 (this)
+  (JR.superInit "Init" 0 this)
+  this)
+(JR.inheritStatics "ResourceInitialization" "Init")
 
+
+(JR.classPackage "ResourceInitialization" "org.allbinary.game.resource")
 

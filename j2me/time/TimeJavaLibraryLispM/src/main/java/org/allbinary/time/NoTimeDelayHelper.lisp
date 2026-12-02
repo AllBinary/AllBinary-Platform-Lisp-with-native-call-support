@@ -30,10 +30,15 @@
     
 (defun NoTimeDelayHelper.jnew_0 ()
   (let ((this (make-instance 'NoTimeDelayHelper)))
+    (NoTimeDelayHelper.jinit_0 this)
+    this))
+
+(defun NoTimeDelayHelper.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "TimeDelayHelper" 1 this 0) nil)))
+  this)
 
     
 (unless (fboundp 'jm_isTimeTNT_0) (defgeneric jm_isTimeTNT_0 (this)))
@@ -66,6 +71,8 @@
   (let ()
     (block jreturn
         (return-from jreturn t))))
+(JR.inheritStatics "NoTimeDelayHelper" "TimeDelayHelper")
 
 
+(JR.classPackage "NoTimeDelayHelper" "org.allbinary.time")
 

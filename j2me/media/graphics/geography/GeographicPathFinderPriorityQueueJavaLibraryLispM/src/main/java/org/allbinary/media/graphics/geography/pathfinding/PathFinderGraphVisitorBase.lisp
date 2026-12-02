@@ -1,75 +1,67 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.pathfinding
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+;1.4.2
+(defclass PathFinderGraphVisitorBase (JObject)
+  ())
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defun PathFinderGraphVisitorBase.jnew_0 ()
+  (let ((this (make-instance 'PathFinderGraphVisitorBase)))
+    (PathFinderGraphVisitorBase.jinit_0 this)
+    this))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun PathFinderGraphVisitorBase.jinit_0 (this)
+  this)
 
---1.4.2
-local PathFinderGraphVisitorBase = {}
-PathFinderGraphVisitorBase.__index = PathFinderGraphVisitorBase
-PathFinderGraphVisitorBase.className = "PathFinderGraphVisitorBase"
+    
+(unless (fboundp 'jm_visit_3) (defgeneric jm_visit_3 (this p1 p2 p3)))
+(defmethod jm_visit_3 ((this PathFinderGraphVisitorBase) _graph _startPathFindingNodeList _endPathFindingNodeList)
+  (declare (ignorable this _graph _startPathFindingNodeList _endPathFindingNodeList))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
 
-function PathFinderGraphVisitorBase.new()
-    local self = setmetatable({}, PathFinderGraphVisitorBase)
-    return self
-end
+    
+(unless (fboundp 'jm_fixPath_3) (defgeneric jm_fixPath_3 (this p1 p2 p3)))
+(defmethod jm_fixPath_3 ((this PathFinderGraphVisitorBase) _startPathFindingNodeList _endPathFindingNodeList _pathList)
+  (declare (ignorable this _startPathFindingNodeList _endPathFindingNodeList _pathList))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
 
+    
+(unless (fboundp 'jm_isValid_1) (defgeneric jm_isValid_1 (this p1)))
+(defmethod jm_isValid_1 ((this PathFinderGraphVisitorBase) _graphPath)
+  (declare (ignorable this _graphPath))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
 
--- throws Exception
-function PathFinderGraphVisitorBase:visit(graph, startPathFindingNodeList, endPathFindingNodeList)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function PathFinderGraphVisitorBase:fixPath(startPathFindingNodeList, endPathFindingNodeList, pathList)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function PathFinderGraphVisitorBase:isValid(graphPath)
-        error(java_exception("RuntimeException"), 0)
-end
+    
+(unless (fboundp 'jm_getInvalidReason_1) (defgeneric jm_getInvalidReason_1 (this p1)))
+(defmethod jm_getInvalidReason_1 ((this PathFinderGraphVisitorBase) _graphPath)
+  (declare (ignorable this _graphPath))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
 
 
-function PathFinderGraphVisitorBase:getInvalidReason(graphPath)
-        error(java_exception("RuntimeException"), 0)
-end
-
-return PathFinderGraphVisitorBase
+(JR.classPackage "PathFinderGraphVisitorBase" "org.allbinary.media.graphics.geography.pathfinding")
 

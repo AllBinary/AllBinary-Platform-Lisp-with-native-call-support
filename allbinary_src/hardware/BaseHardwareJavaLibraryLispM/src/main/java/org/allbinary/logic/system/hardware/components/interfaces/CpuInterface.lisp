@@ -23,7 +23,11 @@
 
 (defun CpuInterface.jnew_0 ()
   (let ((this (make-instance 'CpuInterface)))
+    (CpuInterface.jinit_0 this)
     this))
+
+(defun CpuInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getProcessor_0) (defgeneric jm_getProcessor_0 (this)))
@@ -80,4 +84,5 @@
   (error (JR.newException "AbstractMethodError" "compareTo")))
 
 
+(JR.classPackage "CpuInterface" "org.allbinary.logic.system.hardware.components.interfaces")
 

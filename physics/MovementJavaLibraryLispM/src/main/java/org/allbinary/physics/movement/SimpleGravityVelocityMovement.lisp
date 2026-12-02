@@ -25,11 +25,16 @@
 (defun SimpleGravityVelocityMovement.jnew_1 (_speedBasicDecimal)
   (declare (ignorable _speedBasicDecimal))
   (let ((this (make-instance 'SimpleGravityVelocityMovement)))
-    (setf (slot-value this 'f_gravityUtil) (GravityUtil.jm_getInstance_0))
+    (SimpleGravityVelocityMovement.jinit_1 this _speedBasicDecimal)
+    this))
+
+(defun SimpleGravityVelocityMovement.jinit_1 (this _speedBasicDecimal)
+  (declare (ignorable this _speedBasicDecimal))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "BasicConstantVelocityMovement" 2 this _speedBasicDecimal (VelocityProperties.jnew_2 (JR.i32 (jm_getUnscaled_0 _speedBasicDecimal)) (JR.i32 (jm_getUnscaled_0 _speedBasicDecimal))))
+    (setf (slot-value this 'f_gravityUtil) (GravityUtil.jm_getInstance_0)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_process_1) (defgeneric jm_process_1 (this p1)))
@@ -39,6 +44,8 @@
     (block jreturn
         (jm_process_2 (slot-value this 'f_gravityUtil) (jm_getVelocityProperties_0 this) (slot-value (slot-value this 'f_gravityUtil) 'f_GAME_GRAVITY_VELOCITY))
         (call-next-method this _layer))))
+(JR.inheritStatics "SimpleGravityVelocityMovement" "BasicConstantVelocityMovement")
 
 
+(JR.classPackage "SimpleGravityVelocityMovement" "org.allbinary.physics.movement")
 

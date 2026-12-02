@@ -29,7 +29,11 @@
 
 (defun SoundThreadPool.jnew_0 ()
   (let ((this (make-instance 'SoundThreadPool)))
+    (SoundThreadPool.jinit_0 this)
     this))
+
+(defun SoundThreadPool.jinit_0 (this)
+  this)
 
     
 (defun SoundThreadPool.jm_getInstance_0 ()
@@ -38,4 +42,5 @@
         (return-from jreturn (SoundThreadPool.jstatic_instance)))))
 
 
+(JR.classPackage "SoundThreadPool" "org.allbinary.thread")
 

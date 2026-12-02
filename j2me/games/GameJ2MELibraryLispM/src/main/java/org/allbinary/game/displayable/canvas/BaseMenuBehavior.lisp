@@ -29,7 +29,11 @@
 
 (defun BaseMenuBehavior.jnew_0 ()
   (let ((this (make-instance 'BaseMenuBehavior)))
+    (BaseMenuBehavior.jinit_0 this)
     this))
+
+(defun BaseMenuBehavior.jinit_0 (this)
+  this)
 
     
 (defun BaseMenuBehavior.jm_getInstance_0 ()
@@ -81,4 +85,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "BaseMenuBehavior" "org.allbinary.game.displayable.canvas")
 

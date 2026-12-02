@@ -42,6 +42,11 @@
 (defun BasicWeaponPart.jnew_5 (_animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
   (declare (ignorable _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship))
   (let ((this (make-instance 'BasicWeaponPart)))
+    (BasicWeaponPart.jinit_5 this _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
+    this))
+
+(defun BasicWeaponPart.jinit_5 (this _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
+  (declare (ignorable this _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship))
     (setf (slot-value this 'f_animationInterface) (jm_getInstance_1 (NullAnimationFactory.jm_getFactoryInstance_0) 0))
     (setf (slot-value this 'f_ownerLayerInterface) (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
     (setf (slot-value this 'f_weaponProperties) (WeaponProperties.jstatic_NULL_WEAPON_PROPERTIES))
@@ -51,7 +56,7 @@
     (block jreturn
         (jm_init_4 this _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
         (jm_setAnimationInterface_1 this _animationInterface)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_4) (defgeneric jm_init_4 (this p1 p2 p3 p4)))
@@ -78,7 +83,7 @@
   (declare (ignorable this _allbinaryLayerManager _angle _otherAngle _weaponProperties _scoreableInterface))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (CommonStrings.jm_getInstance_0) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (CommonStrings.jm_getInstance_0) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_getOwnerLayerInterface_0) (defgeneric jm_getOwnerLayerInterface_0 (this)))
@@ -146,6 +151,9 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_weaponProperties) _weaponProperties))))
+(JR.inheritStatics "BasicWeaponPart" "PartInterface")
+(JR.inheritStatics "BasicWeaponPart" "SalvoInterface")
 
 
+(JR.classPackage "BasicWeaponPart" "org.allbinary.game.part.weapon")
 

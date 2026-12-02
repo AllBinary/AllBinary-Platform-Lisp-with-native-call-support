@@ -59,6 +59,12 @@
 (defun WeaponProperties.jnew_5 (_reloadTime _targetingTime _speed _damage _dissipation)
   (declare (ignorable _reloadTime _targetingTime _speed _damage _dissipation))
   (let ((this (make-instance 'WeaponProperties)))
+    (WeaponProperties.jinit_5 this _reloadTime _targetingTime _speed _damage _dissipation)
+    this))
+
+(defun WeaponProperties.jinit_5 (this _reloadTime _targetingTime _speed _damage _dissipation)
+  (declare (ignorable this _reloadTime _targetingTime _speed _damage _dissipation))
+  (JR.superInit "SimpleWeaponProperties" 0 this)
     
     
     (setf (slot-value this 'f_speed) (BasicDecimal.jstatic_ZERO_BIGDECIMAL))
@@ -80,11 +86,11 @@
         (jm_setSpeed_1 this (BasicDecimal.jnew_1 _speed))
         (if (/= _dissipation (slot-value this 'f_ZERO))
             (progn
-            (setf _unscaledDamage (JR.i32 (* (jm_getUnscaled_0 (slot-value this 'f_speed)) _damage)))
+            (setf _unscaledDamage (JR.i64 (* (jm_getUnscaled_0 (slot-value this 'f_speed)) _damage)))
             (setf _scaledDissipation (JR.i32 (* _dissipation (jm_getScaledFactorValue_0 (slot-value this 'f_speed)))))
             (setf _value (JR.ldiv _unscaledDamage _scaledDissipation))
             (jm_setRange_1 this (JR.idiv (JR.i32 (JR.i64 (* _value 9))) 10))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setReloadTime_1) (defgeneric jm_setReloadTime_1 (this p1)))
@@ -173,6 +179,8 @@
         (jm_append_1 _stringBuffer (slot-value (CommonSeps.jm_getInstance_0) 'f_SPACE))
         (jm_appendlong_1 (jm_append_1 _stringBuffer (WeaponProperties.jstatic_RELOAD)) (jm_getReloadTime_0 this))
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
+(JR.inheritStatics "WeaponProperties" "SimpleWeaponProperties")
 
 
+(JR.classPackage "WeaponProperties" "org.allbinary.game.combat.weapon")
 

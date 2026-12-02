@@ -217,6 +217,10 @@
 
 (defun CommonDataFileStrings.jnew_0 ()
   (let ((this (make-instance 'CommonDataFileStrings)))
+    (CommonDataFileStrings.jinit_0 this)
+    this))
+
+(defun CommonDataFileStrings.jinit_0 (this)
     (setf (slot-value this 'f_XML) "xml")
     (setf (slot-value this 'f__XML) ".xml")
     (setf (slot-value this 'f_JSON) "json")
@@ -406,7 +410,7 @@
     (setf (slot-value this 'f_ELM_SHORT_NAME) "Elm")
     (setf (slot-value this 'f_UNCRYPTED_EXTENSION) (slot-value this 'f_XML))
     (setf (slot-value this 'f_ENCRYPTED_EXTENSION) "abd")
-    this))
+  this)
 
     
 (defun CommonDataFileStrings.jm_getInstance_0 ()
@@ -415,4 +419,5 @@
         (return-from jreturn (CommonDataFileStrings.jstatic_instance)))))
 
 
+(JR.classPackage "CommonDataFileStrings" "org.allbinary.logic.io.file")
 

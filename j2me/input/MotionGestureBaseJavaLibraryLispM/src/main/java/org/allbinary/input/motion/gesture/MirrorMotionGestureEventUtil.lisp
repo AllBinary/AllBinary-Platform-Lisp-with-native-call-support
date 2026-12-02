@@ -30,11 +30,16 @@
     
 (defun MirrorMotionGestureEventUtil.jnew_0 ()
   (let ((this (make-instance 'MirrorMotionGestureEventUtil)))
+    (MirrorMotionGestureEventUtil.jinit_0 this)
+    this))
+
+(defun MirrorMotionGestureEventUtil.jinit_0 (this)
+  (declare (ignorable this))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_motionEventCircularPool) (MotionEventCircularPool.jm_createPool_1 (Integer.jstatic_MAX_VALUE)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_mirrorVerticle_2) (defgeneric jm_mirrorVerticle_2 (this p1 p2)))
@@ -75,4 +80,5 @@
         (return-from jreturn (MirrorMotionGestureEventUtil.jstatic_instance)))))
 
 
+(JR.classPackage "MirrorMotionGestureEventUtil" "org.allbinary.input.motion.gesture")
 

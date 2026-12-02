@@ -23,7 +23,11 @@
 
 (defun GameInputInterface.jnew_0 ()
   (let ((this (make-instance 'GameInputInterface)))
+    (GameInputInterface.jinit_0 this)
     this))
+
+(defun GameInputInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_processInput_1) (defgeneric jm_processInput_1 (this p1)))
@@ -36,6 +40,8 @@
 (defmethod jm_initInputProcessors_0 ((this GameInputInterface))
   (declare (ignorable this))
   (error (JR.newException "AbstractMethodError" "initInputProcessors")))
+(JR.inheritStatics "GameInputInterface" "NamedInterface")
 
 
+(JR.classPackage "GameInputInterface" "org.allbinary.game.input")
 

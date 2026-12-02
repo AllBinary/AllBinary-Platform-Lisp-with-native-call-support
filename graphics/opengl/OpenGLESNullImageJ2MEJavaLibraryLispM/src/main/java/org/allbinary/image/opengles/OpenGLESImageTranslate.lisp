@@ -29,7 +29,11 @@
 
 (defun OpenGLESImageTranslate.jnew_0 ()
   (let ((this (make-instance 'OpenGLESImageTranslate)))
+    (OpenGLESImageTranslate.jinit_0 this)
     this))
+
+(defun OpenGLESImageTranslate.jinit_0 (this)
+  this)
 
     
 (defun OpenGLESImageTranslate.jm_getInstance_0 ()
@@ -52,4 +56,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "OpenGLESImageTranslate" "org.allbinary.image.opengles")
 

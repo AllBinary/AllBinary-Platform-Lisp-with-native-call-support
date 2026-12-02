@@ -23,7 +23,11 @@
 
 (defun GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory.jnew_0 ()
   (let ((this (make-instance 'GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory)))
+    (GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory.jinit_0 this)
     this))
+
+(defun GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -38,4 +42,5 @@
   (error (JR.newException "AbstractMethodError" "size")))
 
 
+(JR.classPackage "GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory" "org.allbinary.game.layer")
 

@@ -27,9 +27,14 @@
 (defun ABStringComponent.jnew_2 (_backgroundBasicColor _foregroundBasicColor)
   (declare (ignorable _backgroundBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'ABStringComponent)))
+    (ABStringComponent.jinit_2 this _backgroundBasicColor _foregroundBasicColor)
+    this))
+
+(defun ABStringComponent.jinit_2 (this _backgroundBasicColor _foregroundBasicColor)
+  (declare (ignorable this _backgroundBasicColor _foregroundBasicColor))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getForegroundBasicColor_0) (defgeneric jm_getForegroundBasicColor_0 (this)))
@@ -47,4 +52,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "ABStringComponent" "org.allbinary.graphics.form.item")
 

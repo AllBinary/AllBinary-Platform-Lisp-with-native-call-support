@@ -25,11 +25,16 @@
 (defun BufferedLineReader.jnew_1 (_file)
   (declare (ignorable _file))
   (let ((this (make-instance 'BufferedLineReader)))
+    (BufferedLineReader.jinit_1 this _file)
+    this))
+
+(defun BufferedLineReader.jinit_1 (this _file)
+  (declare (ignorable this _file))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_tmpIn) (BufferedReader.jnew_1 (FileReader.jnew_1 (AbFileNativeUtil.jm_get_1 _file))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_readUpToLines_1) (defgeneric jm_readUpToLines_1 (this p1)))
@@ -71,4 +76,5 @@
         (return-from jreturn 0))))
 
 
+(JR.classPackage "BufferedLineReader" "org.allbinary.logic.io")
 

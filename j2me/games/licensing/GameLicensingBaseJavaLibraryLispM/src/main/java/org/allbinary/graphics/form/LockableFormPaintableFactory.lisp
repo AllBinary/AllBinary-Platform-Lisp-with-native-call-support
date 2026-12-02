@@ -25,11 +25,17 @@
 (defun LockableFormPaintableFactory.jnew_1 (_lockedIndex)
   (declare (ignorable _lockedIndex))
   (let ((this (make-instance 'LockableFormPaintableFactory)))
+    (LockableFormPaintableFactory.jinit_1 this _lockedIndex)
+    this))
+
+(defun LockableFormPaintableFactory.jinit_1 (this _lockedIndex)
+  (declare (ignorable this _lockedIndex))
+  (JR.superInit "ItemPaintableFactory" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_lockedIndex) _lockedIndex)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstanceItemPaintable_1) (defgeneric jm_getInstanceItemPaintable_1 (this p1)))
@@ -38,6 +44,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (LockablePaintable.jnew_1 (slot-value this 'f_lockedIndex))))))
+(JR.inheritStatics "LockableFormPaintableFactory" "ItemPaintableFactory")
 
 
+(JR.classPackage "LockableFormPaintableFactory" "org.allbinary.graphics.form")
 

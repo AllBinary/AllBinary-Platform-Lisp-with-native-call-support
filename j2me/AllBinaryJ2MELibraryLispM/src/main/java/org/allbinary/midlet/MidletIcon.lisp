@@ -29,7 +29,12 @@
 
 (defun MidletIcon.jnew_0 ()
   (let ((this (make-instance 'MidletIcon)))
+    (MidletIcon.jinit_0 this)
     this))
 
+(defun MidletIcon.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "MidletIcon" "org.allbinary.midlet")
 

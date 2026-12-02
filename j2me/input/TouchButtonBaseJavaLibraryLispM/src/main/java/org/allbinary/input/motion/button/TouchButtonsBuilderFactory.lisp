@@ -29,7 +29,11 @@
 
 (defun TouchButtonsBuilderFactory.jnew_0 ()
   (let ((this (make-instance 'TouchButtonsBuilderFactory)))
+    (TouchButtonsBuilderFactory.jinit_0 this)
     this))
+
+(defun TouchButtonsBuilderFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_0) (defgeneric jm_getInstance_0 (this)))
@@ -40,4 +44,5 @@
         (return-from jreturn (NoButtonsTouchInputFactory.jm_getInstance_0)))))
 
 
+(JR.classPackage "TouchButtonsBuilderFactory" "org.allbinary.input.motion.button")
 

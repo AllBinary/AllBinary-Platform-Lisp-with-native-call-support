@@ -38,6 +38,10 @@
 
 (defun GameStrings.jnew_0 ()
   (let ((this (make-instance 'GameStrings)))
+    (GameStrings.jinit_0 this)
+    this))
+
+(defun GameStrings.jinit_0 (this)
     (setf (slot-value this 'f_PROCESS_TICK) "processTick")
     (setf (slot-value this 'f_ON_GAME_INITIALIZED) "onGameInitialized")
     (setf (slot-value this 'f_UPDATESURFACE) "updateSurface")
@@ -48,7 +52,7 @@
     (setf (slot-value this 'f_GAME_STATE) "Game State: ")
     (setf (slot-value this 'f_SET_GAME_STATE) "setGameState")
     (setf (slot-value this 'f_STOP_GAME_CANVAS_RUNNABLE_INTERFACE) "stopGameCanvasRunnableInterface")
-    this))
+  this)
 
     
 (defun GameStrings.jm_getInstance_0 ()
@@ -57,4 +61,5 @@
         (return-from jreturn (GameStrings.jstatic_instance)))))
 
 
+(JR.classPackage "GameStrings" "org.allbinary.game")
 

@@ -17,8 +17,12 @@
 
 (defun PoolTypeFactory.jnew_0 ()
   (let ((this (make-instance 'PoolTypeFactory)))
-    (setf (slot-value this 'f_VECTOR_POOL) (PoolType.jnew_1 (slot-value (CacheTypeFactory.jm_getInstance_0) 'f_NO_CACHE)))
+    (PoolTypeFactory.jinit_0 this)
     this))
+
+(defun PoolTypeFactory.jinit_0 (this)
+    (setf (slot-value this 'f_VECTOR_POOL) (PoolType.jnew_1 (slot-value (CacheTypeFactory.jm_getInstance_0) 'f_NO_CACHE)))
+  this)
 
     
 (defun PoolTypeFactory.jm_getInstance_0 ()
@@ -27,4 +31,5 @@
         (return-from jreturn (PoolTypeFactory.jstatic_instance)))))
 
 
+(JR.classPackage "PoolTypeFactory" "org.allbinary.logic.util.cache")
 

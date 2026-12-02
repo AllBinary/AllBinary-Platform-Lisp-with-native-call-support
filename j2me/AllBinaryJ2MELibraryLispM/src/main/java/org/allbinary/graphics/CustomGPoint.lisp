@@ -47,13 +47,18 @@
 (defun CustomGPoint.jnew_3 (_x _y _z)
   (declare (ignorable _x _y _z))
   (let ((this (make-instance 'CustomGPoint)))
-    
-    
-    
+    (CustomGPoint.jinit_3 this _x _y _z)
+    this))
+
+(defun CustomGPoint.jinit_3 (this _x _y _z)
+  (declare (ignorable this _x _y _z))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "GPoint" 3 this _x _y _z)
+    
+    
+     nil)))
+  this)
 
     
 (unless (fboundp 'jm_setX_1) (defgeneric jm_setX_1 (this p1)))
@@ -102,6 +107,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_cz)))))
+(JR.inheritStatics "CustomGPoint" "GPoint")
 
 
+(JR.classPackage "CustomGPoint" "org.allbinary.graphics")
 

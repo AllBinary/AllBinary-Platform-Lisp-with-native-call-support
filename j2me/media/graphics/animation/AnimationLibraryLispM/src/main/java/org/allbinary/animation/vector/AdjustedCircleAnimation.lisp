@@ -46,12 +46,17 @@
 (defun AdjustedCircleAnimation.jnew_3 (_width _height _basicColor)
   (declare (ignorable _width _height _basicColor))
   (let ((this (make-instance 'AdjustedCircleAnimation)))
-    
-    
+    (AdjustedCircleAnimation.jinit_3 this _width _height _basicColor)
+    this))
+
+(defun AdjustedCircleAnimation.jinit_3 (this _width _height _basicColor)
+  (declare (ignorable this _width _height _basicColor))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "CircleAnimation" 3 this _width _height _basicColor)
+    
+     nil)))
+  this)
 
     
 (unless (fboundp 'jm_initXY_2) (defgeneric jm_initXY_2 (this p1 p2)))
@@ -86,6 +91,8 @@
     (block jreturn
         (jm_setBasicColorP3_3 (slot-value this 'f_basicSetColorUtil) _graphics (jm_getBasicColorP_0 this) (jm_getColor_0 this))
         (jm_drawArc_6 _graphics (JR.i32 (+ _x (slot-value this 'f_xAdjustment))) (JR.i32 (+ _y (slot-value this 'f_yAdjustment))) (slot-value this 'f_width) (slot-value this 'f_height) 0 (slot-value this 'f_TOTAL_ANGLE)))))
+(JR.inheritStatics "AdjustedCircleAnimation" "CircleAnimation")
 
 
+(JR.classPackage "AdjustedCircleAnimation" "org.allbinary.animation.vector")
 

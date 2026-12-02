@@ -1,53 +1,51 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.geological.resources
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2006 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer.geological.resources
 
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass GeologicalGeographicMapCellPosition (GeographicMapCellPosition)
+  ((f_geologicalResource :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun GeologicalGeographicMapCellPosition.jnew_7 (_column _row _columns _rows _width _height _geologicalResource)
+  (declare (ignorable _column _row _columns _rows _width _height _geologicalResource))
+  (let ((this (make-instance 'GeologicalGeographicMapCellPosition)))
+    (GeologicalGeographicMapCellPosition.jinit_7 this _column _row _columns _rows _width _height _geologicalResource)
+    this))
 
-local GeologicalGeographicMapCellPosition = {}
-GeologicalGeographicMapCellPosition.__index = GeologicalGeographicMapCellPosition
-GeologicalGeographicMapCellPosition.className = "GeologicalGeographicMapCellPosition"
-setmetatable(GeologicalGeographicMapCellPosition, {__index = GeographicMapCellPosition})
+(defun GeologicalGeographicMapCellPosition.jinit_7 (this _column _row _columns _rows _width _height _geologicalResource)
+  (declare (ignorable this _column _row _columns _rows _width _height _geologicalResource))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "GeographicMapCellPosition" 6 this _column _row _columns _rows _width _height)
+     nil)
+        (setf (slot-value this 'f_geologicalResource) _geologicalResource)))
+  this)
 
-function GeologicalGeographicMapCellPosition:_init_fields()
-    self.geologicalResource = nil
-end
+    
+(unless (fboundp 'jm_getGeologicalResource_0) (defgeneric jm_getGeologicalResource_0 (this)))
+(defmethod jm_getGeologicalResource_0 ((this GeologicalGeographicMapCellPosition))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_geologicalResource)))))
+(JR.inheritStatics "GeologicalGeographicMapCellPosition" "GeographicMapCellPosition")
 
 
-function GeologicalGeographicMapCellPosition.new(column, row, columns, rows, width, height, geologicalResource)
-    local self = setmetatable(GeographicMapCellPosition.new(column, row, columns, rows, width, height), GeologicalGeographicMapCellPosition)
-    self:_init_fields()
-        -- super(...) made self above
-        self.geologicalResource = geologicalResource
-    return self
-end
-
-
-function GeologicalGeographicMapCellPosition:getGeologicalResource()
-        return self.geologicalResource
-end
-
-return GeologicalGeographicMapCellPosition
+(JR.classPackage "GeologicalGeographicMapCellPosition" "org.allbinary.game.layer.geological.resources")
 

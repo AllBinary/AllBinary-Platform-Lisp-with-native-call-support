@@ -24,10 +24,17 @@
     
 (defun OptimizedArtificialIntelligenceLayerManager.jnew_0 ()
   (let ((this (make-instance 'OptimizedArtificialIntelligenceLayerManager)))
-  (let ()
-    (block jreturn
-        nil))
+    (OptimizedArtificialIntelligenceLayerManager.jinit_0 this)
     this))
 
+(defun OptimizedArtificialIntelligenceLayerManager.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "LayerManager" 1 this (LayerManagerNoDebug.jm_getInstance_0)) nil)))
+  this)
+(JR.inheritStatics "OptimizedArtificialIntelligenceLayerManager" "LayerManager")
 
+
+(JR.classPackage "OptimizedArtificialIntelligenceLayerManager" "org.allbinary.ai")
 

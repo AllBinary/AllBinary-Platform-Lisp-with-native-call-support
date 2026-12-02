@@ -34,6 +34,11 @@
     
 (defun TouchScreenFactory.jnew_0 ()
   (let ((this (make-instance 'TouchScreenFactory)))
+    (TouchScreenFactory.jinit_0 this)
+    this))
+
+(defun TouchScreenFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
     
@@ -45,10 +50,10 @@
         (handler-case (progn
             (jm_setTouch_1 this t)
             (jm_setMultiTouch_1 this nil))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) (TouchScreenFactory.jstatic_SINGLETON) (slot-value _commonStrings 'f_GET_INSTANCE) _e)))))
-    this))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) (TouchScreenFactory.jstatic_SINGLETON) (slot-value _commonStrings 'f_GET_INSTANCE) _e))))))
+  this)
 
     
 (defun TouchScreenFactory.jm_getInstance_0 ()
@@ -139,4 +144,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "TouchScreenFactory" "org.allbinary.input.motion.button")
 

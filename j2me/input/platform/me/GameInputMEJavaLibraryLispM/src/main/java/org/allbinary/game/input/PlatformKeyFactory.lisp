@@ -29,7 +29,11 @@
 
 (defun PlatformKeyFactory.jnew_0 ()
   (let ((this (make-instance 'PlatformKeyFactory)))
+    (PlatformKeyFactory.jinit_0 this)
     this))
+
+(defun PlatformKeyFactory.jinit_0 (this)
+  this)
 
     
 (defun PlatformKeyFactory.jm_getInstance_0 ()
@@ -113,4 +117,5 @@
         (return-from jreturn (jm_isEnter_1 (J2MEKeyFactory.jm_getInstance_0) _input)))))
 
 
+(JR.classPackage "PlatformKeyFactory" "org.allbinary.game.input")
 

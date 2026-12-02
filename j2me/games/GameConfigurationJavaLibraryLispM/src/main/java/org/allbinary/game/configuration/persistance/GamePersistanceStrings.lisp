@@ -32,11 +32,15 @@
 
 (defun GamePersistanceStrings.jnew_0 ()
   (let ((this (make-instance 'GamePersistanceStrings)))
+    (GamePersistanceStrings.jinit_0 this)
+    this))
+
+(defun GamePersistanceStrings.jinit_0 (this)
     (setf (slot-value this 'f_SAVED_GAME_RECORD_ID) "_SG")
     (setf (slot-value this 'f_SAVED_GAME_CONFIGURATION_RECORD_ID) "_SGC")
     (setf (slot-value this 'f_DEFAULT_INPUT_MAPPING_RECORD_ID) "_DIM")
     (setf (slot-value this 'f_SAVED_INPUT_CONFIGURATION_RECORD_ID) "_SIC")
-    this))
+  this)
 
     
 (defun GamePersistanceStrings.jm_getInstance_0 ()
@@ -45,4 +49,5 @@
         (return-from jreturn (GamePersistanceStrings.jstatic_instance)))))
 
 
+(JR.classPackage "GamePersistanceStrings" "org.allbinary.game.configuration.persistance")
 

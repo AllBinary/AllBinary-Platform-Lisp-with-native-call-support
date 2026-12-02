@@ -1,313 +1,331 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.image
 
--- local Image = require("javax.microedition.lcdui.Image")
-local Features = require("org.allbinary.game.configuration.feature.Features")
-local GameFeatureFactory = require("org.allbinary.game.configuration.feature.GameFeatureFactory")
-local DisplayInfoSingleton = require("org.allbinary.graphics.displayable.DisplayInfoSingleton")
-local OpenGLFeatureFactory = require("org.allbinary.graphics.opengles.OpenGLFeatureFactory")
-local OpenGLUtil = require("org.allbinary.graphics.opengles.OpenGLUtil")
-local OpenGLESDeviceImageTranslate = require("org.allbinary.image.opengles.OpenGLESDeviceImageTranslate")
-local OpenGLESImage = require("org.allbinary.image.opengles.OpenGLESImage")
-local OpenGLESImageExclusionUtil = require("org.allbinary.image.opengles.OpenGLESImageExclusionUtil")
-local OpenGLESImageProperties = require("org.allbinary.image.opengles.OpenGLESImageProperties")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local ImageData = require("org.eclipse.swt.graphics.ImageData")
-local SwtDeviceComponent = require("org.microemu.app.ui.swt.SwtDeviceComponent")
-local PostLoadSwtImmutableImageProcessor = require("org.microemu.device.swt.PostLoadSwtImmutableImageProcessor")
-local PostLoadSwtMutableImageProcessor = require("org.microemu.device.swt.PostLoadSwtMutableImageProcessor")
-local SwtImmutableImage = require("org.microemu.device.swt.SwtImmutableImage")
-local SwtMutableImage = require("org.microemu.device.swt.SwtMutableImage")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(defclass ImageCopyUtil (JObject)
+  ((f_logUtil :initform nil)
+   (f_commonStrings :initform nil)
+   (f_gameFeatureFactory :initform nil)
+   (f_features :initform nil)
+   (f_openGLFeatureFactory :initform nil)
+   (f_openGLUtil :initform nil)
+   (f_openGLESImageExclusionUtil :initform nil)
+   (f_NO_COPY :initform nil)
+   (f_UNABLE :initform nil)
+   (f_INFORMATION :initform nil)
+   (f_LEADERBOARD :initform nil)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defvar ImageCopyUtil.jcell_instance :jnone)
+(defun ImageCopyUtil.jstatic_instance ()
+  (when (eq ImageCopyUtil.jcell_instance :jnone) (setf ImageCopyUtil.jcell_instance (ImageCopyUtil.jnew_0)))
+  ImageCopyUtil.jcell_instance)
+(defun (setf ImageCopyUtil.jstatic_instance) (value) (setf ImageCopyUtil.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun ImageCopyUtil.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (ImageCopyUtil.jstatic_instance)))))
 
-local ImageCopyUtil = {}
-ImageCopyUtil.__index = ImageCopyUtil
-ImageCopyUtil.className = "ImageCopyUtil"
+    
+(defun ImageCopyUtil.jnew_0 ()
+  (let ((this (make-instance 'ImageCopyUtil)))
+    (ImageCopyUtil.jinit_0 this)
+    this))
 
-function ImageCopyUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.gameFeatureFactory = GameFeatureFactory.getInstance()
-    self.features = Features.getInstance()
-    self.openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-    self.openGLUtil = OpenGLUtil.getInstance()
-    self.openGLESImageExclusionUtil = OpenGLESImageExclusionUtil.getInstance()
-    self.NO_COPY = "SWT should not copy images after initial loading as the alpha is not honored"
-    self.UNABLE = "Unable to scale image without dimensions"
-    self.INFORMATION = "about_"
-    self.LEADERBOARD = "leaderboard"
-end
+(defun ImageCopyUtil.jinit_0 (this)
+  (declare (ignorable this))
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
+    (setf (slot-value this 'f_gameFeatureFactory) (GameFeatureFactory.jm_getInstance_0))
+    (setf (slot-value this 'f_features) (Features.jm_getInstance_0))
+    (setf (slot-value this 'f_openGLFeatureFactory) (OpenGLFeatureFactory.jm_getInstance_0))
+    (setf (slot-value this 'f_openGLUtil) (OpenGLUtil.jm_getInstance_0))
+    (setf (slot-value this 'f_openGLESImageExclusionUtil) (OpenGLESImageExclusionUtil.jm_getInstance_0))
+    (setf (slot-value this 'f_NO_COPY) "SWT should not copy images after initial loading as the alpha is not honored")
+    (setf (slot-value this 'f_UNABLE) "Unable to scale image without dimensions")
+    (setf (slot-value this 'f_INFORMATION) "about_")
+    (setf (slot-value this 'f_LEADERBOARD) "leaderboard")
+  (let ()
+    (block jreturn nil))
+  this)
+
+    
+(unless (fboundp 'jm_createImageForRotation_1) (defgeneric jm_createImageForRotation_1 (this p1)))
+(defmethod jm_createImageForRotation_1 ((this ImageCopyUtil) _originalImage)
+  (declare (ignorable this _originalImage))
+  (let (_image)
+  (declare (ignorable _image))
+    (block jreturn
+        (if (jm_isFeature_1 (slot-value this 'f_features) (slot-value (slot-value this 'f_openGLFeatureFactory) 'f_OPENGL))
+            (progn
+            (setf _image _originalImage)
+            (setf _image (SwtOpenGLESImageBridge.jm_addImage_2 (slot-value this 'f_openGLUtil) _image))
+            (return-from jreturn _image))
+            (progn
+            (return-from jreturn (jm_createImage_1 this _originalImage)))))))
+
+    
+(unless (fboundp 'jm_createImage_1) (defgeneric jm_createImage_1 (this p1)))
+(defmethod jm_createImage_1 ((this ImageCopyUtil) _originalImage)
+  (declare (ignorable this _originalImage))
+  (let (_originalImage2 _openGLESImage _image _originalImmutableImage _originalMutableImage)
+  (declare (ignorable _originalImage2 _openGLESImage _image _originalImmutableImage _originalMutableImage))
+    (block jreturn
+        (if (not (jm_isFeature_1 (slot-value this 'f_features) (slot-value (slot-value this 'f_gameFeatureFactory) 'f_POST_IMAGE_LOADING_MODIFICATION)))
+            (progn
+            (jm_putF_3 (slot-value this 'f_logUtil) (slot-value this 'f_NO_COPY) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))
+            (return-from jreturn _originalImage)))
+        (setf _originalImage2 _originalImage)
+        (if (jm_isFeature_1 (slot-value this 'f_features) (slot-value (slot-value this 'f_openGLFeatureFactory) 'f_OPENGL))
+            (progn
+            (if (>= (jm_getType_0 _originalImage) (OpenGLESImage.jstatic_TYPE))
+                (progn
+                (setf _openGLESImage (SwtOpenGLESImageBridge.jm_getOpenGLESImage_1 _originalImage))
+                (setf _originalImage2 (SwtOpenGLESImageBridge.jm_getBitmapImage_1 _openGLESImage))))))
+        (setf _image nil)
+        (if (jm_isMutable_0 _originalImage2)
+            (progn
+            (setf _originalMutableImage _originalImage2)
+            (setf _image (SwtMutableImage.jnew_1 (SwtDeviceComponent.jm_createImage_1 (jm_getImageData_0 (slot-value _originalMutableImage 'f_image))))))
+            (progn
+            (setf _originalImmutableImage _originalImage2)
+            (setf _image (SwtMutableImage.jnew_1 (SwtDeviceComponent.jm_createImage_1 (jm_getImageData_0 (slot-value _originalImmutableImage 'f_image)))))))
+        (setf _image (SwtOpenGLESImageBridge.jm_addImage_2 (slot-value this 'f_openGLUtil) _image))
+        (return-from jreturn _image))))
+
+    
+(unless (fboundp 'jm_createImageWH_4) (defgeneric jm_createImageWH_4 (this p1 p2 p3 p4)))
+(defmethod jm_createImageWH_4 ((this ImageCopyUtil) _originalImage _width _height _mutable)
+  (declare (ignorable this _originalImage _width _height _mutable))
+  (let (_originalImage2 _openGLESImage _image _originalImmutableImage _imageData2 _imageData _originalMutableImage)
+  (declare (ignorable _originalImage2 _openGLESImage _image _originalImmutableImage _imageData2 _imageData _originalMutableImage))
+    (block jreturn
+        (setf _originalImage2 _originalImage)
+        (if (not (jm_isFeature_1 (slot-value this 'f_features) (slot-value (slot-value this 'f_gameFeatureFactory) 'f_POST_IMAGE_LOADING_MODIFICATION)))
+            (progn
+            (jm_putF_3 (slot-value this 'f_logUtil) (slot-value this 'f_NO_COPY) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))
+            (return-from jreturn _originalImage)))
+        (if (jm_isFeature_1 (slot-value this 'f_features) (slot-value (slot-value this 'f_openGLFeatureFactory) 'f_OPENGL))
+            (progn
+            (if (SwtOpenGLESImageBridge.jm_isCustomScaling_2 (slot-value this 'f_openGLESImageExclusionUtil) _originalImage)
+                (progn
+                (return-from jreturn (jm_createImage2_4 this _originalImage _width _height _mutable))))
+            (if (>= (jm_getType_0 _originalImage) (OpenGLESImage.jstatic_TYPE))
+                (progn
+                (setf _openGLESImage (SwtOpenGLESImageBridge.jm_getOpenGLESImage_1 _originalImage))
+                (setf _originalImage2 (SwtOpenGLESImageBridge.jm_getBitmapImage_1 _openGLESImage))))))
+        (setf _image nil)
+        (if (and (jm_isMutable_0 _originalImage2) _mutable)
+            (progn
+            (setf _originalMutableImage _originalImage2)
+            (if (not (null (jm_getImage_0 _originalMutableImage)))
+                (progn
+                (setf _imageData2 (jm_getImageData_0 (slot-value _originalMutableImage 'f_image)))
+                (setf _imageData (jm_scaledTo_2 _imageData2 _width _height))
+                (setf _image (SwtMutableImage.jnew_1 (SwtDeviceComponent.jm_createImage_1 _imageData))))
+                (progn
+                (setf _image (SwtMutableImage.jnew_2 (jm_getName_0 _originalMutableImage) (PostLoadSwtMutableImageProcessor.jnew_1 _originalMutableImage))))))
+            (progn
+            (setf _originalImmutableImage _originalImage2)
+            (if (not (null (jm_getImage_0 _originalImmutableImage)))
+                (progn
+                (setf _imageData2 (jm_getImageData_0 (slot-value _originalImmutableImage 'f_image)))
+                (if (and (> _width 0) (> _height 0))
+                    (progn
+                    (setf _imageData (jm_scaledTo_2 _imageData2 _width _height))
+                    (setf _image (SwtImmutableImage.jnew_2 (jm_getName_0 _originalImage) (SwtDeviceComponent.jm_createImage_1 _imageData))))
+                    (progn
+                    (jm_putF_3 (slot-value this 'f_logUtil) (slot-value this 'f_UNABLE) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))
+                    (setf _image (SwtImmutableImage.jnew_2 (jm_getName_0 _originalImmutableImage) (PostLoadSwtImmutableImageProcessor.jnew_1 _originalImmutableImage))))))
+                (progn
+                (setf _image (SwtImmutableImage.jnew_2 (jm_getName_0 _originalImmutableImage) (PostLoadSwtImmutableImageProcessor.jnew_1 _originalImmutableImage)))))))
+        (setf _image (SwtOpenGLESImageBridge.jm_addImage_2 (slot-value this 'f_openGLUtil) _image))
+        (return-from jreturn _image))))
+
+    
+(unless (fboundp 'jm_createImage2_4) (defgeneric jm_createImage2_4 (this p1 p2 p3 p4)))
+(defmethod jm_createImage2_4 ((this ImageCopyUtil) _originalImage _width _height _mutable)
+  (declare (ignorable this _originalImage _width _height _mutable))
+  (let (_originalImage2 _image _originalImmutableImage _imageData2 _imageData _originalMutableImage _displayInfoSingleton _openGLESImage _openGLESImageProperties _openGLESDeviceImageTranslate _openGLWidth _openGLHeight)
+  (declare (ignorable _originalImage2 _image _originalImmutableImage _imageData2 _imageData _originalMutableImage _displayInfoSingleton _openGLESImage _openGLESImageProperties _openGLESDeviceImageTranslate _openGLWidth _openGLHeight))
+    (block jreturn
+        (setf _originalImage2 _originalImage)
+        (if (not (jm_isFeature_1 (slot-value this 'f_features) (slot-value (slot-value this 'f_gameFeatureFactory) 'f_POST_IMAGE_LOADING_MODIFICATION)))
+            (progn
+            (jm_putF_3 (slot-value this 'f_logUtil) (slot-value this 'f_NO_COPY) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))
+            (return-from jreturn _originalImage)))
+        (setf _image nil)
+        (if (jm_isFeature_1 (slot-value this 'f_features) (slot-value (slot-value this 'f_openGLFeatureFactory) 'f_OPENGL))
+            (progn
+            (setf _displayInfoSingleton (DisplayInfoSingleton.jm_getInstance_0))
+            (if (>= (jm_getType_0 _originalImage) (OpenGLESImage.jstatic_TYPE))
+                (progn
+                (setf _openGLESImage (SwtOpenGLESImageBridge.jm_getOpenGLESImage_1 _originalImage))
+                (setf _openGLESImageProperties (slot-value _openGLESImage 'f_openGLESImageProperties))
+                (setf _openGLWidth (jm_getWidth_0 (slot-value _openGLESImage 'f_openGLBitmap)))
+                (setf _openGLHeight (jm_getHeight_0 (slot-value _openGLESImage 'f_openGLBitmap)))
+                (setf (slot-value _openGLESImageProperties 'f_scaleX2) (/ (coerce _width 'single-float) (coerce _openGLWidth 'single-float)))
+                (setf (slot-value _openGLESImageProperties 'f_scaleX) (slot-value _openGLESImageProperties 'f_scaleX2))
+                (setf (slot-value _openGLESImageProperties 'f_scaleY2) (/ (coerce _height 'single-float) (coerce _openGLHeight 'single-float)))
+                (setf (slot-value _openGLESImageProperties 'f_scaleY) (slot-value _openGLESImageProperties 'f_scaleY2))
+                (setf (slot-value _openGLESImageProperties 'f_scaleX) (* (slot-value _openGLESImageProperties 'f_scaleX) 0.75f0))
+                (setf (slot-value _openGLESImageProperties 'f_scaleY) (* (slot-value _openGLESImageProperties 'f_scaleY) 0.75f0))
+                (if (not (eq (rem (jm_getHeight_0 _originalImage) 2) 0))
+                    (progn
+                    (setf (slot-value _openGLESImageProperties 'f_scaleX2) (JR.i32 (+ (slot-value _openGLESImageProperties 'f_scaleX2) (/ 1.0f0 (coerce _openGLWidth 'single-float)))))
+                    (setf (slot-value _openGLESImageProperties 'f_scaleY2) (JR.i32 (+ (slot-value _openGLESImageProperties 'f_scaleY2) (/ 1.0f0 (coerce _openGLHeight 'single-float)))))))
+                (setf _image (SwtOpenGLESImageBridge.jm_asImage_1 _openGLESImage)))
+                (progn
+                (setf _image _originalImage)
+                (setf _openGLESImage (SwtOpenGLESImageBridge.jm_getOpenGLESImage_1 (SwtOpenGLESImageBridge.jm_addImage_2 (slot-value this 'f_openGLUtil) _image)))
+                (setf _openGLESImageProperties (slot-value _openGLESImage 'f_openGLESImageProperties))
+                (setf (slot-value _openGLESImageProperties 'f_scaleX2) (coerce (/ (coerce _width 'single-float) (jm_getWidth_0 _openGLESImage)) 'single-float))
+                (setf (slot-value _openGLESImageProperties 'f_scaleX) (slot-value _openGLESImageProperties 'f_scaleX2))
+                (setf (slot-value _openGLESImageProperties 'f_scaleY2) (coerce (/ (coerce _height 'single-float) (jm_getHeight_0 _openGLESImage)) 'single-float))
+                (setf (slot-value _openGLESImageProperties 'f_scaleY) (slot-value _openGLESImageProperties 'f_scaleY2))
+                (if (jm_startsWith_1 (jm_getName_0 _image) (slot-value this 'f_INFORMATION))
+                    (progn
+                    (setf (slot-value _openGLESImage 'f_openGLESImageTranslate) (OpenGLESDeviceImageTranslate.jnew_0))
+                    (setf _openGLESDeviceImageTranslate (slot-value _openGLESImage 'f_openGLESImageTranslate))
+                    (setf (slot-value _openGLESDeviceImageTranslate 'f_translateX) (JR.idiv (/ (jm_getLastWidth_0 _displayInfoSingleton) 1.4f0) (slot-value _openGLESImageProperties 'f_scaleX)))
+                    (setf (slot-value _openGLESDeviceImageTranslate 'f_translateY) (JR.idiv (JR.idiv (jm_getLastHeight_0 _displayInfoSingleton) 4) (slot-value _openGLESImageProperties 'f_scaleY)))
+                    (setf (slot-value _openGLESImageProperties 'f_scaleX) (* (slot-value _openGLESImageProperties 'f_scaleX) 0.25f0))
+                    (setf (slot-value _openGLESImageProperties 'f_scaleY) (* (slot-value _openGLESImageProperties 'f_scaleY) 0.25f0)))
+                    (progn
+                    (setf (slot-value _openGLESImageProperties 'f_scaleX) (* (slot-value _openGLESImageProperties 'f_scaleX) 0.75f0))
+                    (setf (slot-value _openGLESImageProperties 'f_scaleY) (* (slot-value _openGLESImageProperties 'f_scaleY) 0.75f0))
+                    (if (jm_startsWith_1 (jm_getName_0 _image) (slot-value this 'f_LEADERBOARD))
+                        (progn
+                        (setf (slot-value _openGLESImage 'f_openGLESImageTranslate) (OpenGLESDeviceImageTranslate.jnew_0))
+                        (setf _openGLESDeviceImageTranslate (slot-value _openGLESImage 'f_openGLESImageTranslate))
+                        (setf (slot-value _openGLESDeviceImageTranslate 'f_translateX) (JR.idiv (JR.idiv (JR.i32 (- (jm_getLastWidth_0 _displayInfoSingleton))) 40) (slot-value _openGLESImageProperties 'f_scaleX)))))
+                    (if (jm_startsWith_1 (jm_getName_0 _image) (slot-value this 'f_LEADERBOARD))
+                        (progn
+                        nil)
+                        (progn
+                        (setf (slot-value _openGLESImageProperties 'f_scaleX) 1.0f0)
+                        (setf (slot-value _openGLESImageProperties 'f_scaleY) 1.0f0)))))
+                (setf _image (SwtOpenGLESImageBridge.jm_asImage_1 _openGLESImage)))))
+            (progn
+            (if (and (jm_isMutable_0 _originalImage2) _mutable)
+                (progn
+                (setf _originalMutableImage _originalImage2)
+                (if (not (null (jm_getImage_0 _originalMutableImage)))
+                    (progn
+                    (setf _imageData2 (jm_getImageData_0 (slot-value _originalMutableImage 'f_image)))
+                    (setf _imageData (jm_scaledTo_2 _imageData2 _width _height))
+                    (setf _image (SwtMutableImage.jnew_1 (SwtDeviceComponent.jm_createImage_1 _imageData))))
+                    (progn
+                    (setf _image (SwtMutableImage.jnew_2 (jm_getName_0 _originalMutableImage) (PostLoadSwtMutableImageProcessor.jnew_1 _originalMutableImage))))))
+                (progn
+                (setf _originalImmutableImage _originalImage2)
+                (if (not (null (jm_getImage_0 _originalImmutableImage)))
+                    (progn
+                    (setf _imageData2 (jm_getImageData_0 (slot-value _originalImmutableImage 'f_image)))
+                    (setf _imageData (jm_scaledTo_2 _imageData2 _width _height))
+                    (setf _image (SwtImmutableImage.jnew_2 (jm_getName_0 _originalImage) (SwtDeviceComponent.jm_createImage_1 _imageData))))
+                    (progn
+                    (setf _image (SwtImmutableImage.jnew_2 (jm_getName_0 _originalImmutableImage) (PostLoadSwtImmutableImageProcessor.jnew_1 _originalImmutableImage)))))))
+            (setf _image (SwtOpenGLESImageBridge.jm_addImage_2 (slot-value this 'f_openGLUtil) _image))))
+        (return-from jreturn _image))))
+
+    
+(unless (fboundp 'jm_createImageScale_3) (defgeneric jm_createImageScale_3 (this p1 p2 p3)))
+(defmethod jm_createImageScale_3 ((this ImageCopyUtil) _originalImage _canvasScale _resize)
+  (declare (ignorable this _originalImage _canvasScale _resize))
+  (let (_newWidth _newHeight _image _originalImmutableImage _originalImageData _halfWidthDelta _halfHeightDelta _originalPixelArray _newPixelArray _width _height _i _index2 _index _mutableImage2)
+  (declare (ignorable _newWidth _newHeight _image _originalImmutableImage _originalImageData _halfWidthDelta _halfHeightDelta _originalPixelArray _newPixelArray _width _height _i _index2 _index _mutableImage2))
+    (block jreturn
+        (if (not (jm_isFeature_1 (slot-value this 'f_features) (slot-value (slot-value this 'f_gameFeatureFactory) 'f_POST_IMAGE_LOADING_MODIFICATION)))
+            (progn
+            (jm_putF_3 (slot-value this 'f_logUtil) (slot-value this 'f_NO_COPY) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))
+            (return-from jreturn _originalImage)))
+        (setf _newWidth (* (jm_getWidth_0 _originalImage) _canvasScale))
+        (setf _newHeight (* (jm_getHeight_0 _originalImage) _canvasScale))
+        (if _resize
+            (progn
+            (if (< _newWidth _newHeight)
+                (progn
+                (setf _newWidth _newHeight)))
+            (if (< _newHeight _newWidth)
+                (progn
+                (setf _newHeight _newWidth)))))
+        (setf _image (jm_createImageWH_4 this _originalImage _newWidth _newHeight t))
+        (if (jm_isMutable_0 _image)
+            (progn
+            (setf _originalImageData (jm_getImageData_0 (jm_getImage_0 _originalImage)))
+            (setf _mutableImage2 _image)
+            (setf _halfWidthDelta (JR.idiv (JR.i32 (- _newWidth (jm_getWidth_0 _originalImage))) 2))
+            (setf _halfHeightDelta (JR.idiv (JR.i32 (- _newHeight (jm_getHeight_0 _originalImage))) 2))
+            (setf _originalPixelArray (JR.tagArray "I" (JR.newArray 0 (JR.i32 (* (jm_getWidth_0 _originalImage) (jm_getHeight_0 _originalImage))))))
+            (setf _newPixelArray (JR.tagArray "I" (JR.newArray 0 (JR.i32 (* (jm_getWidth_0 _image) (jm_getHeight_0 _image))))))
+            (setf _width (jm_getWidth_0 _originalImage))
+            (setf _height (jm_getHeight_0 _originalImage))
+            (progn
+                (setf _i 0)
+                (block jbreak (loop while (< _i _height) do
+                    (block jcontinue
+                (jm_getPixels_5 _originalImageData 0 _i _width _originalPixelArray (JR.i32 (* _i _width))))
+                    (setf _i (JR.i32 (+ _i 1))))))
+            (progn
+                (setf _index _halfWidthDelta)
+                (block jbreak (loop while (< _index _width) do
+                    (block jcontinue
+                (progn
+                    (setf _index2 _halfHeightDelta)
+                    (block jbreak (loop while (< _index2 _height) do
+                        (block jcontinue
+                    (setf (aref _newPixelArray (JR.i32 (+ _index (JR.i32 (* _index2 _width))))) (aref _originalPixelArray (JR.i32 (+ (JR.i32 (- _index _halfWidthDelta)) (JR.i32 (* (JR.i32 (- _index2 _halfHeightDelta)) _width)))))))
+                        (setf _index2 (JR.i32 (+ _index2 1)))))))
+                    (setf _index (JR.i32 (+ _index 1))))))
+            (jm_setPixels_5 (jm_getImageData_0 (jm_getImage_0 _mutableImage2)) 0 0 (jm_getWidth_0 _image) _newPixelArray 0)
+            (return-from jreturn _image))
+            (progn
+            (setf _originalImmutableImage _image)
+            (setf _originalImageData (jm_getImageData_0 (jm_getImage_0 _originalImage)))
+            (setf _halfWidthDelta (JR.idiv (JR.i32 (- _newWidth (jm_getWidth_0 _originalImage))) 2))
+            (setf _halfHeightDelta (JR.idiv (JR.i32 (- _newHeight (jm_getHeight_0 _originalImage))) 2))
+            (setf _originalPixelArray (JR.tagArray "I" (JR.newArray 0 (JR.i32 (* (jm_getWidth_0 _originalImage) (jm_getHeight_0 _originalImage))))))
+            (setf _newPixelArray (JR.tagArray "I" (JR.newArray 0 (JR.i32 (* (jm_getWidth_0 _image) (jm_getHeight_0 _image))))))
+            (setf _width (jm_getWidth_0 _originalImage))
+            (setf _height (jm_getHeight_0 _originalImage))
+            (progn
+                (setf _i 0)
+                (block jbreak (loop while (< _i _height) do
+                    (block jcontinue
+                (jm_getPixels_5 _originalImageData 0 _i _width _originalPixelArray (JR.i32 (* _i _width))))
+                    (setf _i (JR.i32 (+ _i 1))))))
+            (progn
+                (setf _index _halfWidthDelta)
+                (block jbreak (loop while (< _index _width) do
+                    (block jcontinue
+                (progn
+                    (setf _index2 _halfHeightDelta)
+                    (block jbreak (loop while (< _index2 _height) do
+                        (block jcontinue
+                    (setf (aref _newPixelArray (JR.i32 (+ _index (JR.i32 (* _index2 _width))))) (aref _originalPixelArray (JR.i32 (+ (JR.i32 (- _index _halfWidthDelta)) (JR.i32 (* (JR.i32 (- _index2 _halfHeightDelta)) _width)))))))
+                        (setf _index2 (JR.i32 (+ _index2 1)))))))
+                    (setf _index (JR.i32 (+ _index 1))))))
+            (jm_setPixels_5 (jm_getImageData_0 (jm_getImage_0 _originalImmutableImage)) 0 0 (jm_getWidth_0 _image) _newPixelArray 0)
+            (return-from jreturn _image))))))
 
 
-function ImageCopyUtil.getInstance()
-        return ImageCopyUtil.instance
-end
-
-
-function ImageCopyUtil.new()
-    local self = setmetatable({}, ImageCopyUtil)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function ImageCopyUtil:createImageForRotation(originalImage)
-        if self.features:isFeature(self.openGLFeatureFactory.OPENGL) then
-            local image = originalImage
-            image = self.openGLUtil:addImage(image)
-            return image
-        else
-            return self:createImage(originalImage)
-        end
-end
-
-
--- throws Exception
-function ImageCopyUtil:createImage(originalImage)
-        if not self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) then
-            self.logUtil:putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
-            return originalImage
-        end
-        local originalImage2 = originalImage
-        if self.features:isFeature(self.openGLFeatureFactory.OPENGL) then
-            if originalImage:getType() >= OpenGLESImage.TYPE then
-                local openGLESImage = (originalImage)
-                originalImage2 = openGLESImage.openGLBitmap:getImage()
-            end
-        end
-        local image = nil
-        if originalImage2:isMutable() then
-            local originalMutableImage = originalImage2
-            image = SwtMutableImage.new(SwtDeviceComponent.createImage(originalMutableImage.image:getImageData()))
-        else
-            local originalImmutableImage = originalImage2
-            image = SwtMutableImage.new(SwtDeviceComponent.createImage(originalImmutableImage.image:getImageData()))
-        end
-        image = self.openGLUtil:addImage(image)
-        return image
-end
-
-
--- throws Exception
-function ImageCopyUtil:createImageWH(originalImage, width, height, mutable)
-        local originalImage2 = originalImage
-        if not self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) then
-            self.logUtil:putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
-            return originalImage
-        end
-        if self.features:isFeature(self.openGLFeatureFactory.OPENGL) then
-            if self.openGLESImageExclusionUtil:isCustomScaling(originalImage) then
-                return self:createImage2(originalImage, width, height, mutable)
-            end
-            if originalImage:getType() >= OpenGLESImage.TYPE then
-                local openGLESImage = (originalImage)
-                originalImage2 = openGLESImage.openGLBitmap:getImage()
-            end
-        end
-        local image = nil
-        if originalImage2:isMutable() and mutable then
-            local originalMutableImage = originalImage2
-            if originalMutableImage:getImage() ~= nil then
-                local imageData2 = originalMutableImage.image:getImageData()
-                local imageData = imageData2:scaledTo(width, height)
-                image = SwtMutableImage.new(SwtDeviceComponent.createImage(imageData))
-            else
-                image = SwtMutableImage.new(originalMutableImage:getName(), PostLoadSwtMutableImageProcessor.new(originalMutableImage))
-            end
-        else
-            local originalImmutableImage = originalImage2
-            if originalImmutableImage:getImage() ~= nil then
-                local imageData2 = originalImmutableImage.image:getImageData()
-                if width > 0 and height > 0 then
-                    local imageData = imageData2:scaledTo(width, height)
-                    image = SwtImmutableImage.new(originalImage:getName(), SwtDeviceComponent.createImage(imageData))
-                else
-                    self.logUtil:putF(self.UNABLE, self, self.commonStrings.CONSTRUCTOR)
-                    image = SwtImmutableImage.new(originalImmutableImage:getName(), PostLoadSwtImmutableImageProcessor.new(originalImmutableImage))
-                end
-            else
-                image = SwtImmutableImage.new(originalImmutableImage:getName(), PostLoadSwtImmutableImageProcessor.new(originalImmutableImage))
-            end
-        end
-        image = self.openGLUtil:addImage(image)
-        return image
-end
-
-
--- throws Exception
-function ImageCopyUtil:createImage2(originalImage, width, height, mutable)
-        local originalImage2 = originalImage
-        if not self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) then
-            self.logUtil:putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
-            return originalImage
-        end
-        local image = nil
-        if self.features:isFeature(self.openGLFeatureFactory.OPENGL) then
-            local displayInfoSingleton = DisplayInfoSingleton.getInstance()
-            if originalImage:getType() >= OpenGLESImage.TYPE then
-                local openGLESImage = (originalImage)
-                local openGLESImageProperties = openGLESImage.openGLESImageProperties
-                local openGLWidth = openGLESImage.openGLBitmap:getWidth()
-                local openGLHeight = openGLESImage.openGLBitmap:getHeight()
-                openGLESImageProperties.scaleX2 = (((width + 0.0)) / (openGLWidth + 0.0))
-                openGLESImageProperties.scaleX = openGLESImageProperties.scaleX2
-                openGLESImageProperties.scaleY2 = (((height + 0.0)) / (openGLHeight + 0.0))
-                openGLESImageProperties.scaleY = openGLESImageProperties.scaleY2
-                openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75
-                openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75
-                if originalImage:getHeight() % 2 ~= 0 then
-                    openGLESImageProperties.scaleX2 = openGLESImageProperties.scaleX2 + (1.0 / (openGLWidth + 0.0))
-                    openGLESImageProperties.scaleY2 = openGLESImageProperties.scaleY2 + (1.0 / (openGLHeight + 0.0))
-                end
-                image = openGLESImage
-            else
-                image = originalImage
-                local openGLESImage = self.openGLUtil:addImage(image)
-                local openGLESImageProperties = openGLESImage.openGLESImageProperties
-                openGLESImageProperties.scaleX2 = ((((width + 0.0)) / openGLESImage:getWidth()) + 0.0)
-                openGLESImageProperties.scaleX = openGLESImageProperties.scaleX2
-                openGLESImageProperties.scaleY2 = ((((height + 0.0)) / openGLESImage:getHeight()) + 0.0)
-                openGLESImageProperties.scaleY = openGLESImageProperties.scaleY2
-                if image:getName():startsWith(self.INFORMATION) then
-                    openGLESImage.openGLESImageTranslate = OpenGLESDeviceImageTranslate.new()
-                    local openGLESDeviceImageTranslate = openGLESImage.openGLESImageTranslate
-                    openGLESDeviceImageTranslate.translateX = displayInfoSingleton:getLastWidth() / 1.4 / openGLESImageProperties.scaleX
-                    openGLESDeviceImageTranslate.translateY = displayInfoSingleton:getLastHeight() / 4 / openGLESImageProperties.scaleY
-                    openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.25
-                    openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.25
-                else
-                    openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75
-                    openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75
-                    if image:getName():startsWith(self.LEADERBOARD) then
-                        openGLESImage.openGLESImageTranslate = OpenGLESDeviceImageTranslate.new()
-                        local openGLESDeviceImageTranslate = openGLESImage.openGLESImageTranslate
-                        openGLESDeviceImageTranslate.translateX = -displayInfoSingleton:getLastWidth() / 40 / openGLESImageProperties.scaleX
-                    end
-                    if image:getName():startsWith(self.LEADERBOARD) then
-                    else
-                        openGLESImageProperties.scaleX = 1.0
-                        openGLESImageProperties.scaleY = 1.0
-                    end
-                end
-                image = openGLESImage
-            end
-        else
-            if originalImage2:isMutable() and mutable then
-                local originalMutableImage = originalImage2
-                if originalMutableImage:getImage() ~= nil then
-                    local imageData2 = originalMutableImage.image:getImageData()
-                    local imageData = imageData2:scaledTo(width, height)
-                    image = SwtMutableImage.new(SwtDeviceComponent.createImage(imageData))
-                else
-                    image = SwtMutableImage.new(originalMutableImage:getName(), PostLoadSwtMutableImageProcessor.new(originalMutableImage))
-                end
-            else
-                local originalImmutableImage = originalImage2
-                if originalImmutableImage:getImage() ~= nil then
-                    local imageData2 = originalImmutableImage.image:getImageData()
-                    local imageData = imageData2:scaledTo(width, height)
-                    image = SwtImmutableImage.new(originalImage:getName(), SwtDeviceComponent.createImage(imageData))
-                else
-                    image = SwtImmutableImage.new(originalImmutableImage:getName(), PostLoadSwtImmutableImageProcessor.new(originalImmutableImage))
-                end
-            end
-            image = self.openGLUtil:addImage(image)
-        end
-        return image
-end
-
-
--- throws Exception
-function ImageCopyUtil:createImageScale(originalImage, canvasScale, resize)
-        if not self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) then
-            self.logUtil:putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
-            return originalImage
-        end
-        local newWidth = java_int((originalImage:getWidth() * canvasScale))
-        local newHeight = java_int((originalImage:getHeight() * canvasScale))
-        if resize then
-            if newWidth < newHeight then
-                newWidth = newHeight
-            end
-            if newHeight < newWidth then
-                newHeight = newWidth
-            end
-        end
-        local image = self:createImageWH(originalImage, newWidth, newHeight, true)
-        if image:isMutable() then
-            local originalImageData = (originalImage:getImage()):getImageData()
-            local mutableImage2 = image
-            local halfWidthDelta = (newWidth - originalImage:getWidth()) / 2
-            local halfHeightDelta = (newHeight - originalImage:getHeight()) / 2
-            local originalPixelArray = java_new_array(0, originalImage:getWidth() * originalImage:getHeight())
-            local newPixelArray = java_new_array(0, image:getWidth() * image:getHeight())
-            local width = originalImage:getWidth()
-            local height = originalImage:getHeight()
-            for i = 0, height - 1 do
-                originalImageData:getPixels(0, i, width, originalPixelArray, (i * width))
-            end
-            for index = halfWidthDelta, width - 1 do
-                for index2 = halfHeightDelta, height - 1 do
-                    newPixelArray[index + (index2 * width) + 1] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width) + 1]
-                end
-            end
-            (mutableImage2:getImage()):getImageData():setPixels(0, 0, image:getWidth(), newPixelArray, 0)
-            return image
-        else
-            local originalImmutableImage = image
-            local originalImageData = (originalImage:getImage()):getImageData()
-            local halfWidthDelta = (newWidth - originalImage:getWidth()) / 2
-            local halfHeightDelta = (newHeight - originalImage:getHeight()) / 2
-            local originalPixelArray = java_new_array(0, originalImage:getWidth() * originalImage:getHeight())
-            local newPixelArray = java_new_array(0, image:getWidth() * image:getHeight())
-            local width = originalImage:getWidth()
-            local height = originalImage:getHeight()
-            for i = 0, height - 1 do
-                originalImageData:getPixels(0, i, width, originalPixelArray, (i * width))
-            end
-            for index = halfWidthDelta, width - 1 do
-                for index2 = halfHeightDelta, height - 1 do
-                    newPixelArray[index + (index2 * width) + 1] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width) + 1]
-                end
-            end
-            (originalImmutableImage:getImage()):getImageData():setPixels(0, 0, image:getWidth(), newPixelArray, 0)
-            return image
-        end
-end
-
-ImageCopyUtil.instance = ImageCopyUtil.new()
-
-return ImageCopyUtil
+(JR.classPackage "ImageCopyUtil" "org.allbinary.media.image")
 

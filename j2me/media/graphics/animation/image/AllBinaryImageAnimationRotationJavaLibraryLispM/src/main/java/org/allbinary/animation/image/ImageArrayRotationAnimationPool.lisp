@@ -31,10 +31,15 @@
 (defun ImageArrayRotationAnimationPool.jnew_1 (_cacheableInterfaceFactoryInterface)
   (declare (ignorable _cacheableInterfaceFactoryInterface))
   (let ((this (make-instance 'ImageArrayRotationAnimationPool)))
+    (ImageArrayRotationAnimationPool.jinit_1 this _cacheableInterfaceFactoryInterface)
+    this))
+
+(defun ImageArrayRotationAnimationPool.jinit_1 (this _cacheableInterfaceFactoryInterface)
+  (declare (ignorable this _cacheableInterfaceFactoryInterface))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "BasicArrayListResetablePool" 1 this _cacheableInterfaceFactoryInterface) nil)))
+  this)
 
     
 (defun ImageArrayRotationAnimationPool.jm_getInstance_0 ()
@@ -54,6 +59,8 @@
         (setf _imageArrayRotationAnimationCacheable _cacheableInterface)
         (jm_setImageArray_1 _imageArrayRotationAnimationCacheable (jm_getImageArray_0 _allBinaryImageRotationAnimationInfo))
         (return-from jreturn _cacheableInterface))))
+(JR.inheritStatics "ImageArrayRotationAnimationPool" "BasicArrayListResetablePool")
 
 
+(JR.classPackage "ImageArrayRotationAnimationPool" "org.allbinary.animation.image")
 

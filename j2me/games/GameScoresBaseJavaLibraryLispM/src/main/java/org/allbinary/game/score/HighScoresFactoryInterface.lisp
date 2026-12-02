@@ -23,7 +23,11 @@
 
 (defun HighScoresFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'HighScoresFactoryInterface)))
+    (HighScoresFactoryInterface.jinit_0 this)
     this))
+
+(defun HighScoresFactoryInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_fetchHighScores_2) (defgeneric jm_fetchHighScores_2 (this p1 p2)))
@@ -44,4 +48,5 @@
   (error (JR.newException "AbstractMethodError" "createHighScoresHelper")))
 
 
+(JR.classPackage "HighScoresFactoryInterface" "org.allbinary.game.score")
 

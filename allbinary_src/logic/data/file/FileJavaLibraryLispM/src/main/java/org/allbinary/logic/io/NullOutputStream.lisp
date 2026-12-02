@@ -29,7 +29,12 @@
 
 (defun NullOutputStream.jnew_0 ()
   (let ((this (make-instance 'NullOutputStream)))
+    (NullOutputStream.jinit_0 this)
     this))
+
+(defun NullOutputStream.jinit_0 (this)
+  (JR.superInit "OutputStream" 0 this)
+  this)
 
     
 (unless (fboundp 'jm_write_1) (defgeneric jm_write_1 (this p1)))
@@ -51,6 +56,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NullOutputStream" "OutputStream")
 
 
+(JR.classPackage "NullOutputStream" "org.allbinary.logic.io")
 

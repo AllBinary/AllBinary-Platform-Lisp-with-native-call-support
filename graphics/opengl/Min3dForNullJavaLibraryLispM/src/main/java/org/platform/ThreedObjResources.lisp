@@ -1,61 +1,60 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.platform
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2025 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.platform
 
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass ThreedObjResources (JObject)
+  ((f_hashtable :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar ThreedObjResources.jcell_instance :jnone)
+(defun ThreedObjResources.jstatic_instance ()
+  (when (eq ThreedObjResources.jcell_instance :jnone) (setf ThreedObjResources.jcell_instance (ThreedObjResources.jnew_0)))
+  ThreedObjResources.jcell_instance)
+(defun (setf ThreedObjResources.jstatic_instance) (value) (setf ThreedObjResources.jcell_instance value))
 
-local ThreedObjResources = {}
-ThreedObjResources.__index = ThreedObjResources
-ThreedObjResources.className = "ThreedObjResources"
+(defun ThreedObjResources.jnew_0 ()
+  (let ((this (make-instance 'ThreedObjResources)))
+    (ThreedObjResources.jinit_0 this)
+    this))
 
-function ThreedObjResources:_init_fields()
-    self.hashtable = StdUtil.getInstance():createHashtable()
-end
+(defun ThreedObjResources.jinit_0 (this)
+    (setf (slot-value this 'f_hashtable) (jm_createHashtable_0 (StdUtil.jm_getInstance_0)))
+  this)
 
-function ThreedObjResources.new()
-    local self = setmetatable({}, ThreedObjResources)
-    self:_init_fields()
-    return self
-end
+    
+(defun ThreedObjResources.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (ThreedObjResources.jstatic_instance)))))
+
+    
+(unless (fboundp 'jm_get_1) (defgeneric jm_get_1 (this p1)))
+(defmethod jm_get_1 ((this ThreedObjResources) _resourceName)
+  (declare (ignorable this _resourceName))
+  (let (_resourceName2)
+  (declare (ignorable _resourceName2))
+    (block jreturn
+        (setf _resourceName2 (jm_get_1 (slot-value this 'f_hashtable) _resourceName))
+        (if (not (null _resourceName2))
+            (progn
+            (return-from jreturn _resourceName2)))
+        (return-from jreturn _resourceName))))
 
 
-function ThreedObjResources.getInstance()
-        return ThreedObjResources.instance
-end
-
-
-function ThreedObjResources:get(resourceName)
-        local resourceName2 = self.hashtable:get(resourceName)
-        if resourceName2 ~= nil then
-            return resourceName2
-        end
-        return resourceName
-end
-
-ThreedObjResources.instance = ThreedObjResources.new()
-
-return ThreedObjResources
+(JR.classPackage "ThreedObjResources" "org.platform")
 

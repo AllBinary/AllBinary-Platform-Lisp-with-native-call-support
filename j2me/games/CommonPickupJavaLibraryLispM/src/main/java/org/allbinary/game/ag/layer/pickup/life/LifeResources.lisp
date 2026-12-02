@@ -30,10 +30,15 @@
     
 (defun LifeResources.jnew_0 ()
   (let ((this (make-instance 'LifeResources)))
+    (LifeResources.jinit_0 this)
+    this))
+
+(defun LifeResources.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_RESOURCE) "life_drop_20_by_20.png")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun LifeResources.jm_getInstance_0 ()
@@ -42,4 +47,5 @@
         (return-from jreturn (LifeResources.jstatic_SINGLETON)))))
 
 
+(JR.classPackage "LifeResources" "org.allbinary.game.ag.layer.pickup.life")
 

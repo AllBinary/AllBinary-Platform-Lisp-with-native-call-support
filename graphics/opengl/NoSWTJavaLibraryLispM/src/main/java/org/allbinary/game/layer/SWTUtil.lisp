@@ -35,7 +35,12 @@
 
 (defun SWTUtil.jnew_0 ()
   (let ((this (make-instance 'SWTUtil)))
+    (SWTUtil.jinit_0 this)
     this))
 
+(defun SWTUtil.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "SWTUtil" "org.allbinary.game.layer")
 

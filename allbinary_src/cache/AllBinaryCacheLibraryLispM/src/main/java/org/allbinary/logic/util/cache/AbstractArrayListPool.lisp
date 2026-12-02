@@ -27,13 +27,18 @@
 (defun AbstractArrayListPool.jnew_1 (_cacheableInterfaceFactoryInterface)
   (declare (ignorable _cacheableInterfaceFactoryInterface))
   (let ((this (make-instance 'AbstractArrayListPool)))
+    (AbstractArrayListPool.jinit_1 this _cacheableInterfaceFactoryInterface)
+    this))
+
+(defun AbstractArrayListPool.jinit_1 (this _cacheableInterfaceFactoryInterface)
+  (declare (ignorable this _cacheableInterfaceFactoryInterface))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_buffers) (BasicArrayListD.jnew_0))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_cacheableInterfaceFactoryInterface) _cacheableInterfaceFactoryInterface)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_clear_0) (defgeneric jm_clear_0 (this)))
@@ -41,7 +46,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_remove_1) (defgeneric jm_remove_1 (this p1)))
@@ -49,7 +54,7 @@
   (declare (ignorable this _key))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_add_1) (defgeneric jm_add_1 (this p1)))
@@ -72,6 +77,8 @@
                 (block jcontinue
             (jm_add_1 (slot-value this 'f_buffers) (aref _cacheableInterfaces _index)))
                 (setf _index (JR.i32 (+ _index 1)))))))))
+(JR.inheritStatics "AbstractArrayListPool" "PoolInterface")
 
 
+(JR.classPackage "AbstractArrayListPool" "org.allbinary.logic.util.cache")
 

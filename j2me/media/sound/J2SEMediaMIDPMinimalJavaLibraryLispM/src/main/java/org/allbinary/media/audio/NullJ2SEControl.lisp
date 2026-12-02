@@ -1,42 +1,41 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.audio
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2025 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.audio
 
--- local Control = require("javax.sound.sampled.Control")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass NullJ2SEControl (Control)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun NullJ2SEControl.jnew_1 (_type)
+  (declare (ignorable _type))
+  (let ((this (make-instance 'NullJ2SEControl)))
+    (NullJ2SEControl.jinit_1 this _type)
+    this))
 
-local NullJ2SEControl = {}
-NullJ2SEControl.__index = NullJ2SEControl
-NullJ2SEControl.className = "NullJ2SEControl"
-setmetatable(NullJ2SEControl, {__index = Control})
+(defun NullJ2SEControl.jinit_1 (this _type)
+  (declare (ignorable this _type))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "Control" 1 this _type) nil)))
+  this)
+(JR.inheritStatics "NullJ2SEControl" "Control")
 
 
-function NullJ2SEControl.new(type)
-    local self = setmetatable(Control.new(type), NullJ2SEControl)
-        -- super(...) made self above
-    return self
-end
-
-return NullJ2SEControl
+(JR.classPackage "NullJ2SEControl" "org.allbinary.media.audio")
 

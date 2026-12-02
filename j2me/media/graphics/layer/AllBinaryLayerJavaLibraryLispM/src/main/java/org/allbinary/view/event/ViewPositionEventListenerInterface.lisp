@@ -23,13 +23,19 @@
 
 (defun ViewPositionEventListenerInterface.jnew_0 ()
   (let ((this (make-instance 'ViewPositionEventListenerInterface)))
+    (ViewPositionEventListenerInterface.jinit_0 this)
     this))
+
+(defun ViewPositionEventListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onChangeEvent_1) (defgeneric jm_onChangeEvent_1 (this p1)))
 (defmethod jm_onChangeEvent_1 ((this ViewPositionEventListenerInterface) _layerManagerEvent)
   (declare (ignorable this _layerManagerEvent))
   (error (JR.newException "AbstractMethodError" "onChangeEvent")))
+(JR.inheritStatics "ViewPositionEventListenerInterface" "EventListenerInterface")
 
 
+(JR.classPackage "ViewPositionEventListenerInterface" "org.allbinary.view.event")
 

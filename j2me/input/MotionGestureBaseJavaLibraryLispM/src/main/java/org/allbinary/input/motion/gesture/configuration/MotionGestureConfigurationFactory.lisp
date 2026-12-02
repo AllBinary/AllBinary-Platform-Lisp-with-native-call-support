@@ -30,9 +30,14 @@
     
 (defun MotionGestureConfigurationFactory.jnew_0 ()
   (let ((this (make-instance 'MotionGestureConfigurationFactory)))
+    (MotionGestureConfigurationFactory.jinit_0 this)
+    this))
+
+(defun MotionGestureConfigurationFactory.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun MotionGestureConfigurationFactory.jm_getInstance_0 ()
@@ -41,4 +46,5 @@
         (return-from jreturn (MotionGestureConfigurationFactory.jstatic_config)))))
 
 
+(JR.classPackage "MotionGestureConfigurationFactory" "org.allbinary.input.motion.gesture.configuration")
 

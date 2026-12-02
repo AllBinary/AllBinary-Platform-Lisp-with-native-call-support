@@ -23,7 +23,11 @@
 
 (defun UpdateInterface.jnew_0 ()
   (let ((this (make-instance 'UpdateInterface)))
+    (UpdateInterface.jinit_0 this)
     this))
+
+(defun UpdateInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_update_0) (defgeneric jm_update_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "update")))
 
 
+(JR.classPackage "UpdateInterface" "org.allbinary.init")
 

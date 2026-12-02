@@ -29,7 +29,11 @@
 
 (defun BasicBuildGameInitializerFactory.jnew_0 ()
   (let ((this (make-instance 'BasicBuildGameInitializerFactory)))
+    (BasicBuildGameInitializerFactory.jinit_0 this)
     this))
+
+(defun BasicBuildGameInitializerFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_0) (defgeneric jm_getInstance_0 (this)))
@@ -38,6 +42,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (BaseGameInitialization.jstatic_NULL_BASE_GAME_INITIALIZATION)))))
+(JR.inheritStatics "BasicBuildGameInitializerFactory" "GameInitializationInterfaceFactoryInterface")
 
 
+(JR.classPackage "BasicBuildGameInitializerFactory" "org.allbinary.game.init")
 

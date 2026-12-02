@@ -25,9 +25,14 @@
 (defun TrueTypeFontUtilBase.jnew_1 (_scale)
   (declare (ignorable _scale))
   (let ((this (make-instance 'TrueTypeFontUtilBase)))
+    (TrueTypeFontUtilBase.jinit_1 this _scale)
+    this))
+
+(defun TrueTypeFontUtilBase.jinit_1 (this _scale)
+  (declare (ignorable this _scale))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getAsTextureSize_1) (defgeneric jm_getAsTextureSize_1 (this p1)))
@@ -46,4 +51,5 @@
         (return-from jreturn (JR.i32 (- 1))))))
 
 
+(JR.classPackage "TrueTypeFontUtilBase" "org.allbinary.emulator.device")
 

@@ -29,20 +29,25 @@
 (defun BasicUserRole.jnew_4 (_aRole _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout)
   (declare (ignorable _aRole _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout))
   (let ((this (make-instance 'BasicUserRole)))
-    
-    
-    
-    
-    
+    (BasicUserRole.jinit_4 this _aRole _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout)
+    this))
+
+(defun BasicUserRole.jinit_4 (this _aRole _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout)
+  (declare (ignorable this _aRole _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout))
   (let ()
     (block jreturn
-        (setf this (BasicUserRole.jnew_5 _aRole _aRole _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout))))
-    this))
+        (BasicUserRole.jinit_5 this _aRole _aRole _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout)))
+  this)
 
     
 (defun BasicUserRole.jnew_5 (_aRole _aDisplayValue _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout)
   (declare (ignorable _aRole _aDisplayValue _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout))
   (let ((this (make-instance 'BasicUserRole)))
+    (BasicUserRole.jinit_5 this _aRole _aDisplayValue _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout)
+    this))
+
+(defun BasicUserRole.jinit_5 (this _aRole _aDisplayValue _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout)
+  (declare (ignorable this _aRole _aDisplayValue _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout))
     
     
     
@@ -56,7 +61,7 @@
         (setf (slot-value this 'f_sessionTimeout) _aSessionTimeout)
         (setf (slot-value this 'f_sessionInactivityTimeout) _aSessionInactivityTimeout)
         (jm_add_1 (slot-value (BasicUserRoles.jm_getInstance_0) 'f_roleVector) this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getRoleId_0) (defgeneric jm_getRoleId_0 (this)))
@@ -108,6 +113,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_getRole_0 this)))))
+(JR.inheritStatics "BasicUserRole" "Serializable")
 
 
+(JR.classPackage "BasicUserRole" "org.allbinary.business.user.role")
 

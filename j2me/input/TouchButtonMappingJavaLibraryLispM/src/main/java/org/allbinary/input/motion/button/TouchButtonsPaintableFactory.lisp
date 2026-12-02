@@ -23,7 +23,11 @@
 
 (defun TouchButtonsPaintableFactory.jnew_0 ()
   (let ((this (make-instance 'TouchButtonsPaintableFactory)))
+    (TouchButtonsPaintableFactory.jinit_0 this)
     this))
+
+(defun TouchButtonsPaintableFactory.jinit_0 (this)
+  this)
 
     
 (defun TouchButtonsPaintableFactory.jm_getInstance_1 (_basicColor)
@@ -33,4 +37,5 @@
         (return-from jreturn (TouchButtonsPaintable.jnew_1 _basicColor)))))
 
 
+(JR.classPackage "TouchButtonsPaintableFactory" "org.allbinary.input.motion.button")
 

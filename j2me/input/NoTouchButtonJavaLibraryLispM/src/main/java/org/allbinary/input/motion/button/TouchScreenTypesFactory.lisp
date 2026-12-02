@@ -32,11 +32,15 @@
 
 (defun TouchScreenTypesFactory.jnew_0 ()
   (let ((this (make-instance 'TouchScreenTypesFactory)))
+    (TouchScreenTypesFactory.jinit_0 this)
+    this))
+
+(defun TouchScreenTypesFactory.jinit_0 (this)
     (setf (slot-value this 'f_FINGER) (TouchScreenType.jnew_1 "Finger"))
     (setf (slot-value this 'f_NOTOUCH) (TouchScreenType.jnew_1 "No Touch"))
     (setf (slot-value this 'f_STYLUS) (TouchScreenType.jnew_1 "Stylus"))
     (setf (slot-value this 'f_UNDEFINED) (TouchScreenType.jnew_1 "Undefined"))
-    this))
+  this)
 
     
 (defun TouchScreenTypesFactory.jm_getInstance_0 ()
@@ -45,4 +49,5 @@
         (return-from jreturn (TouchScreenTypesFactory.jstatic_instance)))))
 
 
+(JR.classPackage "TouchScreenTypesFactory" "org.allbinary.input.motion.button")
 

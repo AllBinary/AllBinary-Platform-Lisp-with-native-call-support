@@ -26,12 +26,17 @@
 (defun BasicGraphicsPipeline.jnew_1 (_points)
   (declare (ignorable _points))
   (let ((this (make-instance 'BasicGraphicsPipeline)))
+    (BasicGraphicsPipeline.jinit_1 this _points)
+    this))
+
+(defun BasicGraphicsPipeline.jinit_1 (this _points)
+  (declare (ignorable this _points))
     
     (setf (slot-value this 'f_noDecimalTrigTable) (NoDecimalTrigTable.jm_getInstance_0))
   (let ()
     (block jreturn
         (setf (slot-value this 'f_pointBasicArrayList) _points)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setInitMatrix_1) (defgeneric jm_setInitMatrix_1 (this p1)))
@@ -64,7 +69,7 @@
             (block jbreak (loop while (< _index _size) do
                 (block jcontinue
             (setf _secondPoint (aref (slot-value (slot-value this 'f_pointBasicArrayList) 'f_objectArray) _index))
-            (if (not (eq (jm_getX_0 _secondPoint) 1000))
+            (if (/= (jm_getX_0 _secondPoint) 1000)
                 (progn
                 (jm_add_1 _newBasicArrayList (jm_createXY_2 _pointFactory (JR.i32 (+ (jm_getX_0 _secondPoint) _x)) (JR.i32 (+ (jm_getY_0 _secondPoint) _y)))))
                 (progn
@@ -102,13 +107,13 @@
             (block jbreak (loop while (< _index _size) do
                 (block jcontinue
             (setf _secondPoint (aref (slot-value (slot-value this 'f_pointBasicArrayList) 'f_objectArray) _index))
-            (if (not (eq (jm_getX_0 _secondPoint) 1000))
+            (if (/= (jm_getX_0 _secondPoint) 1000)
                 (progn
                 (setf _sin (jm_sin_1 (slot-value this 'f_noDecimalTrigTable) _angle))
                 (setf _cos (jm_cos_1 (slot-value this 'f_noDecimalTrigTable) _angle))
                 (setf _y (JR.i64 (* (jm_getY_0 _secondPoint) _sin)))
                 (setf _secondX (JR.i64 (- (JR.i64 (* (jm_getX_0 _secondPoint) _cos)) _y)))
-                (setf _secondY (JR.i32 (+ (JR.i64 (* (jm_getX_0 _secondPoint) _sin)) (JR.i64 (* (jm_getY_0 _secondPoint) _cos)))))
+                (setf _secondY (JR.i64 (+ (JR.i64 (* (jm_getX_0 _secondPoint) _sin)) (JR.i64 (* (jm_getY_0 _secondPoint) _cos)))))
                 (setf _point (jm_createXY_2 _pointFactory (JR.idiv (JR.i32 _secondX) 10000) (JR.idiv (JR.i32 _secondY) 10000)))
                 (jm_add_1 _newBasicArrayList _point))
                 (progn
@@ -135,7 +140,7 @@
             (block jbreak (loop while (< _index _size) do
                 (block jcontinue
             (setf _secondPoint (aref (slot-value (slot-value this 'f_pointBasicArrayList) 'f_objectArray) _index))
-            (if (not (eq (jm_getX_0 _secondPoint) 1000))
+            (if (/= (jm_getX_0 _secondPoint) 1000)
                 (progn
                 (setf _newX 0)
                 (if (> (jm_getX_0 _secondPoint) _halfWidth)
@@ -159,4 +164,5 @@
         (return-from jreturn (slot-value this 'f_pointBasicArrayList)))))
 
 
+(JR.classPackage "BasicGraphicsPipeline" "org.allbinary.graphics.pipeline")
 

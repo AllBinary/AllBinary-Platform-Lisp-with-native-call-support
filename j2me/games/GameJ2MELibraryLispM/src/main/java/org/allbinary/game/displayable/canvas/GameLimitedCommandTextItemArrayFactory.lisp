@@ -29,8 +29,12 @@
 
 (defun GameLimitedCommandTextItemArrayFactory.jnew_0 ()
   (let ((this (make-instance 'GameLimitedCommandTextItemArrayFactory)))
-    (setf (slot-value this 'f_commandTextItemArrayFactory) (CommandTextItemArrayFactory.jnew_1 (LimitCommandsVisitor.jnew_0)))
+    (GameLimitedCommandTextItemArrayFactory.jinit_0 this)
     this))
+
+(defun GameLimitedCommandTextItemArrayFactory.jinit_0 (this)
+    (setf (slot-value this 'f_commandTextItemArrayFactory) (CommandTextItemArrayFactory.jnew_1 (LimitCommandsVisitor.jnew_0)))
+  this)
 
     
 (defun GameLimitedCommandTextItemArrayFactory.jm_getInstance_0 ()
@@ -47,4 +51,5 @@
         (return-from jreturn (slot-value this 'f_commandTextItemArrayFactory)))))
 
 
+(JR.classPackage "GameLimitedCommandTextItemArrayFactory" "org.allbinary.game.displayable.canvas")
 

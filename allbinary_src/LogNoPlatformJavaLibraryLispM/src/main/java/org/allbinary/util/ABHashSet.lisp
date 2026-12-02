@@ -23,7 +23,14 @@
 
 (defun ABHashSet.jnew_0 ()
   (let ((this (make-instance 'ABHashSet)))
+    (ABHashSet.jinit_0 this)
     this))
 
+(defun ABHashSet.jinit_0 (this)
+  (JR.superInit "HashSet" 0 this)
+  this)
+(JR.inheritStatics "ABHashSet" "HashSet")
 
+
+(JR.classPackage "ABHashSet" "org.allbinary.util")
 

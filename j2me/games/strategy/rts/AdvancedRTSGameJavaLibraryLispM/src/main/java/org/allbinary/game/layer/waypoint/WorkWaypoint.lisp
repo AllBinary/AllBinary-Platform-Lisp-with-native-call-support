@@ -1,103 +1,102 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2006 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer.waypoint
 
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local RTSLayer = require("org.allbinary.game.layer.RTSLayer")
-local GeologicalGeographicMapCellPosition = require("org.allbinary.game.layer.geological.resources.GeologicalGeographicMapCellPosition")
-local GeologicalResource = require("org.allbinary.game.layer.geological.resources.GeologicalResource")
-local UnitLayer = require("org.allbinary.game.layer.unit.UnitLayer")
-local UnitWaypointBehavior = require("org.allbinary.game.layer.unit.UnitWaypointBehavior")
-local WorkSound = require("org.allbinary.media.audio.WorkSound")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
-local Waypoint = require("org.allbinary.game.layer.waypoint.Waypoint")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass WorkWaypoint (Waypoint)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar WorkWaypoint.jcell_ID :jnone)
+(defun WorkWaypoint.jstatic_ID ()
+  (when (eq WorkWaypoint.jcell_ID :jnone) (setf WorkWaypoint.jcell_ID (jm_getAt_1 (SmallIntegerSingletonFactory.jm_getInstance_0) 25)))
+  WorkWaypoint.jcell_ID)
+(defun (setf WorkWaypoint.jstatic_ID) (value) (setf WorkWaypoint.jcell_ID value))
 
-local WorkWaypoint = {}
-WorkWaypoint.__index = WorkWaypoint
-WorkWaypoint.className = "WorkWaypoint"
-setmetatable(WorkWaypoint, {__index = Waypoint})
+    
+(defun WorkWaypoint.jnew_1 (_ownerLayer)
+  (declare (ignorable _ownerLayer))
+  (let ((this (make-instance 'WorkWaypoint)))
+    (WorkWaypoint.jinit_1 this _ownerLayer)
+    this))
+
+(defun WorkWaypoint.jinit_1 (this _ownerLayer)
+  (declare (ignorable this _ownerLayer))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "Waypoint" 2 this _ownerLayer (WorkSound.jm_getInstance_0)) nil)))
+  this)
+
+    
+(unless (fboundp 'jm_visit_1) (defgeneric jm_visit_1 (this p1)))
+(defmethod jm_visit_1 ((this WorkWaypoint) _unitLayer)
+  (declare (ignorable this _unitLayer))
+  (let (_size _occupyList _outOfResources _geologicalGeographicMapCellPosition _geologicalResource _maxResourceLoad _index _waypointInfoHudPaintable _unitWaypointBehavior _rtsLayer)
+  (declare (ignorable _size _occupyList _outOfResources _geologicalGeographicMapCellPosition _geologicalResource _maxResourceLoad _index _waypointInfoHudPaintable _unitWaypointBehavior _rtsLayer))
+    (block jreturn
+        (if (not (eq (aref (jm_getGroupInterface_0 _unitLayer) 0) (aref (jm_getGroupInterface_0 (slot-value this 'f_ownerLayer)) 0)))
+            (progn
+            (return-from jreturn)))
+        (setf _size (jm_size_0 (jm_getConnectedWaypointList_0 this)))
+        (if (> _size 0)
+            (progn
+            (setf _occupyList (jm_getOccupyingGeographicMapCellPositionList_0 (jm_getGeographicMapCellPositionArea_0 (slot-value this 'f_ownerLayer))))
+            (setf _outOfResources t)
+            (setf _geologicalGeographicMapCellPosition nil)
+            (setf _geologicalResource nil)
+            (progn
+                (setf _index (jm_size_0 _occupyList))
+                (block jbreak (loop while (>= (setf _index (JR.i32 (- _index 1))) 0) do
+                    (block jcontinue
+                (setf _geologicalGeographicMapCellPosition (jm_get_1 _occupyList _index))
+                (setf _geologicalResource (jm_getGeologicalResource_0 _geologicalGeographicMapCellPosition))
+                (if (>= (jm_getTotal_0 _geologicalResource) 1)
+                    (progn
+                    (setf _outOfResources nil)
+                    (setf _maxResourceLoad (jm_getMaxResourceLoad_0 _unitLayer))
+                    (jm_remove_1 _geologicalResource _maxResourceLoad)
+                    (jm_setLoad_1 _unitLayer _maxResourceLoad)))))))
+            (setf _waypointInfoHudPaintable (jm_getHudPaintable_0 (slot-value this 'f_ownerLayer)))
+            (if (eq (slot-value this 'f_ownerLayer) (jm_getRtsLayer_0 _waypointInfoHudPaintable))
+                (progn
+                (jm_updateSelectionInfo_0 _waypointInfoHudPaintable)))
+            (if (not _outOfResources)
+                (progn
+                (setf _unitWaypointBehavior (jm_getWaypointBehavior_0 _unitLayer))
+                (setf _rtsLayer nil)
+                (block jbreak (loop while (> (jm_size_0 (jm_getConnectedWaypointList_0 this)) 0) do
+                        (block jcontinue
+                    (setf _rtsLayer (jm_get_1 (jm_getConnectedWaypointList_0 this) 0))
+                    (if (jm_isDestroyed_0 _rtsLayer)
+                        (progn
+                        (jm_remove_1 (jm_getConnectedWaypointList_0 this) _rtsLayer))
+                        (progn
+                        (jm_insertWaypoint_2 _unitWaypointBehavior 0 _rtsLayer)
+                        (return-from jbreak)))))))))))))
+
+    
+(unless (fboundp 'jm_getType_0) (defgeneric jm_getType_0 (this)))
+(defmethod jm_getType_0 ((this WorkWaypoint))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn 2))))
+(JR.inheritStatics "WorkWaypoint" "Waypoint")
 
 
-function WorkWaypoint.new(ownerLayer)
-    local self = setmetatable(Waypoint.new(ownerLayer, WorkSound.getInstance()), WorkWaypoint)
-        -- super(...) made self above
-    return self
-end
-
-
--- throws Exception
-function WorkWaypoint:visit(unitLayer)
-        if unitLayer:getGroupInterface()[1] ~= self.ownerLayer:getGroupInterface()[1] then
-            return
-        end
-        local size = self:getConnectedWaypointList():size()
-        if size > 0 then
-            local occupyList = self.ownerLayer:getGeographicMapCellPositionArea():getOccupyingGeographicMapCellPositionList()
-            local outOfResources = true
-            local geologicalGeographicMapCellPosition = nil
-            local geologicalResource = nil
-            do
-                local index = occupyList:size()
-                while (function() index = index - 1 return index end)() >= 0 do
-                geologicalGeographicMapCellPosition = occupyList:get(index)
-                geologicalResource = geologicalGeographicMapCellPosition:getGeologicalResource()
-                if geologicalResource:getTotal() >= 1 then
-                    outOfResources = false
-                    local maxResourceLoad = java_int(unitLayer:getMaxResourceLoad())
-                    geologicalResource:remove(maxResourceLoad)
-                    unitLayer:setLoad(maxResourceLoad)
-                end
-                end
-            end
-            local waypointInfoHudPaintable = self.ownerLayer:getHudPaintable()
-            if self.ownerLayer == waypointInfoHudPaintable:getRtsLayer() then
-                waypointInfoHudPaintable:updateSelectionInfo()
-            end
-            if not outOfResources then
-                local unitWaypointBehavior = unitLayer:getWaypointBehavior()
-                local rtsLayer = nil
-                while self:getConnectedWaypointList():size() > 0 do
-                    rtsLayer = self:getConnectedWaypointList():get(0)
-                    if rtsLayer:isDestroyed() then
-                        self:getConnectedWaypointList():remove(rtsLayer)
-                    else
-                        unitWaypointBehavior:insertWaypoint(0, rtsLayer)
-                        break
-                    end
-                end
-            end
-        end
-end
-
-
-function WorkWaypoint:getType()
-        return 2
-end
-
-WorkWaypoint.ID = SmallIntegerSingletonFactory.getInstance():getAt(25)
-
-return WorkWaypoint
+(JR.classPackage "WorkWaypoint" "org.allbinary.game.layer.waypoint")
 

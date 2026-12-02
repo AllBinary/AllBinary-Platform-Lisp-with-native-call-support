@@ -13,11 +13,16 @@
     
 (defun OpenGLESGraphics.jnew_0 ()
   (let ((this (make-instance 'OpenGLESGraphics)))
+    (OpenGLESGraphics.jinit_0 this)
+    this))
+
+(defun OpenGLESGraphics.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_gl) (NullGL10.jstatic_NULL_GL10))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateGL_1) (defgeneric jm_updateGL_1 (this p1)))
@@ -75,7 +80,10 @@
   (declare (ignorable this _font _fontDebug))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
+(JR.inheritStatics "OpenGLESGraphics" "OpenGLSurfaceChangedInterface")
+(JR.inheritStatics "OpenGLESGraphics" "GraphicsInterface")
 
 
+(JR.classPackage "OpenGLESGraphics" "org.allbinary.device")
 

@@ -29,7 +29,11 @@
 
 (defun ProgressEndListener.jnew_0 ()
   (let ((this (make-instance 'ProgressEndListener)))
+    (ProgressEndListener.jinit_0 this)
     this))
+
+(defun ProgressEndListener.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onEndEvent_0) (defgeneric jm_onEndEvent_0 (this)))
@@ -39,4 +43,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "ProgressEndListener" "org.allbinary.graphics.canvas.transition.progress")
 

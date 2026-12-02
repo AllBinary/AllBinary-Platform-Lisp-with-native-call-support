@@ -36,9 +36,14 @@
     
 (defun NullIntermissionEnableListener.jnew_0 ()
   (let ((this (make-instance 'NullIntermissionEnableListener)))
+    (NullIntermissionEnableListener.jinit_0 this)
+    this))
+
+(defun NullIntermissionEnableListener.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_notifyIntermission_1) (defgeneric jm_notifyIntermission_1 (this p1)))
@@ -46,6 +51,8 @@
   (declare (ignorable this _enable))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NullIntermissionEnableListener" "IntermissionEnableListenerInterface")
 
 
+(JR.classPackage "NullIntermissionEnableListener" "org.allbinary.game")
 

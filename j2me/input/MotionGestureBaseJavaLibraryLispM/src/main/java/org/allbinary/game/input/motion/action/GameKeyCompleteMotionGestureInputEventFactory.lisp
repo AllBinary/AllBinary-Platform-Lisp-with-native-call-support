@@ -30,9 +30,13 @@
 
 (defun GameKeyCompleteMotionGestureInputEventFactory.jnew_0 ()
   (let ((this (make-instance 'GameKeyCompleteMotionGestureInputEventFactory)))
+    (GameKeyCompleteMotionGestureInputEventFactory.jinit_0 this)
+    this))
+
+(defun GameKeyCompleteMotionGestureInputEventFactory.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_eventList) (BasicArrayListD.jnew_0))
-    this))
+  this)
 
     
 (defun GameKeyCompleteMotionGestureInputEventFactory.jm_getInstance_0 ()
@@ -65,4 +69,5 @@
                 (setf _index (JR.i32 (- _index 1)))))))))
 
 
+(JR.classPackage "GameKeyCompleteMotionGestureInputEventFactory" "org.allbinary.game.input.motion.action")
 

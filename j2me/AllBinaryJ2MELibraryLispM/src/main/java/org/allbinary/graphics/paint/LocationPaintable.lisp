@@ -29,7 +29,11 @@
 
 (defun LocationPaintable.jnew_0 ()
   (let ((this (make-instance 'LocationPaintable)))
+    (LocationPaintable.jinit_0 this)
     this))
+
+(defun LocationPaintable.jinit_0 (this)
+  this)
 
     
 (defun LocationPaintable.jm_getInstance_0 ()
@@ -43,6 +47,8 @@
   (declare (ignorable this _graphics _x _y))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "LocationPaintable" "LocationPaintableInterface")
 
 
+(JR.classPackage "LocationPaintable" "org.allbinary.graphics.paint")
 

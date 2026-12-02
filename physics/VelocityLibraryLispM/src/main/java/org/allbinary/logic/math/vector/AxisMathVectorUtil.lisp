@@ -29,8 +29,12 @@
 
 (defun AxisMathVectorUtil.jnew_0 ()
   (let ((this (make-instance 'AxisMathVectorUtil)))
-    (setf (slot-value this 'f_noDecimalTrigTable) (NoDecimalTrigTable.jm_getInstance_0))
+    (AxisMathVectorUtil.jinit_0 this)
     this))
+
+(defun AxisMathVectorUtil.jinit_0 (this)
+    (setf (slot-value this 'f_noDecimalTrigTable) (NoDecimalTrigTable.jm_getInstance_0))
+  this)
 
     
 (defun AxisMathVectorUtil.jm_getInstance_0 ()
@@ -44,7 +48,7 @@
   (declare (ignorable this _magnitude _angle))
   (let ()
     (block jreturn
-        (return-from jreturn (JR.idiv (JR.i64 (* _magnitude (jm_cos_1 (slot-value this 'f_noDecimalTrigTable) _angle))) 10)))))
+        (return-from jreturn (JR.ldiv (JR.i64 (* _magnitude (jm_cos_1 (slot-value this 'f_noDecimalTrigTable) _angle))) 10)))))
 
     
 (unless (fboundp 'jm_calculateY_2) (defgeneric jm_calculateY_2 (this p1 p2)))
@@ -52,7 +56,7 @@
   (declare (ignorable this _magnitude _angle))
   (let ()
     (block jreturn
-        (return-from jreturn (JR.idiv (JR.i64 (* _magnitude (jm_sin_1 (slot-value this 'f_noDecimalTrigTable) _angle))) 10)))))
+        (return-from jreturn (JR.ldiv (JR.i64 (* _magnitude (jm_sin_1 (slot-value this 'f_noDecimalTrigTable) _angle))) 10)))))
 
     
 (unless (fboundp 'jm_calculateZ_2) (defgeneric jm_calculateZ_2 (this p1 p2)))
@@ -60,7 +64,8 @@
   (declare (ignorable this _magnitude _otherAngle))
   (let ()
     (block jreturn
-        (return-from jreturn (JR.idiv (JR.i64 (* _magnitude (jm_sin_1 (slot-value this 'f_noDecimalTrigTable) _otherAngle))) 10)))))
+        (return-from jreturn (JR.ldiv (JR.i64 (* _magnitude (jm_sin_1 (slot-value this 'f_noDecimalTrigTable) _otherAngle))) 10)))))
 
 
+(JR.classPackage "AxisMathVectorUtil" "org.allbinary.logic.math.vector")
 

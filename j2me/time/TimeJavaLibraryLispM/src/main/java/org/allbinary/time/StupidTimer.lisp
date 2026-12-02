@@ -14,11 +14,15 @@
 
 (defun StupidTimer.jnew_0 ()
   (let ((this (make-instance 'StupidTimer)))
+    (StupidTimer.jinit_0 this)
+    this))
+
+(defun StupidTimer.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_nullUtil) (NullUtil.jm_getInstance_0))
     (setf (slot-value this 'f_threadObjectUtil) (ThreadObjectUtil.jm_getInstance_0))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_visitBool_1) (defgeneric jm_visitBool_1 (this p1)))
@@ -70,4 +74,5 @@
             (jm_notifyObject_1 (slot-value this 'f_threadObjectUtil) this)))))
 
 
+(JR.classPackage "StupidTimer" "org.allbinary.time")
 

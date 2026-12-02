@@ -36,10 +36,17 @@
     
 (defun HighScoreCommandsFactory.jnew_0 ()
   (let ((this (make-instance 'HighScoreCommandsFactory)))
-  (let ()
-    (block jreturn
-        nil))
+    (HighScoreCommandsFactory.jinit_0 this)
     this))
 
+(defun HighScoreCommandsFactory.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "HighScoreCommandsBaseFactory" 1 this (vector (slot-value (HighScoreCommands.jm_getInstance_0) 'f_PERSONAL) (slot-value (HighScoreCommands.jm_getInstance_0) 'f_WORLD))) nil)))
+  this)
+(JR.inheritStatics "HighScoreCommandsFactory" "HighScoreCommandsBaseFactory")
 
+
+(JR.classPackage "HighScoreCommandsFactory" "org.allbinary.game.score")
 

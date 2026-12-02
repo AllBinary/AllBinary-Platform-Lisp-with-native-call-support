@@ -23,7 +23,12 @@
 
 (defun BasicAnimationInterfaceFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'BasicAnimationInterfaceFactoryInterface)))
+    (BasicAnimationInterfaceFactoryInterface.jinit_0 this)
     this))
 
+(defun BasicAnimationInterfaceFactoryInterface.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "BasicAnimationInterfaceFactoryInterface" "org.allbinary.animation")
 

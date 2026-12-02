@@ -25,11 +25,17 @@
 (defun HorizontalFormProcessor.jnew_1 (_scrollCurrentSelectionForm)
   (declare (ignorable _scrollCurrentSelectionForm))
   (let ((this (make-instance 'HorizontalFormProcessor)))
+    (HorizontalFormProcessor.jinit_1 this _scrollCurrentSelectionForm)
+    this))
+
+(defun HorizontalFormProcessor.jinit_1 (this _scrollCurrentSelectionForm)
+  (declare (ignorable this _scrollCurrentSelectionForm))
+  (JR.superInit "Processor" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_scrollCurrentSelectionForm) _scrollCurrentSelectionForm)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_0) (defgeneric jm_process_0 (this)))
@@ -39,6 +45,8 @@
     (block jreturn
         (jm_processHorizontalForm_0 (slot-value this 'f_scrollCurrentSelectionForm))
         (setf (slot-value (slot-value this 'f_scrollCurrentSelectionForm) 'f_processor) (Processor.jm_getInstance_0)))))
+(JR.inheritStatics "HorizontalFormProcessor" "Processor")
 
 
+(JR.classPackage "HorizontalFormProcessor" "org.allbinary.graphics.form")
 

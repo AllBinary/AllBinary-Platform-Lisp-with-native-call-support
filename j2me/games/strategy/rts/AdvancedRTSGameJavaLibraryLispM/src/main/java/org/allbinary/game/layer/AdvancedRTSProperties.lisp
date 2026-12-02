@@ -1,69 +1,62 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2025 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
 
-local NoShakeAnimationListener = require("org.allbinary.animation.transition.shake.NoShakeAnimationListener")
-local ShakeAnimationListener = require("org.allbinary.animation.transition.shake.ShakeAnimationListener")
-local ShakeAnimationListenerFactory = require("org.allbinary.animation.transition.shake.ShakeAnimationListenerFactory")
-local GameConfigurationCentral = require("org.allbinary.game.configuration.GameConfigurationCentral")
-local TickableInterface = require("org.allbinary.game.tick.TickableInterface")
-local AllBinaryNoVibration = require("org.allbinary.media.AllBinaryNoVibration")
-local AllBinaryVibration = require("org.allbinary.media.AllBinaryVibration")
-local AllBinaryVibrationME = require("org.allbinary.media.AllBinaryVibrationME")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass AdvancedRTSProperties (JObject)
+  ((f_shakeListener :initform nil)
+   (f_vibration :initform nil)
+   (f_duration :initform 0)
+   (f_waypointBehaviorBase :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun AdvancedRTSProperties.jm_createPropertiesSimulated_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (AdvancedRTSProperties.jnew_4 (NoShakeAnimationListener.jstatic_NO_SHAKE_ANIMATION_LISTENER) (AllBinaryNoVibration.jstatic_NO_VIBRATION) 0 (WaypointBehaviorBase.jnew_0))))))
 
-local AdvancedRTSProperties = {}
-AdvancedRTSProperties.__index = AdvancedRTSProperties
-AdvancedRTSProperties.className = "AdvancedRTSProperties"
+    
+(defun AdvancedRTSProperties.jm_createProperties_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (AdvancedRTSProperties.jnew_4 (ShakeAnimationListenerFactory.jm_getInstance_0) (AllBinaryVibration.jm_getInstance_0) (JR.i32 (* (jm_intValue_0 (jm_getValue_0 (slot-value (GameConfigurationCentral.jm_getInstance_0) 'f_VIBRATION))) 100)) (WaypointBehaviorBase.jnew_0))))))
 
-function AdvancedRTSProperties:_init_fields()
-    self.shakeListener = nil
-    self.vibration = nil
-    self.duration = nil
-    self.waypointBehaviorBase = nil
-end
+    
+(defun AdvancedRTSProperties.jnew_4 (_shakeListener _vibration _duration _waypointBehaviorBase)
+  (declare (ignorable _shakeListener _vibration _duration _waypointBehaviorBase))
+  (let ((this (make-instance 'AdvancedRTSProperties)))
+    (AdvancedRTSProperties.jinit_4 this _shakeListener _vibration _duration _waypointBehaviorBase)
+    this))
+
+(defun AdvancedRTSProperties.jinit_4 (this _shakeListener _vibration _duration _waypointBehaviorBase)
+  (declare (ignorable this _shakeListener _vibration _duration _waypointBehaviorBase))
+    
+    
+    
+    
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_shakeListener) _shakeListener)
+        (setf (slot-value this 'f_vibration) _vibration)
+        (setf (slot-value this 'f_duration) _duration)
+        (setf (slot-value this 'f_waypointBehaviorBase) _waypointBehaviorBase)))
+  this)
 
 
-function AdvancedRTSProperties.createPropertiesSimulated()
-        return AdvancedRTSProperties.new(NoShakeAnimationListener.NO_SHAKE_ANIMATION_LISTENER, AllBinaryNoVibration.NO_VIBRATION, 0, WaypointBehaviorBase.new())
-end
-
-
-function AdvancedRTSProperties.createProperties()
-        return AdvancedRTSProperties.new(ShakeAnimationListenerFactory.getInstance(), AllBinaryVibration.getInstance(), math.tointeger(GameConfigurationCentral.getInstance().VIBRATION:getValue() // 1) * 100, WaypointBehaviorBase.new())
-end
-
-
-function AdvancedRTSProperties.new(shakeListener, vibration, duration, waypointBehaviorBase)
-    local self = setmetatable({}, AdvancedRTSProperties)
-    self:_init_fields()
-        self.shakeListener = shakeListener
-        self.vibration = vibration
-        self.duration = duration
-        self.waypointBehaviorBase = waypointBehaviorBase
-    return self
-end
-
-return AdvancedRTSProperties
+(JR.classPackage "AdvancedRTSProperties" "org.allbinary.game.layer")
 

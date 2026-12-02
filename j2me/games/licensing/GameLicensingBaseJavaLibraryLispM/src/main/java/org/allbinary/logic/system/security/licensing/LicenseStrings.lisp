@@ -29,8 +29,12 @@
 
 (defun LicenseStrings.jnew_0 ()
   (let ((this (make-instance 'LicenseStrings)))
-    (setf (slot-value this 'f_LOCKED) "Demo Locked Feature")
+    (LicenseStrings.jinit_0 this)
     this))
+
+(defun LicenseStrings.jinit_0 (this)
+    (setf (slot-value this 'f_LOCKED) "Demo Locked Feature")
+  this)
 
     
 (defun LicenseStrings.jm_getInstance_0 ()
@@ -39,4 +43,5 @@
         (return-from jreturn (LicenseStrings.jstatic_instance)))))
 
 
+(JR.classPackage "LicenseStrings" "org.allbinary.logic.system.security.licensing")
 

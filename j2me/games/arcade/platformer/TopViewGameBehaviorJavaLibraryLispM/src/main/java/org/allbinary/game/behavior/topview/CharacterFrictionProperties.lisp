@@ -1,67 +1,73 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.behavior.topview
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2006 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.behavior.topview
 
-local FrictionProperties = require("org.allbinary.game.physics.FrictionProperties")
-local FrictionData = require("org.allbinary.game.physics.friction.FrictionData")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass CharacterFrictionProperties (FrictionProperties)
+  ((f_WATER_FRICTION_NOMINATOR :initform 0)
+   (f_AIR_FRICTION_NOMINATOR :initform 0)
+   (f_COLLISION_FRICTION_NOMINATOR :initform 0)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun CharacterFrictionProperties.jnew_3 (_airFriction _waterFriction _collisionFriction)
+  (declare (ignorable _airFriction _waterFriction _collisionFriction))
+  (let ((this (make-instance 'CharacterFrictionProperties)))
+    (CharacterFrictionProperties.jinit_3 this _airFriction _waterFriction _collisionFriction)
+    this))
 
-local CharacterFrictionProperties = {}
-CharacterFrictionProperties.__index = CharacterFrictionProperties
-CharacterFrictionProperties.className = "CharacterFrictionProperties"
-setmetatable(CharacterFrictionProperties, {__index = FrictionProperties})
+(defun CharacterFrictionProperties.jinit_3 (this _airFriction _waterFriction _collisionFriction)
+  (declare (ignorable this _airFriction _waterFriction _collisionFriction))
+  (JR.superInit "FrictionProperties" 0 this)
+    
+    
+    
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_AIR_FRICTION_NOMINATOR) (JR.i32 (- (FrictionData.jm_getFrictionDenominator_0) _airFriction)))
+        (setf (slot-value this 'f_COLLISION_FRICTION_NOMINATOR) (JR.i32 (- (FrictionData.jm_getFrictionDenominator_0) _collisionFriction)))
+        (setf (slot-value this 'f_WATER_FRICTION_NOMINATOR) (JR.i32 (- (FrictionData.jm_getFrictionDenominator_0) _waterFriction)))))
+  this)
 
-function CharacterFrictionProperties:_init_fields()
-    self.WATER_FRICTION_NOMINATOR = nil
-    self.AIR_FRICTION_NOMINATOR = nil
-    self.COLLISION_FRICTION_NOMINATOR = nil
-end
+    
+(unless (fboundp 'jm_getWATER_FRICTION_NOMINATOR_0) (defgeneric jm_getWATER_FRICTION_NOMINATOR_0 (this)))
+(defmethod jm_getWATER_FRICTION_NOMINATOR_0 ((this CharacterFrictionProperties))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_WATER_FRICTION_NOMINATOR)))))
+
+    
+(unless (fboundp 'jm_getAIR_FRICTION_NOMINATOR_0) (defgeneric jm_getAIR_FRICTION_NOMINATOR_0 (this)))
+(defmethod jm_getAIR_FRICTION_NOMINATOR_0 ((this CharacterFrictionProperties))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_AIR_FRICTION_NOMINATOR)))))
+
+    
+(unless (fboundp 'jm_getCOLLISION_FRICTION_NOMINATOR_0) (defgeneric jm_getCOLLISION_FRICTION_NOMINATOR_0 (this)))
+(defmethod jm_getCOLLISION_FRICTION_NOMINATOR_0 ((this CharacterFrictionProperties))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_COLLISION_FRICTION_NOMINATOR)))))
+(JR.inheritStatics "CharacterFrictionProperties" "FrictionProperties")
 
 
-function CharacterFrictionProperties.new(airFriction, waterFriction, collisionFriction)
-    local self = setmetatable(FrictionProperties.new(), CharacterFrictionProperties)
-    self:_init_fields()
-        self.AIR_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - airFriction
-        self.COLLISION_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - collisionFriction
-        self.WATER_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - waterFriction
-    return self
-end
-
-
-function CharacterFrictionProperties:getWATER_FRICTION_NOMINATOR()
-        return self.WATER_FRICTION_NOMINATOR
-end
-
-
-function CharacterFrictionProperties:getAIR_FRICTION_NOMINATOR()
-        return self.AIR_FRICTION_NOMINATOR
-end
-
-
-function CharacterFrictionProperties:getCOLLISION_FRICTION_NOMINATOR()
-        return self.COLLISION_FRICTION_NOMINATOR
-end
-
-return CharacterFrictionProperties
+(JR.classPackage "CharacterFrictionProperties" "org.allbinary.game.behavior.topview")
 

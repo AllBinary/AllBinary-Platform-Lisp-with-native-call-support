@@ -29,8 +29,12 @@
 
 (defun FullScreenPaintableFactory.jnew_0 ()
   (let ((this (make-instance 'FullScreenPaintableFactory)))
-    (setf (slot-value this 'f_paintable) (NullPaintable.jm_getInstance_0))
+    (FullScreenPaintableFactory.jinit_0 this)
     this))
+
+(defun FullScreenPaintableFactory.jinit_0 (this)
+    (setf (slot-value this 'f_paintable) (NullPaintable.jm_getInstance_0))
+  this)
 
     
 (defun FullScreenPaintableFactory.jm_getInstance_0 ()
@@ -39,4 +43,5 @@
         (return-from jreturn (FullScreenPaintableFactory.jstatic_instance)))))
 
 
+(JR.classPackage "FullScreenPaintableFactory" "org.allbinary.graphics.displayable.screen")
 

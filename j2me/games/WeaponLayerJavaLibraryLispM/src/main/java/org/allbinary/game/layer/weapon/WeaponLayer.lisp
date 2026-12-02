@@ -36,6 +36,14 @@
 (defun WeaponLayer.jnew_8 (_name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
   (declare (ignorable _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition))
   (let ((this (make-instance 'WeaponLayer)))
+    (WeaponLayer.jinit_8 this _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
+    this))
+
+(defun WeaponLayer.jinit_8 (this _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
+  (declare (ignorable this _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "MultiPlayerGameLayer" 5 this _remoteInfo (slot-value (BasicGroupFactory.jm_getInstance_0) 'f_NONE_ARRAY) _name _rectangle _viewPosition)
     (setf (slot-value this 'f_animationInterface) (jm_getInstance_1 (NullAnimationFactory.jm_getFactoryInstance_0) 0))
     
     
@@ -47,16 +55,13 @@
     
     (setf (slot-value this 'f_weaponProperties) (WeaponProperties.jstatic_NULL_WEAPON_PROPERTIES))
     
-    (setf (slot-value this 'f_collidableWeaponBehavior) (CollidableWeaponBehavior.jm_getNullInstance_0))
-  (let ()
-    (block jreturn
-        nil
+    (setf (slot-value this 'f_collidableWeaponBehavior) (CollidableWeaponBehavior.jm_getNullInstance_0)) nil)
         (setf (slot-value this 'f_initAnimationInterface) _animationInterface)
         (jm_setAnimationInterface_1 this _animationInterface)
         (setf (slot-value this 'f_destroyedAnimationInterface) _destroyedAnimationInterface)
         (setf (slot-value this 'f_movement) _movement)
         (setf (slot-value this 'f_multiPlayerType) _multiPlayerType)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setCollidableInferface_1) (defgeneric jm_setCollidableInferface_1 (this p1)))
@@ -356,6 +361,9 @@
   (let ()
     (block jreturn
         (jm_set_1 (slot-value this 'f_initAnimationInterface) _gl))))
+(JR.inheritStatics "WeaponLayer" "MultiPlayerGameLayer")
+(JR.inheritStatics "WeaponLayer" "TickableInterface")
 
 
+(JR.classPackage "WeaponLayer" "org.allbinary.game.layer.weapon")
 

@@ -38,6 +38,11 @@
     
 (defun LogConfigTypeFactory.jnew_0 ()
   (let ((this (make-instance 'LogConfigTypeFactory)))
+    (LogConfigTypeFactory.jinit_0 this)
+    this))
+
+(defun LogConfigTypeFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_NO_DESCRIPTION) "No Description")
     (setf (slot-value this 'f_OS) (LogConfigType.jnew_2 "Operating System" (slot-value this 'f_NO_DESCRIPTION)))
     (setf (slot-value this 'f_FACTORYERROR) (LogConfigType.jnew_2 "Factory Error" (slot-value this 'f_NO_DESCRIPTION)))
@@ -45,7 +50,8 @@
     (block jreturn
         (jm_add_1 (LogConfigTypes.jstatic_LOGGING) (slot-value this 'f_OS))
         (jm_add_1 (LogConfigTypes.jstatic_LOGGING) (slot-value this 'f_FACTORYERROR))))
-    this))
+  this)
 
 
+(JR.classPackage "LogConfigTypeFactory" "org.allbinary.logic.communication.log.config.type")
 

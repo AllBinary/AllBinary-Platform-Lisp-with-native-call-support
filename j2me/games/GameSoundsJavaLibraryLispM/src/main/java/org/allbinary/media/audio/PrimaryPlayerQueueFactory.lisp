@@ -29,7 +29,11 @@
 
 (defun PrimaryPlayerQueueFactory.jnew_0 ()
   (let ((this (make-instance 'PrimaryPlayerQueueFactory)))
+    (PrimaryPlayerQueueFactory.jinit_0 this)
     this))
+
+(defun PrimaryPlayerQueueFactory.jinit_0 (this)
+  this)
 
     
 (defun PrimaryPlayerQueueFactory.jm_getInstance_0 ()
@@ -38,4 +42,5 @@
         (return-from jreturn (PrimaryPlayerQueueFactory.jstatic_SINGLETON)))))
 
 
+(JR.classPackage "PrimaryPlayerQueueFactory" "org.allbinary.media.audio")
 

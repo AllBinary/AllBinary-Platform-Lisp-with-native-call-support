@@ -27,15 +27,20 @@
 (defun TerrainPatrolAI.jnew_3 (_hashtable _ownerLayerInterface _gameInput)
   (declare (ignorable _hashtable _ownerLayerInterface _gameInput))
   (let ((this (make-instance 'TerrainPatrolAI)))
-    (setf (slot-value this 'f_terrainEventListener) (TerrainEventListener.jnew_0))
-    (setf (slot-value this 'f_DOWN) (slot-value (AngleFactory.jm_getInstance_0) 'f_DOWN))
-    (setf (slot-value this 'f_CLIFF) (BasicTerrainInfo.jnew_1 (slot-value this 'f_DOWN)))
+    (TerrainPatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
+    this))
+
+(defun TerrainPatrolAI.jinit_3 (this _hashtable _ownerLayerInterface _gameInput)
+  (declare (ignorable this _hashtable _ownerLayerInterface _gameInput))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "PacePatrolAI" 3 this _hashtable _ownerLayerInterface _gameInput)
+    (setf (slot-value this 'f_terrainEventListener) (TerrainEventListener.jnew_0))
+    (setf (slot-value this 'f_DOWN) (slot-value (AngleFactory.jm_getInstance_0) 'f_DOWN))
+    (setf (slot-value this 'f_CLIFF) (BasicTerrainInfo.jnew_1 (slot-value this 'f_DOWN))) nil)
         (jm_addListener_1 (TerrainEventHandler.jm_getInstance_1 _ownerLayerInterface) (slot-value this 'f_terrainEventListener))
         (jm_onTerrainEvent_1 (slot-value this 'f_terrainEventListener) (jm_getNext_1 (TerrainEventCircularStaticPool.jm_getInstance_0) (slot-value this 'f_CLIFF)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_update_0) (defgeneric jm_update_0 (this)))
@@ -70,6 +75,8 @@
                     (jm_putF_3 (slot-value this 'f_logUtil) "Following Limited" this "onTerrainEvent")
                     (setf (slot-value this 'f_isFollowLimitedByTerrain) t))))))
                 (setf _index (JR.i32 (+ _index 1)))))))))
+(JR.inheritStatics "TerrainPatrolAI" "PacePatrolAI")
 
 
+(JR.classPackage "TerrainPatrolAI" "org.allbinary.game.ag.ai.scroller")
 

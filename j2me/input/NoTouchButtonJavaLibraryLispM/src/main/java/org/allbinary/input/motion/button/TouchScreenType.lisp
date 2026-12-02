@@ -25,11 +25,16 @@
 (defun TouchScreenType.jnew_1 (_name)
   (declare (ignorable _name))
   (let ((this (make-instance 'TouchScreenType)))
+    (TouchScreenType.jinit_1 this _name)
+    this))
+
+(defun TouchScreenType.jinit_1 (this _name)
+  (declare (ignorable this _name))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_name) _name)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getName_0) (defgeneric jm_getName_0 (this)))
@@ -48,4 +53,5 @@
         (return-from jreturn (jm_getName_0 this)))))
 
 
+(JR.classPackage "TouchScreenType" "org.allbinary.input.motion.button")
 

@@ -31,11 +31,16 @@
     
 (defun BasicLayerProcessor.jnew_0 ()
   (let ((this (make-instance 'BasicLayerProcessor)))
+    (BasicLayerProcessor.jinit_0 this)
+    this))
+
+(defun BasicLayerProcessor.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_add_1) (defgeneric jm_add_1 (this p1)))
@@ -53,7 +58,7 @@
   (declare (ignorable this _allBinaryLayerManager))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (CommonStrings.jm_getInstance_0) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (CommonStrings.jm_getInstance_0) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_getList_0) (defgeneric jm_getList_0 (this)))
@@ -64,4 +69,5 @@
         (return-from jreturn (slot-value this 'f_list)))))
 
 
+(JR.classPackage "BasicLayerProcessor" "org.allbinary.layer")
 

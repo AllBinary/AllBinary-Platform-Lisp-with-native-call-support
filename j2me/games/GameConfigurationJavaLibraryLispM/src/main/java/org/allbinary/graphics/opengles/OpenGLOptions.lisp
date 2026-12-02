@@ -23,7 +23,11 @@
 
 (defun OpenGLOptions.jnew_0 ()
   (let ((this (make-instance 'OpenGLOptions)))
+    (OpenGLOptions.jinit_0 this)
     this))
+
+(defun OpenGLOptions.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -48,4 +52,5 @@
             (jm_add_2 (GameFeatureChoiceGroups.jm_getExclusiveInstance_0) "OpenGL Image Color RGBA" _openGLImageColorMultipleList))))))
 
 
+(JR.classPackage "OpenGLOptions" "org.allbinary.graphics.opengles")
 

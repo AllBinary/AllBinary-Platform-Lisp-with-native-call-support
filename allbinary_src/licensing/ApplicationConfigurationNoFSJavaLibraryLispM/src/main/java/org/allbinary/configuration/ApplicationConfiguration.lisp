@@ -30,6 +30,11 @@
     
 (defun ApplicationConfiguration.jnew_0 ()
   (let ((this (make-instance 'ApplicationConfiguration)))
+    (ApplicationConfiguration.jinit_0 this)
+    this))
+
+(defun ApplicationConfiguration.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_fullscreen) t)
     (setf (slot-value this 'f_showTitleBar) nil)
@@ -39,10 +44,10 @@
     (block jreturn
         (handler-case (progn
             (jm_read_0 this))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_CONSTRUCTOR) _e)))))
-    this))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_CONSTRUCTOR) _e))))))
+  this)
 
     
 (unless (fboundp 'jm_read_0) (defgeneric jm_read_0 (this)))
@@ -149,4 +154,5 @@
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
 
+(JR.classPackage "ApplicationConfiguration" "org.allbinary.configuration")
 

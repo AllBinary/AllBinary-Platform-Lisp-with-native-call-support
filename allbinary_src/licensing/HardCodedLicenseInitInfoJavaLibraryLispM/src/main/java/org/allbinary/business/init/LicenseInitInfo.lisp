@@ -25,11 +25,16 @@
     
 (defun LicenseInitInfo.jnew_0 ()
   (let ((this (make-instance 'LicenseInitInfo)))
+    (LicenseInitInfo.jinit_0 this)
+    this))
+
+(defun LicenseInitInfo.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_id) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
     (setf (slot-value this 'f_serverList) (BasicArrayListD.jnew_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getLicenseId_0) (defgeneric jm_getLicenseId_0 (this)))
@@ -106,4 +111,5 @@
             (setf (slot-value this 'f_serverList) _servers))))))
 
 
+(JR.classPackage "LicenseInitInfo" "org.allbinary.business.init")
 

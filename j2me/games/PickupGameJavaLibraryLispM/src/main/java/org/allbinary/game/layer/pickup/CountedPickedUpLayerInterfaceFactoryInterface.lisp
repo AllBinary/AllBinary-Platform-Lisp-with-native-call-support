@@ -23,7 +23,11 @@
 
 (defun CountedPickedUpLayerInterfaceFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'CountedPickedUpLayerInterfaceFactoryInterface)))
+    (CountedPickedUpLayerInterfaceFactoryInterface.jinit_0 this)
     this))
+
+(defun CountedPickedUpLayerInterfaceFactoryInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getId_0) (defgeneric jm_getId_0 (this)))
@@ -36,6 +40,9 @@
 (defmethod jm_getTotal_0 ((this CountedPickedUpLayerInterfaceFactoryInterface))
   (declare (ignorable this))
   (error (JR.newException "AbstractMethodError" "getTotal")))
+(JR.inheritStatics "CountedPickedUpLayerInterfaceFactoryInterface" "PickedUpLayerInterfaceFactoryInterface")
+(JR.inheritStatics "CountedPickedUpLayerInterfaceFactoryInterface" "LayerInterfaceFactoryInterface")
 
 
+(JR.classPackage "CountedPickedUpLayerInterfaceFactoryInterface" "org.allbinary.game.layer.pickup")
 

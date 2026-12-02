@@ -29,7 +29,11 @@
 
 (defun ModelViewProjection.jnew_0 ()
   (let ((this (make-instance 'ModelViewProjection)))
+    (ModelViewProjection.jinit_0 this)
     this))
+
+(defun ModelViewProjection.jinit_0 (this)
+  this)
 
     
 (defun ModelViewProjection.jm_getInstance_0 ()
@@ -46,4 +50,5 @@
         (return-from jreturn (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_FLOAT_ARRAY)))))
 
 
+(JR.classPackage "ModelViewProjection" "org.allbinary.graphics.opengles.shader")
 

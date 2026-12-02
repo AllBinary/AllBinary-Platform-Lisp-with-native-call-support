@@ -29,6 +29,11 @@
 (defun Log.jnew_4 (_specialMessage _anyType _functionName _exception)
   (declare (ignorable _specialMessage _anyType _functionName _exception))
   (let ((this (make-instance 'Log)))
+    (Log.jinit_4 this _specialMessage _anyType _functionName _exception)
+    this))
+
+(defun Log.jinit_4 (this _specialMessage _anyType _functionName _exception)
+  (declare (ignorable this _specialMessage _anyType _functionName _exception))
     (setf (slot-value this 'f_logFormatUtil) (LogFormatUtil.jm_getInstance_0))
     
     
@@ -40,7 +45,7 @@
         (setf (slot-value this 'f_anyType) _anyType)
         (setf (slot-value this 'f_functionName) _functionName)
         (setf (slot-value this 'f_exception) _exception)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getSpecialMessage_0) (defgeneric jm_getSpecialMessage_0 (this)))
@@ -89,4 +94,5 @@
         (return-from jreturn (jm_get_4 (slot-value this 'f_logFormatUtil) _className (slot-value this 'f_functionName) (slot-value this 'f_specialMessage) (slot-value this 'f_exception))))))
 
 
+(JR.classPackage "Log" "org.allbinary.logic.communication.log")
 

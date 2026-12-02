@@ -23,7 +23,11 @@
 
 (defun MidletFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'MidletFactoryInterface)))
+    (MidletFactoryInterface.jinit_0 this)
     this))
+
+(defun MidletFactoryInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_0) (defgeneric jm_getInstance_0 (this)))
@@ -34,4 +38,5 @@
         (return-from jreturn (AllBinaryMidlet.jm_getNullInstance_0)))))
 
 
+(JR.classPackage "MidletFactoryInterface" "org.allbinary.midlet")
 

@@ -43,6 +43,11 @@
     
 (defun AllBinarySensorManager.jnew_0 ()
   (let ((this (make-instance 'AllBinarySensorManager)))
+    (AllBinarySensorManager.jinit_0 this)
+    this))
+
+(defun AllBinarySensorManager.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_ORIENTATION_SENSOR_INPUT) "Orientation Sensor Input")
@@ -53,9 +58,9 @@
         (handler-case (progn
             (GyroSensorFactory.jm_init_0)
             (AccelerometerSensorFactory.jm_init_0))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR) _e)))))
-    this))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR) _e))))))
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -80,4 +85,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "AllBinarySensorManager" "org.allbinary.input")
 

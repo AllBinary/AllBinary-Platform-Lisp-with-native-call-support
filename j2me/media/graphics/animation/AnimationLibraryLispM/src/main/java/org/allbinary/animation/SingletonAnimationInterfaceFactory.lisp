@@ -25,11 +25,16 @@
 (defun SingletonAnimationInterfaceFactory.jnew_1 (_animationInterface)
   (declare (ignorable _animationInterface))
   (let ((this (make-instance 'SingletonAnimationInterfaceFactory)))
+    (SingletonAnimationInterfaceFactory.jinit_1 this _animationInterface)
+    this))
+
+(defun SingletonAnimationInterfaceFactory.jinit_1 (this _animationInterface)
+  (declare (ignorable this _animationInterface))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_animationInterface) _animationInterface)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -53,6 +58,9 @@
   (declare (ignorable this _scaleProperties))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "SingletonAnimationInterfaceFactory" "AnimationInterfaceFactoryInterface")
+(JR.inheritStatics "SingletonAnimationInterfaceFactory" "ProceduralAnimationInterfaceFactoryInterface")
 
 
+(JR.classPackage "SingletonAnimationInterfaceFactory" "org.allbinary.animation")
 

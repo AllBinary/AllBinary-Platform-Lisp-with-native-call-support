@@ -29,8 +29,12 @@
 
 (defun AbIOSystem.jnew_0 ()
   (let ((this (make-instance 'AbIOSystem)))
-    (setf (slot-value this 'f_type) "java.io")
+    (AbIOSystem.jinit_0 this)
     this))
+
+(defun AbIOSystem.jinit_0 (this)
+    (setf (slot-value this 'f_type) "java.io")
+  this)
 
     
 (defun AbIOSystem.jm_getInstance_0 ()
@@ -59,4 +63,5 @@
             (return-from jreturn nil))))))
 
 
+(JR.classPackage "AbIOSystem" "org.allbinary.logic.io")
 

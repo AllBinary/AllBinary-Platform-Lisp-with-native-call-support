@@ -23,7 +23,11 @@
 
 (defun RandomPatrolAIFactory.jnew_0 ()
   (let ((this (make-instance 'RandomPatrolAIFactory)))
+    (RandomPatrolAIFactory.jinit_0 this)
     this))
+
+(defun RandomPatrolAIFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_3) (defgeneric jm_getInstance_3 (this p1 p2 p3)))
@@ -32,6 +36,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (RandomPatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)))))
+(JR.inheritStatics "RandomPatrolAIFactory" "ArtificialIntelligenceInterfaceFactoryInterface")
 
 
+(JR.classPackage "RandomPatrolAIFactory" "org.allbinary.game.ag.ai.scroller")
 

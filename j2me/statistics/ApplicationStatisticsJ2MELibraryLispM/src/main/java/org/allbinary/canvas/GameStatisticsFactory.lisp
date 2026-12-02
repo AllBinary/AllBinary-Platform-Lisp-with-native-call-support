@@ -30,8 +30,13 @@
 
 (defun GameStatisticsFactory.jnew_0 ()
   (let ((this (make-instance 'GameStatisticsFactory)))
-    (setf (slot-value this 'f_stringBuffer) (StringMaker.jnew_0))
+    (GameStatisticsFactory.jinit_0 this)
     this))
+
+(defun GameStatisticsFactory.jinit_0 (this)
+  (JR.superInit "BaseGameStatistics" 0 this)
+    (setf (slot-value this 'f_stringBuffer) (StringMaker.jnew_0))
+  this)
 
     
 (defun GameStatisticsFactory.jm_getInstance_0 ()
@@ -58,6 +63,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (call-next-method this)) (jm_toString_0 (slot-value this 'f_stringBuffer))))))))
+(JR.inheritStatics "GameStatisticsFactory" "BaseGameStatistics")
 
 
+(JR.classPackage "GameStatisticsFactory" "org.allbinary.canvas")
 

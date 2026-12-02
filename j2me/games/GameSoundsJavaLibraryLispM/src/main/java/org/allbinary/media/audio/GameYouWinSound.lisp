@@ -31,16 +31,23 @@
     
 (defun GameYouWinSound.jnew_0 ()
   (let ((this (make-instance 'GameYouWinSound)))
+    (GameYouWinSound.jinit_0 this)
+    this))
+
+(defun GameYouWinSound.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "CompositeSound" 1 this "resource:/wav/youwin.wav") nil)))
+  this)
 
     
 (defun GameYouWinSound.jm_getInstance_0 ()
   (let ()
     (block jreturn
         (return-from jreturn (GameYouWinSound.jstatic_soundInterface)))))
+(JR.inheritStatics "GameYouWinSound" "CompositeSound")
 
 
+(JR.classPackage "GameYouWinSound" "org.allbinary.media.audio")
 

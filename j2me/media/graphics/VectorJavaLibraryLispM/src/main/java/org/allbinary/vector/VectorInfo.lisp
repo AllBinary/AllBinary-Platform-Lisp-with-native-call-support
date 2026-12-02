@@ -28,6 +28,11 @@
 (defun VectorInfo.jnew_4 (_width _height _points _totalFrames)
   (declare (ignorable _width _height _points _totalFrames))
   (let ((this (make-instance 'VectorInfo)))
+    (VectorInfo.jinit_4 this _width _height _points _totalFrames)
+    this))
+
+(defun VectorInfo.jinit_4 (this _width _height _points _totalFrames)
+  (declare (ignorable this _width _height _points _totalFrames))
     
     
     
@@ -38,7 +43,7 @@
         (setf (slot-value this 'f_height) _height)
         (setf (slot-value this 'f_points) _points)
         (setf (slot-value this 'f_totalFrames) _totalFrames)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getWidth_0) (defgeneric jm_getWidth_0 (this)))
@@ -105,4 +110,5 @@
         (setf (slot-value this 'f_totalFrames) _totalFrames))))
 
 
+(JR.classPackage "VectorInfo" "org.allbinary.vector")
 

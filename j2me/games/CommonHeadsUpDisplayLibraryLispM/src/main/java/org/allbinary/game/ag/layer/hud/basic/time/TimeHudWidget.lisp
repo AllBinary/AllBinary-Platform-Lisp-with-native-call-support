@@ -37,19 +37,24 @@
 (defun TimeHudWidget.jnew_5 (_location _direction _bufferZone _basicColor _timer)
   (declare (ignorable _location _direction _bufferZone _basicColor _timer))
   (let ((this (make-instance 'TimeHudWidget)))
+    (TimeHudWidget.jinit_5 this _location _direction _bufferZone _basicColor _timer)
+    this))
+
+(defun TimeHudWidget.jinit_5 (this _location _direction _bufferZone _basicColor _timer)
+  (declare (ignorable this _location _direction _bufferZone _basicColor _timer))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "BasicHud" 4 this _location _direction _bufferZone _basicColor)
     (setf (slot-value this 'f_TIME_STRING) "Time ")
     (setf (slot-value this 'f_TIME_CHAR_ARRAY) (vector (char-code #\T) (char-code #\i) (char-code #\m) (char-code #\e) (char-code #\ )))
     
     (setf (slot-value this 'f_string) (slot-value (PrimitiveLongSingleton.jm_getInstance_0) 'f_ZERO))
     (setf (slot-value this 'f_totalDigits) 1)
-    
-  (let ()
-    (block jreturn
-        nil
+     nil)
         (setf (slot-value this 'f_timer) _timer)
         (jm_set_0 this)
         (setf (slot-value this 'f_updateMaxHeight) 14)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -96,6 +101,8 @@
   (let ()
     (block jreturn
         (jm_paintDX_8 this _graphics (slot-value this 'f_TIME_CHAR_ARRAY) 0 (length (slot-value this 'f_TIME_CHAR_ARRAY)) (slot-value this 'f_string) 0 (slot-value this 'f_totalDigits) (slot-value this 'f_offset)))))
+(JR.inheritStatics "TimeHudWidget" "BasicHud")
 
 
+(JR.classPackage "TimeHudWidget" "org.allbinary.game.ag.layer.hud.basic.time")
 

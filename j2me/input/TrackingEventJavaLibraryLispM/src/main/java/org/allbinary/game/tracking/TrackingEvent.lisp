@@ -25,14 +25,19 @@
 (defun TrackingEvent.jnew_1 (_allBinaryLayerInterface)
   (declare (ignorable _allBinaryLayerInterface))
   (let ((this (make-instance 'TrackingEvent)))
-    (setf (slot-value this 'f_layerInterface) (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
+    (TrackingEvent.jinit_1 this _allBinaryLayerInterface)
+    this))
+
+(defun TrackingEvent.jinit_1 (this _allBinaryLayerInterface)
+  (declare (ignorable this _allBinaryLayerInterface))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "AllBinaryEventObject" 1 this _allBinaryLayerInterface)
+    (setf (slot-value this 'f_layerInterface) (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER)) nil)
         (if (not (eq _allBinaryLayerInterface (TrackingEventHandler.jm_getInstance_0)))
             (progn
             (jm_setLayerInterface_1 this _allBinaryLayerInterface)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_1) (defgeneric jm_init_1 (this p1)))
@@ -78,6 +83,8 @@
         (jm_append_1 _stringBuffer "LayerInterface: ")
         (jm_append_1 _stringBuffer (jm_toString_0 (slot-value this 'f_layerInterface)))
         (return-from jreturn (jm_toString_0 _stringBuffer)))))
+(JR.inheritStatics "TrackingEvent" "AllBinaryEventObject")
 
 
+(JR.classPackage "TrackingEvent" "org.allbinary.game.tracking")
 

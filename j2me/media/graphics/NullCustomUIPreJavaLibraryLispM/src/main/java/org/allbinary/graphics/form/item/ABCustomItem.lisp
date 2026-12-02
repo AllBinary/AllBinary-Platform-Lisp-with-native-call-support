@@ -28,9 +28,14 @@
 (defun ABCustomItem.jnew_3 (_label _backgroundBasicColor _foregroundBasicColor)
   (declare (ignorable _label _backgroundBasicColor _foregroundBasicColor))
   (let ((this (make-instance 'ABCustomItem)))
+    (ABCustomItem.jinit_3 this _label _backgroundBasicColor _foregroundBasicColor)
+    this))
+
+(defun ABCustomItem.jinit_3 (this _label _backgroundBasicColor _foregroundBasicColor)
+  (declare (ignorable this _label _backgroundBasicColor _foregroundBasicColor))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setOwner_1) (defgeneric jm_setOwner_1 (this p1)))
@@ -130,4 +135,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "ABCustomItem" "org.allbinary.graphics.form.item")
 

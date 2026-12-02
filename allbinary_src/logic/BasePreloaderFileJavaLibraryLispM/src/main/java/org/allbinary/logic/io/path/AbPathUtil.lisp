@@ -29,8 +29,12 @@
 
 (defun AbPathUtil.jnew_0 ()
   (let ((this (make-instance 'AbPathUtil)))
-    (setf (slot-value this 'f_NO_ABPATH) (AbPath.jm_createAbPath_0))
+    (AbPathUtil.jinit_0 this)
     this))
+
+(defun AbPathUtil.jinit_0 (this)
+    (setf (slot-value this 'f_NO_ABPATH) (AbPath.jm_createAbPath_0))
+  this)
 
     
 (defun AbPathUtil.jm_getInstance_0 ()
@@ -39,4 +43,5 @@
         (return-from jreturn (AbPathUtil.jstatic_instance)))))
 
 
+(JR.classPackage "AbPathUtil" "org.allbinary.logic.io.path")
 

@@ -31,10 +31,14 @@
 
 (defun LayerInterfaceFactory.jnew_0 ()
   (let ((this (make-instance 'LayerInterfaceFactory)))
+    (LayerInterfaceFactory.jinit_0 this)
+    this))
+
+(defun LayerInterfaceFactory.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_list) (jm_getImmutableInstance_0 (BasicArrayListUtil.jm_getInstance_0)))
     (setf (slot-value this 'f_HASHTABLE_LABEL) "Hashtable: ")
-    this))
+  this)
 
     
 (defun LayerInterfaceFactory.jm_getInstance_0 ()
@@ -72,4 +76,5 @@
         (jm_add_1 (slot-value this 'f_list) _layerInterfaceFactoryInterface))))
 
 
+(JR.classPackage "LayerInterfaceFactory" "org.allbinary.layer")
 

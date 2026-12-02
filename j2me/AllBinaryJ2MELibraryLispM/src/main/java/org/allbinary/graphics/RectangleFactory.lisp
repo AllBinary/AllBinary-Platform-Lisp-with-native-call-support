@@ -35,7 +35,12 @@
 
 (defun RectangleFactory.jnew_0 ()
   (let ((this (make-instance 'RectangleFactory)))
+    (RectangleFactory.jinit_0 this)
     this))
 
+(defun RectangleFactory.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "RectangleFactory" "org.allbinary.graphics")
 

@@ -34,13 +34,17 @@
 
 (defun SimpleFileUtil.jnew_0 ()
   (let ((this (make-instance 'SimpleFileUtil)))
+    (SimpleFileUtil.jinit_0 this)
+    this))
+
+(defun SimpleFileUtil.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_NULL_WRITER) (SimpleFileUtil.jm_nullWriter_0))
     (setf (slot-value this 'f_NULL_READER) (SimpleFileUtil.jm_nullReader_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_nullUtil) (NullUtil.jm_getInstance_0))
     (setf (slot-value this 'f_streamUtil) (StreamUtil.jm_getInstance_0))
-    this))
+  this)
 
     
 (defun SimpleFileUtil.jm_getInstance_0 ()
@@ -90,9 +94,9 @@
             (setf _outputStream2 (ByteArrayOutputStream.jnew_1 _max))
             (setf _byteArray (jm_getByteArray_3 (slot-value this 'f_streamUtil) _inputStream _outputStream2 _byteArray1))
             (jm_close_1 (slot-value this 'f_streamUtil) _inputStream))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (jm_close_1 (slot-value this 'f_streamUtil) _inputStream)
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_ADD) _e)))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_ADD) _e))))
         (if (null _byteArray)
             (progn
             (return-from jreturn _stringList)))
@@ -136,4 +140,5 @@
         (return-from jreturn (jm_toString_0 _stringMaker)))))
 
 
+(JR.classPackage "SimpleFileUtil" "org.allbinary.logic.io.file")
 

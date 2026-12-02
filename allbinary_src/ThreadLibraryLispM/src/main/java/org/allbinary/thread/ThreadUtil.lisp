@@ -30,9 +30,13 @@
 
 (defun ThreadUtil.jnew_0 ()
   (let ((this (make-instance 'ThreadUtil)))
+    (ThreadUtil.jinit_0 this)
+    this))
+
+(defun ThreadUtil.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_JOIN) "join")
-    this))
+  this)
 
     
 (defun ThreadUtil.jm_getInstance_0 ()
@@ -64,4 +68,5 @@
             (jm_join_0 _thread))))))
 
 
+(JR.classPackage "ThreadUtil" "org.allbinary.thread")
 

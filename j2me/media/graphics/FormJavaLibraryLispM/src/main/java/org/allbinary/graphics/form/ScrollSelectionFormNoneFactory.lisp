@@ -23,7 +23,11 @@
 
 (defun ScrollSelectionFormNoneFactory.jnew_0 ()
   (let ((this (make-instance 'ScrollSelectionFormNoneFactory)))
+    (ScrollSelectionFormNoneFactory.jinit_0 this)
     this))
+
+(defun ScrollSelectionFormNoneFactory.jinit_0 (this)
+  this)
 
     
 (defun ScrollSelectionFormNoneFactory.jm_getInstance_0 ()
@@ -32,4 +36,5 @@
         (return-from jreturn (ScrollSelectionForm.jm_getNullScrollSelectionFormHorizontal_0)))))
 
 
+(JR.classPackage "ScrollSelectionFormNoneFactory" "org.allbinary.graphics.form")
 

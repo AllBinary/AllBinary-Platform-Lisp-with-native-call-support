@@ -24,9 +24,14 @@
     
 (defun CanvasUtil.jnew_0 ()
   (let ((this (make-instance 'CanvasUtil)))
+    (CanvasUtil.jinit_0 this)
+    this))
+
+(defun CanvasUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun CanvasUtil.jm_getKeyName_1 (_key)
@@ -53,4 +58,5 @@
         (return-from jreturn "UNKNOWN KEY"))))
 
 
+(JR.classPackage "CanvasUtil" "org.allbinary.game.displayable.canvas")
 

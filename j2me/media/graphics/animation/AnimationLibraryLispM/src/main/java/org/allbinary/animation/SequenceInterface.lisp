@@ -23,7 +23,11 @@
 
 (defun SequenceInterface.jnew_0 ()
   (let ((this (make-instance 'SequenceInterface)))
+    (SequenceInterface.jinit_0 this)
     this))
+
+(defun SequenceInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_setSequence_1) (defgeneric jm_setSequence_1 (this p1)))
@@ -38,4 +42,5 @@
   (error (JR.newException "AbstractMethodError" "getSequence")))
 
 
+(JR.classPackage "SequenceInterface" "org.allbinary.animation")
 

@@ -24,10 +24,15 @@
     
 (defun NoThirdPartyStore.jnew_0 ()
   (let ((this (make-instance 'NoThirdPartyStore)))
+    (NoThirdPartyStore.jinit_0 this)
+    this))
+
+(defun NoThirdPartyStore.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "ThirdPartyStore" 1 this (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_authorize_1) (defgeneric jm_authorize_1 (this p1)))
@@ -36,6 +41,8 @@
   (let ()
     (block jreturn
         (jm_setAuthorized_1 this t))))
+(JR.inheritStatics "NoThirdPartyStore" "ThirdPartyStore")
 
 
+(JR.classPackage "NoThirdPartyStore" "org.allbinary.thirdparty.store")
 

@@ -23,7 +23,11 @@
 
 (defun VelocityInterface.jnew_0 ()
   (let ((this (make-instance 'VelocityInterface)))
+    (VelocityInterface.jinit_0 this)
     this))
+
+(defun VelocityInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getMaxForwardVelocity_0) (defgeneric jm_getMaxForwardVelocity_0 (this)))
@@ -72,6 +76,8 @@
 (defmethod jm_setMaxReverseVelocity_1 ((this VelocityInterface) _maxReverseVelocity)
   (declare (ignorable this _maxReverseVelocity))
   (error (JR.newException "AbstractMethodError" "setMaxReverseVelocity")))
+(JR.inheritStatics "VelocityInterface" "BasicVelocityInterface")
 
 
+(JR.classPackage "VelocityInterface" "org.allbinary.game.physics.velocity")
 

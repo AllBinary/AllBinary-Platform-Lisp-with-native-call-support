@@ -25,10 +25,15 @@
 (defun CollidableCharacterNoDamageBehavior.jnew_1 (_collidable)
   (declare (ignorable _collidable))
   (let ((this (make-instance 'CollidableCharacterNoDamageBehavior)))
+    (CollidableCharacterNoDamageBehavior.jinit_1 this _collidable)
+    this))
+
+(defun CollidableCharacterNoDamageBehavior.jinit_1 (this _collidable)
+  (declare (ignorable this _collidable))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "CollidableDestroyableDamageableBehavior" 1 this _collidable) nil)))
+  this)
 
     
 (unless (fboundp 'jm_collide_2) (defgeneric jm_collide_2 (this p1 p2)))
@@ -53,6 +58,8 @@
   (let ()
     (block jreturn
         (ForcedLogUtil.jm_log_2 (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED) this))))
+(JR.inheritStatics "CollidableCharacterNoDamageBehavior" "CollidableDestroyableDamageableBehavior")
 
 
+(JR.classPackage "CollidableCharacterNoDamageBehavior" "org.allbinary.game.layer.special")
 

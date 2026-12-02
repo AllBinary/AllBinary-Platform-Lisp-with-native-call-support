@@ -27,10 +27,6 @@
   TouchScreenTypeFactory.jcell_instance)
 (defun (setf TouchScreenTypeFactory.jstatic_instance) (value) (setf TouchScreenTypeFactory.jcell_instance value))
 
-(defun TouchScreenTypeFactory.jnew_0 ()
-  (let ((this (make-instance 'TouchScreenTypeFactory)))
-    this))
-
     
 (defun TouchScreenTypeFactory.jm_getInstance_0 ()
   (let ()
@@ -38,14 +34,20 @@
         (return-from jreturn (TouchScreenTypeFactory.jstatic_instance)))))
 
     
-(unless (fboundp 'jm_TouchScreenTypeFactory_0) (defgeneric jm_TouchScreenTypeFactory_0 (this)))
-(defmethod jm_TouchScreenTypeFactory_0 ((this TouchScreenTypeFactory))
+(defun TouchScreenTypeFactory.jnew_0 ()
+  (let ((this (make-instance 'TouchScreenTypeFactory)))
+    (TouchScreenTypeFactory.jinit_0 this)
+    this))
+
+(defun TouchScreenTypeFactory.jinit_0 (this)
   (declare (ignorable this))
   (let (_touchScreenFactory)
   (declare (ignorable _touchScreenFactory))
     (block jreturn
         (setf _touchScreenFactory (TouchScreenFactory.jm_getInstance_0))
-        (jm_setTouch_1 _touchScreenFactory nil))))
+        (jm_setTouch_1 _touchScreenFactory nil)))
+  this)
 
 
+(JR.classPackage "TouchScreenTypeFactory" "org.allbinary.input.motion.button")
 

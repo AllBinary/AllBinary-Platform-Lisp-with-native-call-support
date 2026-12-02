@@ -1,35 +1,36 @@
--- Generated Code Do Not Modify
--- package org.platform.graphics
+;;;; Generated Code Do Not Modify
+;;;; package org.platform.graphics
 
-local OpenGLImageUtilBase = require("org.allbinary.image.opengles.OpenGLImageUtilBase")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass OpenGLImageUtil (OpenGLImageUtilBase)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar OpenGLImageUtil.jcell_instance :jnone)
+(defun OpenGLImageUtil.jstatic_instance ()
+  (when (eq OpenGLImageUtil.jcell_instance :jnone) (setf OpenGLImageUtil.jcell_instance (OpenGLImageUtil.jnew_0)))
+  OpenGLImageUtil.jcell_instance)
+(defun (setf OpenGLImageUtil.jstatic_instance) (value) (setf OpenGLImageUtil.jcell_instance value))
 
-local OpenGLImageUtil = {}
-OpenGLImageUtil.__index = OpenGLImageUtil
-OpenGLImageUtil.className = "OpenGLImageUtil"
-setmetatable(OpenGLImageUtil, {__index = OpenGLImageUtilBase})
+(defun OpenGLImageUtil.jnew_0 ()
+  (let ((this (make-instance 'OpenGLImageUtil)))
+    (OpenGLImageUtil.jinit_0 this)
+    this))
 
-function OpenGLImageUtil.new()
-    local self = setmetatable(OpenGLImageUtilBase.new(), OpenGLImageUtil)
-    return self
-end
+(defun OpenGLImageUtil.jinit_0 (this)
+  (JR.superInit "OpenGLImageUtilBase" 0 this)
+  this)
+
+    
+(defun OpenGLImageUtil.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (OpenGLImageUtil.jstatic_instance)))))
+(JR.inheritStatics "OpenGLImageUtil" "OpenGLImageUtilBase")
 
 
-function OpenGLImageUtil.getInstance()
-        return OpenGLImageUtil.instance
-end
-
-OpenGLImageUtil.instance = OpenGLImageUtil.new()
-
-return OpenGLImageUtil
+(JR.classPackage "OpenGLImageUtil" "org.platform.graphics")
 

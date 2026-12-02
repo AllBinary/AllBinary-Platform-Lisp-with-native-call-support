@@ -23,13 +23,19 @@
 
 (defun VirtualKeyboardEventListenerInterface.jnew_0 ()
   (let ((this (make-instance 'VirtualKeyboardEventListenerInterface)))
+    (VirtualKeyboardEventListenerInterface.jinit_0 this)
     this))
+
+(defun VirtualKeyboardEventListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onVirtualKeyboardEvent_1) (defgeneric jm_onVirtualKeyboardEvent_1 (this p1)))
 (defmethod jm_onVirtualKeyboardEvent_1 ((this VirtualKeyboardEventListenerInterface) _virtualKeyboardEvent)
   (declare (ignorable this _virtualKeyboardEvent))
   (error (JR.newException "AbstractMethodError" "onVirtualKeyboardEvent")))
+(JR.inheritStatics "VirtualKeyboardEventListenerInterface" "EventListenerInterface")
 
 
+(JR.classPackage "VirtualKeyboardEventListenerInterface" "org.allbinary.input.event")
 

@@ -1,66 +1,66 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.media.graphics.geography.map.racetrack
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.media.graphics.geography.map.racetrack
 
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local BasePathFindingInfoFactory = require("org.allbinary.media.graphics.geography.map.racetrack.BasePathFindingInfoFactory")
-local RaceTrackRoadsGeographicMapCellHistoryFactory = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory")
-local PathFindingInfo = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo")
-local PathFindingNodeCostInfoFactoryBase = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase")
-local BasicArrayListS = require("org.allbinary.util.BasicArrayListS")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass PathFindingInfoFactory (BasePathFindingInfoFactory)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar PathFindingInfoFactory.jcell_instance :jnone)
+(defun PathFindingInfoFactory.jstatic_instance ()
+  (when (eq PathFindingInfoFactory.jcell_instance :jnone) (setf PathFindingInfoFactory.jcell_instance (PathFindingInfoFactory.jnew_0)))
+  PathFindingInfoFactory.jcell_instance)
+(defun (setf PathFindingInfoFactory.jstatic_instance) (value) (setf PathFindingInfoFactory.jcell_instance value))
 
-local PathFindingInfoFactory = {}
-PathFindingInfoFactory.__index = PathFindingInfoFactory
-PathFindingInfoFactory.className = "PathFindingInfoFactory"
-setmetatable(PathFindingInfoFactory, {__index = BasePathFindingInfoFactory})
+    
+(defun PathFindingInfoFactory.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (PathFindingInfoFactory.jstatic_instance)))))
+
+    
+(defun PathFindingInfoFactory.jnew_0 ()
+  (let ((this (make-instance 'PathFindingInfoFactory)))
+    (PathFindingInfoFactory.jinit_0 this)
+    this))
+
+(defun PathFindingInfoFactory.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasePathFindingInfoFactory" 0 this)
+  (let ()
+    (block jreturn nil))
+  this)
+
+    
+(unless (fboundp 'jm_getInstancePathFindingInfo_2) (defgeneric jm_getInstancePathFindingInfo_2 (this p1 p2)))
+(defmethod jm_getInstancePathFindingInfo_2 ((this PathFindingInfoFactory) _geographicMapInterface _graphArray)
+  (declare (ignorable this _geographicMapInterface _graphArray))
+  (let (_commonStrings _pathFindingInfo)
+  (declare (ignorable _commonStrings _pathFindingInfo))
+    (block jreturn
+        (setf _commonStrings (CommonStrings.jm_getInstance_0))
+        (PreLogUtil.jm_put_3 (slot-value _commonStrings 'f_START) this (slot-value _commonStrings 'f_GET_INSTANCE))
+        (setf _pathFindingInfo (PathFindingInfo.jnew_3 (PathFindingNodeCostInfoFactoryBase.jnew_0) (BasicArrayListS.jnew_1 1) (BasicArrayListS.jnew_1 1)))
+        (jm_init_0 (RaceTrackRoadsGeographicMapCellHistoryFactory.jm_getInstance_0))
+        (jm_init_3 this _geographicMapInterface _pathFindingInfo _graphArray)
+        (return-from jreturn _pathFindingInfo))))
+(JR.inheritStatics "PathFindingInfoFactory" "BasePathFindingInfoFactory")
 
 
-function PathFindingInfoFactory.getInstance()
-        return PathFindingInfoFactory.instance
-end
-
-
-function PathFindingInfoFactory.new()
-    local self = setmetatable(BasePathFindingInfoFactory.new(), PathFindingInfoFactory)
-    return self
-end
-
-
--- throws Exception
-function PathFindingInfoFactory:getInstancePathFindingInfo(geographicMapInterface, graphArray)
-        local commonStrings = CommonStrings.getInstance()
-        PreLogUtil.put(commonStrings.START, self, commonStrings.GET_INSTANCE)
-        local pathFindingInfo = PathFindingInfo.new(PathFindingNodeCostInfoFactoryBase.new(), BasicArrayListS.new(1), BasicArrayListS.new(1))
-        RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance():init()
-        self:init(geographicMapInterface, pathFindingInfo, graphArray)
-        return pathFindingInfo
-end
-
-PathFindingInfoFactory.instance = PathFindingInfoFactory.new()
-
-return PathFindingInfoFactory
+(JR.classPackage "PathFindingInfoFactory" "org.allbinary.game.media.graphics.geography.map.racetrack")
 

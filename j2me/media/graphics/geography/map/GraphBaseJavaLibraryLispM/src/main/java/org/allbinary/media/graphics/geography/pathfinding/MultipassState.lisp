@@ -25,10 +25,15 @@
 
 (defun MultipassState.jnew_0 ()
   (let ((this (make-instance 'MultipassState)))
-    
-    
-    
+    (MultipassState.jinit_0 this)
     this))
 
+(defun MultipassState.jinit_0 (this)
+    
+    
+    
+  this)
 
+
+(JR.classPackage "MultipassState" "org.allbinary.media.graphics.geography.pathfinding")
 

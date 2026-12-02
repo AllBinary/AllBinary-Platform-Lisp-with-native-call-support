@@ -27,20 +27,25 @@
 (defun LivesHudWidget.jnew_4 (_animationInterface _lifeInterface _location _direction)
   (declare (ignorable _animationInterface _lifeInterface _location _direction))
   (let ((this (make-instance 'LivesHudWidget)))
-    
-    
-    
+    (LivesHudWidget.jinit_4 this _animationInterface _lifeInterface _location _direction)
+    this))
+
+(defun LivesHudWidget.jinit_4 (this _animationInterface _lifeInterface _location _direction)
+  (declare (ignorable this _animationInterface _lifeInterface _location _direction))
   (let (_size)
   (declare (ignorable _size))
     (block jreturn
-        nil
+        (progn (JR.superInit "BasicHud" 4 this _location _direction 2 (slot-value (BasicColorFactory.jm_getInstance_0) 'f_WHITE))
+    
+    
+     nil)
         (setf (slot-value this 'f_lifeInterface) _lifeInterface)
         (setf _size (jm_getMaxlives_0 (jm_getLifeInterface_0 this)))
-        (setf (slot-value this 'f_xArray) (JR.newArray 0 _size))
+        (setf (slot-value this 'f_xArray) (JR.tagArray "I" (JR.newArray 0 _size)))
         (setf (slot-value this 'f_animationInterface) _animationInterface)
         (setf (slot-value this 'f_updateMaxWidth) (JR.i32 (* (jm_getMaxlives_0 (slot-value this 'f_lifeInterface)) 16)))
         (setf (slot-value this 'f_updateMaxHeight) 16)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -104,6 +109,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_lifeInterface)))))
+(JR.inheritStatics "LivesHudWidget" "BasicHud")
+(JR.inheritStatics "LivesHudWidget" "PaintableInterface")
 
 
+(JR.classPackage "LivesHudWidget" "org.allbinary.game.ag.layer.hud.basic.life")
 

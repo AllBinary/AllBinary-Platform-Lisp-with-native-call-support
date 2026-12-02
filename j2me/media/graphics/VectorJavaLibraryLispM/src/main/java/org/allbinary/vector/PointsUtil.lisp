@@ -29,7 +29,11 @@
 
 (defun PointsUtil.jnew_0 ()
   (let ((this (make-instance 'PointsUtil)))
+    (PointsUtil.jinit_0 this)
     this))
+
+(defun PointsUtil.jinit_0 (this)
+  this)
 
     
 (defun PointsUtil.jm_getInstance_0 ()
@@ -98,4 +102,5 @@
         (return-from jreturn _newPoints))))
 
 
+(JR.classPackage "PointsUtil" "org.allbinary.vector")
 

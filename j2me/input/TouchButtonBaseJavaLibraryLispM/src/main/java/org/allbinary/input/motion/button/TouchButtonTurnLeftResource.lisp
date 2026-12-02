@@ -36,10 +36,17 @@
     
 (defun TouchButtonTurnLeftResource.jnew_0 ()
   (let ((this (make-instance 'TouchButtonTurnLeftResource)))
-  (let ()
-    (block jreturn
-        nil))
+    (TouchButtonTurnLeftResource.jinit_0 this)
     this))
 
+(defun TouchButtonTurnLeftResource.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "TouchButtonResource" 2 this "/touch_button_turn_left_arrow_64_by_64.png" "/touch_button_turn_left_arrow_hint_64_by_64.png") nil)))
+  this)
+(JR.inheritStatics "TouchButtonTurnLeftResource" "TouchButtonResource")
 
+
+(JR.classPackage "TouchButtonTurnLeftResource" "org.allbinary.input.motion.button")
 

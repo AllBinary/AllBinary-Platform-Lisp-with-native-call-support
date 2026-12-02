@@ -26,12 +26,17 @@
 (defun ThirdPartyStore.jnew_1 (_name)
   (declare (ignorable _name))
   (let ((this (make-instance 'ThirdPartyStore)))
+    (ThirdPartyStore.jinit_1 this _name)
+    this))
+
+(defun ThirdPartyStore.jinit_1 (this _name)
+  (declare (ignorable this _name))
     
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_name) _name)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_authorize_1) (defgeneric jm_authorize_1 (this p1)))
@@ -65,4 +70,5 @@
         (return-from jreturn (slot-value this 'f_name)))))
 
 
+(JR.classPackage "ThirdPartyStore" "org.allbinary.thirdparty.store")
 

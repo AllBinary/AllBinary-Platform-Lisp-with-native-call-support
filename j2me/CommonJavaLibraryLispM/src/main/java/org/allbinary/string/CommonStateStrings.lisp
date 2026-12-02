@@ -40,6 +40,10 @@
 
 (defun CommonStateStrings.jnew_0 ()
   (let ((this (make-instance 'CommonStateStrings)))
+    (CommonStateStrings.jinit_0 this)
+    this))
+
+(defun CommonStateStrings.jinit_0 (this)
     (setf (slot-value this 'f_CONTEXT) "Context: ")
     (setf (slot-value this 'f_FINISH) "finish")
     (setf (slot-value this 'f_CREATE) "onCreate")
@@ -52,7 +56,7 @@
     (setf (slot-value this 'f_BIND) "onBind")
     (setf (slot-value this 'f_ON_SAVE_INSTANCE_STATE) "onSaveInstanceState")
     (setf (slot-value this 'f_ON_START_COMMAND) "onStartCommand")
-    this))
+  this)
 
     
 (defun CommonStateStrings.jm_getInstance_0 ()
@@ -61,4 +65,5 @@
         (return-from jreturn (CommonStateStrings.jstatic_instance)))))
 
 
+(JR.classPackage "CommonStateStrings" "org.allbinary.string")
 

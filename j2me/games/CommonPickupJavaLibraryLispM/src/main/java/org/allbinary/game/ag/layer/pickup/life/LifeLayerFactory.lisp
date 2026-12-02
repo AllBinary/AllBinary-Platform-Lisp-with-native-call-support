@@ -23,7 +23,11 @@
 
 (defun LifeLayerFactory.jnew_0 ()
   (let ((this (make-instance 'LifeLayerFactory)))
+    (LifeLayerFactory.jinit_0 this)
     this))
+
+(defun LifeLayerFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_0) (defgeneric jm_getInstance_0 (this)))
@@ -32,6 +36,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (LifeLayer.jnew_0)))))
+(JR.inheritStatics "LifeLayerFactory" "AllBinaryLayerFactoryInterface")
 
 
+(JR.classPackage "LifeLayerFactory" "org.allbinary.game.ag.layer.pickup.life")
 

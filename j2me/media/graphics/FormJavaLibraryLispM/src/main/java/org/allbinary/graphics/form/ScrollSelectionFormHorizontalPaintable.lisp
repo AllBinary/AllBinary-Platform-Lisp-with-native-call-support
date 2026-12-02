@@ -25,11 +25,17 @@
 (defun ScrollSelectionFormHorizontalPaintable.jnew_1 (_scrollSelectionForm)
   (declare (ignorable _scrollSelectionForm))
   (let ((this (make-instance 'ScrollSelectionFormHorizontalPaintable)))
+    (ScrollSelectionFormHorizontalPaintable.jinit_1 this _scrollSelectionForm)
+    this))
+
+(defun ScrollSelectionFormHorizontalPaintable.jinit_1 (this _scrollSelectionForm)
+  (declare (ignorable this _scrollSelectionForm))
+  (JR.superInit "ItemIndexPaintable" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_scrollSelectionForm) _scrollSelectionForm)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paint_5) (defgeneric jm_paint_5 (this p1 p2 p3 p4 p5)))
@@ -38,6 +44,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (jm_paintItemHorizontal_5 (slot-value this 'f_scrollSelectionForm) _graphics _index _item _dx _dy)))))
+(JR.inheritStatics "ScrollSelectionFormHorizontalPaintable" "ItemIndexPaintable")
 
 
+(JR.classPackage "ScrollSelectionFormHorizontalPaintable" "org.allbinary.graphics.form")
 

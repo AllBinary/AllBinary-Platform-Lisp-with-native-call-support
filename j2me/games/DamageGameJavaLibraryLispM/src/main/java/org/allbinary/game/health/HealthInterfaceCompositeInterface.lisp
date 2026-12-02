@@ -23,7 +23,11 @@
 
 (defun HealthInterfaceCompositeInterface.jnew_0 ()
   (let ((this (make-instance 'HealthInterfaceCompositeInterface)))
+    (HealthInterfaceCompositeInterface.jinit_0 this)
     this))
+
+(defun HealthInterfaceCompositeInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getHealthInterface_0) (defgeneric jm_getHealthInterface_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getHealthInterface")))
 
 
+(JR.classPackage "HealthInterfaceCompositeInterface" "org.allbinary.game.health")
 

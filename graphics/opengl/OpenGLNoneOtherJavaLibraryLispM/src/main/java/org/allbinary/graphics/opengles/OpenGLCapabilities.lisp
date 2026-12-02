@@ -47,6 +47,11 @@
     
 (defun OpenGLCapabilities.jnew_0 ()
   (let ((this (make-instance 'OpenGLCapabilities)))
+    (OpenGLCapabilities.jinit_0 this)
+    this))
+
+(defun OpenGLCapabilities.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_CUSTOM_GL_SURFACE_VIEW) t)
     (setf (slot-value this 'f_VERSION_1_0) "1.0")
     (setf (slot-value this 'f_VERSION_1_1) "1.1")
@@ -61,7 +66,7 @@
     (setf (slot-value this 'f_maxTextureSize) 64)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_isInitialized_0) (defgeneric jm_isInitialized_0 (this)))
@@ -111,4 +116,5 @@
         (return-from jreturn t))))
 
 
+(JR.classPackage "OpenGLCapabilities" "org.allbinary.graphics.opengles")
 

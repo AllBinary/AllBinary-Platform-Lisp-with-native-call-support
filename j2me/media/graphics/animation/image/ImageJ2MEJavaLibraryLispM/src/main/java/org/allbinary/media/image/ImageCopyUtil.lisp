@@ -42,6 +42,11 @@
     
 (defun ImageCopyUtil.jnew_0 ()
   (let ((this (make-instance 'ImageCopyUtil)))
+    (ImageCopyUtil.jinit_0 this)
+    this))
+
+(defun ImageCopyUtil.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_imageCreationUtil) (ImageCreationUtil.jm_getInstance_0))
@@ -51,7 +56,7 @@
     (setf (slot-value this 'f_NO_COPY) "J2ME does not need to copy images after initial loading")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_createImageForRotation_1) (defgeneric jm_createImageForRotation_1 (this p1)))
@@ -78,7 +83,7 @@
             (jm_drawImage_4 (jm_getGraphics_0 _image) _originalImage 0 0 (slot-value this 'f_anchor))
             (return-from jreturn _image))
             (progn
-            (error (JR.newException "Exception" "Not Mutable")))))))
+            (JR.throw (JR.newException "Exception" "Not Mutable")))))))
 
     
 (unless (fboundp 'jm_createImageScale_3) (defgeneric jm_createImageScale_3 (this p1 p2 p3)))
@@ -110,7 +115,8 @@
             (jm_drawImage_4 _graphics _originalImage _halfWidthDelta _halfHeightDelta (slot-value this 'f_anchor))
             (return-from jreturn _image))
             (progn
-            (error (JR.newException "Exception" "Not Mutable")))))))
+            (JR.throw (JR.newException "Exception" "Not Mutable")))))))
 
 
+(JR.classPackage "ImageCopyUtil" "org.allbinary.media.image")
 

@@ -33,6 +33,11 @@
 (defun CircularIndexUtil.jnew_2 (_index _size)
   (declare (ignorable _index _size))
   (let ((this (make-instance 'CircularIndexUtil)))
+    (CircularIndexUtil.jinit_2 this _index _size)
+    this))
+
+(defun CircularIndexUtil.jinit_2 (this _index _size)
+  (declare (ignorable this _index _size))
     (setf (slot-value this 'f_index) 0)
     (setf (slot-value this 'f_lastIndex) 0)
     (setf (slot-value this 'f_size) 0)
@@ -40,7 +45,7 @@
     (block jreturn
         (jm_setSize_1 this _size)
         (jm_setIndex_1 this _index)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_next_0) (defgeneric jm_next_0 (this)))
@@ -128,4 +133,5 @@
         (return-from jreturn (jm_toString_0 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (CommonLabels.jm_getInstance_0) 'f_INDEX_LABEL)) (slot-value this 'f_index)) "lastIndex: ") (slot-value this 'f_lastIndex)) "size: ") (slot-value this 'f_size)))))))
 
 
+(JR.classPackage "CircularIndexUtil" "org.allbinary.util")
 

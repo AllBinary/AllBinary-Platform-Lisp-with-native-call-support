@@ -29,8 +29,12 @@
 
 (defun LayerDistanceUtil.jnew_0 ()
   (let ((this (make-instance 'LayerDistanceUtil)))
-    (setf (slot-value this 'f_mathUtil) (MathUtil.jm_getInstance_0))
+    (LayerDistanceUtil.jinit_0 this)
     this))
+
+(defun LayerDistanceUtil.jinit_0 (this)
+    (setf (slot-value this 'f_mathUtil) (MathUtil.jm_getInstance_0))
+  this)
 
     
 (defun LayerDistanceUtil.jm_getInstance_0 ()
@@ -73,4 +77,5 @@
         (return-from jreturn (jm_sqrt_1 (slot-value this 'f_mathUtil) (JR.i32 (+ (JR.i32 (* _dx _dx)) (JR.i32 (* _dy _dy)))))))))
 
 
+(JR.classPackage "LayerDistanceUtil" "org.allbinary.math")
 

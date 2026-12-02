@@ -37,11 +37,16 @@
     
 (defun OperatingSystemFactory.jnew_0 ()
   (let ((this (make-instance 'OperatingSystemFactory)))
+    (OperatingSystemFactory.jinit_0 this)
+    this))
+
+(defun OperatingSystemFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_genericOperatingSystem) (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getOperatingSystemInstance_0) (defgeneric jm_getOperatingSystemInstance_0 (this)))
@@ -55,9 +60,10 @@
             (setf _osString (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "OperatingSystem Info: ") (jm_toString_0 (slot-value this 'f_genericOperatingSystem)))))
             (JR.println _osString)
             (jm_putF_3 (slot-value this 'f_logUtil) _osString this (slot-value _commonStrings 'f_GET_INSTANCE)))
-            (error (_e) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_GET_INSTANCE) _e)))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_GET_INSTANCE) _e))))
         (return-from jreturn (slot-value this 'f_genericOperatingSystem)))))
 
 
+(JR.classPackage "OperatingSystemFactory" "org.allbinary.logic.system.os")
 

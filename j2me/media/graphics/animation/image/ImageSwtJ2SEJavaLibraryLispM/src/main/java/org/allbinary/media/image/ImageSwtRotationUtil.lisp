@@ -1,146 +1,162 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.image
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.image
 
-local Features = require("org.allbinary.game.configuration.feature.Features")
-local GameFeatureFactory = require("org.allbinary.game.configuration.feature.GameFeatureFactory")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local SWT = require("org.eclipse.swt.SWT")
-local GC = require("org.eclipse.swt.graphics.GC")
-local ImageData = require("org.eclipse.swt.graphics.ImageData")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(defclass ImageSwtRotationUtil (JObject)
+  ((f_logUtil :initform nil)
+   (f_commonStrings :initform nil)
+   (f_imageUtil :initform nil)
+   (f_gameFeatureFactory :initform nil)
+   (f_features :initform nil)
+   (f_NO_COPY :initform nil)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defvar ImageSwtRotationUtil.jcell_instance :jnone)
+(defun ImageSwtRotationUtil.jstatic_instance ()
+  (when (eq ImageSwtRotationUtil.jcell_instance :jnone) (setf ImageSwtRotationUtil.jcell_instance (ImageSwtRotationUtil.jnew_0)))
+  ImageSwtRotationUtil.jcell_instance)
+(defun (setf ImageSwtRotationUtil.jstatic_instance) (value) (setf ImageSwtRotationUtil.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun ImageSwtRotationUtil.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (ImageSwtRotationUtil.jstatic_instance)))))
 
-local ImageSwtRotationUtil = {}
-ImageSwtRotationUtil.__index = ImageSwtRotationUtil
-ImageSwtRotationUtil.className = "ImageSwtRotationUtil"
+    
+(defun ImageSwtRotationUtil.jnew_0 ()
+  (let ((this (make-instance 'ImageSwtRotationUtil)))
+    (ImageSwtRotationUtil.jinit_0 this)
+    this))
 
-function ImageSwtRotationUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.imageUtil = ImageUtil.getInstance()
-    self.gameFeatureFactory = GameFeatureFactory.getInstance()
-    self.features = Features.getInstance()
-    self.NO_COPY = "SWT should not copy images after initial loading as the alpha is not honored"
-end
+(defun ImageSwtRotationUtil.jinit_0 (this)
+  (declare (ignorable this))
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
+    (setf (slot-value this 'f_imageUtil) (ImageUtil.jm_getInstance_0))
+    (setf (slot-value this 'f_gameFeatureFactory) (GameFeatureFactory.jm_getInstance_0))
+    (setf (slot-value this 'f_features) (Features.jm_getInstance_0))
+    (setf (slot-value this 'f_NO_COPY) "SWT should not copy images after initial loading as the alpha is not honored")
+  (let ()
+    (block jreturn nil))
+  this)
+
+    
+(unless (fboundp 'jm_getRotatedImage_2) (defgeneric jm_getRotatedImage_2 (this p1 p2)))
+(defmethod jm_getRotatedImage_2 ((this ImageSwtRotationUtil) _bufferedImage _totalAngle)
+  (declare (ignorable this _bufferedImage _totalAngle))
+  (let ()
+    (block jreturn
+        (if (not (jm_isFeature_1 (slot-value this 'f_features) (slot-value (slot-value this 'f_gameFeatureFactory) 'f_POST_IMAGE_LOADING_MODIFICATION)))
+            (progn
+            (jm_putF_3 (slot-value this 'f_logUtil) (slot-value this 'f_NO_COPY) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))
+            (return-from jreturn _bufferedImage)))
+        (return-from jreturn _bufferedImage))))
+
+    
+(unless (fboundp 'jm_getRotatedImage2_4) (defgeneric jm_getRotatedImage2_4 (this p1 p2 p3 p4)))
+(defmethod jm_getRotatedImage2_4 ((this ImageSwtRotationUtil) _bufferedImage _newBufferedImage _gc _angle)
+  (declare (ignorable this _bufferedImage _newBufferedImage _gc _angle))
+  (let ()
+    (block jreturn
+        (if (not (jm_isFeature_1 (slot-value this 'f_features) (slot-value (slot-value this 'f_gameFeatureFactory) 'f_POST_IMAGE_LOADING_MODIFICATION)))
+            (progn
+            (jm_putF_3 (slot-value this 'f_logUtil) (slot-value this 'f_NO_COPY) this (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR))
+            (return-from jreturn _bufferedImage)))
+        (return-from jreturn _bufferedImage))))
+
+    
+(unless (fboundp 'jm_rotateImage_4) (defgeneric jm_rotateImage_4 (this p1 p2 p3 p4)))
+(defmethod jm_rotateImage_4 ((this ImageSwtRotationUtil) _originalSwtImage _newSwtImage _gc _totalAngle)
+  (declare (ignorable this _originalSwtImage _newSwtImage _gc _totalAngle))
+  (let ()
+    (block jreturn
+        (return-from jreturn (jm_getRotatedImage2_4 this _originalSwtImage _newSwtImage _gc _totalAngle)))))
+
+    
+(unless (fboundp 'jm_getRotatedImageSWT_4) (defgeneric jm_getRotatedImageSWT_4 (this p1 p2 p3 p4)))
+(defmethod jm_getRotatedImageSWT_4 ((this ImageSwtRotationUtil) _bufferedImage _newSwtImage _gc _totalAngle)
+  (declare (ignorable this _bufferedImage _newSwtImage _gc _totalAngle))
+  (let ()
+    (block jreturn
+        (return-from jreturn (jm_getRotatedImage2_4 this _bufferedImage _newSwtImage _gc _totalAngle)))))
+
+    
+(unless (fboundp 'jm_getRotatedImages_3) (defgeneric jm_getRotatedImages_3 (this p1 p2 p3)))
+(defmethod jm_getRotatedImages_3 ((this ImageSwtRotationUtil) _bufferedImage _numberOfFrames _totalAngle)
+  (declare (ignorable this _bufferedImage _numberOfFrames _totalAngle))
+  (let (_bufferedImageArray _angle _size _index)
+  (declare (ignorable _bufferedImageArray _angle _size _index))
+    (block jreturn
+        (setf _bufferedImageArray (JR.newArray nil _numberOfFrames))
+        (setf _angle 0)
+        (setf _size (length _bufferedImageArray))
+        (progn
+            (setf _index 0)
+            (block jbreak (loop while (< _index _size) do
+                (block jcontinue
+            (setf _angle (JR.i32 (* (JR.idiv _totalAngle _size) _index)))
+            (setf (aref _bufferedImageArray _index) (jm_getRotatedImage_2 this _bufferedImage _angle)))
+                (setf _index (JR.i32 (+ _index 1))))))
+        (return-from jreturn _bufferedImageArray))))
+
+    
+(unless (fboundp 'jm_createSpriteImage_1) (defgeneric jm_createSpriteImage_1 (this p1)))
+(defmethod jm_createSpriteImage_1 ((this ImageSwtRotationUtil) _bufferedImageArray)
+  (declare (ignorable this _bufferedImageArray))
+  (let (_columns _rows _size _firstBufferedImage _imageData _bufferedImage _gc _columnIndex _rowIndex _nextBufferedImage _index)
+  (declare (ignorable _columns _rows _size _firstBufferedImage _imageData _bufferedImage _gc _columnIndex _rowIndex _nextBufferedImage _index))
+    (block jreturn
+        (setf _columns 9)
+        (setf _rows 0)
+        (setf _size (length _bufferedImageArray))
+        (if (< _size _columns)
+            (progn
+            (setf _columns _size)))
+        (setf _rows (JR.idiv _size _columns))
+        (if (/= (rem _size _columns) 0)
+            (progn
+            (setf _rows (JR.i32 (+ _rows 1)))))
+        (setf _firstBufferedImage (aref _bufferedImageArray 0))
+        (setf _imageData (jm_getImageData_0 _firstBufferedImage))
+        (setf _bufferedImage (jm_create_2 (slot-value this 'f_imageUtil) (JR.i32 (* (slot-value _imageData 'f_width) _columns)) (JR.i32 (* (slot-value _imageData 'f_height) _rows))))
+        (setf _gc (GC.jnew_1 _bufferedImage))
+        (jm_setAntialias_1 _gc (SWT.jstatic_ON))
+        (jm_setInterpolation_1 _gc (SWT.jstatic_HIGH))
+        (setf _columnIndex 0)
+        (setf _rowIndex 0)
+        (setf _nextBufferedImage nil)
+        (progn
+            (setf _index 0)
+            (block jbreak (loop while (< _index _size) do
+                (block jcontinue
+            (if (and (/= (JR.idiv _index 9) 0) (= (rem _index 9) 0))
+                (progn
+                (setf _rowIndex (JR.i32 (+ _rowIndex 1)))
+                (setf _columnIndex 0)))
+            (setf _nextBufferedImage (aref _bufferedImageArray _index))
+            (setf _imageData (jm_getImageData_0 _nextBufferedImage))
+            (jm_drawImage_9 _gc _bufferedImage 0 0 (slot-value (jm_getBounds_0 _bufferedImage) 'f_width) (slot-value (jm_getBounds_0 _bufferedImage) 'f_height) (JR.i32 (* (slot-value _imageData 'f_width) _columnIndex)) (JR.i32 (* (slot-value _imageData 'f_height) _rowIndex)) (slot-value _imageData 'f_width) (slot-value _imageData 'f_height))
+            (setf _columnIndex (JR.i32 (+ _columnIndex 1))))
+                (setf _index (JR.i32 (+ _index 1))))))
+        (jm_dispose_0 _gc)
+        (return-from jreturn _bufferedImage))))
 
 
-function ImageSwtRotationUtil.getInstance()
-        return ImageSwtRotationUtil.instance
-end
-
-
-function ImageSwtRotationUtil.new()
-    local self = setmetatable({}, ImageSwtRotationUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function ImageSwtRotationUtil:getRotatedImage(bufferedImage, totalAngle)
-        if not self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) then
-            self.logUtil:putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
-            return bufferedImage
-        end
-        return bufferedImage
-end
-
-
-function ImageSwtRotationUtil:getRotatedImage2(bufferedImage, newBufferedImage, gc, angle)
-        if not self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) then
-            self.logUtil:putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
-            return bufferedImage
-        end
-        return bufferedImage
-end
-
-
-function ImageSwtRotationUtil:rotateImage(originalSwtImage, newSwtImage, gc, totalAngle)
-        return self:getRotatedImage2(originalSwtImage, newSwtImage, gc, totalAngle)
-end
-
-
-function ImageSwtRotationUtil:getRotatedImageSWT(bufferedImage, newSwtImage, gc, totalAngle)
-        return self:getRotatedImage2(bufferedImage, newSwtImage, gc, totalAngle)
-end
-
-
-function ImageSwtRotationUtil:getRotatedImages(bufferedImage, numberOfFrames, totalAngle)
-        local bufferedImageArray = java_new_array(nil, numberOfFrames)
-        local angle = 0
-        local size = (bufferedImageArray.n or #bufferedImageArray)
-        for index = 0, size - 1 do
-            angle = (java_idiv(totalAngle, size)) * index
-            bufferedImageArray[index + 1] = self:getRotatedImage(bufferedImage, angle)
-        end
-        return bufferedImageArray
-end
-
-
-function ImageSwtRotationUtil:createSpriteImage(bufferedImageArray)
-        local columns = 9
-        local rows = 0
-        local size = (bufferedImageArray.n or #bufferedImageArray)
-        if size < columns then
-            columns = size
-        end
-        rows = (java_idiv(size, columns))
-        if math.fmod(size, columns) ~= 0 then
-            rows = rows + 1
-        end
-        local firstBufferedImage = bufferedImageArray[1]
-        local imageData = firstBufferedImage:getImageData()
-        local bufferedImage = self.imageUtil:create(imageData.width * columns, imageData.height * rows)
-        local gc = GC.new(bufferedImage)
-        gc:setAntialias(SWT.ON)
-        gc:setInterpolation(SWT.HIGH)
-        local columnIndex = 0
-        local rowIndex = 0
-        local nextBufferedImage = nil
-        for index = 0, size - 1 do
-            if java_idiv(index, 9) ~= 0 and math.fmod(index, 9) == 0 then
-                rowIndex = rowIndex + 1
-                columnIndex = 0
-            end
-            nextBufferedImage = bufferedImageArray[index + 1]
-            imageData = nextBufferedImage:getImageData()
-            gc:drawImage(bufferedImage, 0, 0, bufferedImage:getBounds().width, bufferedImage:getBounds().height, imageData.width * columnIndex, imageData.height * rowIndex, imageData.width, imageData.height)
-            columnIndex = columnIndex + 1
-        end
-        gc:dispose()
-        return bufferedImage
-end
-
-ImageSwtRotationUtil.instance = ImageSwtRotationUtil.new()
-
-return ImageSwtRotationUtil
+(JR.classPackage "ImageSwtRotationUtil" "org.allbinary.media.image")
 

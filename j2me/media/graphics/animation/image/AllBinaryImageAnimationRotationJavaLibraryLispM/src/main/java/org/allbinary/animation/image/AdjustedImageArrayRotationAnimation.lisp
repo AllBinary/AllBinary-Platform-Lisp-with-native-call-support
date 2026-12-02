@@ -43,13 +43,18 @@
 (defun AdjustedImageArrayRotationAnimation.jnew_6 (_imageArray _angleInfo _totalAngle _dx _dy _animationBehavior)
   (declare (ignorable _imageArray _angleInfo _totalAngle _dx _dy _animationBehavior))
   (let ((this (make-instance 'AdjustedImageArrayRotationAnimation)))
-    
-    
+    (AdjustedImageArrayRotationAnimation.jinit_6 this _imageArray _angleInfo _totalAngle _dx _dy _animationBehavior)
+    this))
+
+(defun AdjustedImageArrayRotationAnimation.jinit_6 (this _imageArray _angleInfo _totalAngle _dx _dy _animationBehavior)
+  (declare (ignorable this _imageArray _angleInfo _totalAngle _dx _dy _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "ImageArrayRotationAnimation" 4 this _imageArray _angleInfo _totalAngle _animationBehavior)
+    
+     nil)
         (jm_init_2 this _dx _dy)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_2) (defgeneric jm_init_2 (this p1 p2)))
@@ -99,6 +104,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_dy)))))
+(JR.inheritStatics "AdjustedImageArrayRotationAnimation" "ImageArrayRotationAnimation")
 
 
+(JR.classPackage "AdjustedImageArrayRotationAnimation" "org.allbinary.animation.image")
 

@@ -12,10 +12,16 @@
     
 (defun EGLConfig.jnew_0 ()
   (let ((this (make-instance 'EGLConfig)))
-  (let ()
-    (block jreturn
-        (error (JR.newException "RuntimeException"))))
+    (EGLConfig.jinit_0 this)
     this))
 
+(defun EGLConfig.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException"))))
+  this)
 
+
+(JR.classPackage "EGLConfig" "javax.microedition.khronos.egl")
 

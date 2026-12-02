@@ -23,7 +23,11 @@
 
 (defun VectorInterface.jnew_0 ()
   (let ((this (make-instance 'VectorInterface)))
+    (VectorInterface.jinit_0 this)
     this))
+
+(defun VectorInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getPoints_1) (defgeneric jm_getPoints_1 (this p1)))
@@ -38,4 +42,5 @@
   (error (JR.newException "AbstractMethodError" "setPoints")))
 
 
+(JR.classPackage "VectorInterface" "org.allbinary.vector")
 

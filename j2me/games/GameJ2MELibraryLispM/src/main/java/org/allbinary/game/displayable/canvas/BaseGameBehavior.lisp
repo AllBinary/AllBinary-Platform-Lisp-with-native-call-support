@@ -29,7 +29,12 @@
 
 (defun BaseGameBehavior.jnew_0 ()
   (let ((this (make-instance 'BaseGameBehavior)))
+    (BaseGameBehavior.jinit_0 this)
     this))
+
+(defun BaseGameBehavior.jinit_0 (this)
+  (JR.superInit "DemoGameBehavior" 0 this)
+  this)
 
     
 (defun BaseGameBehavior.jm_getInstance_0 ()
@@ -136,6 +141,8 @@
   (let ()
     (block jreturn
         (jm_setHighScore2_5 _allBinaryGameCanvas _abeClientInformation _name _score _autoSubmit _isLast))))
+(JR.inheritStatics "BaseGameBehavior" "DemoGameBehavior")
 
 
+(JR.classPackage "BaseGameBehavior" "org.allbinary.game.displayable.canvas")
 

@@ -38,12 +38,17 @@
     
 (defun MyRandomFactory.jnew_0 ()
   (let ((this (make-instance 'MyRandomFactory)))
+    (MyRandomFactory.jinit_0 this)
+    this))
+
+(defun MyRandomFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_mathUtil) (MathUtil.jm_getInstance_0))
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_rand) (Random.jnew_1 (JR.currentTimeMillis)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setSeed_1) (defgeneric jm_setSeed_1 (this p1)))
@@ -165,8 +170,8 @@
                 (setf _index (JR.i32 (+ _index 1))))))
         (JR.println (jm_toString_0 _stringBuilder))
         (jm_delete_2 _stringBuilder 0 (jm_length_0 _stringBuilder))
-        (setf _intArray (JR.newArray 0 52))
-        (setf _intArray2 (JR.newArray 0 52))
+        (setf _intArray (JR.tagArray "I" (JR.newArray 0 52)))
+        (setf _intArray2 (JR.tagArray "I" (JR.newArray 0 52)))
         (setf _size (length _intArray))
         (progn
             (setf _index 0)
@@ -207,8 +212,9 @@
                     (setf _index2 (JR.i32 (+ _index2 1))))))
             (if (not _found)
                 (progn
-                (error (JR.newException "RuntimeException")))))
+                (JR.throw (JR.newException "RuntimeException")))))
                 (setf _index (JR.i32 (+ _index 1)))))))))
 
 
+(JR.classPackage "MyRandomFactory" "org.allbinary.game.rand")
 

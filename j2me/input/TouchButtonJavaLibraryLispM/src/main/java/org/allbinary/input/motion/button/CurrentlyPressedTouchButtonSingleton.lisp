@@ -36,10 +36,15 @@
     
 (defun CurrentlyPressedTouchButtonSingleton.jnew_0 ()
   (let ((this (make-instance 'CurrentlyPressedTouchButtonSingleton)))
+    (CurrentlyPressedTouchButtonSingleton.jinit_0 this)
+    this))
+
+(defun CurrentlyPressedTouchButtonSingleton.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_size_0) (defgeneric jm_size_0 (this)))
@@ -90,4 +95,5 @@
         (jm_add_1 (slot-value this 'f_list) _touchButtonInput))))
 
 
+(JR.classPackage "CurrentlyPressedTouchButtonSingleton" "org.allbinary.input.motion.button")
 

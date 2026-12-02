@@ -30,10 +30,15 @@
     
 (defun GameOptionsFormFactory.jnew_0 ()
   (let ((this (make-instance 'GameOptionsFormFactory)))
+    (GameOptionsFormFactory.jinit_0 this)
+    this))
+
+(defun GameOptionsFormFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun GameOptionsFormFactory.jm_getInstance_0 ()
@@ -50,10 +55,11 @@
     (block jreturn
         (handler-case (progn
             (return-from jreturn (GameOptionsForm.jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
             (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_INIT) _e)
-            (return-from jreturn (CommandForm.jm_getNullCommandForm_0)))))))
+            (return-from jreturn (CommandForm.jm_getNullCommandForm_0))))))))
 
 
+(JR.classPackage "GameOptionsFormFactory" "org.allbinary.game.configuration")
 

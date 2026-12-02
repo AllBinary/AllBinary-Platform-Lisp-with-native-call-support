@@ -31,10 +31,15 @@
 (defun TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jnew_1 (_name)
   (declare (ignorable _name))
   (let ((this (make-instance 'TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory)))
+    (TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jinit_1 this _name)
+    this))
+
+(defun TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jinit_1 (this _name)
+  (declare (ignorable this _name))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "BaseResourceAnimationInterfaceFactoryInterfaceFactory" 4 this _name (jm_createHashtable_0 (StdUtil.jm_getInstance_0)) (jm_createHashtable_0 (StdUtil.jm_getInstance_0)) (jm_createHashtable_0 (StdUtil.jm_getInstance_0))) nil)))
+  this)
 
     
 (unless (fboundp 'jm_init_1) (defgeneric jm_init_1 (this p1)))
@@ -151,6 +156,8 @@
             (return-from jreturn t))
             (progn
             (return-from jreturn nil))))))
+(JR.inheritStatics "TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory" "BaseResourceAnimationInterfaceFactoryInterfaceFactory")
 
 
+(JR.classPackage "TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory" "org.allbinary.input.motion.button")
 

@@ -1,310 +1,379 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.map
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local BooleanFactory = require("org.allbinary.logic.java.bool.BooleanFactory")
-local Animation = require("org.allbinary.animation.Animation")
-local AnimationBehavior = require("org.allbinary.animation.AnimationBehavior")
-local TextAnimation = require("org.allbinary.animation.text.TextAnimation")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local MyFontProcessor = require("org.allbinary.graphics.font.MyFontProcessor")
-local UpdateMyFontInterface = require("org.allbinary.graphics.font.UpdateMyFontInterface")
-local UpdateMyFontProcessor = require("org.allbinary.graphics.font.UpdateMyFontProcessor")
-local BasicDecimal = require("org.allbinary.logic.math.BasicDecimal")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(defclass GeographicMapCellHistory (JObject)
+  ((f_logUtil :initform nil)
+   (f_booleanFactory :initform nil)
+   (f_list :initform nil)
+   (f_visitedList :initform nil)
+   (f_MISSED_INFO :initform nil)
+   (f_animation :initform nil)
+   (f_myFontProcessor :initform nil)
+   (f_totalVisited :initform 0)
+   (f_halfWidth :initform 0)
+   (f_fontHeight :initform 0)
+   (f_RED :initform 0)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defvar GeographicMapCellHistory.jcell_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY :jnone)
+(defun GeographicMapCellHistory.jstatic_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY ()
+  (when (eq GeographicMapCellHistory.jcell_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY :jnone) (setf GeographicMapCellHistory.jcell_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY (JR.newArray nil 0)))
+  GeographicMapCellHistory.jcell_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY)
+(defun (setf GeographicMapCellHistory.jstatic_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY) (value) (setf GeographicMapCellHistory.jcell_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun GeographicMapCellHistory.jnew_0 ()
+  (let ((this (make-instance 'GeographicMapCellHistory)))
+    (GeographicMapCellHistory.jinit_0 this)
+    this))
 
-local GeographicMapCellHistory = {}
-GeographicMapCellHistory.__index = GeographicMapCellHistory
-GeographicMapCellHistory.className = "GeographicMapCellHistory"
+(defun GeographicMapCellHistory.jinit_0 (this)
+  (declare (ignorable this))
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (setf (slot-value this 'f_booleanFactory) (BooleanFactory.jm_getInstance_0))
+    
+    
+    (setf (slot-value this 'f_MISSED_INFO) "Missed")
+    (setf (slot-value this 'f_animation) (TextAnimation.jnew_2 (slot-value this 'f_MISSED_INFO) (AnimationBehavior.jm_getInstance_0)))
+    (setf (slot-value this 'f_myFontProcessor) (UpdateMyFontProcessor.jnew_1 this))
+    
+    (setf (slot-value this 'f_halfWidth) 0)
+    (setf (slot-value this 'f_fontHeight) 0)
+    (setf (slot-value this 'f_RED) (jm_intValue_0 (slot-value (BasicColorFactory.jm_getInstance_0) 'f_RED)))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
+        (setf (slot-value this 'f_visitedList) (BasicArrayListD.jnew_0))
+        (jm_init_0 this)))
+  this)
 
-function GeographicMapCellHistory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.booleanFactory = BooleanFactory.getInstance()
-    self.list = nil
-    self.visitedList = nil
-    self.MISSED_INFO = "Missed"
-    self.animation = TextAnimation.new(self.MISSED_INFO, AnimationBehavior.getInstance())
-    self.myFontProcessor = UpdateMyFontProcessor.new(self)
-    self.totalVisited = 0
-    self.halfWidth = 0
-    self.fontHeight = 0
-    self.RED = math.tointeger(BasicColorFactory.getInstance().RED // 1)
-end
+    
+(unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
+(defmethod jm_updateMeasurement_1 ((this GeographicMapCellHistory) _graphics)
+  (declare (ignorable this _graphics))
+  (let (_font)
+  (declare (ignorable _font))
+    (block jreturn
+        (setf _font (jm_getFont_0 _graphics))
+        (setf (slot-value this 'f_fontHeight) (jm_getHeight_0 _font))
+        (setf (slot-value this 'f_myFontProcessor) (MyFontProcessor.jm_getInstance_0)))))
+
+    
+(unless (fboundp 'jm_getTotalVisited_0) (defgeneric jm_getTotalVisited_0 (this)))
+(defmethod jm_getTotalVisited_0 ((this GeographicMapCellHistory))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_totalVisited)))))
+
+    
+(unless (fboundp 'jm_getTotalNotVisited_0) (defgeneric jm_getTotalNotVisited_0 (this)))
+(defmethod jm_getTotalNotVisited_0 ((this GeographicMapCellHistory))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (JR.i32 (- (jm_getSize_0 this) (slot-value this 'f_totalVisited)))))))
+
+    
+(unless (fboundp 'jm_getSize_0) (defgeneric jm_getSize_0 (this)))
+(defmethod jm_getSize_0 ((this GeographicMapCellHistory))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (jm_size_0 (slot-value this 'f_list))))))
+
+    
+(unless (fboundp 'jm_trackAll_1) (defgeneric jm_trackAll_1 (this p1)))
+(defmethod jm_trackAll_1 ((this GeographicMapCellHistory) _list)
+  (declare (ignorable this _list))
+  (let (_size _geographicMapCellPosition _index)
+  (declare (ignorable _size _geographicMapCellPosition _index))
+    (block jreturn
+        (setf _size (jm_size_0 _list))
+        (jm_ensureCapacity_1 (slot-value this 'f_list) _size)
+        (jm_ensureCapacity_1 (slot-value this 'f_visitedList) _size)
+        (setf _geographicMapCellPosition nil)
+        (progn
+            (setf _index 0)
+            (block jbreak (loop while (< _index _size) do
+                (block jcontinue
+            (setf _geographicMapCellPosition (jm_get_1 _list _index))
+            (jm_track_1 this _geographicMapCellPosition))
+                (setf _index (JR.i32 (+ _index 1)))))))))
+
+    
+(unless (fboundp 'jm_track_1) (defgeneric jm_track_1 (this p1)))
+(defmethod jm_track_1 ((this GeographicMapCellHistory) _geographicMapCellPosition)
+  (declare (ignorable this _geographicMapCellPosition))
+  (let ()
+    (block jreturn
+        (if (not (jm_contains_1 (slot-value this 'f_list) _geographicMapCellPosition))
+            (progn
+            (jm_add_1 (slot-value this 'f_list) _geographicMapCellPosition)
+            (jm_add_1 (slot-value this 'f_visitedList) (slot-value (slot-value this 'f_booleanFactory) 'f_FALSE)))))))
+
+    
+(unless (fboundp 'jm_getTracked_0) (defgeneric jm_getTracked_0 (this)))
+(defmethod jm_getTracked_0 ((this GeographicMapCellHistory))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_list)))))
+
+    
+(unless (fboundp 'jm_getVisited_0) (defgeneric jm_getVisited_0 (this)))
+(defmethod jm_getVisited_0 ((this GeographicMapCellHistory))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_visitedList)))))
+
+    
+(unless (fboundp 'jm_getAfterIfNotLast_1) (defgeneric jm_getAfterIfNotLast_1 (this p1)))
+(defmethod jm_getAfterIfNotLast_1 ((this GeographicMapCellHistory) _geographicMapCellPosition)
+  (declare (ignorable this _geographicMapCellPosition))
+  (let (_localList _index)
+  (declare (ignorable _localList _index))
+    (block jreturn
+        (setf _localList (slot-value this 'f_list))
+        (setf _index (jm_indexOf_1 _localList _geographicMapCellPosition))
+        (if (> (jm_size_0 _localList) (JR.i32 (+ _index 1)))
+            (progn
+            (return-from jreturn (jm_get_1 _localList (JR.i32 (+ _index 1))))))
+        (return-from jreturn _geographicMapCellPosition))))
+
+    
+(unless (fboundp 'jm_getFirstUnvisited_0) (defgeneric jm_getFirstUnvisited_0 (this)))
+(defmethod jm_getFirstUnvisited_0 ((this GeographicMapCellHistory))
+  (declare (ignorable this))
+  (let (_localList _localVisitedList _size _value _index)
+  (declare (ignorable _localList _localVisitedList _size _value _index))
+    (block jreturn
+        (setf _localList (slot-value this 'f_list))
+        (setf _localVisitedList (slot-value this 'f_visitedList))
+        (setf _size (jm_size_0 _localVisitedList))
+        (setf _value nil)
+        (progn
+            (setf _index 0)
+            (block jbreak (loop while (< _index _size) do
+                (block jcontinue
+            (setf _value (jm_get_1 (slot-value this 'f_visitedList) _index))
+            (if (eq _value (slot-value (slot-value this 'f_booleanFactory) 'f_FALSE))
+                (progn
+                (return-from jreturn (jm_get_1 _localList _index)))))
+                (setf _index (JR.i32 (+ _index 1))))))
+        (return-from jreturn (jm_get_1 _localList 0)))))
+
+    
+(unless (fboundp 'jm_getFirstUnvisitedIndex_0) (defgeneric jm_getFirstUnvisitedIndex_0 (this)))
+(defmethod jm_getFirstUnvisitedIndex_0 ((this GeographicMapCellHistory))
+  (declare (ignorable this))
+  (let (_localVisitedList _size _value _index)
+  (declare (ignorable _localVisitedList _size _value _index))
+    (block jreturn
+        (setf _localVisitedList (slot-value this 'f_visitedList))
+        (setf _size (jm_size_0 _localVisitedList))
+        (setf _value nil)
+        (progn
+            (setf _index 0)
+            (block jbreak (loop while (< _index _size) do
+                (block jcontinue
+            (setf _value (jm_get_1 (slot-value this 'f_visitedList) _index))
+            (if (eq _value (slot-value (slot-value this 'f_booleanFactory) 'f_FALSE))
+                (progn
+                (return-from jreturn _index))))
+                (setf _index (JR.i32 (+ _index 1))))))
+        (return-from jreturn 0))))
+
+    
+(unless (fboundp 'jm_getInPathButNotTracked_1) (defgeneric jm_getInPathButNotTracked_1 (this p1)))
+(defmethod jm_getInPathButNotTracked_1 ((this GeographicMapCellHistory) _pathList)
+  (declare (ignorable this _pathList))
+  (let (_inPathButNotTrackedList _localList _size _geographicMapCellPosition _index)
+  (declare (ignorable _inPathButNotTrackedList _localList _size _geographicMapCellPosition _index))
+    (block jreturn
+        (setf _inPathButNotTrackedList (BasicArrayListD.jnew_0))
+        (setf _localList (slot-value this 'f_list))
+        (setf _size (jm_size_0 _pathList))
+        (setf _geographicMapCellPosition nil)
+        (progn
+            (setf _index 0)
+            (block jbreak (loop while (< _index _size) do
+                (block jcontinue
+            (setf _geographicMapCellPosition (jm_get_1 _pathList _index))
+            (if (not (jm_contains_1 _localList _geographicMapCellPosition))
+                (progn
+                (jm_add_1 _inPathButNotTrackedList _geographicMapCellPosition))))
+                (setf _index (JR.i32 (+ _index 1))))))
+        (return-from jreturn _inPathButNotTrackedList))))
+
+    
+(unless (fboundp 'jm_isVisited_1) (defgeneric jm_isVisited_1 (this p1)))
+(defmethod jm_isVisited_1 ((this GeographicMapCellHistory) _geographicMapCellPosition)
+  (declare (ignorable this _geographicMapCellPosition))
+  (let (_index _value)
+  (declare (ignorable _index _value))
+    (block jreturn
+        (setf _index (jm_indexOf_1 (slot-value this 'f_list) _geographicMapCellPosition))
+        (if (/= _index (JR.i32 (- 1)))
+            (progn
+            (setf _value (jm_get_1 (slot-value this 'f_visitedList) _index))
+            (if (eq _value (slot-value (slot-value this 'f_booleanFactory) 'f_TRUE))
+                (progn
+                (return-from jreturn t))))
+            (progn
+            nil))
+        (return-from jreturn nil))))
+
+    
+(unless (fboundp 'jm_visit_1) (defgeneric jm_visit_1 (this p1)))
+(defmethod jm_visit_1 ((this GeographicMapCellHistory) _geographicMapCellPosition)
+  (declare (ignorable this _geographicMapCellPosition))
+  (let (_index _value _TRUE)
+  (declare (ignorable _index _value _TRUE))
+    (block jreturn
+        (setf _index (jm_indexOf_1 (slot-value this 'f_list) _geographicMapCellPosition))
+        (setf _value nil)
+        (if (/= _index (JR.i32 (- 1)))
+            (progn
+            (setf _value (jm_get_1 (slot-value this 'f_visitedList) _index))
+            (setf _TRUE (slot-value (slot-value this 'f_booleanFactory) 'f_TRUE))
+            (if (not (eq _value _TRUE))
+                (progn
+                (jm_set_2 (slot-value this 'f_visitedList) _index _TRUE)
+                (setf (slot-value this 'f_totalVisited) (JR.i32 (+ (slot-value this 'f_totalVisited) 1)))
+                (return-from jreturn t))))
+            (progn
+            nil))
+        (return-from jreturn nil))))
+
+    
+(unless (fboundp 'jm_isAllVisited_0) (defgeneric jm_isAllVisited_0 (this)))
+(defmethod jm_isAllVisited_0 ((this GeographicMapCellHistory))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (if (= (slot-value this 'f_totalVisited) (JR.i32 (- (jm_getSize_0 this) 1)))
+            (progn
+            (return-from jreturn t))
+            (progn
+            (return-from jreturn nil))))))
+
+    
+(unless (fboundp 'jm_isAllVisited2_0) (defgeneric jm_isAllVisited2_0 (this)))
+(defmethod jm_isAllVisited2_0 ((this GeographicMapCellHistory))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (if (= (slot-value this 'f_totalVisited) (jm_getSize_0 this))
+            (progn
+            (return-from jreturn t))
+            (progn
+            (return-from jreturn nil))))))
+
+    
+(unless (fboundp 'jm_isPortionVisited_1) (defgeneric jm_isPortionVisited_1 (this p1)))
+(defmethod jm_isPortionVisited_1 ((this GeographicMapCellHistory) _basicDecimal)
+  (declare (ignorable this _basicDecimal))
+  (let (_size _numberRequired _numberNotVisited)
+  (declare (ignorable _size _numberRequired _numberNotVisited))
+    (block jreturn
+        (setf _size (jm_getSize_0 this))
+        (setf _numberRequired (JR.idiv (JR.i32 (ash _size (logand (jm_getScaledFactor_0 _basicDecimal) 31))) (jm_getUnscaled_0 _basicDecimal)))
+        (setf _numberNotVisited (JR.i32 (- (JR.i32 (- (jm_getSize_0 this) 1)) (slot-value this 'f_totalVisited))))
+        (if (> (JR.i32 (- _size _numberNotVisited)) _numberRequired)
+            (progn
+            (return-from jreturn t))
+            (progn
+            (return-from jreturn nil))))))
+
+    
+(unless (fboundp 'jm_reset_0) (defgeneric jm_reset_0 (this)))
+(defmethod jm_reset_0 ((this GeographicMapCellHistory))
+  (declare (ignorable this))
+  (let (_localVisitedList _localFalseBoolean _size _index)
+  (declare (ignorable _localVisitedList _localFalseBoolean _size _index))
+    (block jreturn
+        (setf _localVisitedList (slot-value this 'f_visitedList))
+        (setf _localFalseBoolean (slot-value (slot-value this 'f_booleanFactory) 'f_FALSE))
+        (setf _size (jm_size_0 _localVisitedList))
+        (progn
+            (setf _index (JR.i32 (- _size 1)))
+            (block jbreak (loop while (>= _index 0) do
+                (block jcontinue
+            (jm_set_2 _localVisitedList _index _localFalseBoolean))
+                (setf _index (JR.i32 (- _index 1))))))
+        (setf (slot-value this 'f_totalVisited) 0))))
+
+    
+(unless (fboundp 'jm_paintNotVisitedRelativeToPoint_3) (defgeneric jm_paintNotVisitedRelativeToPoint_3 (this p1 p2 p3)))
+(defmethod jm_paintNotVisitedRelativeToPoint_3 ((this GeographicMapCellHistory) _graphics _tiledLayer _point)
+  (declare (ignorable this _graphics _tiledLayer _point))
+  (let (_x _y _height)
+  (declare (ignorable _x _y _height))
+    (block jreturn
+        (setf _x (JR.i32 (- (jm_getX_0 _point) (jm_getXP_0 _tiledLayer))))
+        (setf _y (JR.i32 (- (jm_getY_0 _point) (jm_getYP_0 _tiledLayer))))
+        (if (= (slot-value this 'f_halfWidth) 0)
+            (progn
+            (setf (slot-value this 'f_halfWidth) (ash (jm_stringWidth_1 (jm_getFont_0 _graphics) (slot-value this 'f_MISSED_INFO)) (- (logand 1 31))))))
+        (setf _height (JR.i32 (* 2 (slot-value this 'f_fontHeight))))
+        (jm_paintXY_3 (slot-value this 'f_animation) _graphics (JR.i32 (+ _x (slot-value this 'f_halfWidth))) (JR.i32 (+ _y _height))))))
+
+    
+(unless (fboundp 'jm_paintNotVisited_2) (defgeneric jm_paintNotVisited_2 (this p1 p2)))
+(defmethod jm_paintNotVisited_2 ((this GeographicMapCellHistory) _graphics _geographicMapInterface)
+  (declare (ignorable this _graphics _geographicMapInterface))
+  (let (_localVisitedList _size _geographicMapCellPosition _isCellVisitedBoolean _index _commonStrings)
+  (declare (ignorable _localVisitedList _size _geographicMapCellPosition _isCellVisitedBoolean _index _commonStrings))
+    (block jreturn
+        (handler-case (progn
+            (jm_process_1 (slot-value this 'f_myFontProcessor) _graphics)
+            (jm_setColor_1 _graphics (slot-value this 'f_RED))
+            (setf _localVisitedList (slot-value this 'f_visitedList))
+            (setf _size (jm_size_0 _localVisitedList))
+            (setf _geographicMapCellPosition nil)
+            (setf _isCellVisitedBoolean nil)
+            (progn
+                (setf _index _size)
+                (block jbreak (loop while (>= (setf _index (JR.i32 (- _index 1))) 0) do
+                    (block jcontinue
+                (setf _geographicMapCellPosition (jm_get_1 (slot-value this 'f_list) _index))
+                (setf _isCellVisitedBoolean (jm_get_1 _localVisitedList _index))
+                (if (not (jm_booleanValue_0 _isCellVisitedBoolean))
+                    (progn
+                    (jm_paintNotVisitedRelativeToPoint_3 this _graphics (jm_getAllBinaryTiledLayer_0 _geographicMapInterface) (jm_getPoint_0 _geographicMapCellPosition)))))))))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (setf _commonStrings (CommonStrings.jm_getInstance_0))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "paintNotVisited" _e)))))))
+
+    
+(unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
+(defmethod jm_init_0 ((this GeographicMapCellHistory))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (jm_clear_0 (slot-value this 'f_list))
+        (jm_clear_0 (slot-value this 'f_visitedList))
+        (setf (slot-value this 'f_totalVisited) 0))))
+(JR.inheritStatics "GeographicMapCellHistory" "UpdateMyFontInterface")
 
 
-function GeographicMapCellHistory.new()
-    local self = setmetatable({}, GeographicMapCellHistory)
-    self:_init_fields()
-        self.list = BasicArrayListD.new()
-        self.visitedList = BasicArrayListD.new()
-        self:init()
-    return self
-end
-
-
-function GeographicMapCellHistory:updateMeasurement(graphics)
-        local font = graphics:getFont()
-        self.fontHeight = font:getHeight()
-        self.myFontProcessor = MyFontProcessor.getInstance()
-end
-
-
-function GeographicMapCellHistory:getTotalVisited()
-        return self.totalVisited
-end
-
-
-function GeographicMapCellHistory:getTotalNotVisited()
-        return self:getSize() - self.totalVisited
-end
-
-
-function GeographicMapCellHistory:getSize()
-        return self.list:size()
-end
-
-
-function GeographicMapCellHistory:trackAll(list)
-        local size = list:size()
-        self.list:ensureCapacity(size)
-        self.visitedList:ensureCapacity(size)
-        local geographicMapCellPosition = nil
-        for index = 0, size - 1 do
-            geographicMapCellPosition = list:get(index)
-            self:track(geographicMapCellPosition)
-        end
-end
-
-
-function GeographicMapCellHistory:track(geographicMapCellPosition)
-        if not self.list:contains(geographicMapCellPosition) then
-            self.list:add(geographicMapCellPosition)
-            self.visitedList:add(self.booleanFactory.FALSE)
-        end
-end
-
-
-function GeographicMapCellHistory:getTracked()
-        return self.list
-end
-
-
-function GeographicMapCellHistory:getVisited()
-        return self.visitedList
-end
-
-
-function GeographicMapCellHistory:getAfterIfNotLast(geographicMapCellPosition)
-        local localList = self.list
-        local index = localList:indexOf(geographicMapCellPosition)
-        if localList:size() > index + 1 then
-            return localList:get(index + 1)
-        end
-        return geographicMapCellPosition
-end
-
-
-function GeographicMapCellHistory:getFirstUnvisited()
-        local localList = self.list
-        local localVisitedList = self.visitedList
-        local size = localVisitedList:size()
-        local value = nil
-        for index = 0, size - 1 do
-            value = self.visitedList:get(index)
-            if value == self.booleanFactory.FALSE then
-                return localList:get(index)
-            end
-        end
-        return localList:get(0)
-end
-
-
-function GeographicMapCellHistory:getFirstUnvisitedIndex()
-        local localVisitedList = self.visitedList
-        local size = localVisitedList:size()
-        local value = nil
-        for index = 0, size - 1 do
-            value = self.visitedList:get(index)
-            if value == self.booleanFactory.FALSE then
-                return index
-            end
-        end
-        return 0
-end
-
-
-function GeographicMapCellHistory:getInPathButNotTracked(pathList)
-        local inPathButNotTrackedList = BasicArrayListD.new()
-        local localList = self.list
-        local size = pathList:size()
-        local geographicMapCellPosition = nil
-        for index = 0, size - 1 do
-            geographicMapCellPosition = pathList:get(index)
-            if not localList:contains(geographicMapCellPosition) then
-                inPathButNotTrackedList:add(geographicMapCellPosition)
-            end
-        end
-        return inPathButNotTrackedList
-end
-
-
-function GeographicMapCellHistory:isVisited(geographicMapCellPosition)
-        local index = self.list:indexOf(geographicMapCellPosition)
-        if index ~= -1 then
-            local value = self.visitedList:get(index)
-            if value == self.booleanFactory.TRUE then
-                return true
-            end
-        else
-        end
-        return false
-end
-
-
-function GeographicMapCellHistory:visit(geographicMapCellPosition)
-        local index = self.list:indexOf(geographicMapCellPosition)
-        local value = nil
-        if index ~= -1 then
-            value = self.visitedList:get(index)
-            local TRUE = self.booleanFactory.TRUE
-            if value ~= TRUE then
-                self.visitedList:set(index, TRUE)
-                self.totalVisited = self.totalVisited + 1
-                return true
-            end
-        else
-        end
-        return false
-end
-
-
--- throws Exception
-function GeographicMapCellHistory:isAllVisited()
-        if self.totalVisited == self:getSize() - 1 then
-            return true
-        else
-            return false
-        end
-end
-
-
--- throws Exception
-function GeographicMapCellHistory:isAllVisited2()
-        if self.totalVisited == self:getSize() then
-            return true
-        else
-            return false
-        end
-end
-
-
--- throws Exception
-function GeographicMapCellHistory:isPortionVisited(basicDecimal)
-        local size = self:getSize()
-        local numberRequired = java_idiv((size << basicDecimal:getScaledFactor()), java_int(basicDecimal:getUnscaled()))
-        local numberNotVisited = self:getSize() - 1 - self.totalVisited
-        if size - numberNotVisited > numberRequired then
-            return true
-        else
-            return false
-        end
-end
-
-
--- throws Exception
-function GeographicMapCellHistory:reset()
-        local localVisitedList = self.visitedList
-        local localFalseBoolean = self.booleanFactory.FALSE
-        local size = localVisitedList:size()
-        for index = size - 1, 0, -1 do
-            localVisitedList:set(index, localFalseBoolean)
-        end
-        self.totalVisited = 0
-end
-
-
-function GeographicMapCellHistory:paintNotVisitedRelativeToPoint(graphics, tiledLayer, point)
-        local x = point:getX() - tiledLayer:getXP()
-        local y = point:getY() - tiledLayer:getYP()
-        if self.halfWidth == 0 then
-            self.halfWidth = (((graphics:getFont():stringWidth(self.MISSED_INFO)) // (1 << (1))))
-        end
-        local height = 2 * self.fontHeight
-        self.animation:paintXY(graphics, x + self.halfWidth, y + (height))
-end
-
-
-function GeographicMapCellHistory:paintNotVisited(graphics, geographicMapInterface)
-        local try_ok, try_error = pcall(function()
-            self.myFontProcessor:process(graphics)
-            graphics:setColor(self.RED)
-            local localVisitedList = self.visitedList
-            local size = localVisitedList:size()
-            local geographicMapCellPosition = nil
-            local isCellVisitedBoolean = nil
-            do
-                local index = size
-                while (function() index = index - 1 return index end)() >= 0 do
-                geographicMapCellPosition = self.list:get(index)
-                isCellVisitedBoolean = localVisitedList:get(index)
-                if not isCellVisitedBoolean then
-                    self:paintNotVisitedRelativeToPoint(graphics, geographicMapInterface:getAllBinaryTiledLayer(), geographicMapCellPosition:getPoint())
-                end
-                end
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:put(commonStrings.EXCEPTION, self, "paintNotVisited", e)
-        end
-end
-
-
-function GeographicMapCellHistory:init()
-        self.list:clear()
-        self.visitedList:clear()
-        self.totalVisited = 0
-end
-
-GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = java_new_array(nil, 0)
-
-return GeographicMapCellHistory
+(JR.classPackage "GeographicMapCellHistory" "org.allbinary.media.graphics.geography.map")
 

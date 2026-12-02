@@ -25,10 +25,15 @@
 (defun SourceCollisionHelper.jnew_1 (_layerInterface)
   (declare (ignorable _layerInterface))
   (let ((this (make-instance 'SourceCollisionHelper)))
+    (SourceCollisionHelper.jinit_1 this _layerInterface)
+    this))
+
+(defun SourceCollisionHelper.jinit_1 (this _layerInterface)
+  (declare (ignorable this _layerInterface))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "CollisionHelper" 1 this _layerInterface) nil)))
+  this)
 
     
 (unless (fboundp 'jm_isCollidable_1) (defgeneric jm_isCollidable_1 (this p1)))
@@ -40,6 +45,8 @@
             (progn
             (return-from jreturn t)))
         (return-from jreturn nil))))
+(JR.inheritStatics "SourceCollisionHelper" "CollisionHelper")
 
 
+(JR.classPackage "SourceCollisionHelper" "org.allbinary.game.collision")
 

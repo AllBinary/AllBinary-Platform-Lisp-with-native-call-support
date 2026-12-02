@@ -23,8 +23,13 @@
 
 (defun SingleKeyPressGameKeyFromMotionGestureEventListener.jnew_0 ()
   (let ((this (make-instance 'SingleKeyPressGameKeyFromMotionGestureEventListener)))
-    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+    (SingleKeyPressGameKeyFromMotionGestureEventListener.jinit_0 this)
     this))
+
+(defun SingleKeyPressGameKeyFromMotionGestureEventListener.jinit_0 (this)
+  (JR.superInit "CompleteMotionGestureInputEventListener" 0 this)
+    (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
+  this)
 
     
 (unless (fboundp 'jm_onEvent_1) (defgeneric jm_onEvent_1 (this p1)))
@@ -45,9 +50,11 @@
             (setf _gameKeyCompleteMotionGestureInputEvent _completeMotionGestureInputEvent)
             (setf _gameKeyEvent (jm_getGameKeyEvent_0 _gameKeyCompleteMotionGestureInputEvent))
             (jm_fireEvent_1 (PressGameKeyEventHandler.jm_getInstance_0) _gameKeyEvent))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "onCompleteMotionGestureInputEvent" _e))))))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this "onCompleteMotionGestureInputEvent" _e)))))))
+(JR.inheritStatics "SingleKeyPressGameKeyFromMotionGestureEventListener" "CompleteMotionGestureInputEventListener")
 
 
+(JR.classPackage "SingleKeyPressGameKeyFromMotionGestureEventListener" "org.allbinary.game.input.motion.action")
 

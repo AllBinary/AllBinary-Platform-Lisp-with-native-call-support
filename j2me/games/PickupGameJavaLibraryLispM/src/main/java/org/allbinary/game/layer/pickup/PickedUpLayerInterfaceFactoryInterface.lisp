@@ -23,7 +23,11 @@
 
 (defun PickedUpLayerInterfaceFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'PickedUpLayerInterfaceFactoryInterface)))
+    (PickedUpLayerInterfaceFactoryInterface.jinit_0 this)
     this))
+
+(defun PickedUpLayerInterfaceFactoryInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getPickedUpLayerType_0) (defgeneric jm_getPickedUpLayerType_0 (this)))
@@ -44,4 +48,5 @@
   (error (JR.newException "AbstractMethodError" "getAnimationInterface")))
 
 
+(JR.classPackage "PickedUpLayerInterfaceFactoryInterface" "org.allbinary.game.layer.pickup")
 

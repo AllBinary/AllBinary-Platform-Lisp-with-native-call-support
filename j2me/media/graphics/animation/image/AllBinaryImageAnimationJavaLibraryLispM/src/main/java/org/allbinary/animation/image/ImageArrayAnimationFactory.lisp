@@ -28,6 +28,11 @@
 (defun ImageArrayAnimationFactory.jnew_4 (_imageArray _dx _dy _animationBehaviorFactory)
   (declare (ignorable _imageArray _dx _dy _animationBehaviorFactory))
   (let ((this (make-instance 'ImageArrayAnimationFactory)))
+    (ImageArrayAnimationFactory.jinit_4 this _imageArray _dx _dy _animationBehaviorFactory)
+    this))
+
+(defun ImageArrayAnimationFactory.jinit_4 (this _imageArray _dx _dy _animationBehaviorFactory)
+  (declare (ignorable this _imageArray _dx _dy _animationBehaviorFactory))
     (setf (slot-value this 'f_dx) 0)
     (setf (slot-value this 'f_dy) 0)
     
@@ -38,7 +43,7 @@
         (setf (slot-value this 'f_animationBehaviorFactory) _animationBehaviorFactory)
         (setf (slot-value this 'f_dx) _dx)
         (setf (slot-value this 'f_dy) _dy)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -58,6 +63,8 @@
   (declare (ignorable this _scaleProperties))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "ImageArrayAnimationFactory" "AnimationInterfaceFactoryInterface")
 
 
+(JR.classPackage "ImageArrayAnimationFactory" "org.allbinary.animation.image")
 

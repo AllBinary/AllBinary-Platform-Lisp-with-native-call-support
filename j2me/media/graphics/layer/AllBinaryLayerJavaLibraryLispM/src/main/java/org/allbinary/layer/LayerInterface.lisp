@@ -23,7 +23,11 @@
 
 (defun LayerInterface.jnew_0 ()
   (let ((this (make-instance 'LayerInterface)))
+    (LayerInterface.jinit_0 this)
     this))
+
+(defun LayerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getHeight_0) (defgeneric jm_getHeight_0 (this)))
@@ -132,6 +136,11 @@
 (defmethod jm_getType_0 ((this LayerInterface))
   (declare (ignorable this))
   (error (JR.newException "AbstractMethodError" "getType")))
+(JR.inheritStatics "LayerInterface" "NamedInterface")
+(JR.inheritStatics "LayerInterface" "PaintableInterface")
+(JR.inheritStatics "LayerInterface" "GroupInterfaceCompositeInterface")
+(JR.inheritStatics "LayerInterface" "PositionInterface")
 
 
+(JR.classPackage "LayerInterface" "org.allbinary.layer")
 

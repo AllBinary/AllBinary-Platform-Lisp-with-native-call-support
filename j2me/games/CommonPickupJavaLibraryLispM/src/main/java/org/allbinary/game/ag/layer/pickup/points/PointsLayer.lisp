@@ -25,12 +25,17 @@
 (defun PointsLayer.jnew_1 (_points)
   (declare (ignorable _points))
   (let ((this (make-instance 'PointsLayer)))
-    
+    (PointsLayer.jinit_1 this _points)
+    this))
+
+(defun PointsLayer.jinit_1 (this _points)
+  (declare (ignorable this _points))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "AllBinaryLayer" 3 this (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (Rectangle.jnew_3 (slot-value (PointFactory.jm_getInstance_0) 'f_ZERO_ZERO) 0 0) (ViewPosition.jm_getInstanceD_0))
+     nil)
         (setf (slot-value this 'f_points) _points)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -46,6 +51,8 @@
   (let ()
     (block jreturn
         (jm_addPoints_1 _scoreableInterface (slot-value this 'f_points)))))
+(JR.inheritStatics "PointsLayer" "AllBinaryLayer")
 
 
+(JR.classPackage "PointsLayer" "org.allbinary.game.ag.layer.pickup.points")
 

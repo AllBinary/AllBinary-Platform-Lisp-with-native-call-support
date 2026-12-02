@@ -29,6 +29,11 @@
 (defun GameInput.jnew_2 (_gameKeyEventList _removalGameKeyEventList)
   (declare (ignorable _gameKeyEventList _removalGameKeyEventList))
   (let ((this (make-instance 'GameInput)))
+    (GameInput.jinit_2 this _gameKeyEventList _removalGameKeyEventList)
+    this))
+
+(defun GameInput.jinit_2 (this _gameKeyEventList _removalGameKeyEventList)
+  (declare (ignorable this _gameKeyEventList _removalGameKeyEventList))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     
@@ -39,7 +44,7 @@
         (setf (slot-value this 'f_gameKeyEventList) _gameKeyEventList)
         (setf (slot-value this 'f_removalGameKeyEventList) _removalGameKeyEventList)
         (setf (slot-value this 'f_isRemoveDuplicateKeyPresses) (jm_isFeature_1 (Features.jm_getInstance_0) (slot-value (InputFeatureFactory.jm_getInstance_0) 'f_REMOVE_DUPLICATE_KEY_PRESSES)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_add_1) (defgeneric jm_add_1 (this p1)))
@@ -94,7 +99,7 @@
             (block jbreak (loop while (>= (setf _index (JR.i32 (- _index 1))) 0) do
                 (block jcontinue
             (setf _gameKeyEvent (aref (slot-value _list 'f_objectArray) _index))
-            (if (not (eq (jm_getSourceId_0 _gameKeyEvent) 1))
+            (if (/= (jm_getSourceId_0 _gameKeyEvent) 1)
                 (progn
                 (jm_removeAt_1 _list _index))))))))))
 
@@ -140,4 +145,5 @@
         (return-from jreturn (slot-value this 'f_gameKeyEventList)))))
 
 
+(JR.classPackage "GameInput" "org.allbinary.game.input")
 

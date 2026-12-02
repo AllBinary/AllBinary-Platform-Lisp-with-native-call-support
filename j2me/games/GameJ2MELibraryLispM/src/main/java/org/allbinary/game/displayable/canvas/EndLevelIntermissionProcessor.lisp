@@ -25,11 +25,17 @@
 (defun EndLevelIntermissionProcessor.jnew_1 (_gameCanvas)
   (declare (ignorable _gameCanvas))
   (let ((this (make-instance 'EndLevelIntermissionProcessor)))
+    (EndLevelIntermissionProcessor.jinit_1 this _gameCanvas)
+    this))
+
+(defun EndLevelIntermissionProcessor.jinit_1 (this _gameCanvas)
+  (declare (ignorable this _gameCanvas))
+  (JR.superInit "Processor" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_gameCanvas) _gameCanvas)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_0) (defgeneric jm_process_0 (this)))
@@ -38,6 +44,8 @@
   (let ()
     (block jreturn
         (jm_processEndLevelIntermissionGameState_0 (slot-value this 'f_gameCanvas)))))
+(JR.inheritStatics "EndLevelIntermissionProcessor" "Processor")
 
 
+(JR.classPackage "EndLevelIntermissionProcessor" "org.allbinary.game.displayable.canvas")
 

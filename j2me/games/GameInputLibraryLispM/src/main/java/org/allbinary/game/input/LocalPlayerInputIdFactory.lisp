@@ -36,12 +36,17 @@
     
 (defun LocalPlayerInputIdFactory.jnew_0 ()
   (let ((this (make-instance 'LocalPlayerInputIdFactory)))
+    (LocalPlayerInputIdFactory.jinit_0 this)
+    this))
+
+(defun LocalPlayerInputIdFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_MAX_NUMBER_OF_PLAYERS) 6)
     (setf (slot-value this 'f_MAX_FAST_DEVICEID) 65)
-    (setf (slot-value this 'f_deviceIdToplayerId) (JR.newArray 0 (slot-value this 'f_MAX_FAST_DEVICEID)))
-    (setf (slot-value this 'f_playerIdToDeviceId) (JR.newArray 0 (slot-value this 'f_MAX_NUMBER_OF_PLAYERS)))
-    (setf (slot-value this 'f_playersInPlay) (JR.newArray nil (slot-value this 'f_MAX_NUMBER_OF_PLAYERS)))
+    (setf (slot-value this 'f_deviceIdToplayerId) (JR.tagArray "I" (JR.newArray 0 (slot-value this 'f_MAX_FAST_DEVICEID))))
+    (setf (slot-value this 'f_playerIdToDeviceId) (JR.tagArray "I" (JR.newArray 0 (slot-value this 'f_MAX_NUMBER_OF_PLAYERS))))
+    (setf (slot-value this 'f_playersInPlay) (JR.tagArray "Z" (JR.newArray nil (slot-value this 'f_MAX_NUMBER_OF_PLAYERS))))
     (setf (slot-value this 'f_totalDevicesMapped) 0)
   (let (_index)
   (declare (ignorable _index))
@@ -52,7 +57,7 @@
                 (block jcontinue
             (setf (aref (slot-value this 'f_deviceIdToplayerId) _index) (JR.i32 (- 1))))
                 (setf _index (JR.i32 (- _index 1))))))))
-    this))
+  this)
 
     
 (defun LocalPlayerInputIdFactory.jm_getInstance_0 ()
@@ -156,4 +161,5 @@
         (return-from jreturn (slot-value this 'f_playersInPlay)))))
 
 
+(JR.classPackage "LocalPlayerInputIdFactory" "org.allbinary.game.input")
 

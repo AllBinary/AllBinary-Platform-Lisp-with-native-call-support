@@ -1,64 +1,67 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input.form
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2006 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.input.form
 
-local NullPathFindingLayer = require("org.allbinary.game.layer.NullPathFindingLayer")
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local WaypointLayer = require("org.allbinary.game.layer.waypoint.WaypointLayer")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass PrimaryWaypointHelper (JObject)
+  ((f_waypointLayer :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar PrimaryWaypointHelper.jcell_instance :jnone)
+(defun PrimaryWaypointHelper.jstatic_instance ()
+  (when (eq PrimaryWaypointHelper.jcell_instance :jnone) (setf PrimaryWaypointHelper.jcell_instance (PrimaryWaypointHelper.jnew_0)))
+  PrimaryWaypointHelper.jcell_instance)
+(defun (setf PrimaryWaypointHelper.jstatic_instance) (value) (setf PrimaryWaypointHelper.jcell_instance value))
 
-local PrimaryWaypointHelper = {}
-PrimaryWaypointHelper.__index = PrimaryWaypointHelper
-PrimaryWaypointHelper.className = "PrimaryWaypointHelper"
+    
+(defun PrimaryWaypointHelper.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (PrimaryWaypointHelper.jstatic_instance)))))
 
-function PrimaryWaypointHelper:_init_fields()
-    self.waypointLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-end
+    
+(defun PrimaryWaypointHelper.jnew_0 ()
+  (let ((this (make-instance 'PrimaryWaypointHelper)))
+    (PrimaryWaypointHelper.jinit_0 this)
+    this))
+
+(defun PrimaryWaypointHelper.jinit_0 (this)
+  (declare (ignorable this))
+    (setf (slot-value this 'f_waypointLayer) (NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER))
+  (let ()
+    (block jreturn nil))
+  this)
+
+    
+(unless (fboundp 'jm_getWaypointLayer_0) (defgeneric jm_getWaypointLayer_0 (this)))
+(defmethod jm_getWaypointLayer_0 ((this PrimaryWaypointHelper))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (slot-value this 'f_waypointLayer)))))
+
+    
+(unless (fboundp 'jm_setWaypointLayer_1) (defgeneric jm_setWaypointLayer_1 (this p1)))
+(defmethod jm_setWaypointLayer_1 ((this PrimaryWaypointHelper) _waypointLayer)
+  (declare (ignorable this _waypointLayer))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_waypointLayer) _waypointLayer))))
 
 
-function PrimaryWaypointHelper.getInstance()
-        return PrimaryWaypointHelper.instance
-end
-
-
-function PrimaryWaypointHelper.new()
-    local self = setmetatable({}, PrimaryWaypointHelper)
-    self:_init_fields()
-    return self
-end
-
-
-function PrimaryWaypointHelper:getWaypointLayer()
-        return self.waypointLayer
-end
-
-
-function PrimaryWaypointHelper:setWaypointLayer(waypointLayer)
-        self.waypointLayer = waypointLayer
-end
-
-PrimaryWaypointHelper.instance = PrimaryWaypointHelper.new()
-
-return PrimaryWaypointHelper
+(JR.classPackage "PrimaryWaypointHelper" "org.allbinary.game.input.form")
 

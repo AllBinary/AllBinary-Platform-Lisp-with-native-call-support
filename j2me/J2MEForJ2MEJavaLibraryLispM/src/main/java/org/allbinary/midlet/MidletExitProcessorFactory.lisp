@@ -29,7 +29,11 @@
 
 (defun MidletExitProcessorFactory.jnew_0 ()
   (let ((this (make-instance 'MidletExitProcessorFactory)))
+    (MidletExitProcessorFactory.jinit_0 this)
     this))
+
+(defun MidletExitProcessorFactory.jinit_0 (this)
+  this)
 
     
 (defun MidletExitProcessorFactory.jm_getInstance_0 ()
@@ -50,4 +54,5 @@
             (return-from jreturn (MidletExitProcessor.jnew_1 _midlet)))))))
 
 
+(JR.classPackage "MidletExitProcessorFactory" "org.allbinary.midlet")
 

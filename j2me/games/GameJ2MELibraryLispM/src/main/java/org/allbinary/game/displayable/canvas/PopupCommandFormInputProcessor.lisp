@@ -25,10 +25,15 @@
 (defun PopupCommandFormInputProcessor.jnew_5 (_gameKeyEventList _playerInputId _gameCanvas _form _popupMenuInputProcessor)
   (declare (ignorable _gameKeyEventList _playerInputId _gameCanvas _form _popupMenuInputProcessor))
   (let ((this (make-instance 'PopupCommandFormInputProcessor)))
+    (PopupCommandFormInputProcessor.jinit_5 this _gameKeyEventList _playerInputId _gameCanvas _form _popupMenuInputProcessor)
+    this))
+
+(defun PopupCommandFormInputProcessor.jinit_5 (this _gameKeyEventList _playerInputId _gameCanvas _form _popupMenuInputProcessor)
+  (declare (ignorable this _gameKeyEventList _playerInputId _gameCanvas _form _popupMenuInputProcessor))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "CommandFormInputProcessor" 4 this _gameKeyEventList _playerInputId _gameCanvas _form) nil)))
+  this)
 
     
 (unless (fboundp 'jm_processInput_1) (defgeneric jm_processInput_1 (this p1)))
@@ -45,6 +50,8 @@
   (let ()
     (block jreturn
         (call-next-method this _motionGestureEvent))))
+(JR.inheritStatics "PopupCommandFormInputProcessor" "CommandFormInputProcessor")
 
 
+(JR.classPackage "PopupCommandFormInputProcessor" "org.allbinary.game.displayable.canvas")
 

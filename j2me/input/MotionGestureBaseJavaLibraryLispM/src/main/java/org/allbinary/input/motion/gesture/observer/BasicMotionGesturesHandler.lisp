@@ -36,9 +36,15 @@
     
 (defun BasicMotionGesturesHandler.jnew_0 ()
   (let ((this (make-instance 'BasicMotionGesturesHandler)))
+    (BasicMotionGesturesHandler.jinit_0 this)
+    this))
+
+(defun BasicMotionGesturesHandler.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicEventHandler" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_2) (defgeneric jm_process_2 (this p1 p2)))
@@ -49,6 +55,8 @@
     (block jreturn
         (setf _baseMotionGestureEventListener _eventListenerInterface)
         (jm_onMotionGestureEvent_1 _baseMotionGestureEventListener _eventObject))))
+(JR.inheritStatics "BasicMotionGesturesHandler" "BasicEventHandler")
 
 
+(JR.classPackage "BasicMotionGesturesHandler" "org.allbinary.input.motion.gesture.observer")
 

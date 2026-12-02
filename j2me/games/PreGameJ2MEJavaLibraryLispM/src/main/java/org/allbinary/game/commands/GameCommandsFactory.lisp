@@ -65,6 +65,11 @@
     
 (defun GameCommandsFactory.jnew_0 ()
   (let ((this (make-instance 'GameCommandsFactory)))
+    (GameCommandsFactory.jinit_0 this)
+    this))
+
+(defun GameCommandsFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_TOGGLE_FULLSCREEN) (Command.jnew_4 "Toggle FullScreen" (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (Command.jstatic_SCREEN) 1))
     (setf (slot-value this 'f_TOGGLE_KEYBOARD) (Command.jnew_4 "Keyboard" (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (Command.jstatic_SCREEN) 1))
     (setf (slot-value this 'f_SET_MENU_DISPLAYABLE) (Command.jnew_4 "Set Menu Displayable" (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (Command.jstatic_SCREEN) 1))
@@ -94,7 +99,8 @@
     (setf (slot-value this 'f_BUY_COMMAND) (Command.jnew_4 "BUY" (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING) (Command.jstatic_SCREEN) 1))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
 
+(JR.classPackage "GameCommandsFactory" "org.allbinary.game.commands")
 

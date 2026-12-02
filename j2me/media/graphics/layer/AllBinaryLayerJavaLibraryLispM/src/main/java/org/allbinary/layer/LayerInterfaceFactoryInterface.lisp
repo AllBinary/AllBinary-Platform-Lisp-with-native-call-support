@@ -23,7 +23,11 @@
 
 (defun LayerInterfaceFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'LayerInterfaceFactoryInterface)))
+    (LayerInterfaceFactoryInterface.jinit_0 this)
     this))
+
+(defun LayerInterfaceFactoryInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getNextInstance_4) (defgeneric jm_getNextInstance_4 (this p1 p2 p3 p4)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getNextInstance")))
 
 
+(JR.classPackage "LayerInterfaceFactoryInterface" "org.allbinary.layer")
 

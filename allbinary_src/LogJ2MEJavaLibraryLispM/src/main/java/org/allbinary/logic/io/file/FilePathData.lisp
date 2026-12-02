@@ -37,11 +37,17 @@
     
 (defun FilePathData.jnew_0 ()
   (let ((this (make-instance 'FilePathData)))
+    (FilePathData.jinit_0 this)
+    this))
+
+(defun FilePathData.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_SEPARATORCHAR) 92)
     (setf (slot-value this 'f_PATH_START) (JR.unescape "\\\\\\\\"))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
 
+(JR.classPackage "FilePathData" "org.allbinary.logic.io.file")
 

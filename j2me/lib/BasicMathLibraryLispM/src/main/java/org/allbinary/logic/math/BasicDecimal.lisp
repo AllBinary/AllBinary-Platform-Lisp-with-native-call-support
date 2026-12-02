@@ -41,6 +41,11 @@
 (defun BasicDecimal.jnew_1 (_units)
   (declare (ignorable _units))
   (let ((this (make-instance 'BasicDecimal)))
+    (BasicDecimal.jinit_1 this _units)
+    this))
+
+(defun BasicDecimal.jinit_1 (this _units)
+  (declare (ignorable this _units))
     
     
     (setf (slot-value this 'f_factor) (slot-value (ScaleFactorFactory.jm_getInstance_0) 'f_DEFAULT_SCALE_FACTOR))
@@ -49,7 +54,7 @@
     (block jreturn
         (setf (slot-value this 'f_units) _units)
         (jm_updateScaled_0 this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setint_1) (defgeneric jm_setint_1 (this p1)))
@@ -235,4 +240,5 @@
         (return-from jreturn (slot-value this 'f_factorValue)))))
 
 
+(JR.classPackage "BasicDecimal" "org.allbinary.logic.math")
 

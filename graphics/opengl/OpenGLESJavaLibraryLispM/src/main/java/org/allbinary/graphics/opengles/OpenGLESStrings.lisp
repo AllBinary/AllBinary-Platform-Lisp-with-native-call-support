@@ -1,112 +1,122 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.graphics.opengles
 
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(defclass OpenGLESStrings (JObject)
+  ())
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defun OpenGLESStrings.jnew_0 ()
+  (let ((this (make-instance 'OpenGLESStrings)))
+    (OpenGLESStrings.jinit_0 this)
+    this))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun OpenGLESStrings.jinit_0 (this)
+  this)
 
-local OpenGLESStrings = {}
-OpenGLESStrings.__index = OpenGLESStrings
-OpenGLESStrings.className = "OpenGLESStrings"
+    
+(unless (fboundp 'jm_set_1) (defgeneric jm_set_1 (this p1)))
+(defmethod jm_set_1 ((this OpenGLESStrings) _gl)
+  (declare (ignorable this _gl))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
 
-function OpenGLESStrings.new()
-    local self = setmetatable({}, OpenGLESStrings)
-    return self
-end
+    
+(unless (fboundp 'jm_initFont_3) (defgeneric jm_initFont_3 (this p1 p2 p3)))
+(defmethod jm_initFont_3 ((this OpenGLESStrings) _gl _width _height)
+  (declare (ignorable this _gl _width _height))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
+
+    
+(unless (fboundp 'jm_update_3) (defgeneric jm_update_3 (this p1 p2 p3)))
+(defmethod jm_update_3 ((this OpenGLESStrings) _gl _width _height)
+  (declare (ignorable this _gl _width _height))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
+
+    
+(unless (fboundp 'jm_drawChar_6) (defgeneric jm_drawChar_6 (this p1 p2 p3 p4 p5 p6)))
+(defmethod jm_drawChar_6 ((this OpenGLESStrings) _gl _graphics _character _x _y _anchor)
+  (declare (ignorable this _gl _graphics _character _x _y _anchor))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
+
+    
+(unless (fboundp 'jm_drawChars_8) (defgeneric jm_drawChars_8 (this p1 p2 p3 p4 p5 p6 p7 p8)))
+(defmethod jm_drawChars_8 ((this OpenGLESStrings) _gl _graphics _data _offset _length _x _y _anchor)
+  (declare (ignorable this _gl _graphics _data _offset _length _x _y _anchor))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
+
+    
+(unless (fboundp 'jm_drawString_6) (defgeneric jm_drawString_6 (this p1 p2 p3 p4 p5 p6)))
+(defmethod jm_drawString_6 ((this OpenGLESStrings) _gl _graphics _string _x _y _anchor)
+  (declare (ignorable this _gl _graphics _string _x _y _anchor))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
+
+    
+(unless (fboundp 'jm_drawSubstring_8) (defgeneric jm_drawSubstring_8 (this p1 p2 p3 p4 p5 p6 p7 p8)))
+(defmethod jm_drawSubstring_8 ((this OpenGLESStrings) _gl _graphics _string _offset _len _x _y _anchor)
+  (declare (ignorable this _gl _graphics _string _offset _len _x _y _anchor))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
+
+    
+(unless (fboundp 'jm_charWidth_1) (defgeneric jm_charWidth_1 (this p1)))
+(defmethod jm_charWidth_1 ((this OpenGLESStrings) _ch)
+  (declare (ignorable this _ch))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
+
+    
+(unless (fboundp 'jm_charsWidth_3) (defgeneric jm_charsWidth_3 (this p1 p2 p3)))
+(defmethod jm_charsWidth_3 ((this OpenGLESStrings) _ch _offset _length)
+  (declare (ignorable this _ch _offset _length))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
+
+    
+(unless (fboundp 'jm_stringWidth_1) (defgeneric jm_stringWidth_1 (this p1)))
+(defmethod jm_stringWidth_1 ((this OpenGLESStrings) _string)
+  (declare (ignorable this _string))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
+
+    
+(unless (fboundp 'jm_stringWidth_3) (defgeneric jm_stringWidth_3 (this p1 p2 p3)))
+(defmethod jm_stringWidth_3 ((this OpenGLESStrings) _string _offset _len)
+  (declare (ignorable this _string _offset _len))
+  (let ()
+    (block jreturn
+        (JR.throw (JR.newException "RuntimeException")))))
 
 
--- throws Exception
-function OpenGLESStrings:set(gl)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function OpenGLESStrings:initFont(gl, width, height)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function OpenGLESStrings:update(gl, width, height)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function OpenGLESStrings:drawChar(gl, graphics, character, x, y, anchor)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function OpenGLESStrings:drawChars(gl, graphics, data, offset, length, x, y, anchor)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function OpenGLESStrings:drawString(gl, graphics, string, x, y, anchor)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function OpenGLESStrings:drawSubstring(gl, graphics, string, offset, len, x, y, anchor)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function OpenGLESStrings:charWidth(ch)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function OpenGLESStrings:charsWidth(ch, offset, length)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function OpenGLESStrings:stringWidth(string)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function OpenGLESStrings:stringWidth(string, offset, len)
-        error(java_exception("RuntimeException"), 0)
-end
-
-return OpenGLESStrings
+(JR.classPackage "OpenGLESStrings" "org.allbinary.graphics.opengles")
 

@@ -1,55 +1,47 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.layer
 
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass PlayerOwnedRTSLayers (JObject)
+  ((f_rtsLayerList :initform nil)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun PlayerOwnedRTSLayers.jnew_0 ()
+  (let ((this (make-instance 'PlayerOwnedRTSLayers)))
+    (PlayerOwnedRTSLayers.jinit_0 this)
+    this))
 
-local PlayerOwnedRTSLayers = {}
-PlayerOwnedRTSLayers.__index = PlayerOwnedRTSLayers
-PlayerOwnedRTSLayers.className = "PlayerOwnedRTSLayers"
+(defun PlayerOwnedRTSLayers.jinit_0 (this)
+    (setf (slot-value this 'f_rtsLayerList) (BasicArrayListD.jnew_0))
+  this)
 
-function PlayerOwnedRTSLayers:_init_fields()
-    self.rtsLayerList = BasicArrayListD.new()
-end
+    
+(unless (fboundp 'jm_toString_0) (defgeneric jm_toString_0 (this)))
+(defmethod jm_toString_0 ((this PlayerOwnedRTSLayers))
+  (declare (ignorable this))
+  (let (_stringBuffer)
+  (declare (ignorable _stringBuffer))
+    (block jreturn
+        (setf _stringBuffer (StringMaker.jnew_0))
+        (jm_append_1 _stringBuffer "All: ")
+        (jm_appendint_1 _stringBuffer (jm_size_0 (slot-value this 'f_rtsLayerList)))
+        (return-from jreturn (jm_toString_0 _stringBuffer)))))
 
-function PlayerOwnedRTSLayers.new()
-    local self = setmetatable({}, PlayerOwnedRTSLayers)
-    self:_init_fields()
-    return self
-end
 
-
-function PlayerOwnedRTSLayers:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("All: ")
-        stringBuffer:appendint(self.rtsLayerList:size())
-        return tostring(stringBuffer)
-end
-PlayerOwnedRTSLayers.__tostring = function(self) return self:toString() end
-
-return PlayerOwnedRTSLayers
+(JR.classPackage "PlayerOwnedRTSLayers" "org.allbinary.game.layer")
 

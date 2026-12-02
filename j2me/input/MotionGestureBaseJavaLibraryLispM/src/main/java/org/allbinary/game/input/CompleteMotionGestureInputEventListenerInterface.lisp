@@ -23,13 +23,19 @@
 
 (defun CompleteMotionGestureInputEventListenerInterface.jnew_0 ()
   (let ((this (make-instance 'CompleteMotionGestureInputEventListenerInterface)))
+    (CompleteMotionGestureInputEventListenerInterface.jinit_0 this)
     this))
+
+(defun CompleteMotionGestureInputEventListenerInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_onCompleteMotionGestureInputEvent_1) (defgeneric jm_onCompleteMotionGestureInputEvent_1 (this p1)))
 (defmethod jm_onCompleteMotionGestureInputEvent_1 ((this CompleteMotionGestureInputEventListenerInterface) _completeMotionGestureInputEvent)
   (declare (ignorable this _completeMotionGestureInputEvent))
   (error (JR.newException "AbstractMethodError" "onCompleteMotionGestureInputEvent")))
+(JR.inheritStatics "CompleteMotionGestureInputEventListenerInterface" "EventListenerInterface")
 
 
+(JR.classPackage "CompleteMotionGestureInputEventListenerInterface" "org.allbinary.game.input")
 

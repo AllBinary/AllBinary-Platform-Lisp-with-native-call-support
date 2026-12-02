@@ -1,66 +1,65 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.map
 
-local AllBinaryGameCanvas = require("org.allbinary.game.displayable.canvas.AllBinaryGameCanvas")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass ColorFromEventUtil (JObject)
+  ((f_YELLOW :initform nil)
+   (f_COLOR_INT :initform 0)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar ColorFromEventUtil.jcell_instance :jnone)
+(defun ColorFromEventUtil.jstatic_instance ()
+  (when (eq ColorFromEventUtil.jcell_instance :jnone) (setf ColorFromEventUtil.jcell_instance (ColorFromEventUtil.jnew_0)))
+  ColorFromEventUtil.jcell_instance)
+(defun (setf ColorFromEventUtil.jstatic_instance) (value) (setf ColorFromEventUtil.jcell_instance value))
 
-local ColorFromEventUtil = {}
-ColorFromEventUtil.__index = ColorFromEventUtil
-ColorFromEventUtil.className = "ColorFromEventUtil"
+(defun ColorFromEventUtil.jnew_0 ()
+  (let ((this (make-instance 'ColorFromEventUtil)))
+    (ColorFromEventUtil.jinit_0 this)
+    this))
 
-function ColorFromEventUtil:_init_fields()
-    self.YELLOW = BasicColorFactory.getInstance().YELLOW
-    self.COLOR_INT = math.tointeger(self.YELLOW // 1)
-end
+(defun ColorFromEventUtil.jinit_0 (this)
+    (setf (slot-value this 'f_YELLOW) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_YELLOW))
+    (setf (slot-value this 'f_COLOR_INT) (jm_intValue_0 (slot-value this 'f_YELLOW)))
+  this)
 
-function ColorFromEventUtil.new()
-    local self = setmetatable({}, ColorFromEventUtil)
-    self:_init_fields()
-    return self
-end
+    
+(defun ColorFromEventUtil.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (ColorFromEventUtil.jstatic_instance)))))
+
+    
+(unless (fboundp 'jm_getForegroundColor_1) (defgeneric jm_getForegroundColor_1 (this p1)))
+(defmethod jm_getForegroundColor_1 ((this ColorFromEventUtil) _gameCanvasInterface)
+  (declare (ignorable this _gameCanvasInterface))
+  (let (_color _geographicMapCompositeInterface _geographicMapInterface _foregroundBasicColor)
+  (declare (ignorable _color _geographicMapCompositeInterface _geographicMapInterface _foregroundBasicColor))
+    (block jreturn
+        (setf _color (slot-value this 'f_YELLOW))
+        (setf _geographicMapCompositeInterface (jm_getLayerManager_0 _gameCanvasInterface))
+        (setf _geographicMapInterface (aref (jm_getGeographicMapInterface_0 _geographicMapCompositeInterface) 0))
+        (if (not (null _geographicMapInterface))
+            (progn
+            (setf _foregroundBasicColor (jm_getForegroundBasicColor_0 _geographicMapInterface))
+            (setf _color _foregroundBasicColor)))
+        (return-from jreturn _color))))
 
 
-function ColorFromEventUtil.getInstance()
-        return ColorFromEventUtil.instance
-end
-
-
-function ColorFromEventUtil:getForegroundColor(gameCanvasInterface)
-        local color = self.YELLOW
-        local geographicMapCompositeInterface = gameCanvasInterface:getLayerManager()
-        local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-        if geographicMapInterface ~= nil then
-            local foregroundBasicColor = geographicMapInterface:getForegroundBasicColor()
-            color = foregroundBasicColor
-        end
-        return color
-end
-
-ColorFromEventUtil.instance = ColorFromEventUtil.new()
-
-return ColorFromEventUtil
+(JR.classPackage "ColorFromEventUtil" "org.allbinary.media.graphics.geography.map")
 

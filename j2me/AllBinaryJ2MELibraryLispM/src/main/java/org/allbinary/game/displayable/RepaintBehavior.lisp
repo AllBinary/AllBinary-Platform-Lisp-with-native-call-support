@@ -30,9 +30,13 @@
 
 (defun RepaintBehavior.jnew_0 ()
   (let ((this (make-instance 'RepaintBehavior)))
+    (RepaintBehavior.jinit_0 this)
+    this))
+
+(defun RepaintBehavior.jinit_0 (this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_NAME) "RepaintBehavior")
-    this))
+  this)
 
     
 (defun RepaintBehavior.jm_getInstance_0 ()
@@ -64,4 +68,5 @@
             (jm_start_0 _thread))))))
 
 
+(JR.classPackage "RepaintBehavior" "org.allbinary.game.displayable")
 

@@ -23,7 +23,11 @@
 
 (defun GroupItemArrayFactoryInterface.jnew_0 ()
   (let ((this (make-instance 'GroupItemArrayFactoryInterface)))
+    (GroupItemArrayFactoryInterface.jinit_0 this)
     this))
+
+(defun GroupItemArrayFactoryInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_1) (defgeneric jm_getInstance_1 (this p1)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getInstance")))
 
 
+(JR.classPackage "GroupItemArrayFactoryInterface" "org.allbinary.game.layer.identification")
 

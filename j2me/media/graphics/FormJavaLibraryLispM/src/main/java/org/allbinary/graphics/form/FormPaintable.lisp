@@ -25,11 +25,17 @@
 (defun FormPaintable.jnew_1 (_form)
   (declare (ignorable _form))
   (let ((this (make-instance 'FormPaintable)))
+    (FormPaintable.jinit_1 this _form)
+    this))
+
+(defun FormPaintable.jinit_1 (this _form)
+  (declare (ignorable this _form))
+  (JR.superInit "Paintable" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_form) _form)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -46,6 +52,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_form)))))
+(JR.inheritStatics "FormPaintable" "Paintable")
 
 
+(JR.classPackage "FormPaintable" "org.allbinary.graphics.form")
 

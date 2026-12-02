@@ -26,12 +26,18 @@
 (defun ProgressMidlet.jnew_1 (_clientInformationFactory)
   (declare (ignorable _clientInformationFactory))
   (let ((this (make-instance 'ProgressMidlet)))
+    (ProgressMidlet.jinit_1 this _clientInformationFactory)
+    this))
+
+(defun ProgressMidlet.jinit_1 (this _clientInformationFactory)
+  (declare (ignorable this _clientInformationFactory))
+  (JR.superInit "AllBinaryMidlet" 0 this)
     
   (let ()
     (block jreturn
         (jm_preInit_0 this)
         (setf (slot-value this 'f_abeClientInformation) (jm_getInstance_0 _clientInformationFactory))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_preInit_0) (defgeneric jm_preInit_0 (this)))
@@ -52,12 +58,14 @@
             (setf _primaryThreadPool (PrimaryThreadPool.jm_getInstance_0))
             (setf _runnable (ExitRunnable.jnew_3 this _processor _isProgress))
             (jm_runTask_1 _primaryThreadPool _runnable))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "exit" _e)
             (handler-case (progn
                 (jm_process_0 _processor))
-                (error (_e2) (declare (ignorable _e2))
-                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "exit" _e))))))))
+                (error (jcaught) (let ((_e2 (JR.caught jcaught))) (declare (ignorable _e2))
+                (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this "exit" _e))))))))))
+(JR.inheritStatics "ProgressMidlet" "AllBinaryMidlet")
 
 
+(JR.classPackage "ProgressMidlet" "org.allbinary.midlet")
 

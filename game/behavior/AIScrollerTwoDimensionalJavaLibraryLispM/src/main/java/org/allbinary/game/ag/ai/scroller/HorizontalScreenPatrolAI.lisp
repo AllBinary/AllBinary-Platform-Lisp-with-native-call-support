@@ -38,6 +38,14 @@
 (defun HorizontalScreenPatrolAI.jnew_3 (_hashtable _ownerLayerInterface _gameInput)
   (declare (ignorable _hashtable _ownerLayerInterface _gameInput))
   (let ((this (make-instance 'HorizontalScreenPatrolAI)))
+    (HorizontalScreenPatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
+    this))
+
+(defun HorizontalScreenPatrolAI.jinit_3 (this _hashtable _ownerLayerInterface _gameInput)
+  (declare (ignorable this _hashtable _ownerLayerInterface _gameInput))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "BasicAI" 2 this _ownerLayerInterface _gameInput)
     (setf (slot-value this 'f_keyDirection) (Canvas.jstatic_LEFT))
     (setf (slot-value this 'f_displayInfoSingleton) (DisplayInfoSingleton.jm_getInstance_0))
     (setf (slot-value this 'f_firingX) (jm_getLastHalfWidth_0 (slot-value this 'f_displayInfoSingleton)))
@@ -45,15 +53,12 @@
     (setf (slot-value this 'f_MAX_FIRE) 28)
     (setf (slot-value this 'f_timeDelayHelper) (TimeDelayHelper.jnew_1 240))
     (setf (slot-value this 'f_secondaryPlayerQueue) (SecondaryPlayerQueueFactory.jm_getInstance_0))
-    
-  (let ()
-    (block jreturn
-        nil
+     nil)
         (setf (slot-value this 'f_sound) (jm_get_1 _hashtable (HorizontalScreenPatrolAI.jstatic_SOUND)))
         (if (null (slot-value this 'f_sound))
             (progn
-            (error (JR.newException "Exception" "No Sound Provided!!"))))))
-    this))
+            (JR.throw (JR.newException "Exception" "No Sound Provided!!"))))))
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
@@ -94,6 +99,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "HorizontalScreenPatrolAI" "BasicAI")
 
 
+(JR.classPackage "HorizontalScreenPatrolAI" "org.allbinary.game.ag.ai.scroller")
 

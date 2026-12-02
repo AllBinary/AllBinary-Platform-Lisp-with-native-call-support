@@ -30,16 +30,23 @@
     
 (defun ExplosionBasicSound.jnew_0 ()
   (let ((this (make-instance 'ExplosionBasicSound)))
+    (ExplosionBasicSound.jinit_0 this)
+    this))
+
+(defun ExplosionBasicSound.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "CompositeSound" 1 this "resource:/wav/explosion.wav") nil)))
+  this)
 
     
 (defun ExplosionBasicSound.jm_getInstance_0 ()
   (let ()
     (block jreturn
         (return-from jreturn (ExplosionBasicSound.jstatic_soundInterface)))))
+(JR.inheritStatics "ExplosionBasicSound" "CompositeSound")
 
 
+(JR.classPackage "ExplosionBasicSound" "org.allbinary.ag.weapon.media.audio")
 

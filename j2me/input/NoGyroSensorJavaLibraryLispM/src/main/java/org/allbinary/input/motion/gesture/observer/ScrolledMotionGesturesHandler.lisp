@@ -36,9 +36,15 @@
     
 (defun ScrolledMotionGesturesHandler.jnew_0 ()
   (let ((this (make-instance 'ScrolledMotionGesturesHandler)))
+    (ScrolledMotionGesturesHandler.jinit_0 this)
+    this))
+
+(defun ScrolledMotionGesturesHandler.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BasicEventHandler" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_2) (defgeneric jm_process_2 (this p1 p2)))
@@ -49,6 +55,8 @@
     (block jreturn
         (setf _baseMotionGestureEventListener _eventListenerInterface)
         (jm_onScrolledMotionGestureEvent_1 _baseMotionGestureEventListener _eventObject))))
+(JR.inheritStatics "ScrolledMotionGesturesHandler" "BasicEventHandler")
 
 
+(JR.classPackage "ScrolledMotionGesturesHandler" "org.allbinary.input.motion.gesture.observer")
 

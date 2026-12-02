@@ -1,50 +1,49 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+;;;; 
+;;;; AllBinary Open License Version 1 
+;;;; Copyright (c) 2003 AllBinary 
+;;;;  
+;;;; By agreeing to this license you and any business entity you represent are 
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;;;  
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;;;  
+;;;; Created By: Travis Berthelot 
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.game.input
 
-local GameKeyEvent = require("org.allbinary.game.input.event.GameKeyEvent")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local RTSPlayerGameInputProcessor = require("org.allbinary.game.input.RTSPlayerGameInputProcessor")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass RTSPlayerLeftGameInputProcessor (RTSPlayerGameInputProcessor)
+  ())
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun RTSPlayerLeftGameInputProcessor.jnew_1 (_rtsPlayerGameInput)
+  (declare (ignorable _rtsPlayerGameInput))
+  (let ((this (make-instance 'RTSPlayerLeftGameInputProcessor)))
+    (RTSPlayerLeftGameInputProcessor.jinit_1 this _rtsPlayerGameInput)
+    this))
 
-local RTSPlayerLeftGameInputProcessor = {}
-RTSPlayerLeftGameInputProcessor.__index = RTSPlayerLeftGameInputProcessor
-RTSPlayerLeftGameInputProcessor.className = "RTSPlayerLeftGameInputProcessor"
-setmetatable(RTSPlayerLeftGameInputProcessor, {__index = RTSPlayerGameInputProcessor})
+(defun RTSPlayerLeftGameInputProcessor.jinit_1 (this _rtsPlayerGameInput)
+  (declare (ignorable this _rtsPlayerGameInput))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "RTSPlayerGameInputProcessor" 1 this _rtsPlayerGameInput) nil)))
+  this)
+
+    
+(unless (fboundp 'jm_processEvent_2) (defgeneric jm_processEvent_2 (this p1 p2)))
+(defmethod jm_processEvent_2 ((this RTSPlayerLeftGameInputProcessor) _allbinaryLayerManager _gameKeyEvent)
+  (declare (ignorable this _allbinaryLayerManager _gameKeyEvent))
+  (let ()
+    (block jreturn
+        (jm_left_0 (slot-value this 'f_rtsPlayerGameInput)))))
+(JR.inheritStatics "RTSPlayerLeftGameInputProcessor" "RTSPlayerGameInputProcessor")
 
 
-function RTSPlayerLeftGameInputProcessor.new(rtsPlayerGameInput)
-    local self = setmetatable(RTSPlayerGameInputProcessor.new(rtsPlayerGameInput), RTSPlayerLeftGameInputProcessor)
-        -- super(...) made self above
-    return self
-end
-
-
--- throws Exception
-function RTSPlayerLeftGameInputProcessor:processEvent(allbinaryLayerManager, gameKeyEvent)
-        self.rtsPlayerGameInput:left()
-end
-
-return RTSPlayerLeftGameInputProcessor
+(JR.classPackage "RTSPlayerLeftGameInputProcessor" "org.allbinary.game.input")
 

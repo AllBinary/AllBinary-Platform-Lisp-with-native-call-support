@@ -29,7 +29,11 @@
 
 (defun PlatformBitmapBaseFactory.jnew_0 ()
   (let ((this (make-instance 'PlatformBitmapBaseFactory)))
+    (PlatformBitmapBaseFactory.jinit_0 this)
     this))
+
+(defun PlatformBitmapBaseFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_createBitmap_1) (defgeneric jm_createBitmap_1 (this p1)))
@@ -37,7 +41,8 @@
   (declare (ignorable this _image))
   (let ()
     (block jreturn
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
 
+(JR.classPackage "PlatformBitmapBaseFactory" "org.allbinary.platform.graphics")
 

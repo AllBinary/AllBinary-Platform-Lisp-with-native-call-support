@@ -26,12 +26,17 @@
 (defun GameKeyCompleteMotionGestureInputEvent.jnew_3 (_name _motionGestureInput _inputToGameKeyMapping)
   (declare (ignorable _name _motionGestureInput _inputToGameKeyMapping))
   (let ((this (make-instance 'GameKeyCompleteMotionGestureInputEvent)))
-    (setf (slot-value this 'f_gameKey) (GameKey.jstatic_NULL_GAME_KEY))
-    (setf (slot-value this 'f_gameKeyEvent) (GameKeyEvent.jstatic_NONE))
+    (GameKeyCompleteMotionGestureInputEvent.jinit_3 this _name _motionGestureInput _inputToGameKeyMapping)
+    this))
+
+(defun GameKeyCompleteMotionGestureInputEvent.jinit_3 (this _name _motionGestureInput _inputToGameKeyMapping)
+  (declare (ignorable this _name _motionGestureInput _inputToGameKeyMapping))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "CompleteMotionGestureInputEvent" 2 this _name _motionGestureInput)
+    (setf (slot-value this 'f_gameKey) (GameKey.jstatic_NULL_GAME_KEY))
+    (setf (slot-value this 'f_gameKeyEvent) (GameKeyEvent.jstatic_NONE)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_getSourceId_0) (defgeneric jm_getSourceId_0 (this)))
@@ -79,6 +84,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_gameKey)))))
+(JR.inheritStatics "GameKeyCompleteMotionGestureInputEvent" "CompleteMotionGestureInputEvent")
+(JR.inheritStatics "GameKeyCompleteMotionGestureInputEvent" "GameKeyEventSourceInterface")
 
 
+(JR.classPackage "GameKeyCompleteMotionGestureInputEvent" "org.allbinary.game.input.motion.action")
 

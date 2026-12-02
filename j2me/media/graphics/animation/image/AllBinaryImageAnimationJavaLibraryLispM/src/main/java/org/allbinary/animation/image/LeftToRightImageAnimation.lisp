@@ -26,16 +26,21 @@
 (defun LeftToRightImageAnimation.jnew_3 (_image _sequenceArray _animationBehavior)
   (declare (ignorable _image _sequenceArray _animationBehavior))
   (let ((this (make-instance 'LeftToRightImageAnimation)))
-    
-    (setf (slot-value this 'f_anchor) (Anchor.jstatic_TOP_LEFT))
+    (LeftToRightImageAnimation.jinit_3 this _image _sequenceArray _animationBehavior)
+    this))
+
+(defun LeftToRightImageAnimation.jinit_3 (this _image _sequenceArray _animationBehavior)
+  (declare (ignorable this _image _sequenceArray _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "ImageSegmentAnimation" 3 this _image _sequenceArray _animationBehavior)
+    
+    (setf (slot-value this 'f_anchor) (Anchor.jstatic_TOP_LEFT)) nil)
         (setf (slot-value this 'f_currentWidth) 0)
         (if (eq (aref (jm_getSequence_0 this) 0) (JR.i32 (- 1)))
             (progn
             (jm_setFrame_1 this (JR.i32 (- (jm_getSize_0 this) 1)))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_nextFrame_0) (defgeneric jm_nextFrame_0 (this)))
@@ -87,6 +92,8 @@
   (let ()
     (block jreturn
         (jm_drawRegion_9 _graphics (jm_getImage_0 this) (jm_getStartX_0 this) (jm_getStartY_0 this) (slot-value this 'f_currentWidth) (jm_getDrawHeight_0 this) (Sprite.jstatic_TRANS_NONE) _x _y (slot-value this 'f_anchor)))))
+(JR.inheritStatics "LeftToRightImageAnimation" "ImageSegmentAnimation")
 
 
+(JR.classPackage "LeftToRightImageAnimation" "org.allbinary.animation.image")
 

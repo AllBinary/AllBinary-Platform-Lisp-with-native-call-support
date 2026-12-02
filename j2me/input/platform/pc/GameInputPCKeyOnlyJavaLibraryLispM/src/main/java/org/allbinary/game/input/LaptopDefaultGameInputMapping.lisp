@@ -24,10 +24,15 @@
     
 (defun LaptopDefaultGameInputMapping.jnew_0 ()
   (let ((this (make-instance 'LaptopDefaultGameInputMapping)))
+    (LaptopDefaultGameInputMapping.jinit_0 this)
+    this))
+
+(defun LaptopDefaultGameInputMapping.jinit_0 (this)
+  (declare (ignorable this))
   (let (_inputToGameKeyMapping _pcKeyFactory _gameKeyFactory)
   (declare (ignorable _inputToGameKeyMapping _pcKeyFactory _gameKeyFactory))
     (block jreturn
-        nil
+        (progn (JR.superInit "PersistentInputMapping" 1 this (slot-value (GamePersistanceStrings.jm_getInstance_0) 'f_DEFAULT_INPUT_MAPPING_RECORD_ID)) nil)
         (setf _inputToGameKeyMapping (jm_getInputMapping_0 this))
         (setf _pcKeyFactory (PCKeyFactory.jm_getInstance_0))
         (setf _gameKeyFactory (GameKeyFactory.jm_getInstance_0))
@@ -78,7 +83,9 @@
         (jm_add_2 _inputToGameKeyMapping (slot-value _gameKeyFactory 'f_KEY_STAR) (slot-value _pcKeyFactory 'f_STAR))
         (jm_add_2 _inputToGameKeyMapping (slot-value _gameKeyFactory 'f_LEVEL_DOWN) (slot-value _pcKeyFactory 'f_COMMA))
         (jm_add_2 _inputToGameKeyMapping (slot-value _gameKeyFactory 'f_LEVEL_UP) (slot-value _pcKeyFactory 'f_PERIOD))))
-    this))
+  this)
+(JR.inheritStatics "LaptopDefaultGameInputMapping" "PersistentInputMapping")
 
 
+(JR.classPackage "LaptopDefaultGameInputMapping" "org.allbinary.game.input")
 

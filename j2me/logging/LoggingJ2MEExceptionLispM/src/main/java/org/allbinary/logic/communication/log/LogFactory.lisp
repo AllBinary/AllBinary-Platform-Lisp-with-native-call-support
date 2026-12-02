@@ -30,7 +30,11 @@
 
 (defun LogFactory.jnew_0 ()
   (let ((this (make-instance 'LogFactory)))
+    (LogFactory.jinit_0 this)
     this))
+
+(defun LogFactory.jinit_0 (this)
+  this)
 
     
 (defun LogFactory.jm_getInstanceD_0 ()
@@ -56,4 +60,5 @@
         (return-from jreturn (LogFactory.jstatic_LOG)))))
 
 
+(JR.classPackage "LogFactory" "org.allbinary.logic.communication.log")
 

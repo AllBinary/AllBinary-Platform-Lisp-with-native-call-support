@@ -42,6 +42,12 @@
 (defun BasicAI.jnew_2 (_ownerLayerInterface _gameInput)
   (declare (ignorable _ownerLayerInterface _gameInput))
   (let ((this (make-instance 'BasicAI)))
+    (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
+    this))
+
+(defun BasicAI.jinit_2 (this _ownerLayerInterface _gameInput)
+  (declare (ignorable this _ownerLayerInterface _gameInput))
+  (JR.superInit "ArtificialIntelligence" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_gameKeyEventFactory) (GameKeyEventFactory.jm_getInstance_0))
@@ -52,7 +58,7 @@
     (block jreturn
         (setf (slot-value this 'f_ownerLayerInterface) _ownerLayerInterface)
         (setf (slot-value this 'f_gameInput) _gameInput)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
@@ -60,7 +66,7 @@
   (declare (ignorable this _allBinaryLayerManager))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_processKeyAI_1) (defgeneric jm_processKeyAI_1 (this p1)))
@@ -133,6 +139,9 @@
   (let ()
     (block jreturn
         (return-from jreturn 1))))
+(JR.inheritStatics "BasicAI" "ArtificialIntelligence")
+(JR.inheritStatics "BasicAI" "GameKeyEventSourceInterface")
 
 
+(JR.classPackage "BasicAI" "org.allbinary.game.ai")
 

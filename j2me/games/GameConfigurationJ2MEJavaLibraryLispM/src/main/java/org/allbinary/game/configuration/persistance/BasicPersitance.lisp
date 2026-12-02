@@ -31,6 +31,11 @@
 (defun BasicPersitance.jnew_1 (_recordId)
   (declare (ignorable _recordId))
   (let ((this (make-instance 'BasicPersitance)))
+    (BasicPersitance.jinit_1 this _recordId)
+    this))
+
+(defun BasicPersitance.jinit_1 (this _recordId)
+  (declare (ignorable this _recordId))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_persistanceStrings) (PersistanceStrings.jm_getInstance_0))
@@ -41,7 +46,7 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_recordId) _recordId)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_deleteRecoreStore_1) (defgeneric jm_deleteRecoreStore_1 (this p1)))
@@ -80,8 +85,8 @@
             (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (slot-value this 'f_persistanceStrings) 'f_DELETING_WITH_ID)) _deleteId)) this (slot-value (slot-value this 'f_commonStrings) 'f_delete))
             (setf _recordStore (RecordStore.jm_openRecordStore_2 (jm_getRecordId_1 this _abeClientInformation) t))
             (jm_deleteRecord_1 _recordStore _deleteId))
-            (error (_e) (declare (ignorable _e))
-            (error _e)))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+            (JR.throw _e))))
             (progn
             (if (not (null _recordStore))
                 (progn
@@ -122,4 +127,5 @@
         (jm_clear_0 (slot-value this 'f_idList)))))
 
 
+(JR.classPackage "BasicPersitance" "org.allbinary.game.configuration.persistance")
 

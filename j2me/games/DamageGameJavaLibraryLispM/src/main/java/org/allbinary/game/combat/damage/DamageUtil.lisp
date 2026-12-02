@@ -37,11 +37,16 @@
     
 (defun DamageUtil.jnew_0 ()
   (let ((this (make-instance 'DamageUtil)))
+    (DamageUtil.jinit_0 this)
+    this))
+
+(defun DamageUtil.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_COLLIDE) "collide")
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_2) (defgeneric jm_process_2 (this p1 p2)))
@@ -72,4 +77,5 @@
             (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 _stringBuffer) _collidableInterfaceCompositeInterface1 (slot-value this 'f_COLLIDE)))))))
 
 
+(JR.classPackage "DamageUtil" "org.allbinary.game.combat.damage")
 

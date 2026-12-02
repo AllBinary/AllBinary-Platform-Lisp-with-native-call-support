@@ -24,9 +24,15 @@
     
 (defun NullAI.jnew_0 ()
   (let ((this (make-instance 'NullAI)))
+    (NullAI.jinit_0 this)
+    this))
+
+(defun NullAI.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "ArtificialIntelligence" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
@@ -34,6 +40,8 @@
   (declare (ignorable this _allBinaryLayerManager))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NullAI" "ArtificialIntelligence")
 
 
+(JR.classPackage "NullAI" "org.allbinary.game.ag.ai")
 

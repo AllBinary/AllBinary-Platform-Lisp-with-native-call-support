@@ -36,6 +36,12 @@
 (defun BufferedGameCanvasPaintHelper.jnew_1 (_gameCanvas)
   (declare (ignorable _gameCanvas))
   (let ((this (make-instance 'BufferedGameCanvasPaintHelper)))
+    (BufferedGameCanvasPaintHelper.jinit_1 this _gameCanvas)
+    this))
+
+(defun BufferedGameCanvasPaintHelper.jinit_1 (this _gameCanvas)
+  (declare (ignorable this _gameCanvas))
+  (JR.superInit "ProcessPaintable" 0 this)
     (setf (slot-value this 'f_gameCanvas) (NullCanvas.jstatic_NULL_CANVAS))
     (setf (slot-value this 'f_offScreenImage) (JR.newArray nil (BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES)))
     (setf (slot-value this 'f_previousImage) (NullImage.jstatic_NULL_IMAGE))
@@ -44,8 +50,8 @@
     (setf (slot-value this 'f_anchor) (Anchor.jstatic_TOP_LEFT))
   (let ()
     (block jreturn
-        (error (JR.newException "Exception" "No Longer Used"))))
-    this))
+        (JR.throw (JR.newException "Exception" "No Longer Used"))))
+  this)
 
     
 (unless (fboundp 'jm_process_0) (defgeneric jm_process_0 (this)))
@@ -67,6 +73,8 @@
     (block jreturn
         (setf (slot-value this 'f_previousImage) (aref (slot-value this 'f_offScreenImage) (jm_getIndex_0 (slot-value this 'f_drawCircularIndexUtil))))
         (jm_drawImage_4 _graphics (slot-value this 'f_previousImage) 0 0 (slot-value this 'f_anchor)))))
+(JR.inheritStatics "BufferedGameCanvasPaintHelper" "ProcessPaintable")
 
 
+(JR.classPackage "BufferedGameCanvasPaintHelper" "org.allbinary.game.displayable.canvas")
 

@@ -35,7 +35,11 @@
 
 (defun TimeUtil.jnew_0 ()
   (let ((this (make-instance 'TimeUtil)))
+    (TimeUtil.jinit_0 this)
     this))
+
+(defun TimeUtil.jinit_0 (this)
+  this)
 
     
 (defun TimeUtil.jm_getInstance_0 ()
@@ -99,4 +103,5 @@
         (return-from jreturn (JR.i64 (- _timeDelta _time))))))
 
 
+(JR.classPackage "TimeUtil" "org.allbinary.time")
 

@@ -23,7 +23,11 @@
 
 (defun HorizontalManeuverAIFactory.jnew_0 ()
   (let ((this (make-instance 'HorizontalManeuverAIFactory)))
+    (HorizontalManeuverAIFactory.jinit_0 this)
     this))
+
+(defun HorizontalManeuverAIFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_3) (defgeneric jm_getInstance_3 (this p1 p2 p3)))
@@ -32,6 +36,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (HorizontalManeuverAI.jnew_2 _ownerLayerInterface _gameInput)))))
+(JR.inheritStatics "HorizontalManeuverAIFactory" "ArtificialIntelligenceInterfaceFactoryInterface")
 
 
+(JR.classPackage "HorizontalManeuverAIFactory" "org.allbinary.game.ag.ai.tactical")
 

@@ -36,6 +36,11 @@
     
 (defun LayerCollisionUtil.jnew_0 ()
   (let ((this (make-instance 'LayerCollisionUtil)))
+    (LayerCollisionUtil.jinit_0 this)
+    this))
+
+(defun LayerCollisionUtil.jinit_0 (this)
+  (declare (ignorable this))
     
   (let (_features _gameFeatureFactory)
   (declare (ignorable _features _gameFeatureFactory))
@@ -47,7 +52,7 @@
             (setf (slot-value this 'f_collisionProcessor) (CollisionThreedProcessor.jnew_0)))
             (progn
             (setf (slot-value this 'f_collisionProcessor) (Collision2DProcessor.jnew_0))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_isCollision_2) (defgeneric jm_isCollision_2 (this p1 p2)))
@@ -58,4 +63,5 @@
         (return-from jreturn (jm_isCollision_2 (slot-value this 'f_collisionProcessor) _myLayer _myLayer2)))))
 
 
+(JR.classPackage "LayerCollisionUtil" "org.allbinary.game.collision")
 

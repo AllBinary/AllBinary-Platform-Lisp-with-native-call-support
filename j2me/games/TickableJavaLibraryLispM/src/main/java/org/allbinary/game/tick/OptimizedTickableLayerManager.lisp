@@ -24,10 +24,17 @@
     
 (defun OptimizedTickableLayerManager.jnew_0 ()
   (let ((this (make-instance 'OptimizedTickableLayerManager)))
-  (let ()
-    (block jreturn
-        nil))
+    (OptimizedTickableLayerManager.jinit_0 this)
     this))
 
+(defun OptimizedTickableLayerManager.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "LayerManager" 1 this (LayerManagerNoDebug.jm_getInstance_0)) nil)))
+  this)
+(JR.inheritStatics "OptimizedTickableLayerManager" "LayerManager")
 
+
+(JR.classPackage "OptimizedTickableLayerManager" "org.allbinary.game.tick")
 

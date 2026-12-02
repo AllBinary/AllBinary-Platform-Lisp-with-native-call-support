@@ -41,15 +41,20 @@
 (defun CollidableWeaponBehavior.jnew_1 (_collidable)
   (declare (ignorable _collidable))
   (let ((this (make-instance 'CollidableWeaponBehavior)))
-    
-    
+    (CollidableWeaponBehavior.jinit_1 this _collidable)
+    this))
+
+(defun CollidableWeaponBehavior.jinit_1 (this _collidable)
+  (declare (ignorable this _collidable))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "CollidableDestroyableDamageableBehavior" 1 this _collidable)
+    
+     nil)
         (jm_setCollided_1 this nil)
         (jm_setCollidable_1 this t)
         (setf (slot-value this 'f_collisionHelper) (CollidableHelperFactory.jm_getInstance_0))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_1) (defgeneric jm_init_1 (this p1)))
@@ -134,6 +139,8 @@
   (let ()
     (block jreturn
         (setf (slot-value this 'f_collided) _collided))))
+(JR.inheritStatics "CollidableWeaponBehavior" "CollidableDestroyableDamageableBehavior")
 
 
+(JR.classPackage "CollidableWeaponBehavior" "org.allbinary.game.layer.weapon")
 

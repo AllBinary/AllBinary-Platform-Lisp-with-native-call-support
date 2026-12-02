@@ -25,11 +25,16 @@
 (defun AllBinarySpriteRotationAnimation.jnew_3 (_sprite _image _animationBehavior)
   (declare (ignorable _sprite _image _animationBehavior))
   (let ((this (make-instance 'AllBinarySpriteRotationAnimation)))
+    (AllBinarySpriteRotationAnimation.jinit_3 this _sprite _image _animationBehavior)
+    this))
+
+(defun AllBinarySpriteRotationAnimation.jinit_3 (this _sprite _image _animationBehavior)
+  (declare (ignorable this _sprite _image _animationBehavior))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "HackRotationSpriteIndexedAnimation" 4 this _sprite _image (AngleInfo.jm_getInstance_1 (JR.i16 (JR.idiv (slot-value (AngleFactory.jm_getInstance_0) 'f_TOTAL_ANGLE) (jm_getRawFrameCount_0 _sprite)))) _animationBehavior) nil)
         (jm_adjustAngle_1 (slot-value this 'f_angleInfo) (jm_getFrame_0 (slot-value this 'f_sprite)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_nextRotation_0) (defgeneric jm_nextRotation_0 (this)))
@@ -91,6 +96,8 @@
   (let ()
     (block jreturn
         (jm_setFrame_1 this (jm_getFrameForAngle_2 (slot-value this 'f_frameUtil) _angle (jm_getAngleIncrement_0 (jm_getAngleIncrementInfo_0 (slot-value this 'f_angleInfo))))))))
+(JR.inheritStatics "AllBinarySpriteRotationAnimation" "HackRotationSpriteIndexedAnimation")
 
 
+(JR.classPackage "AllBinarySpriteRotationAnimation" "org.allbinary.animation.image.sprite")
 

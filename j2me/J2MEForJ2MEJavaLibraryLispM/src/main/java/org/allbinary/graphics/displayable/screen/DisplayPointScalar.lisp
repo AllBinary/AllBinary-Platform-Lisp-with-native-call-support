@@ -29,7 +29,11 @@
 
 (defun DisplayPointScalar.jnew_0 ()
   (let ((this (make-instance 'DisplayPointScalar)))
+    (DisplayPointScalar.jinit_0 this)
     this))
+
+(defun DisplayPointScalar.jinit_0 (this)
+  this)
 
     
 (defun DisplayPointScalar.jm_getInstance_0 ()
@@ -62,4 +66,5 @@
         (return-from jreturn _point))))
 
 
+(JR.classPackage "DisplayPointScalar" "org.allbinary.graphics.displayable.screen")
 

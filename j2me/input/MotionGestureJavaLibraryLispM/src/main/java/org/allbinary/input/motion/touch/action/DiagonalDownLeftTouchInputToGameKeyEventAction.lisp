@@ -39,10 +39,17 @@
     
 (defun DiagonalDownLeftTouchInputToGameKeyEventAction.jnew_0 ()
   (let ((this (make-instance 'DiagonalDownLeftTouchInputToGameKeyEventAction)))
-  (let ()
-    (block jreturn
-        nil))
+    (DiagonalDownLeftTouchInputToGameKeyEventAction.jinit_0 this)
     this))
 
+(defun DiagonalDownLeftTouchInputToGameKeyEventAction.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "GameKeyCompleteMotionGestureInputEvent" 3 this "Diagonal Down Left Action" (slot-value (TouchMotionGestureFactory.jm_getInstance_0) 'f_DIAGONAL_DOWN_LEFT) (jm_getInputMapping_0 (jm_getPersistentInputMappingInstance_0 (PlatformInputMappingFactory.jm_getInstance_0)))) nil)))
+  this)
+(JR.inheritStatics "DiagonalDownLeftTouchInputToGameKeyEventAction" "GameKeyCompleteMotionGestureInputEvent")
 
+
+(JR.classPackage "DiagonalDownLeftTouchInputToGameKeyEventAction" "org.allbinary.input.motion.touch.action")
 

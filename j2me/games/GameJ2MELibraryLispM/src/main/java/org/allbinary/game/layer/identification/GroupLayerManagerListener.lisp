@@ -37,12 +37,18 @@
     
 (defun GroupLayerManagerListener.jnew_0 ()
   (let ((this (make-instance 'GroupLayerManagerListener)))
+    (GroupLayerManagerListener.jinit_0 this)
+    this))
+
+(defun GroupLayerManagerListener.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "LayerManagerEventListener" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
   (let ()
     (block jreturn
         (jm_addListener_1 (LayerManagerEventHandler.jm_getInstance_0) this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_clear_0) (defgeneric jm_clear_0 (this)))
@@ -278,6 +284,8 @@
             (jm_append_1 _stringBuffer _SPACE))
                 (setf _index (JR.i32 (- _index 1))))))
         (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 _stringBuffer) this "log"))))
+(JR.inheritStatics "GroupLayerManagerListener" "LayerManagerEventListener")
 
 
+(JR.classPackage "GroupLayerManagerListener" "org.allbinary.game.layer.identification")
 

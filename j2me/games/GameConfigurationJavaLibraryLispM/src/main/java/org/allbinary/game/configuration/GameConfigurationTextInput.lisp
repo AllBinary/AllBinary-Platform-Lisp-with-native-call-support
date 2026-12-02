@@ -44,6 +44,11 @@
 (defun GameConfigurationTextInput.jnew_2 (_label _text)
   (declare (ignorable _label _text))
   (let ((this (make-instance 'GameConfigurationTextInput)))
+    (GameConfigurationTextInput.jinit_2 this _label _text)
+    this))
+
+(defun GameConfigurationTextInput.jinit_2 (this _label _text)
+  (declare (ignorable this _label _text))
     (setf (slot-value this 'f_label) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
     (setf (slot-value this 'f_text) (slot-value (StringUtil.jm_getInstance_0) 'f_EMPTY_STRING))
   (let ()
@@ -51,7 +56,7 @@
         (jm_setText_1 this _text)
         (jm_setLabel_1 this _label)
         (jm_put_2 (GameConfigurationTextInput.jstatic_hashtable) (jm_getLabel_0 this) this)))
-    this))
+  this)
 
     
 (defun GameConfigurationTextInput.jm_update_1 (_textField)
@@ -102,4 +107,5 @@
         (return-from jreturn (GameConfigurationTextInput.jstatic_hashtable)))))
 
 
+(JR.classPackage "GameConfigurationTextInput" "org.allbinary.game.configuration")
 

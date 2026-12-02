@@ -29,8 +29,12 @@
 
 (defun LockableFeatureFactory.jnew_0 ()
   (let ((this (make-instance 'LockableFeatureFactory)))
-    (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
+    (LockableFeatureFactory.jinit_0 this)
     this))
+
+(defun LockableFeatureFactory.jinit_0 (this)
+    (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
+  this)
 
     
 (defun LockableFeatureFactory.jm_getInstance_0 ()
@@ -47,4 +51,5 @@
         (return-from jreturn (slot-value this 'f_list)))))
 
 
+(JR.classPackage "LockableFeatureFactory" "org.allbinary.logic.system.security.licensing")
 

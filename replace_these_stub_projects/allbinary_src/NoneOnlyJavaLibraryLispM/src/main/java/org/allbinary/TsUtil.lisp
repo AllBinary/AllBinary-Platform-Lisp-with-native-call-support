@@ -30,7 +30,11 @@
 
 (defun TsUtil.jnew_0 ()
   (let ((this (make-instance 'TsUtil)))
+    (TsUtil.jinit_0 this)
     this))
+
+(defun TsUtil.jinit_0 (this)
+  this)
 
     
 (defun TsUtil.jm_getInstance_0 ()
@@ -62,7 +66,7 @@
   (declare (ignorable this _anyType _recordId))
   (let ()
     (block jreturn
-        (return-from jreturn (JR.newArray 0 0)))))
+        (return-from jreturn (JR.tagArray "B" (JR.newArray 0 0))))))
 
     
 (unless (fboundp 'jm_compareTo_2) (defgeneric jm_compareTo_2 (this p1 p2)))
@@ -136,4 +140,5 @@
         (System.jm_gc_0))))
 
 
+(JR.classPackage "TsUtil" "org.allbinary")
 

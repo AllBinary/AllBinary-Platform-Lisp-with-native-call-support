@@ -23,7 +23,11 @@
 
 (defun UrlGlobalsInterface.jnew_0 ()
   (let ((this (make-instance 'UrlGlobalsInterface)))
+    (UrlGlobalsInterface.jinit_0 this)
     this))
+
+(defun UrlGlobalsInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getMainPath_0) (defgeneric jm_getMainPath_0 (this)))
@@ -58,4 +62,5 @@
         (return-from jreturn nil))))
 
 
+(JR.classPackage "UrlGlobalsInterface" "org.allbinary.globals")
 

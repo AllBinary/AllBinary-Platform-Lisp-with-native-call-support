@@ -1,103 +1,101 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;  
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.pathfinding
 
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListUtil = require("org.allbinary.util.BasicArrayListUtil")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(defclass PathCacheFactory (JObject)
+  ((f_basicArrayListUtil :initform nil)
+   (f_hashtable :initform nil)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defvar PathCacheFactory.jcell_pathFactory :jnone)
+(defun PathCacheFactory.jstatic_pathFactory ()
+  (when (eq PathCacheFactory.jcell_pathFactory :jnone) (setf PathCacheFactory.jcell_pathFactory (PathCacheFactory.jnew_0)))
+  PathCacheFactory.jcell_pathFactory)
+(defun (setf PathCacheFactory.jstatic_pathFactory) (value) (setf PathCacheFactory.jcell_pathFactory value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(defun PathCacheFactory.jnew_0 ()
+  (let ((this (make-instance 'PathCacheFactory)))
+    (PathCacheFactory.jinit_0 this)
+    this))
 
-local PathCacheFactory = {}
-PathCacheFactory.__index = PathCacheFactory
-PathCacheFactory.className = "PathCacheFactory"
+(defun PathCacheFactory.jinit_0 (this)
+  (declare (ignorable this))
+    (setf (slot-value this 'f_basicArrayListUtil) (BasicArrayListUtil.jm_getInstance_0))
+    (setf (slot-value this 'f_hashtable) (jm_createHashtable_0 (StdUtil.jm_getInstance_0)))
+  (let ()
+    (block jreturn nil))
+  this)
 
-function PathCacheFactory:_init_fields()
-    self.basicArrayListUtil = BasicArrayListUtil.getInstance()
-    self.hashtable = StdUtil.getInstance():createHashtable()
-end
+    
+(defun PathCacheFactory.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (PathCacheFactory.jstatic_pathFactory)))))
+
+    
+(unless (fboundp 'jm_getSize_0) (defgeneric jm_getSize_0 (this)))
+(defmethod jm_getSize_0 ((this PathCacheFactory))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (jm_size_0 (slot-value this 'f_hashtable))))))
+
+    
+(unless (fboundp 'jm_add_2) (defgeneric jm_add_2 (this p1 p2)))
+(defmethod jm_add_2 ((this PathCacheFactory) _pathId _list)
+  (declare (ignorable this _pathId _list))
+  (let ()
+    (block jreturn
+        (jm_put_2 (slot-value this 'f_hashtable) _pathId _list))))
+
+    
+(unless (fboundp 'jm_remove_1) (defgeneric jm_remove_1 (this p1)))
+(defmethod jm_remove_1 ((this PathCacheFactory) _pathId)
+  (declare (ignorable this _pathId))
+  (let ()
+    (block jreturn
+        (jm_remove_1 (slot-value this 'f_hashtable) _pathId))))
+
+    
+(unless (fboundp 'jm_removeAll_0) (defgeneric jm_removeAll_0 (this)))
+(defmethod jm_removeAll_0 ((this PathCacheFactory))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (jm_clear_0 (slot-value this 'f_hashtable))
+        (if (> (jm_size_0 (slot-value this 'f_hashtable)) 0)
+            (progn
+            (JR.throw (JR.newException "Exception" "Did not clear")))))))
+
+    
+(unless (fboundp 'jm_getOrCreate_1) (defgeneric jm_getOrCreate_1 (this p1)))
+(defmethod jm_getOrCreate_1 ((this PathCacheFactory) _pathIdInteger)
+  (declare (ignorable this _pathIdInteger))
+  (let (_listCanBeNull)
+  (declare (ignorable _listCanBeNull))
+    (block jreturn
+        (setf _listCanBeNull (jm_get_1 (slot-value this 'f_hashtable) _pathIdInteger))
+        (if (null _listCanBeNull)
+            (progn
+            (setf _listCanBeNull (jm_getImmutableInstance_0 (slot-value this 'f_basicArrayListUtil)))))
+        (return-from jreturn _listCanBeNull))))
 
 
-function PathCacheFactory.new()
-    local self = setmetatable({}, PathCacheFactory)
-    self:_init_fields()
-    return self
-end
-
-
-function PathCacheFactory.getInstance()
-        return PathCacheFactory.pathFactory
-end
-
-
-function PathCacheFactory:getSize()
-        return self.hashtable:size()
-end
-
-
-function PathCacheFactory:add(pathId, list)
-        self.hashtable:put(pathId, list)
-end
-
-
-function PathCacheFactory:remove(pathId)
-        self.hashtable:remove(pathId)
-end
-
-
--- throws Exception
-function PathCacheFactory:removeAll()
-        self.hashtable:clear()
-        if self.hashtable:size() > 0 then
-            error(java_exception("Exception", "Did not clear"), 0)
-        end
-end
-
-
--- throws Exception
-function PathCacheFactory:getOrCreate(pathIdInteger)
-        local listCanBeNull = self.hashtable:get(pathIdInteger)
-        if listCanBeNull == nil then
-            listCanBeNull = self.basicArrayListUtil:getImmutableInstance()
-        end
-        return listCanBeNull
-end
-
-PathCacheFactory.pathFactory = PathCacheFactory.new()
-
-return PathCacheFactory
+(JR.classPackage "PathCacheFactory" "org.allbinary.media.graphics.geography.pathfinding")
 

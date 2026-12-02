@@ -23,7 +23,11 @@
 
 (defun LayerManagerLoggingBase.jnew_0 ()
   (let ((this (make-instance 'LayerManagerLoggingBase)))
+    (LayerManagerLoggingBase.jinit_0 this)
     this))
+
+(defun LayerManagerLoggingBase.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_append_1) (defgeneric jm_append_1 (this p1)))
@@ -61,4 +65,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "LayerManagerLoggingBase" "org.allbinary.layer")
 

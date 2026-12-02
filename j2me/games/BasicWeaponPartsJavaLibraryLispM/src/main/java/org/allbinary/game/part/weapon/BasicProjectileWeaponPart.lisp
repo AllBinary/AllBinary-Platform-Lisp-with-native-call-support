@@ -32,12 +32,17 @@
 (defun BasicProjectileWeaponPart.jnew_6 (_animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _weaponProperties _scoreableInterface _relativeRelationship)
   (declare (ignorable _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _weaponProperties _scoreableInterface _relativeRelationship))
   (let ((this (make-instance 'BasicProjectileWeaponPart)))
-    
+    (BasicProjectileWeaponPart.jinit_6 this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _weaponProperties _scoreableInterface _relativeRelationship)
+    this))
+
+(defun BasicProjectileWeaponPart.jinit_6 (this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _weaponProperties _scoreableInterface _relativeRelationship)
+  (declare (ignorable this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _weaponProperties _scoreableInterface _relativeRelationship))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "BasicWeaponPart" 5 this _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
+     nil)
         (setf (slot-value this 'f_weaponLayerCircularStaticPool) _weaponLayerCircularStaticPool)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processScore_5) (defgeneric jm_processScore_5 (this p1 p2 p3 p4 p5)))
@@ -48,6 +53,8 @@
     (block jreturn
         (setf _weaponLayer (jm_getInstanceWeaponLayer_8 (slot-value this 'f_weaponLayerCircularStaticPool) (jm_getOwnerLayerInterface_0 this) (jm_getX_0 (slot-value this 'f_relativeRelationship)) (jm_getY_0 (slot-value this 'f_relativeRelationship)) (jm_getZ_0 (slot-value this 'f_relativeRelationship)) _angle _otherAngle _weaponProperties _scoreableInterface))
         (jm_append_1 _allbinaryLayerManager _weaponLayer))))
+(JR.inheritStatics "BasicProjectileWeaponPart" "BasicWeaponPart")
 
 
+(JR.classPackage "BasicProjectileWeaponPart" "org.allbinary.game.part.weapon")
 

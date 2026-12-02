@@ -25,14 +25,21 @@
 (defun BasicArrayListS.jnew_1 (_size)
   (declare (ignorable _size))
   (let ((this (make-instance 'BasicArrayListS)))
-  (let ()
-    (block jreturn
-        nil
-        (if (< _size 0)
-            (progn
-            (error (JR.newException "IllegalArgumentException" (jm_toString_0 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) "Init Size Exception: ") _size))))))
-        (setf (slot-value this 'f_objectArray) (JR.newArray nil _size))))
+    (BasicArrayListS.jinit_1 this _size)
     this))
 
+(defun BasicArrayListS.jinit_1 (this _size)
+  (declare (ignorable this _size))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "BasicArrayList" 1 this (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_OBJECT_ARRAY)) nil)
+        (if (< _size 0)
+            (progn
+            (JR.throw (JR.newException "IllegalArgumentException" (jm_toString_0 (jm_appendint_1 (jm_append_1 (StringMaker.jnew_0) "Init Size Exception: ") _size))))))
+        (setf (slot-value this 'f_objectArray) (JR.newArray nil _size))))
+  this)
+(JR.inheritStatics "BasicArrayListS" "BasicArrayList")
 
+
+(JR.classPackage "BasicArrayListS" "org.allbinary.util")
 

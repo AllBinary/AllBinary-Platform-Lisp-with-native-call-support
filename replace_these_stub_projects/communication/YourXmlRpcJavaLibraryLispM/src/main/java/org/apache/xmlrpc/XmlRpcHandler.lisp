@@ -11,7 +11,11 @@
 
 (defun XmlRpcHandler.jnew_0 ()
   (let ((this (make-instance 'XmlRpcHandler)))
+    (XmlRpcHandler.jinit_0 this)
     this))
+
+(defun XmlRpcHandler.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_execute_2) (defgeneric jm_execute_2 (this p1 p2)))
@@ -20,4 +24,5 @@
   (error (JR.newException "AbstractMethodError" "execute")))
 
 
+(JR.classPackage "XmlRpcHandler" "org.apache.xmlrpc")
 

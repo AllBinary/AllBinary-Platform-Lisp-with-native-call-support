@@ -29,8 +29,12 @@
 
 (defun KeyValueFactory.jnew_0 ()
   (let ((this (make-instance 'KeyValueFactory)))
-    (setf (slot-value this 'f_MAP) (jm_createHashtable_0 (StdUtil.jm_getInstance_0)))
+    (KeyValueFactory.jinit_0 this)
     this))
+
+(defun KeyValueFactory.jinit_0 (this)
+    (setf (slot-value this 'f_MAP) (jm_createHashtable_0 (StdUtil.jm_getInstance_0)))
+  this)
 
     
 (defun KeyValueFactory.jm_getInstance_0 ()
@@ -50,4 +54,5 @@
         (return-from jreturn (jm_get_1 (slot-value this 'f_MAP) _key)))))
 
 
+(JR.classPackage "KeyValueFactory" "org.allbinary.resources")
 

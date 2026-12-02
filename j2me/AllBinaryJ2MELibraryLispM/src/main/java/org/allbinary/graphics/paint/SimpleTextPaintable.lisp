@@ -32,6 +32,12 @@
 (defun SimpleTextPaintable.jnew_2 (_text _basicColor)
   (declare (ignorable _text _basicColor))
   (let ((this (make-instance 'SimpleTextPaintable)))
+    (SimpleTextPaintable.jinit_2 this _text _basicColor)
+    this))
+
+(defun SimpleTextPaintable.jinit_2 (this _text _basicColor)
+  (declare (ignorable this _text _basicColor))
+  (JR.superInit "Paintable" 0 this)
     (setf (slot-value this 'f_displayInfoSingleton) (DisplayInfoSingleton.jm_getInstance_0))
     (setf (slot-value this 'f_updateMyFontProcessor) (UpdateMyFontProcessor.jnew_1 this))
     (setf (slot-value this 'f_myFontProcessor) (slot-value this 'f_updateMyFontProcessor))
@@ -44,7 +50,7 @@
     (block jreturn
         (setf (slot-value this 'f_text) _text)
         (setf (slot-value this 'f_basicColor) _basicColor)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_updateMeasurement_1) (defgeneric jm_updateMeasurement_1 (this p1)))
@@ -102,6 +108,9 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_text)))))
+(JR.inheritStatics "SimpleTextPaintable" "Paintable")
+(JR.inheritStatics "SimpleTextPaintable" "UpdateMyFontInterface")
 
 
+(JR.classPackage "SimpleTextPaintable" "org.allbinary.graphics.paint")
 

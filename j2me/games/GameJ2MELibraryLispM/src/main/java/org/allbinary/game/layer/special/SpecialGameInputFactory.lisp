@@ -29,7 +29,12 @@
 
 (defun SpecialGameInputFactory.jnew_0 ()
   (let ((this (make-instance 'SpecialGameInputFactory)))
+    (SpecialGameInputFactory.jinit_0 this)
     this))
 
+(defun SpecialGameInputFactory.jinit_0 (this)
+  this)
 
+
+(JR.classPackage "SpecialGameInputFactory" "org.allbinary.game.layer.special")
 

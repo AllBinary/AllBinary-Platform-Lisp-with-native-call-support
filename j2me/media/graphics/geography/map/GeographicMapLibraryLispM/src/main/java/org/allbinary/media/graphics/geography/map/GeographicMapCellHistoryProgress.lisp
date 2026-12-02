@@ -1,80 +1,78 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+;;;;
+;;;; AllBinary Open License Version 1
+;;;; Copyright (c) 2011 AllBinary
+;;;; 
+;;;; By agreeing to this license you and any business entity you represent are
+;;;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;;;; 
+;;;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;;;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;;;; 
+;;;; Created By: Travis Berthelot
+;;;;   
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.map
 
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local GeographicMapCellHistoryProgressBase = require("org.allbinary.media.graphics.geography.map.GeographicMapCellHistoryProgressBase")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(defclass GeographicMapCellHistoryProgress (GeographicMapCellHistoryProgressBase)
+  ((f_totalVisitedArray :initform nil)
+   (f_geographicMapCellHistoryArray :initform nil)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+    
+(defun GeographicMapCellHistoryProgress.jnew_1 (_geographicMapCellHistoryArray)
+  (declare (ignorable _geographicMapCellHistoryArray))
+  (let ((this (make-instance 'GeographicMapCellHistoryProgress)))
+    (GeographicMapCellHistoryProgress.jinit_1 this _geographicMapCellHistoryArray)
+    this))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defun GeographicMapCellHistoryProgress.jinit_1 (this _geographicMapCellHistoryArray)
+  (declare (ignorable this _geographicMapCellHistoryArray))
+  (JR.superInit "GeographicMapCellHistoryProgressBase" 0 this)
+    (setf (slot-value this 'f_totalVisitedArray) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_INT_ARRAY))
+    (setf (slot-value this 'f_geographicMapCellHistoryArray) (GeographicMapCellHistory.jstatic_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_geographicMapCellHistoryArray) _geographicMapCellHistoryArray)
+        (jm_init_0 this)))
+  this)
 
-local GeographicMapCellHistoryProgress = {}
-GeographicMapCellHistoryProgress.__index = GeographicMapCellHistoryProgress
-GeographicMapCellHistoryProgress.className = "GeographicMapCellHistoryProgress"
-setmetatable(GeographicMapCellHistoryProgress, {__index = GeographicMapCellHistoryProgressBase})
+    
+(unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
+(defmethod jm_init_0 ((this GeographicMapCellHistoryProgress))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (setf (slot-value this 'f_totalVisitedArray) (JR.tagArray "I" (JR.newArray 0 (length (slot-value this 'f_geographicMapCellHistoryArray))))))))
 
-function GeographicMapCellHistoryProgress:_init_fields()
-    self.totalVisitedArray = NullUtil.getInstance().NULL_INT_ARRAY
-    self.geographicMapCellHistoryArray = GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY
-end
+    
+(unless (fboundp 'jm_isAnyProgress_0) (defgeneric jm_isAnyProgress_0 (this)))
+(defmethod jm_isAnyProgress_0 ((this GeographicMapCellHistoryProgress))
+  (declare (ignorable this))
+  (let (_isProgressing _size _currentTotalVisited _totalVisited _index)
+  (declare (ignorable _isProgressing _size _currentTotalVisited _totalVisited _index))
+    (block jreturn
+        (setf _isProgressing nil)
+        (setf _size (length (slot-value this 'f_geographicMapCellHistoryArray)))
+        (setf _currentTotalVisited 0)
+        (setf _totalVisited 0)
+        (progn
+            (setf _index 0)
+            (block jbreak (loop while (< _index _size) do
+                (block jcontinue
+            (setf _totalVisited (jm_getTotalVisited_0 (aref (slot-value this 'f_geographicMapCellHistoryArray) _index)))
+            (setf _currentTotalVisited (aref (slot-value this 'f_totalVisitedArray) _index))
+            (if (< _currentTotalVisited _totalVisited)
+                (progn
+                (setf _isProgressing t)
+                (setf (aref (slot-value this 'f_totalVisitedArray) _index) _totalVisited))))
+                (setf _index (JR.i32 (+ _index 1))))))
+        (return-from jreturn _isProgressing))))
+(JR.inheritStatics "GeographicMapCellHistoryProgress" "GeographicMapCellHistoryProgressBase")
 
 
-function GeographicMapCellHistoryProgress.new(geographicMapCellHistoryArray)
-    local self = setmetatable(GeographicMapCellHistoryProgressBase.new(), GeographicMapCellHistoryProgress)
-    self:_init_fields()
-        self.geographicMapCellHistoryArray = geographicMapCellHistoryArray
-        self:init()
-    return self
-end
-
-
-function GeographicMapCellHistoryProgress:init()
-        self.totalVisitedArray = java_new_array(0, (self.geographicMapCellHistoryArray.n or #self.geographicMapCellHistoryArray))
-end
-
-
-function GeographicMapCellHistoryProgress:isAnyProgress()
-        local isProgressing = false
-        local size = (self.geographicMapCellHistoryArray.n or #self.geographicMapCellHistoryArray)
-        local currentTotalVisited = 0
-        local totalVisited = 0
-        for index = 0, size - 1 do
-            totalVisited = self.geographicMapCellHistoryArray[index + 1]:getTotalVisited()
-            currentTotalVisited = self.totalVisitedArray[index + 1]
-            if currentTotalVisited < totalVisited then
-                isProgressing = true
-                self.totalVisitedArray[index + 1] = totalVisited
-            end
-        end
-        return isProgressing
-end
-
-return GeographicMapCellHistoryProgress
+(JR.classPackage "GeographicMapCellHistoryProgress" "org.allbinary.media.graphics.geography.map")
 

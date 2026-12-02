@@ -23,7 +23,11 @@
 
 (defun SpecialAnimationInterface.jnew_0 ()
   (let ((this (make-instance 'SpecialAnimationInterface)))
+    (SpecialAnimationInterface.jinit_0 this)
     this))
+
+(defun SpecialAnimationInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_setLastFrame_0) (defgeneric jm_setLastFrame_0 (this)))
@@ -36,6 +40,8 @@
 (defmethod jm_isComplete_0 ((this SpecialAnimationInterface))
   (declare (ignorable this))
   (error (JR.newException "AbstractMethodError" "isComplete")))
+(JR.inheritStatics "SpecialAnimationInterface" "IndexedAnimationInterface")
 
 
+(JR.classPackage "SpecialAnimationInterface" "org.allbinary.animation.special")
 

@@ -23,7 +23,11 @@
 
 (defun TerrainPatrolAIFactory.jnew_0 ()
   (let ((this (make-instance 'TerrainPatrolAIFactory)))
+    (TerrainPatrolAIFactory.jinit_0 this)
     this))
+
+(defun TerrainPatrolAIFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_3) (defgeneric jm_getInstance_3 (this p1 p2 p3)))
@@ -33,6 +37,8 @@
     (block jreturn
         (jm_put_2 _hashtable (BasePatrolAI.jstatic_MAX_DISTANCE) (jm_getAt_1 (SmallIntegerSingletonFactory.jm_getInstance_0) 220))
         (return-from jreturn (TerrainPatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)))))
+(JR.inheritStatics "TerrainPatrolAIFactory" "ArtificialIntelligenceInterfaceFactoryInterface")
 
 
+(JR.classPackage "TerrainPatrolAIFactory" "org.allbinary.game.ag.ai.scroller")
 

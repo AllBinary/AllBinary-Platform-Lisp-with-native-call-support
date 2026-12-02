@@ -25,10 +25,17 @@
 (defun MiddleRelativeLayerRelationship.jnew_1 (_layer)
   (declare (ignorable _layer))
   (let ((this (make-instance 'MiddleRelativeLayerRelationship)))
-  (let ()
-    (block jreturn
-        nil))
+    (MiddleRelativeLayerRelationship.jinit_1 this _layer)
     this))
 
+(defun MiddleRelativeLayerRelationship.jinit_1 (this _layer)
+  (declare (ignorable this _layer))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "RelativeLayerRelationship" 3 this _layer (jm_createXY_2 (PointFactory.jm_getInstance_0) (jm_getHalfWidth_0 _layer) (jm_getHalfHeight_0 _layer)) (jm_getImmutableInstance_0 (BasicArrayListUtil.jm_getInstance_0))) nil)))
+  this)
+(JR.inheritStatics "MiddleRelativeLayerRelationship" "RelativeLayerRelationship")
 
+
+(JR.classPackage "MiddleRelativeLayerRelationship" "org.allbinary.layer.relationship")
 

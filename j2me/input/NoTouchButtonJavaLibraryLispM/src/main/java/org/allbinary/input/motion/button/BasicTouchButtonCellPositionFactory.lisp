@@ -24,9 +24,14 @@
     
 (defun BasicTouchButtonCellPositionFactory.jnew_0 ()
   (let ((this (make-instance 'BasicTouchButtonCellPositionFactory)))
+    (BasicTouchButtonCellPositionFactory.jinit_0 this)
+    this))
+
+(defun BasicTouchButtonCellPositionFactory.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun BasicTouchButtonCellPositionFactory.jm_init_0 ()
@@ -34,4 +39,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "BasicTouchButtonCellPositionFactory" "org.allbinary.input.motion.button")
 

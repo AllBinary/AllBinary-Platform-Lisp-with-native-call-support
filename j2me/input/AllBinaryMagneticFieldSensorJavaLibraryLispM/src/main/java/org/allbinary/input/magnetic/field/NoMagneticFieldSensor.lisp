@@ -23,7 +23,12 @@
 
 (defun NoMagneticFieldSensor.jnew_0 ()
   (let ((this (make-instance 'NoMagneticFieldSensor)))
+    (NoMagneticFieldSensor.jinit_0 this)
     this))
+
+(defun NoMagneticFieldSensor.jinit_0 (this)
+  (JR.superInit "AllBinaryMagneticFieldSensor" 0 this)
+  this)
 
     
 (unless (fboundp 'jm_getOrientation_0) (defgeneric jm_getOrientation_0 (this)))
@@ -39,6 +44,9 @@
   (declare (ignorable this))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "NoMagneticFieldSensor" "AllBinaryMagneticFieldSensor")
+(JR.inheritStatics "NoMagneticFieldSensor" "AllBinarySensorListener")
 
 
+(JR.classPackage "NoMagneticFieldSensor" "org.allbinary.input.magnetic.field")
 

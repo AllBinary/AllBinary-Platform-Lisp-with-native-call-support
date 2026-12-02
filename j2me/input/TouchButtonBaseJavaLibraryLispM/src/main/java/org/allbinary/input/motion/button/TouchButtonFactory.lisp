@@ -39,13 +39,18 @@
     
 (defun TouchButtonFactory.jnew_0 ()
   (let ((this (make-instance 'TouchButtonFactory)))
+    (TouchButtonFactory.jinit_0 this)
+    this))
+
+(defun TouchButtonFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_LIST) (jm_getImmutableInstance_0 (BasicArrayListUtil.jm_getInstance_0)))
     (setf (slot-value this 'f_list) (slot-value this 'f_LIST))
     (setf (slot-value this 'f_savedList) (slot-value this 'f_LIST))
     (setf (slot-value this 'f_saved) nil)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_defaultList_0) (defgeneric jm_defaultList_0 (this)))
@@ -90,7 +95,7 @@
     (block jreturn
         (if (null _list)
             (progn
-            (error (JR.newException "Exception" "Null List"))))
+            (JR.throw (JR.newException "Exception" "Null List"))))
         (setf (slot-value this 'f_list) _list))))
 
     
@@ -102,4 +107,5 @@
         (return-from jreturn (slot-value this 'f_list)))))
 
 
+(JR.classPackage "TouchButtonFactory" "org.allbinary.input.motion.button")
 

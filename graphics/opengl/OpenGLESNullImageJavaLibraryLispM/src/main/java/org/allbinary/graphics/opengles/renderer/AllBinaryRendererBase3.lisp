@@ -23,8 +23,12 @@
 
 (defun AllBinaryRendererBase3.jnew_0 ()
   (let ((this (make-instance 'AllBinaryRendererBase3)))
-    (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
+    (AllBinaryRendererBase3.jinit_0 this)
     this))
+
+(defun AllBinaryRendererBase3.jinit_0 (this)
+    (setf (slot-value this 'f_list) (BasicArrayListD.jnew_0))
+  this)
 
     
 (unless (fboundp 'jm_update_1) (defgeneric jm_update_1 (this p1)))
@@ -49,4 +53,5 @@
         (jm_add_1 (slot-value this 'f_list) _image))))
 
 
+(JR.classPackage "AllBinaryRendererBase3" "org.allbinary.graphics.opengles.renderer")
 

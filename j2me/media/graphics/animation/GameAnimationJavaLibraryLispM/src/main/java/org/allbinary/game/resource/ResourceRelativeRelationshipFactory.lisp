@@ -25,10 +25,14 @@
 
 (defun ResourceRelativeRelationshipFactory.jnew_0 ()
   (let ((this (make-instance 'ResourceRelativeRelationshipFactory)))
+    (ResourceRelativeRelationshipFactory.jinit_0 this)
+    this))
+
+(defun ResourceRelativeRelationshipFactory.jinit_0 (this)
     (setf (slot-value this 'f_basicArrayListUtil) (BasicArrayListUtil.jm_getInstance_0))
     (setf (slot-value this 'f_hashtable) (jm_createHashtable_0 (StdUtil.jm_getInstance_0)))
     
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_1) (defgeneric jm_init_1 (this p1)))
@@ -96,6 +100,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (slot-value this 'f_initialized)))))
+(JR.inheritStatics "ResourceRelativeRelationshipFactory" "ResourceRelativeRelationshipFactoryInterface")
 
 
+(JR.classPackage "ResourceRelativeRelationshipFactory" "org.allbinary.game.resource")
 

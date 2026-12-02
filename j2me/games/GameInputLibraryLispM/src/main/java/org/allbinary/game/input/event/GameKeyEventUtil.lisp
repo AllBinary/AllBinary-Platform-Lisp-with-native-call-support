@@ -24,9 +24,14 @@
     
 (defun GameKeyEventUtil.jnew_0 ()
   (let ((this (make-instance 'GameKeyEventUtil)))
+    (GameKeyEventUtil.jinit_0 this)
+    this))
+
+(defun GameKeyEventUtil.jinit_0 (this)
+  (declare (ignorable this))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (defun GameKeyEventUtil.jm_getKey_1 (_anyType)
@@ -38,4 +43,5 @@
         (return-from jreturn (jm_getKey_0 _gameKeyEvent)))))
 
 
+(JR.classPackage "GameKeyEventUtil" "org.allbinary.game.input.event")
 

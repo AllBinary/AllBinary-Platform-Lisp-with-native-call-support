@@ -29,7 +29,12 @@
 
 (defun ItemPaintableFactory.jnew_0 ()
   (let ((this (make-instance 'ItemPaintableFactory)))
+    (ItemPaintableFactory.jinit_0 this)
     this))
+
+(defun ItemPaintableFactory.jinit_0 (this)
+  (JR.superInit "ItemPaintable" 0 this)
+  this)
 
     
 (defun ItemPaintableFactory.jm_getInstance_0 ()
@@ -44,6 +49,8 @@
   (let ()
     (block jreturn
         (return-from jreturn (ItemPaintableFactory.jstatic_instance)))))
+(JR.inheritStatics "ItemPaintableFactory" "ItemPaintable")
 
 
+(JR.classPackage "ItemPaintableFactory" "org.allbinary.graphics.form")
 

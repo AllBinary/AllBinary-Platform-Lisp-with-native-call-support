@@ -40,6 +40,11 @@
     
 (defun NoDecimalTrigTable.jnew_0 ()
   (let ((this (make-instance 'NoDecimalTrigTable)))
+    (NoDecimalTrigTable.jinit_0 this)
+    this))
+
+(defun NoDecimalTrigTable.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_mathUtil) (MathUtil.jm_getInstance_0))
     
     
@@ -50,9 +55,9 @@
     (block jreturn
         (setf _TOTAL_ANGLE (slot-value (AngleFactory.jm_getInstance_0) 'f_TOTAL_ANGLE))
         (setf _MAX_VALUE (Integer.jstatic_MAX_VALUE))
-        (setf (slot-value this 'f_noDecimalSin) (JR.newArray 0 _TOTAL_ANGLE))
-        (setf (slot-value this 'f_noDecimalCos) (JR.newArray 0 _TOTAL_ANGLE))
-        (setf (slot-value this 'f_noDecimalTan) (JR.newArray 0 (JR.i32 (+ _TOTAL_ANGLE 1))))
+        (setf (slot-value this 'f_noDecimalSin) (JR.tagArray "J" (JR.newArray 0 _TOTAL_ANGLE)))
+        (setf (slot-value this 'f_noDecimalCos) (JR.tagArray "J" (JR.newArray 0 _TOTAL_ANGLE)))
+        (setf (slot-value this 'f_noDecimalTan) (JR.tagArray "J" (JR.newArray 0 (JR.i32 (+ _TOTAL_ANGLE 1)))))
         (setf (aref (slot-value this 'f_noDecimalSin) 0) 0)
         (setf (aref (slot-value this 'f_noDecimalSin) 1) 174)
         (setf (aref (slot-value this 'f_noDecimalSin) 2) 348)
@@ -1134,7 +1139,7 @@
         (setf (aref (slot-value this 'f_noDecimalTan) 358) (JR.i32 (- 349)))
         (setf (aref (slot-value this 'f_noDecimalTan) 359) (JR.i32 (- 174)))
         (setf (aref (slot-value this 'f_noDecimalTan) 0) (JR.i32 (- 174)))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_sin_1) (defgeneric jm_sin_1 (this p1)))
@@ -1236,7 +1241,7 @@
         (jm_append_1 _stringBuffer (slot-value (CommonSeps.jm_getInstance_0) 'f_SPACE))
         (jm_append_1 _stringBuffer (slot-value (PositionStrings.jm_getInstance_0) 'f_DX_LABEL))
         (jm_appendint_1 _stringBuffer _dy)
-        (error (JR.newException "Exception" (jm_toString_0 _stringBuffer))))))
+        (JR.throw (JR.newException "Exception" (jm_toString_0 _stringBuffer))))))
 
     
 (unless (fboundp 'jm_antiTanDebug_4) (defgeneric jm_antiTanDebug_4 (this p1 p2 p3 p4)))
@@ -1253,12 +1258,12 @@
         (setf _targetY2 (JR.i32 (- _targetY)))
         (setf _screenX2 (JR.i32 (- _screenX)))
         (setf _screenY2 (JR.i32 (- _screenY)))
-        (setf _dx (JR.newArray 0 4))
+        (setf _dx (JR.tagArray "I" (JR.newArray 0 4)))
         (setf (aref _dx 0) (JR.i32 (- _screenX _targetX)))
         (setf (aref _dx 1) (JR.i32 (- _screenX _targetX2)))
         (setf (aref _dx 2) (JR.i32 (- _screenX2 _targetX)))
         (setf (aref _dx 3) (JR.i32 (- _screenX2 _targetX2)))
-        (setf _dy (JR.newArray 0 4))
+        (setf _dy (JR.tagArray "I" (JR.newArray 0 4)))
         (setf (aref _dy 0) (JR.i32 (- _screenY _targetY)))
         (setf (aref _dy 1) (JR.i32 (- _screenY _targetY2)))
         (setf (aref _dy 2) (JR.i32 (- _screenY2 _targetY)))
@@ -1277,11 +1282,12 @@
                 (setf _angleOfTarget (jm_antiTan_2 this (aref _dx _index) (aref _dy _index2)))
                 (setf _angle (jm_getAt_1 _angleFactory _angleOfTarget))
                 (jm_delete_2 _stringMaker 0 (jm_length_0 _stringMaker))
-                (PreLogUtil.jm_put_3 (jm_toString_0 (jm_appendshort_1 (jm_append_1 (jm_appendshort_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 _stringMaker (slot-value (CommonLabels.jm_getInstance_0) 'f_INDEX_LABEL)) _index) " index2: ") _index2) (slot-value (PositionStrings.jm_getInstance_0) 'f_DX_LABEL)) (aref _dx _index)) (slot-value (PositionStrings.jm_getInstance_0) 'f_DY_LABEL)) (aref _dy _index2)) _TARGET_ANGLE) _angleOfTarget) (slot-value (CommonSeps.jm_getInstance_0) 'f_EQUALS)) (JR.i16 (jm_getValue_0 _angle)))) this _METHOD_NAME))
+                (PreLogUtil.jm_put_3 (jm_toString_0 (jm_appendshort_1 (jm_append_1 (jm_appendshort_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 (jm_appendint_1 (jm_append_1 _stringMaker (slot-value (CommonLabels.jm_getInstance_0) 'f_INDEX_LABEL)) _index) " index2: ") _index2) (slot-value (PositionStrings.jm_getInstance_0) 'f_DX_LABEL)) (aref _dx _index)) (slot-value (PositionStrings.jm_getInstance_0) 'f_DY_LABEL)) (aref _dy _index2)) _TARGET_ANGLE) _angleOfTarget) (slot-value (CommonSeps.jm_getInstance_0) 'f_EQUALS)) (jm_getValue_0 _angle))) this _METHOD_NAME))
                     (setf _index2 (JR.i32 (+ _index2 1)))))))
                 (setf _index (JR.i32 (+ _index 1))))))
         (setf _angleOfTarget (jm_antiTan_2 this (aref _dx 0) (aref _dy 0)))
         (return-from jreturn _angleOfTarget))))
 
 
+(JR.classPackage "NoDecimalTrigTable" "org.allbinary.math")
 

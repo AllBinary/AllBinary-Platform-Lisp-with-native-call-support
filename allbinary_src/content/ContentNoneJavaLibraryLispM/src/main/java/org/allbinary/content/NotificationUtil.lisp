@@ -29,7 +29,11 @@
 
 (defun NotificationUtil.jnew_0 ()
   (let ((this (make-instance 'NotificationUtil)))
+    (NotificationUtil.jinit_0 this)
     this))
+
+(defun NotificationUtil.jinit_0 (this)
+  this)
 
     
 (defun NotificationUtil.jm_getInstance_0 ()
@@ -45,4 +49,5 @@
     (block jreturn nil)))
 
 
+(JR.classPackage "NotificationUtil" "org.allbinary.content")
 

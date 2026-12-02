@@ -44,6 +44,11 @@
     
 (defun OrientationMotionGestureFactory.jnew_0 ()
   (let ((this (make-instance 'OrientationMotionGestureFactory)))
+    (OrientationMotionGestureFactory.jinit_0 this)
+    this))
+
+(defun OrientationMotionGestureFactory.jinit_0 (this)
+  (declare (ignorable this))
     
     
     
@@ -60,7 +65,8 @@
         (setf (slot-value this 'f_DOWN) (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 23)) "Down Orient"))
         (setf (slot-value this 'f_ROLL_LEFT) (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 24)) "Roll Left"))
         (setf (slot-value this 'f_ROLL_RIGHT) (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 25)) "Roll Right"))))
-    this))
+  this)
 
 
+(JR.classPackage "OrientationMotionGestureFactory" "org.allbinary.input.gyro")
 

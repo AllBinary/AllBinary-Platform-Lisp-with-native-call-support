@@ -24,9 +24,14 @@
 
 (defun SWTBlackPaintable.jnew_0 ()
   (let ((this (make-instance 'SWTBlackPaintable)))
+    (SWTBlackPaintable.jinit_0 this)
+    this))
+
+(defun SWTBlackPaintable.jinit_0 (this)
+  (JR.superInit "Paintable" 0 this)
     (setf (slot-value this 'f_basicSetColorUtil) (BasicColorSetUtil.jm_getInstance_0))
     (setf (slot-value this 'f_BLACK) (slot-value (BasicColorFactory.jm_getInstance_0) 'f_BLACK))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -35,6 +40,8 @@
   (let ()
     (block jreturn
         (jm_setBasicColorP_2 (slot-value this 'f_basicSetColorUtil) _graphics (slot-value this 'f_BLACK)))))
+(JR.inheritStatics "SWTBlackPaintable" "Paintable")
 
 
+(JR.classPackage "SWTBlackPaintable" "org.allbinary.game.layer")
 

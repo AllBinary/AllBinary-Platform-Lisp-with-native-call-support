@@ -25,9 +25,15 @@
 (defun UniformTextureOpenGLProcessor.jnew_2 (_shaderComposite _handleIndex)
   (declare (ignorable _shaderComposite _handleIndex))
   (let ((this (make-instance 'UniformTextureOpenGLProcessor)))
+    (UniformTextureOpenGLProcessor.jinit_2 this _shaderComposite _handleIndex)
+    this))
+
+(defun UniformTextureOpenGLProcessor.jinit_2 (this _shaderComposite _handleIndex)
+  (declare (ignorable this _shaderComposite _handleIndex))
+  (JR.superInit "OpenGLObject3dProcessor" 0 this)
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_process_3) (defgeneric jm_process_3 (this p1 p2 p3)))
@@ -35,6 +41,8 @@
   (declare (ignorable this _gl _unused _index))
   (let ()
     (block jreturn nil)))
+(JR.inheritStatics "UniformTextureOpenGLProcessor" "OpenGLObject3dProcessor")
 
 
+(JR.classPackage "UniformTextureOpenGLProcessor" "org.allbinary.graphics.opengles.shader")
 

@@ -49,6 +49,11 @@
     
 (defun CurrentDisplayableFactory.jnew_0 ()
   (let ((this (make-instance 'CurrentDisplayableFactory)))
+    (CurrentDisplayableFactory.jinit_0 this)
+    this))
+
+(defun CurrentDisplayableFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
     (setf (slot-value this 'f_canvasStrings) (CanvasStrings.jm_getInstance_0))
     (setf (slot-value this 'f_stringUtil) (StringUtil.jm_getInstance_0))
@@ -70,7 +75,7 @@
         (jm_add_1 (slot-value this 'f_DEFAULT_CHILD_NAME_LIST) (GameInputMappingCanvas.jstatic_NAME))
         (jm_add_1 (slot-value this 'f_DEFAULT_CHILD_NAME_LIST) (GameInputMappingInstructionsCanvas.jstatic_NAME))
         (jm_add_1 (slot-value this 'f_DEFAULT_CHILD_NAME_LIST) (HighScoresCanvas.jstatic_NAME))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_setMyCanvas_1) (defgeneric jm_setMyCanvas_1 (this p1)))
@@ -189,4 +194,5 @@
         (setf (slot-value this 'f_usedRunnable) _usedRunnable))))
 
 
+(JR.classPackage "CurrentDisplayableFactory" "org.allbinary.graphics.opengles")
 

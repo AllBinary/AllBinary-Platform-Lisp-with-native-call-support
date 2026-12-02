@@ -26,11 +26,16 @@
 (defun InputPersistance.jnew_1 (_name)
   (declare (ignorable _name))
   (let ((this (make-instance 'InputPersistance)))
-    (setf (slot-value this 'f_hashtableUtil) (HashtableUtil.jm_getInstance_0))
+    (InputPersistance.jinit_1 this _name)
+    this))
+
+(defun InputPersistance.jinit_1 (this _name)
+  (declare (ignorable this _name))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "BasicPersitance" 1 this _name)
+    (setf (slot-value this 'f_hashtableUtil) (HashtableUtil.jm_getInstance_0)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_loadAll_1) (defgeneric jm_loadAll_1 (this p1)))
@@ -83,6 +88,8 @@
                     (setf _index2 (JR.i32 (+ _index2 1)))))))
                 (setf _index (JR.i32 (+ _index 1))))))
         (jm_closeRecordStore_0 _recordStore))))
+(JR.inheritStatics "InputPersistance" "BasicPersitance")
 
 
+(JR.classPackage "InputPersistance" "org.allbinary.game.input")
 

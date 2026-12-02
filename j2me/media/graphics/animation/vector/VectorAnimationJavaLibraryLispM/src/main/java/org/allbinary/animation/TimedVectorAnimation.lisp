@@ -25,11 +25,16 @@
 (defun TimedVectorAnimation.jnew_3 (_currentPoints _basicColor _animationBehavior)
   (declare (ignorable _currentPoints _basicColor _animationBehavior))
   (let ((this (make-instance 'TimedVectorAnimation)))
-    (setf (slot-value this 'f_timeElapsedHelper) (TimeDelayHelper.jnew_1 200))
+    (TimedVectorAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
+    this))
+
+(defun TimedVectorAnimation.jinit_3 (this _currentPoints _basicColor _animationBehavior)
+  (declare (ignorable this _currentPoints _basicColor _animationBehavior))
   (let ()
     (block jreturn
-        nil))
-    this))
+        (progn (JR.superInit "VectorAnimation" 3 this _currentPoints _basicColor _animationBehavior)
+    (setf (slot-value this 'f_timeElapsedHelper) (TimeDelayHelper.jnew_1 200)) nil)))
+  this)
 
     
 (unless (fboundp 'jm_nextFrame_0) (defgeneric jm_nextFrame_0 (this)))
@@ -40,6 +45,8 @@
         (if (jm_isTime_1 (slot-value this 'f_timeElapsedHelper) (slot-value (GameTickTimeDelayHelperFactory.jm_getInstance_0) 'f_startTime))
             (progn
             (call-next-method this))))))
+(JR.inheritStatics "TimedVectorAnimation" "VectorAnimation")
 
 
+(JR.classPackage "TimedVectorAnimation" "org.allbinary.animation")
 

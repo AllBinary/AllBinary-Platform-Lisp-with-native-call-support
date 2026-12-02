@@ -26,13 +26,18 @@
 (defun MultiKeyPressesAI.jnew_3 (_hashtable _ownerLayerInterface _gameInput)
   (declare (ignorable _hashtable _ownerLayerInterface _gameInput))
   (let ((this (make-instance 'MultiKeyPressesAI)))
-    (setf (slot-value this 'f_toggleTimeHelper) (TimeDelayHelper.jnew_1 600))
-    (setf (slot-value this 'f_gameTickTimeDelayHelper) (GameTickTimeDelayHelperFactory.jm_getInstance_0))
+    (MultiKeyPressesAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
+    this))
+
+(defun MultiKeyPressesAI.jinit_3 (this _hashtable _ownerLayerInterface _gameInput)
+  (declare (ignorable this _hashtable _ownerLayerInterface _gameInput))
   (let ()
     (block jreturn
-        nil
+        (progn (JR.superInit "KeyPressesAI" 3 this _hashtable _ownerLayerInterface _gameInput)
+    (setf (slot-value this 'f_toggleTimeHelper) (TimeDelayHelper.jnew_1 600))
+    (setf (slot-value this 'f_gameTickTimeDelayHelper) (GameTickTimeDelayHelperFactory.jm_getInstance_0)) nil)
         (jm_update_0 this)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_processAI_1) (defgeneric jm_processAI_1 (this p1)))
@@ -105,6 +110,8 @@
             (progn
             (call-next-method this)
             (jm_update_0 this))))))
+(JR.inheritStatics "MultiKeyPressesAI" "KeyPressesAI")
 
 
+(JR.classPackage "MultiKeyPressesAI" "org.allbinary.game.ag.ai")
 

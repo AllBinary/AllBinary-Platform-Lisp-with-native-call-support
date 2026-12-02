@@ -23,7 +23,11 @@
 
 (defun BasicProbabilityAIDataFactory.jnew_0 ()
   (let ((this (make-instance 'BasicProbabilityAIDataFactory)))
+    (BasicProbabilityAIDataFactory.jinit_0 this)
     this))
+
+(defun BasicProbabilityAIDataFactory.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getInstance_0) (defgeneric jm_getInstance_0 (this)))
@@ -60,4 +64,5 @@
         (return-from jreturn (jm_toHashtable_0 _inputProbability)))))
 
 
+(JR.classPackage "BasicProbabilityAIDataFactory" "org.allbinary.game.ag.ai")
 

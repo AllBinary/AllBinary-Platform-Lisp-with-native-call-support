@@ -37,11 +37,16 @@
     
 (defun AllBinarySensor.jnew_0 ()
   (let ((this (make-instance 'AllBinarySensor)))
+    (AllBinarySensor.jinit_0 this)
+    this))
+
+(defun AllBinarySensor.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_commonStrings) (CommonStrings.jm_getInstance_0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_init_0) (defgeneric jm_init_0 (this)))
@@ -93,6 +98,8 @@
   (let ()
     (block jreturn
         (ForcedLogUtil.jm_log_2 (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED) this))))
+(JR.inheritStatics "AllBinarySensor" "AllBinarySensorListener")
 
 
+(JR.classPackage "AllBinarySensor" "org.allbinary.input")
 

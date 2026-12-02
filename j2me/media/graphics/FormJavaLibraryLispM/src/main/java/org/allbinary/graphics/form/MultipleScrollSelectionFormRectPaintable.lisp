@@ -25,11 +25,17 @@
 (defun MultipleScrollSelectionFormRectPaintable.jnew_1 (_multipleScrollSelectionForm)
   (declare (ignorable _multipleScrollSelectionForm))
   (let ((this (make-instance 'MultipleScrollSelectionFormRectPaintable)))
+    (MultipleScrollSelectionFormRectPaintable.jinit_1 this _multipleScrollSelectionForm)
+    this))
+
+(defun MultipleScrollSelectionFormRectPaintable.jinit_1 (this _multipleScrollSelectionForm)
+  (declare (ignorable this _multipleScrollSelectionForm))
+  (JR.superInit "Paintable" 0 this)
     
   (let ()
     (block jreturn
         (setf (slot-value this 'f_multipleScrollSelectionForm) _multipleScrollSelectionForm)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
@@ -38,6 +44,8 @@
   (let ()
     (block jreturn
         (jm_fillRect_1 (slot-value this 'f_multipleScrollSelectionForm) _graphics))))
+(JR.inheritStatics "MultipleScrollSelectionFormRectPaintable" "Paintable")
 
 
+(JR.classPackage "MultipleScrollSelectionFormRectPaintable" "org.allbinary.graphics.form")
 

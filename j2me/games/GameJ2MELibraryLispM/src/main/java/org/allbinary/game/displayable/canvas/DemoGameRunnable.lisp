@@ -27,13 +27,19 @@
 (defun DemoGameRunnable.jnew_1 (_demoCanvas)
   (declare (ignorable _demoCanvas))
   (let ((this (make-instance 'DemoGameRunnable)))
+    (DemoGameRunnable.jinit_1 this _demoCanvas)
+    this))
+
+(defun DemoGameRunnable.jinit_1 (this _demoCanvas)
+  (declare (ignorable this _demoCanvas))
+  (JR.superInit "GameRunnable" 0 this)
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     
     (setf (slot-value this 'f_gameTickTimeDelayHelper) (GameTickTimeDelayHelperFactory.jm_getInstance_0))
   (let ()
     (block jreturn
         (setf (slot-value this 'f_demoCanvas) _demoCanvas)))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_run_0) (defgeneric jm_run_0 (this)))
@@ -45,9 +51,9 @@
         (handler-case (progn
             (jm_setStartTime_1 (jm_getLoopTimeHelperP_0 (slot-value this 'f_demoCanvas)) (jm_setStartTime_0 (slot-value this 'f_gameTickTimeDelayHelper)))
             (jm_processGame_0 (slot-value this 'f_demoCanvas)))
-            (error (_e) (declare (ignorable _e))
+            (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
             (setf _commonStrings (CommonStrings.jm_getInstance_0))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_RUN) _e))))))
+            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this (slot-value _commonStrings 'f_RUN) _e)))))))
 
     
 (unless (fboundp 'jm_processLoopSleep_0) (defgeneric jm_processLoopSleep_0 (this)))
@@ -56,6 +62,8 @@
   (let ()
     (block jreturn
         (jm_processLoopSleep_0 (slot-value this 'f_demoCanvas)))))
+(JR.inheritStatics "DemoGameRunnable" "GameRunnable")
 
 
+(JR.classPackage "DemoGameRunnable" "org.allbinary.game.displayable.canvas")
 

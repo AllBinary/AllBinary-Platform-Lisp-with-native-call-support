@@ -23,7 +23,11 @@
 
 (defun GameKeyEventSourceInterface.jnew_0 ()
   (let ((this (make-instance 'GameKeyEventSourceInterface)))
+    (GameKeyEventSourceInterface.jinit_0 this)
     this))
+
+(defun GameKeyEventSourceInterface.jinit_0 (this)
+  this)
 
     
 (unless (fboundp 'jm_getSourceId_0) (defgeneric jm_getSourceId_0 (this)))
@@ -32,4 +36,5 @@
   (error (JR.newException "AbstractMethodError" "getSourceId")))
 
 
+(JR.classPackage "GameKeyEventSourceInterface" "org.allbinary.game.input")
 

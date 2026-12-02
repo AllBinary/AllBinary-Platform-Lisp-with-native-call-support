@@ -46,6 +46,11 @@
     
 (defun AngleFactory.jnew_0 ()
   (let ((this (make-instance 'AngleFactory)))
+    (AngleFactory.jinit_0 this)
+    this))
+
+(defun AngleFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_logUtil) (LogUtil.jm_getInstance_0))
     (setf (slot-value this 'f_TOTAL_ANGLE) 360)
     (setf (slot-value this 'f_QUARTER_TOTAL_ANGLE) 90)
@@ -94,7 +99,7 @@
                 (block jcontinue
             (setf (aref (slot-value this 'f_angleArray) _index) (Angle.jnew_1 (JR.i16 _index))))
                 (setf _index (JR.i32 (+ _index 1))))))))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_getAt_1) (defgeneric jm_getAt_1 (this p1)))
@@ -124,7 +129,7 @@
             (if (and (>= _angle 225) (< _angle 315))
             (progn
             (return-from jreturn (slot-value this 'f_LEFT)))))))
-        (error (JR.newException "RuntimeException")))))
+        (JR.throw (JR.newException "RuntimeException")))))
 
     
 (unless (fboundp 'jm_getGeneralDirection_0) (defgeneric jm_getGeneralDirection_0 (this)))
@@ -146,9 +151,10 @@
             (setf _index 0)
             (block jbreak (loop while (< _index 360) do
                 (block jcontinue
-            (jm_append_1 (jm_appendshort_1 (jm_append_1 (jm_appendint_1 _stringMaker _index) (slot-value (CommonSeps.jm_getInstance_0) 'f_FORWARD_SLASH)) (JR.i16 (jm_getValue_0 (jm_getClosestDirection_1 _angleFactory _index)))) (slot-value (CommonSeps.jm_getInstance_0) 'f_NEW_LINE)))
+            (jm_append_1 (jm_appendshort_1 (jm_append_1 (jm_appendint_1 _stringMaker _index) (slot-value (CommonSeps.jm_getInstance_0) 'f_FORWARD_SLASH)) (jm_getValue_0 (jm_getClosestDirection_1 _angleFactory _index))) (slot-value (CommonSeps.jm_getInstance_0) 'f_NEW_LINE)))
                 (setf _index (JR.i32 (+ _index 1))))))
         (jm_putF_3 (LogUtil.jm_getInstance_0) (jm_toString_0 _stringMaker) "main" "main"))))
 
 
+(JR.classPackage "AngleFactory" "org.allbinary.math")
 

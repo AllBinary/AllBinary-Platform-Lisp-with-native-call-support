@@ -43,10 +43,15 @@
     
 (defun PointFactory.jnew_0 ()
   (let ((this (make-instance 'PointFactory)))
+    (PointFactory.jinit_0 this)
+    this))
+
+(defun PointFactory.jinit_0 (this)
+  (declare (ignorable this))
     (setf (slot-value this 'f_ZERO_ZERO) (jm_createXYZ_3 this 0 0 0))
   (let ()
     (block jreturn nil))
-    this))
+  this)
 
     
 (unless (fboundp 'jm_createXY_2) (defgeneric jm_createXY_2 (this p1 p2)))
@@ -65,4 +70,5 @@
         (return-from jreturn (GPoint.jnew_3 _x _y _z)))))
 
 
+(JR.classPackage "PointFactory" "org.allbinary.graphics")
 

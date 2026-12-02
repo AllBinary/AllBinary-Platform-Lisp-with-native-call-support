@@ -1,70 +1,82 @@
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+;;;; Generated Code Do Not Modify
+;;;; package org.allbinary.media.graphics.geography.pathfinding
 
-local BaseBasicArrayListCache = require("org.allbinary.logic.util.cache.BaseBasicArrayListCache")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListS = require("org.allbinary.util.BasicArrayListS")
+(in-package :allbinary)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (setf *readtable* (copy-readtable))
+  (setf (readtable-case *readtable*) :invert))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(defclass BasicGeographicMapExtractedPathCacheFactory (BaseBasicArrayListCache)
+  ((f_maxConcurrentPaths :initform 0)
+   (f_maxPaths :initform 0)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(defvar BasicGeographicMapExtractedPathCacheFactory.jcell_instance :jnone)
+(defun BasicGeographicMapExtractedPathCacheFactory.jstatic_instance ()
+  (when (eq BasicGeographicMapExtractedPathCacheFactory.jcell_instance :jnone) (setf BasicGeographicMapExtractedPathCacheFactory.jcell_instance (BasicGeographicMapExtractedPathCacheFactory.jnew_0)))
+  BasicGeographicMapExtractedPathCacheFactory.jcell_instance)
+(defun (setf BasicGeographicMapExtractedPathCacheFactory.jstatic_instance) (value) (setf BasicGeographicMapExtractedPathCacheFactory.jcell_instance value))
 
-local BasicGeographicMapExtractedPathCacheFactory = {}
-BasicGeographicMapExtractedPathCacheFactory.__index = BasicGeographicMapExtractedPathCacheFactory
-BasicGeographicMapExtractedPathCacheFactory.className = "BasicGeographicMapExtractedPathCacheFactory"
-setmetatable(BasicGeographicMapExtractedPathCacheFactory, {__index = BaseBasicArrayListCache})
+    
+(defun BasicGeographicMapExtractedPathCacheFactory.jm_getInstance_0 ()
+  (let ()
+    (block jreturn
+        (return-from jreturn (BasicGeographicMapExtractedPathCacheFactory.jstatic_instance)))))
 
-function BasicGeographicMapExtractedPathCacheFactory:_init_fields()
-    self.maxConcurrentPaths = 0
-    self.maxPaths = 0
-end
+    
+(defun BasicGeographicMapExtractedPathCacheFactory.jnew_0 ()
+  (let ((this (make-instance 'BasicGeographicMapExtractedPathCacheFactory)))
+    (BasicGeographicMapExtractedPathCacheFactory.jinit_0 this)
+    this))
+
+(defun BasicGeographicMapExtractedPathCacheFactory.jinit_0 (this)
+  (declare (ignorable this))
+  (JR.superInit "BaseBasicArrayListCache" 0 this)
+    
+    
+  (let ()
+    (block jreturn nil))
+  this)
+
+    
+(unless (fboundp 'jm_init_2) (defgeneric jm_init_2 (this p1 p2)))
+(defmethod jm_init_2 ((this BasicGeographicMapExtractedPathCacheFactory) _maxConcurrentPaths _maxPaths)
+  (declare (ignorable this _maxConcurrentPaths _maxPaths))
+  (let (_index)
+  (declare (ignorable _index))
+    (block jreturn
+        (if (/= _maxConcurrentPaths (slot-value this 'f_maxConcurrentPaths))
+            (progn
+            (progn
+                (setf _index _maxConcurrentPaths)
+                (block jbreak (loop while (>= _index (slot-value this 'f_maxConcurrentPaths)) do
+                    (block jcontinue
+                (jm_add_1 (slot-value this 'f_list) (BasicArrayListS.jnew_1 _maxPaths)))
+                    (setf _index (JR.i32 (- _index 1))))))
+            (setf (slot-value this 'f_maxConcurrentPaths) _maxConcurrentPaths)))
+        (setf (slot-value this 'f_maxPaths) _maxPaths))))
+
+    
+(unless (fboundp 'jm_getPath_0) (defgeneric jm_getPath_0 (this)))
+(defmethod jm_getPath_0 ((this BasicGeographicMapExtractedPathCacheFactory))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (if (> (jm_size_0 (slot-value this 'f_list)) 0)
+            (progn
+            (return-from jreturn (jm_removeAt_1 (slot-value this 'f_list) 0)))
+            (progn
+            (return-from jreturn (BasicArrayListS.jnew_1 (slot-value this 'f_maxPaths))))))))
+
+    
+(unless (fboundp 'jm_release_1) (defgeneric jm_release_1 (this p1)))
+(defmethod jm_release_1 ((this BasicGeographicMapExtractedPathCacheFactory) _list)
+  (declare (ignorable this _list))
+  (let ()
+    (block jreturn
+        (jm_clear_0 _list)
+        (jm_add_1 (slot-value this 'f_list) _list))))
+(JR.inheritStatics "BasicGeographicMapExtractedPathCacheFactory" "BaseBasicArrayListCache")
 
 
-function BasicGeographicMapExtractedPathCacheFactory.getInstance()
-        return BasicGeographicMapExtractedPathCacheFactory.instance
-end
-
-
-function BasicGeographicMapExtractedPathCacheFactory.new()
-    local self = setmetatable(BaseBasicArrayListCache.new(), BasicGeographicMapExtractedPathCacheFactory)
-    self:_init_fields()
-    return self
-end
-
-
-function BasicGeographicMapExtractedPathCacheFactory:init(maxConcurrentPaths, maxPaths)
-        if maxConcurrentPaths ~= self.maxConcurrentPaths then
-            for index = maxConcurrentPaths, self.maxConcurrentPaths, -1 do
-                self.list:add(BasicArrayListS.new(maxPaths))
-            end
-            self.maxConcurrentPaths = maxConcurrentPaths
-        end
-        self.maxPaths = maxPaths
-end
-
-
-function BasicGeographicMapExtractedPathCacheFactory:getPath()
-        if self.list:size() > 0 then
-            return self.list:removeAt(0)
-        else
-            return BasicArrayListS.new(self.maxPaths)
-        end
-end
-
-
-function BasicGeographicMapExtractedPathCacheFactory:release(list)
-        list:clear()
-        self.list:add(list)
-end
-
-BasicGeographicMapExtractedPathCacheFactory.instance = BasicGeographicMapExtractedPathCacheFactory.new()
-
-return BasicGeographicMapExtractedPathCacheFactory
+(JR.classPackage "BasicGeographicMapExtractedPathCacheFactory" "org.allbinary.media.graphics.geography.pathfinding")
 

@@ -24,12 +24,19 @@
     
 (defun NoGameGameNotificationHud.jnew_0 ()
   (let ((this (make-instance 'NoGameGameNotificationHud)))
-  (let ()
-    (block jreturn
-        nil
-        (setf (slot-value this 'f_updateMaxWidth) 40)
-        (setf (slot-value this 'f_updateMaxHeight) 14)))
+    (NoGameGameNotificationHud.jinit_0 this)
     this))
 
+(defun NoGameGameNotificationHud.jinit_0 (this)
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (progn (JR.superInit "GameNotificationHud" 4 this (slot-value (BasicHudFactory.jm_getInstance_0) 'f_TOPCENTER) (slot-value (BasicHudFactory.jm_getInstance_0) 'f_HORIZONTAL) 2 (slot-value (BasicColorFactory.jm_getInstance_0) 'f_RED)) nil)
+        (setf (slot-value this 'f_updateMaxWidth) 40)
+        (setf (slot-value this 'f_updateMaxHeight) 14)))
+  this)
+(JR.inheritStatics "NoGameGameNotificationHud" "GameNotificationHud")
 
+
+(JR.classPackage "NoGameGameNotificationHud" "org.allbinary.game.ag.layer.hud.basic.notification")
 
