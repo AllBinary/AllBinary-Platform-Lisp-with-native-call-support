@@ -60,7 +60,13 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (jm_runTask_1 (MusicThreadPool.jm_getInstance_0) (ARunnable.jnew_0)))))
+        (jm_runTask_1 (MusicThreadPool.jm_getInstance_0) (let ((janon (make-instance 'JAnonymous_org_allbinary_media_audio_PCClipWavPlayer_1))) (setf (slot-value janon 'jcallbacks) (vector (lambda (janonSelf) (declare (ignorable janonSelf)) 
+  (let ()
+    (block jreturn
+                (handler-case (progn
+                    (jm_close2_0 this))
+                    (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                    (PreLogUtil.jm_putOE_4 (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_PROCESS) _e))))))))) (JR.superInit "ARunnable" 0 janon ) janon)))))
 
     
 (unless (fboundp 'jm_close2_0) (defgeneric jm_close2_0 (this)))
@@ -86,7 +92,13 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (jm_runTask_1 (MusicThreadPool.jm_getInstance_0) (ARunnable.jnew_0)))))
+        (jm_runTask_1 (MusicThreadPool.jm_getInstance_0) (let ((janon (make-instance 'JAnonymous_org_allbinary_media_audio_PCClipWavPlayer_2))) (setf (slot-value janon 'jcallbacks) (vector (lambda (janonSelf) (declare (ignorable janonSelf)) 
+  (let ()
+    (block jreturn
+                (handler-case (progn
+                    (jm_start2_0 this))
+                    (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                    (PreLogUtil.jm_putOE_4 (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_PROCESS) _e))))))))) (JR.superInit "ARunnable" 0 janon ) janon)))))
 
     
 (unless (fboundp 'jm_start2_0) (defgeneric jm_start2_0 (this)))
@@ -117,7 +129,13 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (jm_runTask_1 (MusicThreadPool.jm_getInstance_0) (ARunnable.jnew_0)))))
+        (jm_runTask_1 (MusicThreadPool.jm_getInstance_0) (let ((janon (make-instance 'JAnonymous_org_allbinary_media_audio_PCClipWavPlayer_3))) (setf (slot-value janon 'jcallbacks) (vector (lambda (janonSelf) (declare (ignorable janonSelf)) 
+  (let ()
+    (block jreturn
+                (handler-case (progn
+                    (jm_stop2_0 this))
+                    (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
+                    (PreLogUtil.jm_putOE_4 (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this (slot-value (slot-value this 'f_commonStrings) 'f_PROCESS) _e))))))))) (JR.superInit "ARunnable" 0 janon ) janon)))))
 
     
 (unless (fboundp 'jm_stop2_0) (defgeneric jm_stop2_0 (this)))
@@ -190,7 +208,7 @@
   (let (_size _listener _index)
   (declare (ignorable _size _listener _index))
     (block jreturn
-        (if (eq (jm_getType_0 _event) (slot-value (LineEvent.jstatic_Type) 'f_STOP))
+        (if (jm_equals_1 (jm_getType_0 _event) (slot-value (LineEvent.jstatic_Type) 'f_STOP))
             (progn
             (setf _size (jm_size_0 (slot-value this 'f_listenersList)))
             (progn
@@ -205,4 +223,13 @@
 
 
 (JR.classPackage "PCClipWavPlayer" "org.allbinary.media.audio")
+
+(defclass JAnonymous_org_allbinary_media_audio_PCClipWavPlayer_1 (ARunnable) ((jcallbacks :initform #())))
+(JR.defmethod jm_run_0 ((this JAnonymous_org_allbinary_media_audio_PCClipWavPlayer_1)) (funcall (aref (slot-value this 'jcallbacks) 0) this))
+
+(defclass JAnonymous_org_allbinary_media_audio_PCClipWavPlayer_2 (ARunnable) ((jcallbacks :initform #())))
+(JR.defmethod jm_run_0 ((this JAnonymous_org_allbinary_media_audio_PCClipWavPlayer_2)) (funcall (aref (slot-value this 'jcallbacks) 0) this))
+
+(defclass JAnonymous_org_allbinary_media_audio_PCClipWavPlayer_3 (ARunnable) ((jcallbacks :initform #())))
+(JR.defmethod jm_run_0 ((this JAnonymous_org_allbinary_media_audio_PCClipWavPlayer_3)) (funcall (aref (slot-value this 'jcallbacks) 0) this))
 

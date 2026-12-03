@@ -23,6 +23,8 @@
    (f_swtJOGLProcessor :initform nil)
    (f_firstTime :initform nil)))
 
+(JR.registerInterfaces (quote DefaultGameInitializationListener) (quote (GameInitializedListenerInterface )))
+
     
 (defun DefaultGameInitializationListener.jnew_0 ()
   (let ((this (make-instance 'DefaultGameInitializationListener)))
@@ -60,19 +62,19 @@
         (setf _ON_GAME_INITIALIZED "onGameInitialized")
         (setf _commonStrings (CommonStrings.jm_getInstance_0))
         (handler-case (progn
-            (jm_putF_3 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_START) this _ON_GAME_INITIALIZED)
-            (block jbreak (loop while (not (jm_isHolderCreated_0 (slot-value this 'f_swtJOGLProcessor))) do
+            (jm_putF_3 (JR.lexicalField this 'f_logUtil) (slot-value _commonStrings 'f_START) this _ON_GAME_INITIALIZED)
+            (block jbreak (loop while (not (jm_isHolderCreated_0 (JR.lexicalField this 'f_swtJOGLProcessor))) do
                     (block jcontinue
-                (jm_putF_3 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_UPDATE) this _ON_GAME_INITIALIZED)
+                (jm_putF_3 (JR.lexicalField this 'f_logUtil) (slot-value _commonStrings 'f_UPDATE) this _ON_GAME_INITIALIZED)
                 (Thread.jm_sleep_1 20))))
             (jm_init_1 (FeatureResourceInitializationUtil.jm_getInstance_0) (jm_getLevel_0 _gameInitializedEvent))
-            (if (slot-value this 'f_firstTime)
+            (if (JR.lexicalField this 'f_firstTime)
                 (progn
-                (setf (slot-value this 'f_firstTime) nil))
+                (setf (JR.lexicalField this 'f_firstTime) nil))
                 (progn
-                (jm_onSurfaceChanged_0 (slot-value this 'f_swtJOGLProcessor)))))
+                (jm_onSurfaceChanged_0 (JR.lexicalField this 'f_swtJOGLProcessor)))))
             (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this _ON_GAME_INITIALIZED _e)))))))
+            (jm_put_4 (JR.lexicalField this 'f_logUtil) (slot-value _commonStrings 'f_EXCEPTION) this _ON_GAME_INITIALIZED _e)))))))
 (JR.inheritStatics "DefaultGameInitializationListener" "GameInitializedListenerInterface")
 
 

@@ -67,9 +67,9 @@
     
   (let ()
     (block jreturn
-        (setf (slot-value this 'f_poolName) _poolName)
-        (setf (slot-value this 'f_priority) _priority)
-        (setf (slot-value this 'f_numThreads) _numThreads)))
+        (setf (JR.lexicalField this 'f_poolName) _poolName)
+        (setf (JR.lexicalField this 'f_priority) _priority)
+        (setf (JR.lexicalField this 'f_numThreads) _numThreads)))
   this)
 
     
@@ -79,17 +79,17 @@
   (let (_pooledThread _i)
   (declare (ignorable _pooledThread _i))
     (block jreturn
-        (if (not (slot-value this 'f_isAlive))
+        (if (not (JR.lexicalField this 'f_isAlive))
             (progn
-            (setf (slot-value this 'f_isAlive) t)
-            (setf (slot-value this 'f_taskQueue) (BasicArrayListD.jnew_0))
+            (setf (JR.lexicalField this 'f_isAlive) t)
+            (setf (JR.lexicalField this 'f_taskQueue) (BasicArrayListD.jnew_0))
             (setf _pooledThread nil)
             (progn
                 (setf _i 0)
-                (block jbreak (loop while (< _i (slot-value this 'f_numThreads)) do
+                (block jbreak (loop while (< _i (JR.lexicalField this 'f_numThreads)) do
                     (block jcontinue
                 (setf _pooledThread (PooledThread.jnew_1 this))
-                (jm_setPriority_1 _pooledThread (slot-value this 'f_priority))
+                (jm_setPriority_1 _pooledThread (JR.lexicalField this 'f_priority))
                 (jm_start_0 _pooledThread))
                     (setf _i (JR.i32 (+ _i 1)))))))))))
 
@@ -108,31 +108,31 @@
   (let (_size _runnable _lowerPriorityRunnable _index)
   (declare (ignorable _size _runnable _lowerPriorityRunnable _index))
     (block jreturn
-        (progn
-            (if (not (slot-value this 'f_isAlive))
+        (JR.withMonitor (this)
+            (if (not (JR.lexicalField this 'f_isAlive))
                 (progn
                 (jm_init_0 this)))
             (if (not (null _task))
                 (progn
-                (setf _size (jm_size_0 (slot-value this 'f_taskQueue)))
+                (setf _size (jm_size_0 (JR.lexicalField this 'f_taskQueue)))
                 (setf _runnable nil)
-                (setf _lowerPriorityRunnable (slot-value (slot-value this 'f_threadObjectUtil) 'f_NULL_PRIORITY_RUNNABLE))
+                (setf _lowerPriorityRunnable (slot-value (JR.lexicalField this 'f_threadObjectUtil) 'f_NULL_PRIORITY_RUNNABLE))
                 (progn
                     (setf _index 0)
                     (block jbreak (loop while (< _index _size) do
                         (block jcontinue
-                    (setf _runnable (jm_get_1 (slot-value this 'f_taskQueue) _index))
+                    (setf _runnable (jm_get_1 (JR.lexicalField this 'f_taskQueue) _index))
                     (if (> (jm_getPriority_0 _runnable) (jm_getPriority_0 _task))
                         (progn
                         (setf _lowerPriorityRunnable _runnable)
                         (return-from jbreak))))
                         (setf _index (JR.i32 (+ _index 1))))))
-                (if (eq _lowerPriorityRunnable (slot-value (slot-value this 'f_threadObjectUtil) 'f_NULL_PRIORITY_RUNNABLE))
+                (if (eq _lowerPriorityRunnable (slot-value (JR.lexicalField this 'f_threadObjectUtil) 'f_NULL_PRIORITY_RUNNABLE))
                     (progn
-                    (jm_add_1 (slot-value this 'f_taskQueue) _task))
+                    (jm_add_1 (JR.lexicalField this 'f_taskQueue) _task))
                     (progn
-                    (setf _index (jm_indexOf_1 (slot-value this 'f_taskQueue) _lowerPriorityRunnable))
-                    (jm_addAt_2 (slot-value this 'f_taskQueue) _index _task)))
+                    (setf _index (jm_indexOf_1 (JR.lexicalField this 'f_taskQueue) _lowerPriorityRunnable))
+                    (jm_addAt_2 (JR.lexicalField this 'f_taskQueue) _index _task)))
                 (jm_notify_0 this)))))))
 
     
@@ -141,13 +141,13 @@
   (declare (ignorable this _task))
   (let ()
     (block jreturn
-        (progn
-            (if (not (slot-value this 'f_isAlive))
+        (JR.withMonitor (this)
+            (if (not (JR.lexicalField this 'f_isAlive))
                 (progn
                 (jm_init_0 this)))
             (if (not (null _task))
                 (progn
-                (jm_add_1 (slot-value this 'f_taskQueue) _task)
+                (jm_add_1 (JR.lexicalField this 'f_taskQueue) _task)
                 (jm_notify_0 this)))))))
 
     
@@ -157,14 +157,14 @@
   (let (_runnable)
   (declare (ignorable _runnable))
     (block jreturn
-        (progn
-            (block jbreak (loop while (= (jm_size_0 (slot-value this 'f_taskQueue)) 0) do
+        (JR.withMonitor (this)
+            (block jbreak (loop while (= (jm_size_0 (JR.lexicalField this 'f_taskQueue)) 0) do
                     (block jcontinue
-                (if (not (slot-value this 'f_isAlive))
+                (if (not (JR.lexicalField this 'f_isAlive))
                     (progn
-                    (return-from jreturn (slot-value this 'f_NULL_RUNNABLE))))
+                    (return-from jreturn (JR.lexicalField this 'f_NULL_RUNNABLE))))
                 (jm_wait_0 this))))
-            (setf _runnable (jm_removeAt_1 (slot-value this 'f_taskQueue) 0))
+            (setf _runnable (jm_removeAt_1 (JR.lexicalField this 'f_taskQueue) 0))
             (return-from jreturn _runnable)))))
 
     
@@ -173,10 +173,10 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (progn
-            (if (slot-value this 'f_isAlive)
+        (JR.withMonitor (this)
+            (if (JR.lexicalField this 'f_isAlive)
                 (progn
-                (jm_clear_0 (slot-value this 'f_taskQueue))))))))
+                (jm_clear_0 (JR.lexicalField this 'f_taskQueue))))))))
 
     
 (unless (fboundp 'jm_close_0) (defgeneric jm_close_0 (this)))
@@ -184,11 +184,11 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (progn
-            (if (slot-value this 'f_isAlive)
+        (JR.withMonitor (this)
+            (if (JR.lexicalField this 'f_isAlive)
                 (progn
-                (setf (slot-value this 'f_isAlive) nil)
-                (jm_clear_0 (slot-value this 'f_taskQueue))))))))
+                (setf (JR.lexicalField this 'f_isAlive) nil)
+                (jm_clear_0 (JR.lexicalField this 'f_taskQueue))))))))
 
     
 (unless (fboundp 'jm_join_0) (defgeneric jm_join_0 (this)))
@@ -196,9 +196,9 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (progn
-            (setf (slot-value this 'f_isAlive) nil)
-            (jm_clear_0 (slot-value this 'f_taskQueue))
+        (JR.withMonitor (this)
+            (setf (JR.lexicalField this 'f_isAlive) nil)
+            (jm_clear_0 (JR.lexicalField this 'f_taskQueue))
             (jm_notifyAll_0 this)))))
 
     
@@ -207,13 +207,13 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (if (not (slot-value this 'f_isAlive))
+        (if (not (JR.lexicalField this 'f_isAlive))
             (progn
             (return-from jreturn nil)))
-        (if (> (jm_size_0 (slot-value this 'f_taskQueue)) 0)
+        (if (> (jm_size_0 (JR.lexicalField this 'f_taskQueue)) 0)
             (progn
             (return-from jreturn t)))
-        (if (slot-value this 'f_runningTask)
+        (if (JR.lexicalField this 'f_runningTask)
             (progn
             (return-from jreturn t)))
         (return-from jreturn nil))))
@@ -231,10 +231,10 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (if (= (slot-value this 'f_numThreads) 1)
+        (if (= (JR.lexicalField this 'f_numThreads) 1)
             (progn
-            (setf (slot-value this 'f_isAlive) nil)
-            (jm_clear_0 (slot-value this 'f_taskQueue)))))))
+            (setf (JR.lexicalField this 'f_isAlive) nil)
+            (jm_clear_0 (JR.lexicalField this 'f_taskQueue)))))))
 
     
 (unless (fboundp 'jm_startTask_1) (defgeneric jm_startTask_1 (this p1)))
@@ -256,7 +256,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (return-from jreturn (jm_toString_0 (jm_appendint_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (slot-value this 'f_poolName)) (ThreadPool.jstatic_ROOT_NAME)) (prog1 (slot-value this 'f_threadID) (setf (slot-value this 'f_threadID) (JR.i32 (+ (slot-value this 'f_threadID) 1))))))))))
+        (return-from jreturn (jm_toString_0 (jm_appendint_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (JR.lexicalField this 'f_poolName)) (ThreadPool.jstatic_ROOT_NAME)) (prog1 (JR.lexicalField this 'f_threadID) (setf (JR.lexicalField this 'f_threadID) (JR.i32 (+ (JR.lexicalField this 'f_threadID) 1))))))))))
 
 
 (JR.classPackage "ThreadPool" "org.allbinary.thread")

@@ -55,10 +55,10 @@
                 (progn
                 (setf _resourceLoadingLevelFactory (ResourceLoadingLevelFactory.jm_getInstance_0))
                 (jm_init_3 _gameInitializationInterface _abeClientInformation (jm_getCustomCommandListener_0 _canvas) (jm_getLevel_0 (slot-value _resourceLoadingLevelFactory 'f_LOAD_EARLY)))
-                (jm_setResourceLoadingLevel_1 (slot-value this 'f_EVENT) (slot-value _resourceLoadingLevelFactory 'f_LOAD_EARLY)))
+                (jm_setResourceLoadingLevel_1 (JR.lexicalField this 'f_EVENT) (slot-value _resourceLoadingLevelFactory 'f_LOAD_EARLY)))
                 (progn
                 (JR.throw (JR.newException "Exception" "No Loading Feature Available")))))
-            (jm_fireEvent_1 (GameInitializedEventHandler.jm_getInstance_0) (slot-value this 'f_EVENT)))))))
+            (jm_fireEvent_1 (GameInitializedEventHandler.jm_getInstance_0) (JR.lexicalField this 'f_EVENT)))))))
 
     
 (unless (fboundp 'jm_initGame_3) (defgeneric jm_initGame_3 (this p1 p2 p3)))
@@ -72,8 +72,8 @@
             (setf _gameInitializationInterface (jm_getInstance_0 _gameInitializationInterfaceFactoryInterface))
             (setf _resourceLoadingLevelFactory (ResourceLoadingLevelFactory.jm_getInstance_0))
             (jm_init_3 _gameInitializationInterface _abeClientInformation (jm_getCustomCommandListener_0 _canvas) (jm_getLevel_0 (slot-value _resourceLoadingLevelFactory 'f_LOAD_ALL)))
-            (jm_setResourceLoadingLevel_1 (slot-value this 'f_EVENT) (slot-value _resourceLoadingLevelFactory 'f_LOAD_ALL))
-            (jm_fireEvent_1 (GameInitializedEventHandler.jm_getInstance_0) (slot-value this 'f_EVENT))
+            (jm_setResourceLoadingLevel_1 (JR.lexicalField this 'f_EVENT) (slot-value _resourceLoadingLevelFactory 'f_LOAD_ALL))
+            (jm_fireEvent_1 (GameInitializedEventHandler.jm_getInstance_0) (JR.lexicalField this 'f_EVENT))
             (jm_remove_1 (ChangedGameFeatureListener.jm_getInstance_0) (slot-value (MainFeatureFactory.jm_getInstance_0) 'f_STATIC)))))))
 
     

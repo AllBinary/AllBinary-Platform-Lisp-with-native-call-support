@@ -85,7 +85,7 @@
     (block jreturn
         (setf _recordStore _anyType)
         (setf _data nil)
-        (progn
+        (JR.withMonitor (this)
             (setf _data (JR.tagArray "B" (JR.newArray 0 (jm_getRecordSize_1 _recordStore _recordId))))
             (jm_getRecord_3 _recordStore _recordId _data 0))
         (return-from jreturn (if (< (length _data) 1) (slot-value (NullUtil.jm_getInstance_0) 'f_NULL_BYTE_ARRAY) _data)))))
@@ -112,7 +112,7 @@
   (declare (ignorable this _anyType _object2))
   (let ()
     (block jreturn
-        (return-from jreturn (eq _anyType _object2)))))
+        (return-from jreturn (jm_equals_1 _anyType _object2)))))
 
     
 (unless (fboundp 'jm_getClassClassLoader_1) (defgeneric jm_getClassClassLoader_1 (this p1)))

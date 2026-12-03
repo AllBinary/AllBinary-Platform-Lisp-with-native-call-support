@@ -62,7 +62,7 @@
     
   (let ()
     (block jreturn
-        (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_CONSTRUCTOR) this "AllBinaryMidlet::AllBinaryMidlet")))
+        (jm_putF_3 (JR.lexicalField this 'f_logUtil) (slot-value (JR.lexicalField this 'f_commonStrings) 'f_CONSTRUCTOR) this "AllBinaryMidlet::AllBinaryMidlet")))
   this)
 
     
@@ -76,7 +76,7 @@
         (if (not (eq _newDisplay (NullCanvas.jstatic_NULL_CANVAS)))
             (progn
             (setf _title (jm_getTitle_0 _newDisplay))
-            (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (slot-value this 'f_SETTING_)) _title) (slot-value this 'f__DISPLAY_)) (jm_toString_1 (StringUtil.jm_getInstance_0) _newDisplay))) this (slot-value this 'f_SET_DISPLAY))))
+            (jm_putF_3 (JR.lexicalField this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (JR.lexicalField this 'f_SETTING_)) _title) (JR.lexicalField this 'f__DISPLAY_)) (jm_toString_1 (StringUtil.jm_getInstance_0) _newDisplay))) this (JR.lexicalField this 'f_SET_DISPLAY))))
         (setf _display (jm_getDisplay_0 this))
         (jm_setCurrent_1 _display _newDisplay))))
 
@@ -102,7 +102,7 @@
   (declare (ignorable this _destroyed))
   (let ()
     (block jreturn
-        (setf (slot-value this 'f_midletDestroyed) _destroyed))))
+        (setf (JR.lexicalField this 'f_midletDestroyed) _destroyed))))
 
     
 (unless (fboundp 'jm_isDestroyed_0) (defgeneric jm_isDestroyed_0 (this)))
@@ -110,7 +110,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (return-from jreturn (slot-value this 'f_midletDestroyed)))))
+        (return-from jreturn (JR.lexicalField this 'f_midletDestroyed)))))
 
     
 (unless (fboundp 'jm_startApp_0) (defgeneric jm_startApp_0 (this)))
@@ -144,11 +144,11 @@
     (block jreturn
         (setf _METHOD_NAME "AllBinaryMidlet::destroyApp")
         (handler-case (progn
-            (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this _METHOD_NAME)
+            (jm_putF_3 (JR.lexicalField this 'f_logUtil) (slot-value (JR.lexicalField this 'f_commonStrings) 'f_START) this _METHOD_NAME)
             (PreLogUtil.jm_put_3 (Memory.jm_getInfo_0) this _METHOD_NAME)
             (jm_setDestroyed_1 this t))
             (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
-            (jm_put_4 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_EXCEPTION) this _METHOD_NAME _e)))))))
+            (jm_put_4 (JR.lexicalField this 'f_logUtil) (slot-value (JR.lexicalField this 'f_commonStrings) 'f_EXCEPTION) this _METHOD_NAME _e)))))))
 
     
 (unless (fboundp 'jm_setStartStateHashtable_1) (defgeneric jm_setStartStateHashtable_1 (this p1)))
@@ -156,8 +156,8 @@
   (declare (ignorable this _hashtable))
   (let ()
     (block jreturn
-        (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (CommonLabels.jm_getInstance_0) 'f_START_LABEL)) (jm_toString_1 (StringUtil.jm_getInstance_0) _hashtable))) this "setStartStateHashtable")
-        (setf (slot-value this 'f_hashtable) _hashtable))))
+        (jm_putF_3 (JR.lexicalField this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (CommonLabels.jm_getInstance_0) 'f_START_LABEL)) (jm_toString_1 (StringUtil.jm_getInstance_0) _hashtable))) this "setStartStateHashtable")
+        (setf (JR.lexicalField this 'f_hashtable) _hashtable))))
 
     
 (unless (fboundp 'jm_getStartStateHashtable_0) (defgeneric jm_getStartStateHashtable_0 (this)))
@@ -165,8 +165,8 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (CommonLabels.jm_getInstance_0) 'f_START_LABEL)) (jm_toString_1 (StringUtil.jm_getInstance_0) (slot-value this 'f_hashtable)))) this "getStartStateHashtable")
-        (return-from jreturn (slot-value this 'f_hashtable)))))
+        (jm_putF_3 (JR.lexicalField this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (slot-value (CommonLabels.jm_getInstance_0) 'f_START_LABEL)) (jm_toString_1 (StringUtil.jm_getInstance_0) (JR.lexicalField this 'f_hashtable)))) this "getStartStateHashtable")
+        (return-from jreturn (JR.lexicalField this 'f_hashtable)))))
 
     
 (unless (fboundp 'jm_getCurrentStateHashtable_0) (defgeneric jm_getCurrentStateHashtable_0 (this)))
@@ -174,7 +174,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this "getStateHashtable")
+        (jm_putF_3 (JR.lexicalField this 'f_logUtil) (slot-value (JR.lexicalField this 'f_commonStrings) 'f_START) this "getStateHashtable")
         (return-from jreturn (slot-value (StdUtil.jm_getInstance_0) 'f_NULL_TABLE)))))
 
     

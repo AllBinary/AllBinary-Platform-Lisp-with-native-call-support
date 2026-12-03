@@ -63,7 +63,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED) this (slot-value (slot-value this 'f_commonStrings) 'f_CREATE))
+        (jm_putF_3 (JR.lexicalField this 'f_logUtil) (slot-value (JR.lexicalField this 'f_commonStrings) 'f_NOT_IMPLEMENTED) this (slot-value (JR.lexicalField this 'f_commonStrings) 'f_CREATE))
         (return-from jreturn (NullGameCanvasRunnable.jstatic_NULL_GAME_CANVAS_RUNNABLE)))))
 
     
@@ -72,7 +72,7 @@
   (declare (ignorable this _allBinaryGameLayerManager))
   (let ()
     (block jreturn
-        (JR.throw (JR.newException "Exception" (slot-value (slot-value this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
+        (JR.throw (JR.newException "Exception" (slot-value (JR.lexicalField this 'f_commonStrings) 'f_NOT_IMPLEMENTED))))))
 
     
 (unless (fboundp 'jm_createGameCanvasRunnableInterface_0) (defgeneric jm_createGameCanvasRunnableInterface_0 (this)))
@@ -103,7 +103,7 @@
   (let (_progressCanvas)
   (declare (ignorable _progressCanvas))
     (block jreturn
-        (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this "setDemo")
+        (jm_putF_3 (JR.lexicalField this 'f_logUtil) (slot-value (JR.lexicalField this 'f_commonStrings) 'f_START) this "setDemo")
         (setf _progressCanvas (ProgressCanvasFactory.jm_getInstance_0))
         (jm_start_0 _progressCanvas)
         (jm_runTask_1 (PrimaryThreadPool.jm_getInstance_0) (DemoRunnable.jnew_1 this)))))
@@ -116,13 +116,13 @@
   (declare (ignorable _CREATE_GAME _progressCanvas _hashtable))
     (block jreturn
         (setf _CREATE_GAME "createGame")
-        (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_START) this _CREATE_GAME)
+        (jm_putF_3 (JR.lexicalField this 'f_logUtil) (slot-value (JR.lexicalField this 'f_commonStrings) 'f_START) this _CREATE_GAME)
         (setf _progressCanvas (ProgressCanvasFactory.jm_getInstance_0))
         (jm_start_0 _progressCanvas)
         (setf _hashtable (jm_getStartStateHashtable_0 this))
         (jm_setStartStateHashtable_1 this (slot-value (StdUtil.jm_getInstance_0) 'f_NULL_TABLE))
         (jm_runTask_1 (PrimaryThreadPool.jm_getInstance_0) (CreateGameRunnable.jnew_2 this _hashtable))
-        (jm_putF_3 (slot-value this 'f_logUtil) (slot-value (slot-value this 'f_commonStrings) 'f_END) this _CREATE_GAME))))
+        (jm_putF_3 (JR.lexicalField this 'f_logUtil) (slot-value (JR.lexicalField this 'f_commonStrings) 'f_END) this _CREATE_GAME))))
 
     
 (unless (fboundp 'jm_isReady_0) (defgeneric jm_isReady_0 (this)))

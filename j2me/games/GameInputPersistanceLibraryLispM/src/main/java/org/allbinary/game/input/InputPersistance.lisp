@@ -67,8 +67,8 @@
                     (block jcontinue
                 (setf _id (jm_nextRecordId_0 _recordEnum))
                 (jm_delete_2 _stringBuffer 0 (jm_length_0 _stringBuffer))
-                (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_appendint_1 (jm_append_1 _stringBuffer (slot-value (slot-value this 'f_persistanceStrings) 'f_LOADING_ID)) _id)) this (slot-value (slot-value this 'f_persistanceStrings) 'f_LOAD_ALL))
-                (setf _recordAsBytes (jm_getRecord_2 (slot-value this 'f_tsUtil) _recordStore _id))
+                (jm_putF_3 (JR.lexicalField this 'f_logUtil) (jm_toString_0 (jm_appendint_1 (jm_append_1 _stringBuffer (slot-value (JR.lexicalField this 'f_persistanceStrings) 'f_LOADING_ID)) _id)) this (slot-value (JR.lexicalField this 'f_persistanceStrings) 'f_LOAD_ALL))
+                (setf _recordAsBytes (jm_getRecord_2 (JR.lexicalField this 'f_tsUtil) _recordStore _id))
                 (if (not (null _recordAsBytes))
                     (progn
                     (setf _byteArrayInputStream (ByteArrayInputStream.jnew_1 _recordAsBytes))
@@ -90,24 +90,24 @@
                             (jm_delete_2 _stringBuffer 0 (jm_length_0 _stringBuffer))
                             (if (eq _input (slot-value _inputFactory 'f_NO_INPUT))
                                 (progn
-                                (jm_append_1 _stringBuffer (slot-value (slot-value this 'f_persistanceStrings) 'f_ERROR_LOADING_ID))
+                                (jm_append_1 _stringBuffer (slot-value (JR.lexicalField this 'f_persistanceStrings) 'f_ERROR_LOADING_ID))
                                 (jm_appendlong_1 _stringBuffer _inputId)
-                                (jm_append_1 _stringBuffer (slot-value (slot-value this 'f_persistanceStrings) 'f_GAME_ACTION_INPUT))
+                                (jm_append_1 _stringBuffer (slot-value (JR.lexicalField this 'f_persistanceStrings) 'f_GAME_ACTION_INPUT))
                                 (jm_appendlong_1 _stringBuffer _gameActionInputId)
-                                (PreLogUtil.jm_put_3 (jm_toString_0 _stringBuffer) this (slot-value (slot-value this 'f_persistanceStrings) 'f_LOAD_ALL))))
+                                (PreLogUtil.jm_put_3 (jm_toString_0 _stringBuffer) this (slot-value (JR.lexicalField this 'f_persistanceStrings) 'f_LOAD_ALL))))
                             (if (null _gameActionInput)
                                 (progn
                                 (jm_delete_2 _stringBuffer 0 (jm_length_0 _stringBuffer))
-                                (jm_append_1 _stringBuffer (slot-value (slot-value this 'f_persistanceStrings) 'f_ERROR_LOADING))
+                                (jm_append_1 _stringBuffer (slot-value (JR.lexicalField this 'f_persistanceStrings) 'f_ERROR_LOADING))
                                 (jm_appendlong_1 _stringBuffer _gameActionInputId)
-                                (jm_append_1 _stringBuffer (slot-value (slot-value this 'f_persistanceStrings) 'f_ID))
+                                (jm_append_1 _stringBuffer (slot-value (JR.lexicalField this 'f_persistanceStrings) 'f_ID))
                                 (jm_appendlong_1 _stringBuffer _inputId)
-                                (PreLogUtil.jm_put_3 (jm_toString_0 _stringBuffer) this (slot-value (slot-value this 'f_persistanceStrings) 'f_LOAD_ALL)))))
+                                (PreLogUtil.jm_put_3 (jm_toString_0 _stringBuffer) this (slot-value (JR.lexicalField this 'f_persistanceStrings) 'f_LOAD_ALL)))))
                             (progn
                             nil))
                         (jm_put_2 _hashtable _input _gameActionInput))))
-                    (jm_add_1 (slot-value this 'f_valueList) _hashtable)
-                    (jm_add_1 (slot-value this 'f_idList) (jm_getAt_1 _smallIntegerSingletonFactory _id)))
+                    (jm_add_1 (JR.lexicalField this 'f_valueList) _hashtable)
+                    (jm_add_1 (JR.lexicalField this 'f_idList) (jm_getAt_1 _smallIntegerSingletonFactory _id)))
                     (progn
                     nil))))))
             (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
@@ -115,7 +115,7 @@
             (progn
             (if (not (null _recordStore))
                 (progn
-                (PreLogUtil.jm_put_3 (slot-value (slot-value this 'f_persistanceStrings) 'f_CLOSING_RECORDSTORE) this (slot-value (slot-value this 'f_persistanceStrings) 'f_LOAD_ALL))
+                (PreLogUtil.jm_put_3 (slot-value (JR.lexicalField this 'f_persistanceStrings) 'f_CLOSING_RECORDSTORE) this (slot-value (JR.lexicalField this 'f_persistanceStrings) 'f_LOAD_ALL))
                 (jm_closeRecordStore_0 _recordStore))))))))
 
     
@@ -128,7 +128,7 @@
         (setf _recordStore (NullRecordStore.jstatic_NULL_RECORD_STORE))
         (unwind-protect (handler-case (progn
             (setf _stringBuffer (StringMaker.jnew_0))
-            (PreLogUtil.jm_put_3 (jm_toString_0 (jm_append_1 (jm_append_1 _stringBuffer (slot-value (slot-value this 'f_persistanceStrings) 'f_SAVING)) (jm_toString_1 (StringUtil.jm_getInstance_0) _hashtable))) this (slot-value (slot-value this 'f_commonStrings) 'f_SAVE))
+            (PreLogUtil.jm_put_3 (jm_toString_0 (jm_append_1 (jm_append_1 _stringBuffer (slot-value (JR.lexicalField this 'f_persistanceStrings) 'f_SAVING)) (jm_toString_1 (StringUtil.jm_getInstance_0) _hashtable))) this (slot-value (JR.lexicalField this 'f_commonStrings) 'f_SAVE))
             (setf _recordStore (RecordStore.jm_openRecordStore_2 (jm_getRecordId_1 this _abeClientInformation) t))
             (setf _byteArrayOutputStream (ByteArrayOutputStream.jnew_0))
             (setf _outputStream (DataOutputStream.jnew_1 _byteArrayOutputStream))
@@ -138,7 +138,7 @@
             (setf _savedGameBytes nil)
             (setf _commonSeps (CommonSeps.jm_getInstance_0))
             (setf _smallIntegerSingletonFactory (SmallIntegerSingletonFactory.jm_getInstance_0))
-            (setf _inputObjectArray (jm_getKeysAsArray_1 (slot-value this 'f_hashtableUtil) _hashtable))
+            (setf _inputObjectArray (jm_getKeysAsArray_1 (JR.lexicalField this 'f_hashtableUtil) _hashtable))
             (setf _size (length _inputObjectArray))
             (progn
                 (setf _index 0)
@@ -165,7 +165,7 @@
             (progn
             (if (not (null _recordStore))
                 (progn
-                (PreLogUtil.jm_put_3 (slot-value (slot-value this 'f_persistanceStrings) 'f_CLOSING_RECORDSTORE) this (slot-value (slot-value this 'f_commonStrings) 'f_SAVE))
+                (PreLogUtil.jm_put_3 (slot-value (JR.lexicalField this 'f_persistanceStrings) 'f_CLOSING_RECORDSTORE) this (slot-value (JR.lexicalField this 'f_commonStrings) 'f_SAVE))
                 (jm_closeRecordStore_0 _recordStore))))))))
 (JR.inheritStatics "InputPersistance" "BasicPersitance")
 

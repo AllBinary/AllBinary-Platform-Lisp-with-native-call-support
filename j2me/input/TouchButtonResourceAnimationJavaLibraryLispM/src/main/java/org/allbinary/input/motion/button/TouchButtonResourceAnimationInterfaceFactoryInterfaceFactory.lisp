@@ -53,6 +53,7 @@
 (unless (fboundp 'jm_initImageCache_2) (defgeneric jm_initImageCache_2 (this p1 p2)))
 (defmethod jm_initImageCache_2 ((this TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory) _imageCache _level)
   (declare (ignorable this _imageCache _level))
+  (when (and _imageCache (next-method-p) (find-class 'ImageCache nil) (not (typep _imageCache 'ImageCache))) (return-from jm_initImageCache_2 (call-next-method)))
   (let (_portion _loadingString _index _progressCanvas _touchButtonBlankResource _touchButtonGenericActionResource _touchButtonStartResource _touchButtonUpResource _touchButtonDownResource _touchButtonTurnLeftResource _touchButtonTurnRightResource _touchButtonStrafeLeftResource _touchButtonStrafeRightResource _touchButtonBlankResourceImage _touchButtonGenericActionResourceImage _touchButtonStartResourceImage _touchButtonUpResourceImage _touchButtonDownResourceImage _touchButtonTurnLeftResourceImage _touchButtonTurnRightResourceImage _touchButtonStrafeLeftResourceImage _touchButtonStrafeRightResourceImage _nullAnimationFactory _imageCompleteUtil _touchButtonStartHintResource)
   (declare (ignorable _portion _loadingString _index _progressCanvas _touchButtonBlankResource _touchButtonGenericActionResource _touchButtonStartResource _touchButtonUpResource _touchButtonDownResource _touchButtonTurnLeftResource _touchButtonTurnRightResource _touchButtonStrafeLeftResource _touchButtonStrafeRightResource _touchButtonBlankResourceImage _touchButtonGenericActionResourceImage _touchButtonStartResourceImage _touchButtonUpResourceImage _touchButtonDownResourceImage _touchButtonTurnLeftResourceImage _touchButtonTurnRightResourceImage _touchButtonStrafeLeftResourceImage _touchButtonStrafeRightResourceImage _nullAnimationFactory _imageCompleteUtil _touchButtonStartHintResource))
     (block jreturn
@@ -129,7 +130,7 @@
             (jm_add_2 this (slot-value _touchButtonStartResource 'f_HINT) (OneRowSpriteIndexedAnimationFactory.jm_createFactory_2 _touchButtonStartHintResource (AnimationBehaviorFactory.jm_getInstance_0))))
             (progn
             (jm_add_2 this (slot-value _touchButtonStartResource 'f_HINT) _nullAnimationFactory)))
-        (jm_init_1 this _level))))
+        (JR.superCall (quote BaseResourceAnimationInterfaceFactoryInterfaceFactory) (function jm_init_1) this _level))))
 
     
 (unless (fboundp 'jm_isLoadingLevel_1) (defgeneric jm_isLoadingLevel_1 (this p1)))
@@ -143,7 +144,7 @@
             (progn
             (return-from jreturn t))
             (progn
-            (return-from jreturn (call-next-method this _level)))))))
+            (return-from jreturn (JR.superCall (quote BaseResourceAnimationInterfaceFactoryInterfaceFactory) (function jm_isLoadingLevel_1) this _level)))))))
 
     
 (unless (fboundp 'jm_isFeature_0) (defgeneric jm_isFeature_0 (this)))

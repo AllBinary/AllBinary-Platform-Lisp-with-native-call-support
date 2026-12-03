@@ -40,8 +40,8 @@
 (defun BooleanFactory.jinit_0 (this)
     (setf (slot-value this 'f_TRUE) t)
     (setf (slot-value this 'f_FALSE) nil)
-    (setf (slot-value this 'f_TRUE_STRING) (jm_toString_0 (slot-value this 'f_TRUE)))
-    (setf (slot-value this 'f_FALSE_STRING) (jm_toString_0 (slot-value this 'f_FALSE)))
+    (setf (slot-value this 'f_TRUE_STRING) (if (JR.lexicalField this 'f_TRUE) "true" "false"))
+    (setf (slot-value this 'f_FALSE_STRING) (if (JR.lexicalField this 'f_FALSE) "true" "false"))
     (setf (slot-value this 'f_YES) "yes")
     (setf (slot-value this 'f_NO) "no")
   this)
@@ -60,9 +60,9 @@
     (block jreturn
         (if _bool
             (progn
-            (return-from jreturn (slot-value this 'f_TRUE_STRING)))
+            (return-from jreturn (JR.lexicalField this 'f_TRUE_STRING)))
             (progn
-            (return-from jreturn (slot-value this 'f_FALSE_STRING)))))))
+            (return-from jreturn (JR.lexicalField this 'f_FALSE_STRING)))))))
 
 
 (JR.classPackage "BooleanFactory" "org.allbinary.logic.java.bool")

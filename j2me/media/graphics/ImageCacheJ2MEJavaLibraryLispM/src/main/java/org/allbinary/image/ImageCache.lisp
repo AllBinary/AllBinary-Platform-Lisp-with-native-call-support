@@ -68,7 +68,7 @@
                 (progn
                 (return-from jreturn _index))))
                 (setf _index (JR.i32 (+ _index 1))))))
-        (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "unable to find key: ") (jm_toString_1 (StringUtil.jm_getInstance_0) _key))) this (slot-value (slot-value this 'f_commonStrings) 'f_RUN))
+        (jm_putF_3 (JR.lexicalField this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "unable to find key: ") (jm_toString_1 (StringUtil.jm_getInstance_0) _key))) this (slot-value (JR.lexicalField this 'f_commonStrings) 'f_RUN))
         (JR.throw (JR.newException "RuntimeException")))))
 
     
@@ -82,22 +82,22 @@
         (setf _image (jm_getFromAvailable_3 this _foundIndex _width _height))
         (if (eq _image (NullImage.jstatic_NULL_IMAGE))
             (progn
-            (setf (slot-value this 'f_volume) (JR.i32 (+ (slot-value this 'f_volume) (JR.i32 (* _width _height)))))
-            (if (> (slot-value this 'f_volume) 32000)
+            (setf (JR.lexicalField this 'f_volume) (JR.i32 (+ (JR.lexicalField this 'f_volume) (JR.i32 (* _width _height)))))
+            (if (> (JR.lexicalField this 'f_volume) 32000)
                 (progn
-                (jm_gc_0 (slot-value this 'f_tsUtil))
-                (setf (slot-value this 'f_volume) 0)))
+                (jm_gc_0 (JR.lexicalField this 'f_tsUtil))
+                (setf (JR.lexicalField this 'f_volume) 0)))
             (setf _image (jm_createImage_3 this _caller _width _height))
-            (setf _widths (slot-value this 'f_widths))
-            (if (> (slot-value this 'f_nextIndex) (JR.i32 (- (length _widths) 1)))
+            (setf _widths (JR.lexicalField this 'f_widths))
+            (if (> (JR.lexicalField this 'f_nextIndex) (JR.i32 (- (length _widths) 1)))
                 (progn
                 (if (= _foundIndex (JR.i32 (- 1)))
                     (progn
-                    (setf _foundIndex (slot-value this 'f_nextIndex))
-                    (setf (aref _widths (slot-value this 'f_nextIndex)) _width)
-                    (setf (aref (slot-value this 'f_heights) (slot-value this 'f_nextIndex)) _height)
-                    (setf (slot-value this 'f_nextIndex) (JR.i32 (+ (slot-value this 'f_nextIndex) 1)))))
-                (jm_add_1 (aref (slot-value this 'f_listOfList) _foundIndex) _image)))))
+                    (setf _foundIndex (JR.lexicalField this 'f_nextIndex))
+                    (setf (aref _widths (JR.lexicalField this 'f_nextIndex)) _width)
+                    (setf (aref (JR.lexicalField this 'f_heights) (JR.lexicalField this 'f_nextIndex)) _height)
+                    (setf (JR.lexicalField this 'f_nextIndex) (JR.i32 (+ (JR.lexicalField this 'f_nextIndex) 1)))))
+                (jm_add_1 (aref (JR.lexicalField this 'f_listOfList) _foundIndex) _image)))))
         (return-from jreturn _image))))
 
     
@@ -118,11 +118,11 @@
             (handler-case (progn
                 (setf _image (jm_createImageFromInputStream_2 this _key _resourceInputStream)))
                 (error (jcaught) (let ((_e (JR.caught jcaught))) (declare (ignorable _e))
-                (jm_put_4 (slot-value this 'f_logUtil) "Exception: Trying Again After GC" this (slot-value (slot-value this 'f_commonStrings) 'f_GET) _e)
-                (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "InputStream: ") (jm_toString_1 (StringUtil.jm_getInstance_0) _resourceInputStream))) this (slot-value (slot-value this 'f_commonStrings) 'f_GET))
-                (jm_gc_0 (slot-value this 'f_tsUtil))
-                (jm_gc_0 (slot-value this 'f_tsUtil))
-                (jm_putF_3 (slot-value this 'f_logUtil) (Memory.jm_getInfo_0) this (slot-value (slot-value this 'f_commonStrings) 'f_GET))
+                (jm_put_4 (JR.lexicalField this 'f_logUtil) "Exception: Trying Again After GC" this (slot-value (JR.lexicalField this 'f_commonStrings) 'f_GET) _e)
+                (jm_putF_3 (JR.lexicalField this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "InputStream: ") (jm_toString_1 (StringUtil.jm_getInstance_0) _resourceInputStream))) this (slot-value (JR.lexicalField this 'f_commonStrings) 'f_GET))
+                (jm_gc_0 (JR.lexicalField this 'f_tsUtil))
+                (jm_gc_0 (JR.lexicalField this 'f_tsUtil))
+                (jm_putF_3 (JR.lexicalField this 'f_logUtil) (Memory.jm_getInfo_0) this (slot-value (JR.lexicalField this 'f_commonStrings) 'f_GET))
                 (Thread.jm_sleep_1 100)
                 (setf _image (jm_createImageFromInputStream_2 this _key _resourceInputStream)))))
             (if (J2MEUtil.jm_isHTML_0)
@@ -130,7 +130,7 @@
                 nil)
                 (progn
                 (jm_close_0 _resourceInputStream)))
-            (jm_put_2 (slot-value this 'f_hashtable) _key _image)))
+            (jm_put_2 (JR.lexicalField this 'f_hashtable) _key _image)))
         (return-from jreturn _image))))
 
     

@@ -27,6 +27,8 @@
    (f_name :initform nil)
    (f_initialized :initform nil)))
 
+(JR.registerInterfaces (quote BaseResourceAnimationInterfaceFactoryInterfaceFactory) (quote (FeatureResourceAnimationInterfaceFactoryInterface )))
+
     
 (defun BaseResourceAnimationInterfaceFactoryInterfaceFactory.jnew_4 (_name _hashtable _rectangleHashtable _rectangleArrayHashtable)
   (declare (ignorable _name _hashtable _rectangleHashtable _rectangleArrayHashtable))
@@ -45,10 +47,10 @@
     
   (let ()
     (block jreturn
-        (setf (slot-value this 'f_hashtable) _hashtable)
-        (setf (slot-value this 'f_rectangleHashtable) _rectangleHashtable)
-        (setf (slot-value this 'f_rectangleArrayOfArraysHashtable) _rectangleArrayHashtable)
-        (setf (slot-value this 'f_name) _name)))
+        (setf (JR.lexicalField this 'f_hashtable) _hashtable)
+        (setf (JR.lexicalField this 'f_rectangleHashtable) _rectangleHashtable)
+        (setf (JR.lexicalField this 'f_rectangleArrayOfArraysHashtable) _rectangleArrayHashtable)
+        (setf (JR.lexicalField this 'f_name) _name)))
   this)
 
     
@@ -57,7 +59,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (return-from jreturn (slot-value this 'f_name)))))
+        (return-from jreturn (JR.lexicalField this 'f_name)))))
 
     
 (unless (fboundp 'jm_init_1) (defgeneric jm_init_1 (this p1)))
@@ -67,7 +69,7 @@
   (declare (ignorable _commonStrings))
     (block jreturn
         (setf _commonStrings (CommonStrings.jm_getInstance_0))
-        (jm_putF_3 (slot-value this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "Available List of Animations: ") (jm_toString_0 (slot-value this 'f_hashtable)))) this (slot-value _commonStrings 'f_INIT))
+        (jm_putF_3 (JR.lexicalField this 'f_logUtil) (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "Available List of Animations: ") (jm_toString_0 (JR.lexicalField this 'f_hashtable)))) this (slot-value _commonStrings 'f_INIT))
         (jm_setInitialized_1 this t))))
 
     
@@ -83,10 +85,10 @@
   (declare (ignorable this _resource _animationInterfaceFactoryInterface))
   (let ()
     (block jreturn
-        (if (jm_containsKey_1 (slot-value this 'f_hashtable) _resource)
+        (if (jm_containsKey_1 (JR.lexicalField this 'f_hashtable) _resource)
             (progn
             (JR.throw (JR.newException "Exception" (jm_toString_0 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) "Resource Already Created: ") _resource))))))
-        (jm_put_2 (slot-value this 'f_hashtable) _resource _animationInterfaceFactoryInterface))))
+        (jm_put_2 (JR.lexicalField this 'f_hashtable) _resource _animationInterfaceFactoryInterface))))
 
     
 (unless (fboundp 'jm_getBasicAnimationInterfaceFactoryInstance_1) (defgeneric jm_getBasicAnimationInterfaceFactoryInstance_1 (this p1)))
@@ -95,7 +97,7 @@
   (let (_basicAnimationInterfaceFactoryInterfaceCanBeNull)
   (declare (ignorable _basicAnimationInterfaceFactoryInterfaceCanBeNull))
     (block jreturn
-        (setf _basicAnimationInterfaceFactoryInterfaceCanBeNull (jm_get_1 (slot-value this 'f_hashtable) _resource))
+        (setf _basicAnimationInterfaceFactoryInterfaceCanBeNull (jm_get_1 (JR.lexicalField this 'f_hashtable) _resource))
         (if (null _basicAnimationInterfaceFactoryInterfaceCanBeNull)
             (progn
             (return-from jreturn (NullAnimationFactory.jstatic_NULL_NOT_FOR_USE_ANIMATION_FACTORY))))
@@ -108,7 +110,7 @@
   (let (_rectangleCanBeNull)
   (declare (ignorable _rectangleCanBeNull))
     (block jreturn
-        (setf _rectangleCanBeNull (jm_get_1 (slot-value this 'f_rectangleHashtable) _resource))
+        (setf _rectangleCanBeNull (jm_get_1 (JR.lexicalField this 'f_rectangleHashtable) _resource))
         (if (null _rectangleCanBeNull)
             (progn
             (return-from jreturn (RectangleFactory.jstatic_SINGLETON))))
@@ -120,7 +122,7 @@
   (declare (ignorable this _resource _rectangle))
   (let ()
     (block jreturn
-        (jm_put_2 (slot-value this 'f_rectangleHashtable) _resource _rectangle))))
+        (jm_put_2 (JR.lexicalField this 'f_rectangleHashtable) _resource _rectangle))))
 
     
 (unless (fboundp 'jm_getRectangleArrayOfArrays_1) (defgeneric jm_getRectangleArrayOfArrays_1 (this p1)))
@@ -129,7 +131,7 @@
   (let (_valueCanBeNull _rectangleArrayOfArrays)
   (declare (ignorable _valueCanBeNull _rectangleArrayOfArrays))
     (block jreturn
-        (setf _valueCanBeNull (jm_get_1 (slot-value this 'f_rectangleArrayOfArraysHashtable) _resource))
+        (setf _valueCanBeNull (jm_get_1 (JR.lexicalField this 'f_rectangleArrayOfArraysHashtable) _resource))
         (if (not (null _valueCanBeNull))
             (progn
             (setf _rectangleArrayOfArrays _valueCanBeNull)
@@ -143,7 +145,7 @@
   (declare (ignorable this _resource _rectangleArrayOfArrays))
   (let ()
     (block jreturn
-        (jm_put_2 (slot-value this 'f_rectangleArrayOfArraysHashtable) _resource _rectangleArrayOfArrays))))
+        (jm_put_2 (JR.lexicalField this 'f_rectangleArrayOfArraysHashtable) _resource _rectangleArrayOfArrays))))
 
     
 (unless (fboundp 'jm_isFeature_0) (defgeneric jm_isFeature_0 (this)))
@@ -173,7 +175,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (return-from jreturn (jm_toString_0 (jm_append_1 (jm_append_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (JR.className this)) (slot-value (CommonSeps.jm_getInstance_0) 'f_SEMICOLON)) (slot-value (CommonSeps.jm_getInstance_0) 'f_SPACE)) (slot-value this 'f_name)))))))
+        (return-from jreturn (jm_toString_0 (jm_append_1 (jm_append_1 (jm_append_1 (jm_append_1 (StringMaker.jnew_0) (JR.className this)) (slot-value (CommonSeps.jm_getInstance_0) 'f_SEMICOLON)) (slot-value (CommonSeps.jm_getInstance_0) 'f_SPACE)) (JR.lexicalField this 'f_name)))))))
 
     
 (unless (fboundp 'jm_getHashtable_0) (defgeneric jm_getHashtable_0 (this)))
@@ -181,7 +183,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (return-from jreturn (slot-value this 'f_hashtable)))))
+        (return-from jreturn (JR.lexicalField this 'f_hashtable)))))
 
     
 (unless (fboundp 'jm_getRectangleHashtable_0) (defgeneric jm_getRectangleHashtable_0 (this)))
@@ -189,7 +191,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (return-from jreturn (slot-value this 'f_rectangleHashtable)))))
+        (return-from jreturn (JR.lexicalField this 'f_rectangleHashtable)))))
 
     
 (unless (fboundp 'jm_getRectangleArrayOfArraysHashtable_0) (defgeneric jm_getRectangleArrayOfArraysHashtable_0 (this)))
@@ -197,7 +199,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (return-from jreturn (slot-value this 'f_rectangleArrayOfArraysHashtable)))))
+        (return-from jreturn (JR.lexicalField this 'f_rectangleArrayOfArraysHashtable)))))
 
     
 (unless (fboundp 'jm_setInitialized_1) (defgeneric jm_setInitialized_1 (this p1)))
@@ -205,7 +207,7 @@
   (declare (ignorable this _initialized))
   (let ()
     (block jreturn
-        (setf (slot-value this 'f_initialized) _initialized))))
+        (setf (JR.lexicalField this 'f_initialized) _initialized))))
 
     
 (unless (fboundp 'jm_isInitialized_0) (defgeneric jm_isInitialized_0 (this)))
@@ -213,7 +215,7 @@
   (declare (ignorable this))
   (let ()
     (block jreturn
-        (return-from jreturn (slot-value this 'f_initialized)))))
+        (return-from jreturn (JR.lexicalField this 'f_initialized)))))
 (JR.inheritStatics "BaseResourceAnimationInterfaceFactoryInterfaceFactory" "FeatureResourceAnimationInterfaceFactoryInterface")
 
 
