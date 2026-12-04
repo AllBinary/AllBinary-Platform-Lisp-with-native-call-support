@@ -1,4 +1,4 @@
-                             AllBinary Platform Lisp
+                             AllBinary Platform List Processing (Lisp)
 
 What is it?
 
